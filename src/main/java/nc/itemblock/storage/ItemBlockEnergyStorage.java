@@ -23,7 +23,7 @@ public abstract class ItemBlockEnergyStorage extends ItemBlockNC implements IEne
     public void addInformation(ItemStack itemStack, EntityPlayer player, List list, boolean whatIsThis) {
 		NBTTagCompound tagCompound = itemStack.getTagCompound();
 		if (tagCompound != null && tagCompound.getInteger("Energy") > 0) {
-			list.add(EnumChatFormatting.LIGHT_PURPLE + "Energy: " + getEnergyStored(itemStack) + " / " + storedRF + " RF");
+			list.add(EnumChatFormatting.LIGHT_PURPLE + String.format(net.minecraft.util.StatCollector.translateToLocal("nc.tooltip.energy"), getEnergyStored(itemStack), storedRF));
 		}
         super.addInformation(itemStack, player, list, whatIsThis);
     }

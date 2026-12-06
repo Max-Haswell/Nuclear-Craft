@@ -24,6 +24,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.ChunkPosition;
 import net.minecraft.world.Explosion;
+import nc.compat.EventHelperCompat;
 import net.minecraft.world.World;
 /**
  * 
@@ -239,6 +240,10 @@ public class NCExplosion extends Explosion
 	 * Actually explodes the block and spawns particles if allowed
 	 */
 	private void explodeBlockAt(Block block, int i, int j, int k, boolean spawnExtraParticles) {
+		// Совместимость с EventHelper: уважаем приваты (WorldGuard, LWC и т.п.)
+		if (!worldObj.isRemote && !EventHelperCompat.canBreak(getExplosivePlacedBy(), worldObj, i, j, k)) {
+			return;
+		}
 		if (spawnExtraParticles) {
 			double d0 = (double)((float) i + worldObj.rand.nextFloat());
 			double d1 = (double)((float) j + worldObj.rand.nextFloat());

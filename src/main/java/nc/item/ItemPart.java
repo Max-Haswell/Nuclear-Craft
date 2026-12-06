@@ -23,6 +23,7 @@ public class ItemPart extends ItemMeta {
 	
 	public String[] info(int m) {
 		if (m == 18 || m == 19) return info("Only craftable in the Assembler.");
+		if (m == 20) return info("Made from oil in the Chemical Reactor.");
 		else return InfoNC.nul;
 	}
 	

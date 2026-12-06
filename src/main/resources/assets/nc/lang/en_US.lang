@@ -658,3 +658,19 @@ achievement.antimatterBomb.desc=Make an Antimatter Bomb
 death.attack.heliumfreeze=%1$s froze to death in a pool of Liquid Helium
 death.attack.plasmaburn=%1$s was incinerated by Superhot Plasma
 death.attack.steamburn=%1$s was cooked in Steam
+
+# Подсказки предметов (ключи созданы автоматически)
+nc.tooltip.ammo_for_the_pistol=Ammo for the Pistol.
+nc.tooltip.at_12_hell_have_fish_and_a_ricecake_at_2_hell_have_fish_at_4_just=at 12 he'll have fish and a ricecake, at 2 he'll have fish, at 4, just
+nc.tooltip.deals_a_large_amount_of_damage=Deals a large amount of damage.
+nc.tooltip.energy=Energy: %s / %s RF
+nc.tooltip.multi.a_better_version_of_the_vanilla_bow___it_does_more_damage_and_has_a_higher_durability=A better version of the vanilla bow - it does more damage and has a higher durability.
+nc.tooltip.multi.a_multitool_that_can_be_repaired_in_an_anvil_using_depleted_uranium_plating=A multitool that can be repaired in an Anvil using Depleted Uranium Plating.
+nc.tooltip.multi.a_multitool_that_can_be_repaired_in_an_anvil_using_tough_alloy=A multitool that can be repaired in an Anvil using Tough Alloy.
+nc.tooltip.multi.a_very_deadly_bomb_it_is_highly_recommended_that_this_is_kept_off_your_hotbar_while_not_about_to_be_used=A VERY deadly bomb. It is highly recommended that this is kept off your hotbar while not about to be used.
+nc.tooltip.multi.at_8_in_the_morning_hell_have_fish_and_a_ricecake_at_10_hell_have_fish_at_12_hell_have_his_fish_hell_come_home_and_have_some_more_fish_with_a_ricecake_and_then_before_he_trains_hell_have_fish_and_a_ricecake_hell_train_hell_have_about_to_be_used_have_some_fish_before_he_goes_to_bed=At 8 in the morning he'll have fish and a ricecake, at 10 he'll have fish, at 12 he'll have his fish, he'll come home and have some more fish with a ricecake and then before he trains, he'll have fish and a ricecake, he'll train, he'll have about to be used. have some fish before he goes to bed.
+nc.tooltip.multi.pauls_favourite___hell_follow_anyone_he_sees_carrying_this_in_their_hand_restores_16_hunger=Paul's favourite - he'll follow anyone he sees carrying this in their hand... Restores 16 hunger.
+nc.tooltip.multi.this_is_a_temporary_product_of_the_synchrotron_do_not_drop_this_on_the_floor_or_your_base_may_go_sadface=This is a temporary product of the Synchrotron. DO NOT drop this on the floor, or your base... ...may go sadface...
+nc.tooltip.shift=Press Shift for more info
+nc.tooltip.stacked_upgrades_increase_the_efficiency_exponentially=Stacked upgrades increase the efficiency exponentially.
+nc.tooltip.stacked_upgrades_increase_the_speed_exponentially=Stacked upgrades increase the speed exponentially.

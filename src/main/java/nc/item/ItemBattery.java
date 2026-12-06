@@ -67,7 +67,7 @@ public class ItemBattery extends ItemEnergyContainer {
         super.addInformation(itemStack, player, list, whatIsThis);
         NBTTagCompound tagCompound = itemStack.getTagCompound();
         if (tagCompound != null) {
-            list.add(EnumChatFormatting.LIGHT_PURPLE + "Energy: " + tagCompound.getInteger("Energy") + " / " + capacity + " RF");
+            list.add(EnumChatFormatting.LIGHT_PURPLE + String.format(net.minecraft.util.StatCollector.translateToLocal("nc.tooltip.energy"), tagCompound.getInteger("Energy"), capacity));
         }
         InfoNC.infoFull(list, info);
     }

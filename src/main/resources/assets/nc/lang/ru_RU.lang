@@ -658,3 +658,25 @@ achievement.antimatterBomb.desc=Создайте антиматерийную б
 death.attack.heliumfreeze=%1$s замёрз насмерть в луже жидкого гелия
 death.attack.plasmaburn=%1$s был испепелён сверхгорячей плазмой
 death.attack.steamburn=%1$s сварился в паре
+
+# Подсказки предметов (русский перевод)
+nc.tooltip.shift=Нажмите Shift для подробностей
+nc.tooltip.energy=Энергия: %s / %s RF
+nc.tooltip.multi.pauls_favourite___hell_follow_anyone_he_sees_carrying_this_in_their_hand_restores_16_hunger=Любимая еда Пола — он пойдёт за любым, у кого она в руках... Восстанавливает 16 единиц голода.
+nc.tooltip.multi.at_8_in_the_morning_hell_have_fish_and_a_ricecake_at_10_hell_have_fish_at_12_hell_have_his_fish_hell_come_home_and_have_some_more_fish_with_a_ricecake_and_then_before_he_trains_hell_have_fish_and_a_ricecake_hell_train_hell_have_about_to_be_used_have_some_fish_before_he_goes_to_bed=В 8 утра он поест рыбы с рисовой лепёшкой, в 10 — рыбы, в 12 — снова рыбы, придёт домой, поест ещё рыбы с лепёшкой, а перед тренировкой — снова рыбы и лепёшки. Потренируется, потом поест рыбы перед сном.
+nc.tooltip.multi.a_very_deadly_bomb_it_is_highly_recommended_that_this_is_kept_off_your_hotbar_while_not_about_to_be_used=ОЧЕНЬ опасная бомба. Настоятельно рекомендуется держать её вне панели быстрого доступа, пока не собираетесь использовать.
+nc.tooltip.multi.a_multitool_that_can_be_repaired_in_an_anvil_using_tough_alloy=Универсальный инструмент. Ремонтируется в наковальне прочным сплавом.
+nc.tooltip.multi.a_multitool_that_can_be_repaired_in_an_anvil_using_depleted_uranium_plating=Универсальный инструмент. Ремонтируется в наковальне обеднённым урановым покрытием.
+nc.tooltip.multi.a_better_version_of_the_vanilla_bow___it_does_more_damage_and_has_a_higher_durability=Улучшенная версия обычного лука — больше урона и прочности.
+nc.tooltip.multi.this_is_a_temporary_product_of_the_synchrotron_do_not_drop_this_on_the_floor_or_your_base_may_go_sadface=Временный продукт синхротрона. НЕ бросайте его на пол, иначе ваша база... ...может сильно огорчиться...
+nc.tooltip.ammo_for_the_pistol=Патроны для пистолета.
+nc.tooltip.deals_a_large_amount_of_damage=Наносит большой урон.
+nc.tooltip.uses_du_bullets_as_ammunition=Использует обеднённо-урановые патроны.
+nc.tooltip.used_to_increase_the_speed_of_machines=Ускоряет работу механизмов.
+nc.tooltip.stacked_upgrades_increase_the_speed_exponentially=Несколько улучшений ускоряют работу экспоненциально.
+nc.tooltip.used_to_increase_the_energy_efficiency_of_machines=Повышает энергоэффективность механизмов.
+nc.tooltip.stacked_upgrades_increase_the_efficiency_exponentially=Несколько улучшений повышают эффективность экспоненциально.
+nc.tooltip.only_craftable_in_the_assembler=Изготавливается только в сборщике.
+nc.tooltip.made_from_oil_in_the_chemical_reactor=Делается из нефти в химическом реакторе.
+nc.tooltip.rarely_drops_from_redstone_ore=Редко выпадает из руды красного камня.
+nc.tooltip.can_be_repaired_in_an_anvil_using_tough_alloy=Ремонтируется в наковальне прочным сплавом.
