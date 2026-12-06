@@ -680,3 +680,45 @@ nc.tooltip.only_craftable_in_the_assembler=Изготавливается тол
 nc.tooltip.made_from_oil_in_the_chemical_reactor=Делается из нефти в химическом реакторе.
 nc.tooltip.rarely_drops_from_redstone_ore=Редко выпадает из руды красного камня.
 nc.tooltip.can_be_repaired_in_an_anvil_using_tough_alloy=Ремонтируется в наковальне прочным сплавом.
+
+# Подсказки предметов (дополнено)
+nc.tooltip.may_go_sadface=...сильно огорчиться...
+nc.tooltip.do_not_drop_this_on_the_floor_or_your_base=НЕ бросайте это на пол, иначе ваша база...
+nc.tooltip.about_to_be_used=пока не собираетесь её использовать.
+nc.tooltip.that_this_is_kept_off_your_hotbar_while_not=что её держат вне панели быстрого доступа, пока не
+nc.tooltip.restores_16_hunger=Восстанавливает 16 единиц голода.
+nc.tooltip.can_be_repaired_in_an_anvil_using_tough_alloy=Ремонтируется в наковальне прочным сплавом.
+nc.tooltip.in_an_anvil_using_tough_alloy=в наковальне прочным сплавом.
+nc.tooltip.an_anvil_using_depleted_uranium_plating=в наковальне обеднённым урановым покрытием.
+nc.tooltip.more_damage_and_has_a_higher_durability=больше урона и выше прочность.
+nc.tooltip.he_sees_carrying_this_in_their_hand=у кого она в руках...
+nc.tooltip.have_some_fish_before_he_goes_to_bed=поест рыбы перед сном.
+nc.tooltip.his_fish_hell_come_home_and_have_some_more_fish_with_a_ricecake_and_then=рыбы, придёт домой, поест ещё рыбы с лепёшкой, а потом
+nc.tooltip.before_he_trains_hell_have_fish_and_a_ricecake_hell_train_hell_have=перед тренировкой — рыбы и лепёшки, потренируется и
+nc.tooltip.jimmy_with_his_newly_aquired_map_must=Джимми с только что найденной картой должен
+nc.tooltip.make_his_way_to_the_mines_of_area_51=добраться до шахт Зоны 51,
+nc.tooltip.to_recover_his_invisibility_technology=чтобы вернуть технологию невидимости...
+nc.tooltip.whenever_jimmy_has_some_new_discoveries=Когда у Джимми появляются новые открытия,
+nc.tooltip.to_test_out_his_virtual_practice_labs_are=его виртуальные лаборатории —
+nc.tooltip.the_best_places_to_see_whats_possible=лучшее место, чтобы проверить их...
+nc.tooltip.jimmys_hometown___a_quiet_and_green_place=Родной город Джимми — тихое зелёное место
+nc.tooltip.with_roads_to_many_great_places_such_as=с дорогами к таким местам, как
+nc.tooltip.retroland_and_downtown=Ретроленд и Центр...
+nc.tooltip.fusion_fuel___best_combined_with=Термоядерное топливо — лучше всего сочетать с:
+nc.tooltip.hydrogen=Водород
+nc.tooltip.deuterium=Дейтерий
+nc.tooltip.tritium=Тритий
+nc.tooltip.helium_3=Гелий-3
+nc.tooltip.lithium_6=Литий-6
+nc.tooltip.lithium_7=Литий-7
+nc.tooltip.boron_11=Бор-11
+nc.tooltip.ht_for_a_nmk_reactor_with_c_cells_and_efficiency_e_multiply_base_power_by_ce100_multiply_base_lifetime_by_1c_heat_produced_is_determined_by_the_positions_of_cells=H/t-Для реактора n*m*k с c топливными ячейками и эффективностью e:-умножьте базовую мощность на c*(e/100)-умножьте базовое время работы на 1/c-Выделение тепла зависит от расположения ячеек
+nc.tooltip._nuclear_fuel_types_below_check_uses_in_nei_for_more_info=-Виды ядерного топлива ниже-Смотрите применение в NEI-подробнее:
+nc.tooltip.__requires_fission_multiblock_structure_to_function_and_outputs_rf=--Работает только в составе многоблочного реактора-выдаёт RF
+nc.tooltip.__requires_fission_multiblock_structure_to_function_and_outputs_steam=--Работает только в составе многоблочного реактора-выдаёт пар
+nc.tooltip.params.base_power_s_rft=Базовая мощность: %s RF/t
+nc.tooltip.params.base_lifetime_s_s=Базовое время работы: %s с
+nc.tooltip.params.base_heat_s_ht=Базовое тепло: %s H/t
+nc.tooltip.params.base_power__s_rft=Базовая мощность = %s RF/t
+nc.tooltip.params.base_lifetime__s_s=Базовое время работы = %s с
+nc.tooltip.params.base_heat__s_ht=Базовое тепло = %s H/t

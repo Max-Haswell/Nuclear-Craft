@@ -674,3 +674,45 @@ nc.tooltip.multi.this_is_a_temporary_product_of_the_synchrotron_do_not_drop_this
 nc.tooltip.shift=Press Shift for more info
 nc.tooltip.stacked_upgrades_increase_the_efficiency_exponentially=Stacked upgrades increase the efficiency exponentially.
 nc.tooltip.stacked_upgrades_increase_the_speed_exponentially=Stacked upgrades increase the speed exponentially.
+
+# Подсказки предметов (дополнено)
+nc.tooltip.may_go_sadface=...may go sadface...
+nc.tooltip.do_not_drop_this_on_the_floor_or_your_base=DO NOT drop this on the floor, or your base...
+nc.tooltip.about_to_be_used=about to be used.
+nc.tooltip.that_this_is_kept_off_your_hotbar_while_not=that this is kept off your hotbar while not
+nc.tooltip.restores_16_hunger=Restores 16 hunger.
+nc.tooltip.can_be_repaired_in_an_anvil_using_tough_alloy=Can be repaired in an Anvil using Tough Alloy.
+nc.tooltip.in_an_anvil_using_tough_alloy=in an Anvil using Tough Alloy.
+nc.tooltip.an_anvil_using_depleted_uranium_plating=an Anvil using Depleted Uranium Plating.
+nc.tooltip.more_damage_and_has_a_higher_durability=more damage and has a higher durability.
+nc.tooltip.he_sees_carrying_this_in_their_hand=he sees carrying this in their hand...
+nc.tooltip.have_some_fish_before_he_goes_to_bed=have some fish before he goes to bed.
+nc.tooltip.his_fish_hell_come_home_and_have_some_more_fish_with_a_ricecake_and_then=his fish, he'll come home and have some more fish with a ricecake and then
+nc.tooltip.before_he_trains_hell_have_fish_and_a_ricecake_hell_train_hell_have=before he trains, he'll have fish and a ricecake, he'll train, he'll have
+nc.tooltip.jimmy_with_his_newly_aquired_map_must=Jimmy, with his newly aquired map, must
+nc.tooltip.make_his_way_to_the_mines_of_area_51=make his way to the mines of Area 51
+nc.tooltip.to_recover_his_invisibility_technology=to recover his invisibility technology...
+nc.tooltip.whenever_jimmy_has_some_new_discoveries=Whenever Jimmy has some new discoveries
+nc.tooltip.to_test_out_his_virtual_practice_labs_are=to test out, his virtual practice labs are
+nc.tooltip.the_best_places_to_see_whats_possible=the best places to see what's possible...
+nc.tooltip.jimmys_hometown___a_quiet_and_green_place=Jimmy's hometown - a quiet and green place
+nc.tooltip.with_roads_to_many_great_places_such_as=with roads to many great places such as
+nc.tooltip.retroland_and_downtown=Retroland and Downtown...
+nc.tooltip.fusion_fuel___best_combined_with=Fusion fuel - best combined with:
+nc.tooltip.hydrogen=Hydrogen
+nc.tooltip.deuterium=Deuterium
+nc.tooltip.tritium=Tritium
+nc.tooltip.helium_3=Helium-3
+nc.tooltip.lithium_6=Lithium-6
+nc.tooltip.lithium_7=Lithium-7
+nc.tooltip.boron_11=Boron-11
+nc.tooltip.ht_for_a_nmk_reactor_with_c_cells_and_efficiency_e_multiply_base_power_by_ce100_multiply_base_lifetime_by_1c_heat_produced_is_determined_by_the_positions_of_cells=H/t-For a n*m*k Reactor with-c cells and efficiency e:-Multiply Base Power by:-c*(e/100)-Multiply Base Lifetime by:-1/c-Heat produced is determined-by the positions of cells
+nc.tooltip._nuclear_fuel_types_below_check_uses_in_nei_for_more_info=-Nuclear fuel types below-Check uses in NEI-for more info:
+nc.tooltip.__requires_fission_multiblock_structure_to_function_and_outputs_rf=--Requires fission multiblock-structure to function and-outputs RF
+nc.tooltip.__requires_fission_multiblock_structure_to_function_and_outputs_steam=--Requires fission multiblock-structure to function and-outputs steam
+nc.tooltip.params.base_power_s_rft=Base Power: %s RF/t
+nc.tooltip.params.base_lifetime_s_s=Base Lifetime: %s s
+nc.tooltip.params.base_heat_s_ht=Base Heat: %s H/t
+nc.tooltip.params.base_power__s_rft=Base Power = %s RF/t
+nc.tooltip.params.base_lifetime__s_s=Base Lifetime = %s s
+nc.tooltip.params.base_heat__s_ht=Base Heat = %s H/t

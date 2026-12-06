@@ -38,7 +38,42 @@ public class InfoNC {
 	public static String translate(String line) {
 		if (line == null || line.isEmpty()) return line;
 		String translated = StatCollector.translateToLocal(tooltipKey(line));
-		return translated.equals(tooltipKey(line)) ? line : translated;
+		if (!translated.equals(tooltipKey(line))) return translated;
+		// Строки с числами (мощность, время, тепло) переводятся по шаблону с %s
+		String numKey = numberKey(line);
+		if (numKey != null) {
+			String template = StatCollector.translateToLocal(numKey);
+			if (!template.equals(numKey)) {
+				String[] numbers = line.replaceAll("[^0-9]+", " ").trim().split(" ");
+				try {
+					return String.format(template, (Object[]) numbers);
+				} catch (Throwable ignored) {
+					return line;
+				}
+			}
+		}
+		return line;
+	}
+	
+	/**
+	 * Ключ локализации для строки с числами:
+	 * "Base Power: 845 RF/t" -> "nc.tooltip.params.base_power_s_rf_t" (в переводе: "Базовая мощность: %s RF/t").
+	 * Возвращает null, если чисел в строке нет.
+	 */
+	public static String numberKey(String line) {
+		if (line == null || !line.matches(".*\\d.*")) return null;
+		StringBuilder sb = new StringBuilder("nc.tooltip.params.");
+		for (int i = 0; i < line.length(); i++) {
+			char c = line.charAt(i);
+			if (c >= '0' && c <= '9') {
+				if (i == 0 || !(line.charAt(i - 1) >= '0' && line.charAt(i - 1) <= '9')) sb.append('s');
+				continue;
+			}
+			char l = Character.toLowerCase(c);
+			if ((l >= 'a' && l <= 'z')) sb.append(l);
+			else if (l == ' ' || l == '-' || l == '_') sb.append('_');
+		}
+		return sb.toString();
 	}
 	
 	/** Ключ локализации для строки описания: "Ammo for the Pistol." -> nc.tooltip.ammo_for_the_pistol */
