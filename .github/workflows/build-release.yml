@@ -81,6 +81,19 @@ jobs:
             exit 1
           fi
 
+      - name: Подготовка списка ресурсов Minecraft
+        run: |
+          # ForgeGradle 1.2 берёт список ресурсов с давно мёртвого адреса S3.
+          # Кладём файл сами — из официального манифеста Mojang.
+          IDX="$HOME/.gradle/caches/minecraft/assets/indexes"
+          mkdir -p "$IDX"
+          VER_URL=$(curl -fsSL https://launchermeta.mojang.com/mc/game/version_manifest.json \
+            | jq -r '.versions[] | select(.id=="1.7.10") | .url' | head -n 1)
+          ASSET_URL=$(curl -fsSL "$VER_URL" | jq -r '.assetIndex.url')
+          echo "Адрес списка ресурсов: $ASSET_URL"
+          curl -fsSL "$ASSET_URL" -o "$IDX/1.7.10.json"
+          ls -lh "$IDX"
+
       - name: Исправление списка ресурсов Minecraft
         run: |
           # Старый ForgeGradle 1.2 тянет список ресурсов с мёртвого адреса
