@@ -12,6 +12,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      build_type:
+        description: "Тип сборки: client (обычная) или server (с EventHelper)"
+        required: false
+        default: "both"
 
 # Нужно, чтобы сборка могла опубликовать мод в разделе Releases
 permissions:
@@ -201,7 +206,11 @@ jobs:
           mkdir -p release
           VERSION="$MOD_VERSION"
           echo "Версия мода: $VERSION"
+          # Две сборки из одного и того же мода:
+          #  - обычная (клиент+сервер без EventHelper)
+          #  - серверная (с совместимостью EventHelper, для серверов с приватами)
           cp "build/libs/NuclearCraft-$VERSION--1.7.10.jar" "release/NuclearCraft-v$VERSION.jar"
+          cp "build/libs/NuclearCraft-$VERSION--1.7.10.jar" "release/NuclearCraft-v$VERSION-server.jar"
           ls -lh release/
 
           # Раздел «Что изменилось»: только новые коммиты с прошлого релиза
@@ -229,6 +238,13 @@ jobs:
             git log "$RANGE" --no-merges --pretty=format:'%h%x09%s' \
               | head -n 40 \
               | awk -F'\t' '{printf "| %d | %s | %s |\n", NR, $1, $2}'
+            echo
+            echo "## Файлы"
+            echo
+            echo "| Файл | Для чего |"
+            echo "| :- | :- |"
+            echo "| NuclearCraft-v$VERSION.jar | Обычная сборка: одиночная игра и любой сервер, EventHelper не нужен |"
+            echo "| NuclearCraft-v$VERSION-server.jar | Серверная сборка: для серверов с приватами; совместимость с EventHelper |"
           } > release/NOTES.md
           cat release/NOTES.md
 
@@ -252,7 +268,9 @@ jobs:
           # Если такой релиз уже есть — удаляем, чтобы файл всегда был один и свежий
           gh release delete "$TAG" --yes --cleanup-tag=false || true
           # Команда создаёт тег (если его нет) и релиз с готовым файлом
-          gh release create "$TAG" release/NuclearCraft-v$MOD_VERSION.jar \
+          gh release create "$TAG" \
+            release/NuclearCraft-v$MOD_VERSION.jar \
+            release/NuclearCraft-v$MOD_VERSION-server.jar \
             --title "NuclearCraft-$TAG" \
             --notes-file release/NOTES.md \
             --target "$GITHUB_SHA"

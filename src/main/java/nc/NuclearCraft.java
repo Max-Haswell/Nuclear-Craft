@@ -250,7 +250,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 
 public class NuclearCraft {
 	public static final String modid = "NuclearCraft";
-	public static final String version = "1.9f";
+	public static final String version = "1.9.12";
 	
 	public static final CreativeTabs tabNC = new CreativeTabs("tabNC") {
 		// Creative Tab Shown Item
@@ -1048,6 +1048,9 @@ public class NuclearCraft {
 		fusionConfig.save();
 		acceleratorConfig.save();
 		toolConfig.save();
+		
+		// Совместимость с EventHelper: в лог пишем, найден ли мод и что включено
+		System.out.println(nc.compat.EventHelperCompat.statusLine());
 		
 		// Recipes
 		/*RecipeSorter.register("nuclearcraft:workspaceshaped", NuclearWorkspaceShapedOreRecipe.class, Category.SHAPED, "after:minecraft:shaped");

@@ -1,40 +1,67 @@
 package nc.compat;
 
+import java.io.File;
 import java.lang.reflect.Method;
-import java.util.Collections;
-import java.util.List;
 
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.world.World;
+import net.minecraftforge.common.config.Configuration;
 
 /**
  * Мягкая совместимость NuclearCraft с модом-библиотекой EventHelper (серверный мод для 1.7.10).
  *
- * EventHelper умеет спрашивать у плагинов приватов (WorldGuard, LWC и т.п.), можно ли игроку
+ * EventHelper спрашивает у плагинов приватов (WorldGuard, LWC и т.п.), можно ли игроку
  * ломать блок в этом месте. NuclearCraft обращается к нему через рефлексию, поэтому:
  *  - если EventHelper не установлен, мод работает как раньше;
- *  - если установлен, ядерные и ЭМИ-взрывы перестают ломать чужие приваты,
- *    а взрыв записывается на игрока, который его устроил.
+ *  - если установлен, ядерные и ЭМИ-взрывы перестают ломать чужие приваты.
  *
- * Всё это выполняется только на сервере.
+ * Всё поведение настраивается в конфиге config/Events/NuclearCraftEventHelper.cfg
  */
 public class EventHelperCompat {
-	/** Имя класса API EventHelper (проверяем его наличие) */
+	/** Имя класса API EventHelper (по нему проверяем наличие мода) */
 	public static final String API_CLASS = "gamerforEA.eventhelper.util.EventHelper";
 	
+	/** Путь к конфигу: та же папка, что использует EventHelper */
+	public static final String CONFIG_PATH = "config/Events/NuclearCraftEventHelper.cfg";
+	
 	private static Boolean available = null;
+	private static Boolean enabled = null;
+	
 	private static Method cantBreak = null;
 	private static Method setFakePlayer = null;
 	private static Method clearFakePlayer = null;
 	
 	/** Установлен ли EventHelper на сервере */
 	public static boolean isAvailable() {
-		if (available == null) {
-			available = Boolean.valueOf(detect());
-		}
+		if (available == null) available = Boolean.valueOf(detect());
 		return available.booleanValue();
+	}
+	
+	/** Включена ли совместимость (конфиг + наличие мода) */
+	public static boolean isEnabled() {
+		if (enabled == null) {
+			enabled = Boolean.valueOf(readBoolean("compatibility", true,
+				"Включить совместимость с EventHelper (проверка приватов для взрывов NuclearCraft)."));
+		}
+		return enabled.booleanValue() && isAvailable();
+	}
+	
+	private static boolean readBoolean(String key, boolean def, String comment) {
+		try {
+			Configuration config = new Configuration(new File(CONFIG_PATH));
+			config.load();
+			boolean value = config.getBoolean(key, "NuclearCraft", def, comment);
+			config.save();
+			return value;
+		} catch (Throwable ignored) {
+			return def;   // если конфиг недоступен — работаем по умолчанию
+		}
+	}
+	
+	private static boolean read(String key, boolean def, String comment) {
+		return readBoolean(key, def, comment);
 	}
 	
 	private static boolean detect() {
@@ -46,67 +73,66 @@ public class EventHelperCompat {
 		}
 	}
 	
-	private static Method findMethod(String... names) {
-		for (int i = 0; i < names.length; i++) {
-			try {
-				Class<?> api = Class.forName(API_CLASS, true, EventHelperCompat.class.getClassLoader());
-				Method[] methods = api.getMethods();
-				for (int j = 0; j < methods.length; j++) {
-					if (methods[j].getName().equals(names[i])) return methods[j];
-				}
-			} catch (Throwable ignored) {}
-		}
+	private static Method findMethod(String name) {
+		try {
+			Class<?> api = Class.forName(API_CLASS, true, EventHelperCompat.class.getClassLoader());
+			Method[] methods = api.getMethods();
+			for (int i = 0; i < methods.length; i++) {
+				if (methods[i].getName().equals(name)) return methods[i];
+			}
+		} catch (Throwable ignored) {}
 		return null;
 	}
 	
 	/**
 	 * Можно ли устроившему взрыв игроку ломать этот блок.
-	 * Если EventHelper недоступен — возвращает true (обычное поведение мода).
+	 * Если EventHelper недоступен или проверка выключена — возвращает true (обычное поведение мода).
 	 */
 	public static boolean canBreak(EntityLivingBase player, World world, int x, int y, int z) {
-		if (player == null || !(player instanceof EntityPlayerMP) || !isAvailable()) return true;
+		if (world == null || world.isRemote) return true;
+		if (player == null || !(player instanceof EntityPlayerMP)) {
+			// Взрыв устроен не игроком (машина, авария реактора) — приваты не проверяем
+			return true;
+		}
+		if (!isEnabled()) return true;
+		if (!read("protectExplosions", true,
+			"Уважать приваты при взрывах: блоки в чужом привате не разрушаются.")) return true;
 		try {
 			if (cantBreak == null) cantBreak = findMethod("cantBreak");
 			if (cantBreak == null) return true;
-			Object result = invoke(cantBreak, player, world, Integer.valueOf(x), Integer.valueOf(y), Integer.valueOf(z));
+			Object result = cantBreak.invoke(null, player, world, Integer.valueOf(x), Integer.valueOf(y), Integer.valueOf(z));
 			return !(result instanceof Boolean) || !((Boolean) result).booleanValue();
 		} catch (Throwable ignored) {
 			return true;
 		}
 	}
 	
-	/**
-	 * Сообщает EventHelper, что дальше действует «подставной» игрок-владелец взрыва.
-	 * Нужно, чтобы плагин приватов увидел автора взрыва, а не механизм.
-	 */
+	/** Сообщает EventHelper, что дальше действует игрок-владелец взрыва */
 	public static void pushFakePlayer(EntityPlayer player) {
-		if (player == null || !isAvailable()) return;
+		if (player == null || !isEnabled()) return;
+		if (!read("useFakePlayer", true,
+			"Сообщать EventHelper игрока-владельца взрыва (подставной игрок), чтобы плагины приватов видели автора.")) return;
 		try {
 			if (setFakePlayer == null) setFakePlayer = findMethod("setFakePlayer");
 			if (setFakePlayer == null) return;
-			invoke(setFakePlayer, player);
+			setFakePlayer.invoke(null, player);
 		} catch (Throwable ignored) {}
 	}
 	
 	/** Снимает «подставного» игрока */
 	public static void popFakePlayer() {
-		if (!isAvailable()) return;
+		if (!isEnabled()) return;
 		try {
 			if (clearFakePlayer == null) clearFakePlayer = findMethod("clearFakePlayer");
 			if (clearFakePlayer == null) return;
-			invoke(clearFakePlayer);
+			clearFakePlayer.invoke(null);
 		} catch (Throwable ignored) {}
 	}
 	
-	private static Object invoke(Method method, Object... args) throws Exception {
-		// Точные типы аргументов подбираем по количеству, чтобы не зависеть от версии EventHelper
-		Class<?>[] types = method.getParameterTypes();
-		if (types.length != args.length) return method.invoke(null, args);
-		return method.invoke(null, args);
+	/** Итоговая строка для лога при запуске сервера */
+	public static String statusLine() {
+		if (!isAvailable()) return "NuclearCraft: EventHelper не найден — работаем в обычном режиме.";
+		return "NuclearCraft: EventHelper найден, совместимость " + (isEnabled() ? "включена" : "выключена")
+			+ " (настройки: " + CONFIG_PATH + ")";
 	}
-	
-	/** Пустой список — удобная заглушка для мест, где нужен результат «нет ограничений» */
-	public static List<Object> none() {
-		return Collections.emptyList();
 	}
-}
