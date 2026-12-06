@@ -24,7 +24,7 @@ esac
 
 # 2. Проверка папки lib
 # CodeChickenLib больше не нужен: он вшит внутрь CodeChickenCore версии GTNH.
-for NEED in CodeChickenCore-dev.jar NotEnoughItems-dev.jar Industrial.Craft.2-v2.2.884-experimental-api.jar; do
+for NEED in CodeChickenCore-dev.jar NotEnoughItems-dev.jar Industrial.Craft.2-api.jar; do
   if [ ! -f "lib/$NEED" ]; then
     echo "ОШИБКА: в папке lib/ нет файла $NEED."
     echo "Скачайте банки и положите в lib/ — список и ссылки в файле СБОРКА.md."

@@ -150,8 +150,13 @@ jobs:
             "https://github.com/GTNewHorizons/CodeChickenCore/releases/download/$CCC_VER/CodeChickenCore-$CCC_VER-dev.jar" || rc=1
           get NotEnoughItems-dev.jar \
             "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/$NEI_VER/NotEnoughItems-$NEI_VER-dev.jar" || rc=1
-          get "Industrial.Craft.2-v$IC2_VER-api.jar" \
-            "https://github.com/Max-Haswell/Industrial-Craft-2/releases/download/v$IC2_VER/Industrial.Craft.2-v$IC2_VER-api.jar" || rc=1
+          # Имя файла API в релизе форка не содержит суффикса «-experimental»
+          # (тег v2.2.884-experimental, файл Industrial.Craft.2-v2.2.884-api.jar),
+          # поэтому скачиваем под постоянным именем.
+          IC2_REL="v$IC2_VER"
+          IC2_FILE="Industrial.Craft.2-v${IC2_VER%-experimental}-api.jar"
+          get "Industrial.Craft.2-api.jar" \
+            "https://github.com/Max-Haswell/Industrial-Craft-2/releases/download/$IC2_REL/$IC2_FILE" || rc=1
 
           echo "Содержимое папки lib:"
           ls -lh lib/
@@ -162,13 +167,13 @@ jobs:
 
           # API IC2 должен содержать именно те классы, которые использует мод.
           echo "Проверка содержимого API IC2:"
-          unzip -l "lib/Industrial.Craft.2-v$IC2_VER-api.jar" | grep -E "ic2/api/recipe/" | awk '{print $4}' | head -n 20
+          unzip -l "lib/Industrial.Craft.2-api.jar" | grep -E "ic2/api/recipe/" | awk '{print $4}' | head -n 20
           for cls in \
             ic2/api/recipe/IRecipeInput.class \
             ic2/api/recipe/RecipeInputItemStack.class \
             ic2/api/recipe/RecipeInputOreDict.class \
             ic2/api/recipe/Recipes.class ; do
-            if unzip -l "lib/Industrial.Craft.2-v$IC2_VER-api.jar" | grep -q "$cls"; then
+            if unzip -l "lib/Industrial.Craft.2-api.jar" | grep -q "$cls"; then
               echo "  ок — $cls"
             else
               echo "::error::В API IC2 нет $cls — версия форка не подходит для этого мода."

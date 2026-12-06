@@ -58,7 +58,7 @@ dependencies {
 
     // API своего форка IC2 (ic2/api/** + AdvRecipe), собранный из Max-Haswell/Industrial-Craft-2.
     // Только для компиляции — в игре нужен сам мод IC2.
-    compile files("lib/Industrial.Craft.2-v${libVersions.ic2Api}-api.jar")
+    compile files('lib/Industrial.Craft.2-api.jar')
 }
 
 sourceSets
