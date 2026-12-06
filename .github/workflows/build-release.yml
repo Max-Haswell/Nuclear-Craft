@@ -81,6 +81,31 @@ jobs:
             exit 1
           fi
 
+      - name: Исправление списка ресурсов Minecraft
+        run: |
+          # Старый ForgeGradle 1.2 тянет список ресурсов с мёртвого адреса
+          # (assets.minecraftforge.net) — подменяем на рабочий, чтобы скачались звуки/языки.
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/fix-assets.gradle <<'EOF'
+          allprojects {
+              tasks.withType(JavaExec) { task ->
+                  doFirst {
+                      try {
+                          def et = task.class.metaClass.getMetaProperty('evaluatedToken')
+                          if (et != null) {
+                              def token = et.getProperty(task)
+                              if (token != null && token.hasProperty('assets')) {
+                                  token.assets = 'https://resources.download.minecraft.net/'
+                                  println "Список ресурсов Minecraft заменён на рабочий адрес"
+                              }
+                          }
+                      } catch (Throwable ignored) { }
+                  }
+              }
+          }
+          EOF
+          echo "Файл исправления подготовлен"
+
       - name: Сборка релизной версии мода
         run: |
           set +e
