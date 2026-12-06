@@ -37,9 +37,9 @@ if [ -x "./gradlew" ]; then
 elif command -v gradle >/dev/null 2>&1; then
   GRADLE="gradle"
 else
-  echo "ОШИБКА: не найден Gradle. Скачайте Gradle 2.14:"
-  echo "  https://services.gradle.org/distributions/gradle-2.14-bin.zip"
-  echo "или создайте обёртку: gradle wrapper --gradle-version 2.14"
+  echo "ОШИБКА: не найден Gradle. Скачайте Gradle 6.9.1:"
+  echo "  https://services.gradle.org/distributions/gradle-6.9.1-bin.zip"
+  echo "или создайте обёртку: gradle wrapper --gradle-version 6.9.1"
   exit 1
 fi
 echo "Используется: $GRADLE"

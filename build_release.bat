@@ -38,8 +38,8 @@ if exist gradlew.bat (
 ) else (
   where gradle >nul 2>nul
   if errorlevel 1 (
-    echo ОШИБКА: не найден Gradle. Скачайте Gradle 2.14:
-    echo   https://services.gradle.org/distributions/gradle-2.14-bin.zip
+    echo ОШИБКА: не найден Gradle. Скачайте Gradle 6.9.1:
+    echo   https://services.gradle.org/distributions/gradle-6.9.1-bin.zip
     pause
     exit /b 1
   )
