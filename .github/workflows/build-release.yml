@@ -132,6 +132,17 @@ jobs:
           EOF
           echo "Файл исправления подготовлен"
 
+      - name: Диагностика адресов Forge
+        run: |
+          for u in \
+            "https://maven.minecraftforge.net/net/minecraftforge/forge/1.7.10-10.13.4.1614-1.7.10/forge-1.7.10-10.13.4.1614-1.7.10-userdev.jar" \
+            "https://maven.minecraftforge.net/net/minecraftforge/forge/1.7.10-10.13.4.1614-1.7.10/forge-1.7.10-10.13.4.1614-1.7.10-universal.zip" \
+            "https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml" \
+            "https://maven.minecraftforge.net/net/minecraftforge/forge/1.7.10-10.13.4.1614-1.7.10/forge-1.7.10-10.13.4.1614-1.7.10.pom" ; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$u")
+            echo "::error::DIAG $code $(basename "$u")"
+          done
+
       - name: Сборка релизной версии мода
         run: |
           set +e
