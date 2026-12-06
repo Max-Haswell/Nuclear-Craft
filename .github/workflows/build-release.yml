@@ -178,15 +178,15 @@ jobs:
           PREV=$(git describe --tags --abbrev=0 "$GITHUB_REF^" 2>/dev/null || true)
           if [ -n "$PREV" ]; then
             RANGE="$PREV..HEAD"
-            FROM="$PREV"
+            FROM="с предыдущего релиза ($PREV)"
           else
             RANGE="$(git rev-list --max-parents=0 HEAD | tail -n 1)..HEAD"
-            FROM="начало проекта"
+            FROM="с начала проекта"
           fi
           {
             echo "## Что изменилось"
             echo
-            echo "Изменения с $FROM:"
+            echo "Изменения $FROM:"
             echo
             echo "| # | Коммит | Описание изменения |"
             echo "| :- | :- | :- |"
@@ -209,6 +209,12 @@ jobs:
             build/libs/NuclearCraft-1.9g--1.7.10.jar
             release/NuclearCraft-v1.9g.jar
           if-no-files-found: error
+
+      - name: Удаление прежнего релиза с этим тегом
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release delete "$GITHUB_REF_NAME" --yes --cleanup-tag=false || true
 
       - name: Публикация в GitHub Release по тегу
         if: startsWith(github.ref, 'refs/tags/')
