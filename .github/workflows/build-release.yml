@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Скачивание репозитория
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Установка Java 8
         uses: actions/setup-java@v4
@@ -163,18 +165,55 @@ jobs:
           ls -lh build/libs/
           test -n "$(ls build/libs/NuclearCraft-1.9g--1.7.10*.jar 2>/dev/null)"
 
+      - name: Подготовка релизного файла и списка изменений
+        run: |
+          mkdir -p release
+          # Версия берётся из build.gradle: 1.9g--1.7.10 -> 1.9g
+          VERSION=$(grep -E '^version = ' build.gradle | head -n 1 | sed -E 's/version = "(.*)--.*/\1/')
+          echo "Версия мода: $VERSION"
+          cp "build/libs/NuclearCraft-$VERSION--1.7.10.jar" "release/NuclearCraft-v$VERSION.jar"
+          ls -lh release/
+
+          # Раздел «Что изменилось»: список изменений с предыдущего релизного тега
+          PREV=$(git describe --tags --abbrev=0 "$GITHUB_REF^" 2>/dev/null || true)
+          if [ -n "$PREV" ]; then
+            RANGE="$PREV..HEAD"
+            FROM="$PREV"
+          else
+            RANGE="$(git rev-list --max-parents=0 HEAD | tail -n 1)..HEAD"
+            FROM="начало проекта"
+          fi
+          {
+            echo "## Что изменилось"
+            echo
+            echo "Изменения с $FROM:"
+            echo
+            echo "| # | Коммит | Описание изменения |"
+            echo "| :- | :- | :- |"
+            git log "$RANGE" --no-merges --pretty=format:'%h%x09%s' \
+              | head -n 40 \
+              | awk -F'\t' '{printf "| %d | %s | %s |\n", NR, $1, $2}'
+            echo
+            echo "## Готовый мод"
+            echo
+            echo "**NuclearCraft-v$VERSION.jar** для Minecraft 1.7.10 (Forge 10.13.4.1614)."
+            echo "Положите файл в папку \`mods\`."
+          } > release/NOTES.md
+          cat release/NOTES.md
+
       - name: Сохранение готового мода как артефакта
         uses: actions/upload-artifact@v4
         with:
           name: NuclearCraft-1.9g--1.7.10
-          path: build/libs/NuclearCraft-1.9g--1.7.10.jar
+          path: |
+            build/libs/NuclearCraft-1.9g--1.7.10.jar
+            release/NuclearCraft-v1.9g.jar
           if-no-files-found: error
 
       - name: Публикация в GitHub Release по тегу
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: build/libs/NuclearCraft-1.9g--1.7.10.jar
-          body: |
-            NuclearCraft 1.9g для Minecraft 1.7.10.
-            Готовый мод: NuclearCraft-1.9g--1.7.10.jar — положите его в папку mods.
+          name: NuclearCraft-${{ github.ref_name }}
+          body_path: release/NOTES.md
+          files: release/*.jar
