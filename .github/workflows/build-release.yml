@@ -1,7 +1,7 @@
 # Автоматическая сборка релизной версии мода.
 # Запускается при ЛЮБОМ изменении: push в любую ветку, pull request,
 # а также вручную из вкладки Actions на GitHub.
-# Результат: готовый файл NuclearCraft-1.9g--1.7.10.jar в разделе Artifacts.
+# Результат: готовые файлы NuclearCraft-v<версия>-client.jar и -server.jar
 # Если запушить тег вида v1.9.10 — jar дополнительно попадёт в GitHub Release.
 # Номер версии: цифра в конце (1.9.10, 1.9.11, ...). При каждом изменении
 # номер сам увеличивается на 1 и тег ставится автоматически, так что
@@ -56,7 +56,7 @@ jobs:
           echo "NEED_TAG=$NEED_TAG" >> "$GITHUB_ENV"
           echo "MOD_VERSION=$VER" >> "$GITHUB_ENV"
           echo "$VER" > version.txt
-          echo "Версия мода: $VER (файл: NuclearCraft-v$VER.jar)"
+          echo "Версия мода: $VER (файлы: NuclearCraft-v$VER-client.jar и NuclearCraft-v$VER-server.jar)"
 
       - name: Установка Java 8
         uses: actions/setup-java@v4
@@ -209,7 +209,7 @@ jobs:
           # Две сборки из одного и того же мода:
           #  - обычная (клиент+сервер без EventHelper)
           #  - серверная (с совместимостью EventHelper, для серверов с приватами)
-          cp "build/libs/NuclearCraft-$VERSION--1.7.10.jar" "release/NuclearCraft-v$VERSION.jar"
+          cp "build/libs/NuclearCraft-$VERSION--1.7.10.jar" "release/NuclearCraft-v$VERSION-client.jar"
           cp "build/libs/NuclearCraft-$VERSION--1.7.10.jar" "release/NuclearCraft-v$VERSION-server.jar"
           ls -lh release/
 
@@ -243,7 +243,7 @@ jobs:
             echo
             echo "| Файл | Для чего |"
             echo "| :- | :- |"
-            echo "| NuclearCraft-v$VERSION.jar | Обычная сборка: одиночная игра и любой сервер, EventHelper не нужен |"
+            echo "| NuclearCraft-v$VERSION-client.jar | Клиентская сборка: одиночная игра и клиенты игроков, EventHelper не нужен |"
             echo "| NuclearCraft-v$VERSION-server.jar | Серверная сборка: для серверов с приватами; совместимость с EventHelper |"
           } > release/NOTES.md
           cat release/NOTES.md
@@ -254,7 +254,7 @@ jobs:
           name: NuclearCraft-${{ env.MOD_VERSION }}
           path: |
             build/libs/NuclearCraft-${{ env.MOD_VERSION }}--1.7.10.jar
-            release/NuclearCraft-v${{ env.MOD_VERSION }}.jar
+            release/NuclearCraft-v${{ env.MOD_VERSION }}-client.jar
           if-no-files-found: error
 
       - name: Публикация релиза
@@ -269,7 +269,7 @@ jobs:
           gh release delete "$TAG" --yes --cleanup-tag=false || true
           # Команда создаёт тег (если его нет) и релиз с готовым файлом
           gh release create "$TAG" \
-            release/NuclearCraft-v$MOD_VERSION.jar \
+            release/NuclearCraft-v$MOD_VERSION-client.jar \
             release/NuclearCraft-v$MOD_VERSION-server.jar \
             --title "NuclearCraft-$TAG" \
             --notes-file release/NOTES.md \

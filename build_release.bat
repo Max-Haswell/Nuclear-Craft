@@ -58,6 +58,9 @@ if errorlevel 1 (
 
 REM 5. Копирование результата
 if not exist release mkdir release
-copy /Y build\libs\NuclearCraft-1.9g--1.7.10.jar release\
+for /f "tokens=2 delims= " %%v in ('findstr /b "version = " build.gradle') do set NCVER=%%v
+set NCVER=%NCVER:~1,-8%
+copy /Y build\libs\NuclearCraft-%NCVER%--1.7.10.jar release\NuclearCraft-v%NCVER%-client.jar
+copy /Y build\libs\NuclearCraft-%NCVER%--1.7.10.jar release\NuclearCraft-v%NCVER%-server.jar
 echo ГОТОВО: релизная версия лежит в release\NuclearCraft-1.9g--1.7.10.jar
 pause

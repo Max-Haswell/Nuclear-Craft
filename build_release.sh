@@ -50,6 +50,8 @@ $GRADLE setupDecompWorkspace build --stacktrace
 
 # 5. Копирование результата
 mkdir -p release
-cp build/libs/NuclearCraft-1.9g--1.7.10.jar release/
+VERSION=$(grep -E '^version = ' build.gradle | head -n 1 | sed -E 's/version = "([^"]*)--.*/\1/')
+cp "build/libs/NuclearCraft-$VERSION--1.7.10.jar" "release/NuclearCraft-v$VERSION-client.jar"
+cp "build/libs/NuclearCraft-$VERSION--1.7.10.jar" "release/NuclearCraft-v$VERSION-server.jar"
 echo "ГОТОВО: релизная версия лежит в release/NuclearCraft-1.9g--1.7.10.jar"
 ls -lh release/
