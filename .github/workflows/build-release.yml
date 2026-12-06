@@ -69,9 +69,17 @@ jobs:
         run: |
           # Версия = имя тега без "v" (v1.9.10 -> 1.9.10), иначе значение из build.gradle
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            # Сборка релиза: версия из тега (v1.9.11 -> 1.9.11)
             VER="${GITHUB_REF_NAME#v}"
           else
-            VER=$(grep -E '^version = ' build.gradle | head -n 1 | sed -E 's/.*"(.*)--.*/\1/')
+            # Обычная сборка: версия из тега на этом коммите, иначе последняя известная
+            VER=$(git describe --tags --exact-match HEAD 2>/dev/null | sed -E 's/^v//')
+            if [ -z "$VER" ]; then
+              VER=$(git tag -l 'v1.9.*' | sed -E 's/^v//' | sort -V | tail -n 1)
+            fi
+            if [ -z "$VER" ]; then
+              VER=$(grep -E 'ext.ncVersion = ' build.gradle | head -n 1 | sed -E 's/.*"(.*)".*/\1/')
+            fi
           fi
           echo "MOD_VERSION=$VER" >> "$GITHUB_ENV"
           echo "$VER" > version.txt
@@ -217,7 +225,7 @@ jobs:
         run: |
           ls -lh build/libs/
           # Файлы дублируем как замечания — так имя видно без скачивания журнала
-          for f in build/libs/*.jar; do echo "::error::ФАЙЛ $f"; done
+          for f in build/libs/*.jar; do echo "Файл: $f"; done
           test -f "build/libs/NuclearCraft-$MOD_VERSION--1.7.10.jar"
 
       - name: Подготовка релизного файла и списка изменений
