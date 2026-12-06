@@ -93,7 +93,7 @@ public class EntityNukePrimed extends Entity {
     }
 	
 	private void explode(World world, double x, double y, double z, float radius, BombType type) {
-        NCExplosion.createExplosion(new EntityBomb(world).setType(type), world, (double)this.posX, (double)this.posY, (double)this.posZ, radius, NuclearCraft.explosionRadius, true);
+        NCExplosion.createExplosion(new EntityBomb(world).setType(type), world, (double)this.posX, (double)this.posY, (double)this.posZ, radius, NuclearCraft.explosionRadius, nc.util.NCExplosionConfig.nukeCanGrief());
     }
 	
 	protected void writeEntityToNBT(NBTTagCompound nbt) {

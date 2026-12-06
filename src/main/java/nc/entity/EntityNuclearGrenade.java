@@ -52,6 +52,6 @@ public class EntityNuclearGrenade extends EntityThrowable {
 	}
 
 	private void explode(World world, double x, double y, double z, float radius, BombType type) {
-		NCExplosion.createExplosion(new EntityBomb(world).setType(type), world, (double)this.posX, (double)this.posY, (double)this.posZ, radius, 0.5F*NuclearCraft.explosionRadius, true);
+		NCExplosion.createExplosion(new EntityBomb(world).setType(type), world, (double)this.posX, (double)this.posY, (double)this.posZ, radius, 0.5F*NuclearCraft.explosionRadius, nc.util.NCExplosionConfig.grenadeCanGrief());
 	}
 }

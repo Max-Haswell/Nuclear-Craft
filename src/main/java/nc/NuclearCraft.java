@@ -800,8 +800,8 @@ public class NuclearCraft {
 		explosionRadius = config.getInt("General Explosion Radius Modifier", "1.5: Explosions", 100, 10, 1000, "");
 		
 		enableNuclearMonster = config.getBoolean("Enable Nuclear Monsters Spawning", "2.0: Mobs", true, "");
-		enablePaul = config.getBoolean("Enable Paul", "2.0: Mobs", true, "");
-		enableBrian = config.getBoolean("Enable Brian", "2.0: Mobs", true, "");
+		enablePaul = config.getBoolean("Enable Paul", "2.0: Mobs", false, "Спавнить моба Пауль. По умолчанию выключено.");
+		enableBrian = config.getBoolean("Enable Brian", "2.0: Mobs", false, "Спавнить моба Брайан. По умолчанию выключено.");
 		enableNukes = config.getBoolean("Enable Nuclear and Antimatter Weapons", "2.1: Other", true, "");
 		enableEMP = config.getBoolean("Enable EMP Weapon", "2.1: Other", true, "");
 		enableLoot = config.getBoolean("Enable Loot in Generated Chests", "2.1: Other", true, "");
@@ -1048,6 +1048,9 @@ public class NuclearCraft {
 		fusionConfig.save();
 		acceleratorConfig.save();
 		toolConfig.save();
+		
+		// Настройки взрывов (config/Events/NuclearCraft.cfg)
+		nc.util.NCExplosionConfig.load();
 		
 		// Совместимость с EventHelper: в лог пишем, найден ли мод и что включено
 		System.out.println(nc.compat.EventHelperCompat.statusLine());

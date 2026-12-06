@@ -62,7 +62,8 @@ public class NCExplosion extends Explosion
 		//boolean isAdventureMode = (world.getWorldInfo().getGameType() == GameType.ADVENTURE);
 		explosion.setMotionFactor(bomb.getMotionFactor());
 		explosion.scalesWithDistance = (damage == 0.0F);
-		explosion.isSmoking = canGrief;
+		explosion.isSmoking = true;          // урон существам и эффекты — всегда
+		explosion.breaksBlocks = canGrief;   // разрушение блоков — по настройке
 		explosion.ignoreLiquids = (type == BombType.BOMB_STANDARD || type == BombType.BOMB_FIRE || type == BombType.BOMB_WATER);
 		explosion.ignoreLiquidType = (type == BombType.BOMB_FIRE ? 2 : (type == BombType.BOMB_WATER ? 1 : 0));
 		float f = bomb.getDestructionFactor();
@@ -88,6 +89,9 @@ public class NCExplosion extends Explosion
 
 	/** Specific block to target, if any (defaults to all blocks) */
 	public Block targetBlock = null;
+	
+	/** Ломает ли взрыв блоки (урон существам от этого не зависит) */
+	public boolean breaksBlocks = true;
 
 	/** Type of DamageSource that this explosion will cause; leave null for vanilla explosion damage */
 	protected DamageSource source = null;
@@ -178,7 +182,7 @@ public class NCExplosion extends Explosion
 	 */
 	@Override
 	public void doExplosionA() {
-		if (isSmoking && restrictExplosion > 0) {
+		if (isSmoking && breaksBlocks && restrictExplosion > 0) {
 			populateAffectedBlocksList();
 		}
 		if (inflictsDamage) {
@@ -206,6 +210,10 @@ public class NCExplosion extends Explosion
 		Block block;
 
 		if (isSmoking) {
+			if (!breaksBlocks) {
+				notifyClients();
+				return;
+			}
 			iterator = affectedBlockPositions.iterator();
 			while (iterator.hasNext()) {
 				chunkposition = (ChunkPosition)iterator.next();
@@ -217,7 +225,7 @@ public class NCExplosion extends Explosion
 			}
 		}
 
-		if (isFlaming) {
+		if (isFlaming && breaksBlocks) {
 			iterator = affectedBlockPositions.iterator();
 			while (iterator.hasNext()) {
 				chunkposition = (ChunkPosition)iterator.next();
