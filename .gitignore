@@ -51,3 +51,6 @@ build/
 .gradle/
 release/
 *.log
+
+# Файл версии создаёт автоматическая сборка
+version.txt

@@ -59,18 +59,36 @@ resources { srcDirs = ["src/main/resources"] }
 }
 }
 
-processResources
-{
-exclude '**/Thumbs.db'
+// Версия мода. Автоматическая сборка кладёт номер версии в файл version.txt
+// (он берётся из тега), поэтому нумерация 1.9.10, 1.9.11 и т.д. ведётся сама.
+ext.ncVersion = "1.9g"
+def versionFile = file("version.txt")
+if (versionFile.exists()) {
+    def v = versionFile.text.trim()
+    if (v) {
+        ext.ncVersion = v
+    }
 }
 
+version = ncVersion + "--1.7.10"
 archivesBaseName = "NuclearCraft"
-version = "1.9g--1.7.10"
+
 minecraft {
     version = "1.7.10-10.13.4.1614-1.7.10"
 }
+
+processResources
+{
+exclude '**/Thumbs.db'
+// В mcmod.info подставляем текущую версию мода
+inputs.property "version", ncVersion
+from('src/main/resources') {
+    include 'mcmod.info'
+    expand 'version': ncVersion
+}
+}
+
 tasks.withType(JavaCompile) { options.encoding = "UTF-8" }
 task sourcesJar(type: Jar, dependsOn: classes) { classifier = "sources"; from sourceSets.main.allSource }
 task devJar(type: Jar, dependsOn: classes) { classifier = "dev"; from sourceSets.main.output }
 artifacts { archives sourcesJar; archives devJar }
-
