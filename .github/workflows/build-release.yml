@@ -193,11 +193,6 @@ jobs:
             git log "$RANGE" --no-merges --pretty=format:'%h%x09%s' \
               | head -n 40 \
               | awk -F'\t' '{printf "| %d | %s | %s |\n", NR, $1, $2}'
-            echo
-            echo "## Готовый мод"
-            echo
-            echo "**NuclearCraft-v$VERSION.jar** для Minecraft 1.7.10 (Forge 10.13.4.1614)."
-            echo "Положите файл в папку \`mods\`."
           } > release/NOTES.md
           cat release/NOTES.md
 
