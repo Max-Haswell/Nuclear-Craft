@@ -82,7 +82,21 @@ jobs:
           fi
 
       - name: Сборка релизной версии мода
-        run: gradle setupDecompWorkspace build --stacktrace
+        run: |
+          set +e
+          gradle setupDecompWorkspace build --stacktrace > gradle.log 2>&1
+          CODE=$?
+          # Если Gradle упал — печатаем хвост журнала прямо в вывод шага
+          if [ "$CODE" -ne 0 ]; then
+            echo "--- последние 100 строк журнала Gradle ---"
+            tail -n 100 gradle.log
+            echo "--- строки с ошибками ---"
+            grep -n -i -m 20 -E "could not|failed|error|unable|not found|exception|wrong" gradle.log | head -n 40
+            echo "::error::Gradle завершился с кодом $CODE (подробности выше в журнале шага)"
+          else
+            tail -n 30 gradle.log
+          fi
+          exit $CODE
 
       - name: Проверка готового файла
         run: |
