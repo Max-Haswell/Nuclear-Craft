@@ -113,8 +113,10 @@ jobs:
           CODE=$?
           # Если Gradle упал — печатаем хвост журнала прямо в вывод шага
           if [ "$CODE" -ne 0 ]; then
-            echo "--- последние 100 строк журнала Gradle ---"
-            tail -n 100 gradle.log
+            echo "--- блок What went wrong ---"
+            awk '/What went wrong/{f=1} f{print; n++} n>45{exit}' gradle.log
+            echo "--- последние 60 строк журнала Gradle ---"
+            tail -n 60 gradle.log
             echo "--- строки с ошибками ---"
             grep -n -i -m 20 -E "could not|failed|error|unable|not found|exception|wrong" gradle.log | head -n 40
             # Ключевые строки дублируем как замечания к сборке — они видны без скачивания журнала
