@@ -10,6 +10,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Нужно, чтобы сборка могла опубликовать мод в разделе Releases
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Сборка мода
