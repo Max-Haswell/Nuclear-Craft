@@ -27,11 +27,11 @@ jobs:
       - name: Проверка версии Java
         run: java -version
 
-      - name: Скачивание Gradle 2.14
+      - name: Скачивание Gradle 6.9.1
         run: |
-          curl -fsSL https://services.gradle.org/distributions/gradle-2.14-bin.zip -o gradle.zip
+          curl -fsSL https://services.gradle.org/distributions/gradle-6.9.1-bin.zip -o gradle.zip
           unzip -q gradle.zip
-          echo "$GITHUB_WORKSPACE/gradle-2.14/bin" >> $GITHUB_PATH
+          echo "$GITHUB_WORKSPACE/gradle-6.9.1/bin" >> $GITHUB_PATH
           gradle --version
 
       - name: Подготовка папки lib с зависимостями
