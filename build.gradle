@@ -31,8 +31,7 @@ configurations {
 repositories {
     mavenCentral()
     maven { url = "https://maven.minecraftforge.net/" }
-    maven { url = "https://chickenbones.net/maven/" }
-    maven { url = "http://chickenbones.net/maven/" }
+    maven { url = "https://maven.covers1624.net/repository/maven-hosted/" }
 }
 
 dependencies {
