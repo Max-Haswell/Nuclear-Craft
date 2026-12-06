@@ -23,13 +23,15 @@ case "$JAVA_VER" in
 esac
 
 # 2. Проверка папки lib
-COUNT=$(ls lib/*.jar 2>/dev/null | wc -l)
-if [ "$COUNT" -lt 4 ]; then
-  echo "ОШИБКА: в папке lib/ должно быть 4 банка, найдено $COUNT."
-  echo "Скачайте банки и положите в lib/ — список в файле СБОРКА.md."
-  exit 1
-fi
-echo "Банки в lib/ на месте ($COUNT шт)."
+# CodeChickenLib больше не нужен: он вшит внутрь CodeChickenCore версии GTNH.
+for NEED in CodeChickenCore-dev.jar NotEnoughItems-dev.jar Industrial.Craft.2-v2.2.884-experimental-api.jar; do
+  if [ ! -f "lib/$NEED" ]; then
+    echo "ОШИБКА: в папке lib/ нет файла $NEED."
+    echo "Скачайте банки и положите в lib/ — список и ссылки в файле СБОРКА.md."
+    exit 1
+  fi
+done
+echo "Банки в lib/ на месте."
 
 # 3. Выбор Gradle
 if [ -x "./gradlew" ]; then

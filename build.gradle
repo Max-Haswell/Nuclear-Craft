@@ -40,14 +40,25 @@ repositories {
         url = "https://maven.minecraftforge.net/"
         metadataSources { artifact() }
     }
-    maven { url = "https://maven.covers1624.net/repository/maven-hosted/" }
 }
 
+// Версии библиотек. Проверить наличие новых версий можно командой:
+//   ./gradlew checkLibraryUpdates
+ext.libVersions = [
+    codeChickenCore: "1.5.2",
+    notEnoughItems : "2.9.28-GTNH",
+    ic2Api         : "2.2.884-experimental",
+]
+
 dependencies {
-compile files('lib/CodeChickenCore-1.7.10-1.0.7.47-dev.jar')
-compile files('lib/NotEnoughItems-1.7.10-1.0.5.120-dev.jar')
-compile files('lib/CodeChickenLib-1.7.10-1.1.3.140-dev.jar')
-compile files('lib/industrialcraft-2-2.2.811-experimental-api.jar')
+    // CodeChickenCore GTNH: внутри уже лежит codechicken/lib (CodeChickenLib),
+    // поэтому отдельный CodeChickenLib-*.jar больше не подключается.
+    compile files('lib/CodeChickenCore-dev.jar')
+    compile files('lib/NotEnoughItems-dev.jar')
+
+    // API своего форка IC2 (ic2/api/** + AdvRecipe), собранный из Max-Haswell/Industrial-Craft-2.
+    // Только для компиляции — в игре нужен сам мод IC2.
+    compile files("lib/Industrial.Craft.2-v${libVersions.ic2Api}-api.jar")
 }
 
 sourceSets
@@ -86,6 +97,57 @@ from('src/main/resources') {
     include 'mcmod.info'
     expand 'version': ncVersion
 }
+}
+
+// Проверка новых версий библиотек перед релизной сборкой.
+// Сравнивает версии из ext.libVersions с тем, что опубликовано у GTNH и в форке IC2.
+task checkLibraryUpdates {
+    group = "verification"
+    description = "Проверяет, не вышли ли новые версии CodeChickenCore, NotEnoughItems и API IC2"
+    doLast {
+        def meta = [
+            ["CodeChickenCore (GTNH)", "https://nexus.gtnewhorizons.com/repository/public/com/github/GTNewHorizons/CodeChickenCore/maven-metadata.xml", libVersions.codeChickenCore],
+            ["NotEnoughItems (GTNH)", "https://nexus.gtnewhorizons.com/repository/public/com/github/GTNewHorizons/NotEnoughItems/maven-metadata.xml", libVersions.notEnoughItems],
+            ["IC2 API (Max-Haswell)", "https://api.github.com/repos/Max-Haswell/Industrial-Craft-2/releases/latest", libVersions.ic2Api],
+        ]
+        def outdated = []
+        meta.each { entry ->
+            def (name, url, current) = entry
+            try {
+                def conn = new URL(url).openConnection()
+                conn.connectTimeout = 15000
+                conn.readTimeout = 15000
+                conn.setRequestProperty("User-Agent", "NuclearCraft-build")
+                def text = conn.inputStream.getText("UTF-8")
+                def latest
+                if (url.endsWith("maven-metadata.xml")) {
+                    def m = text =~ /<latest>([^<]+)<\/latest>/
+                    latest = m.find() ? m.group(1) : null
+                } else {
+                    def m = text =~ /"tag_name"\s*:\s*"v?([^"]+)"/
+                    latest = m.find() ? m.group(1) : null
+                }
+                if (latest == null) {
+                    println "[${name}] не удалось разобрать ответ"
+                } else if (latest != current) {
+                    println "[${name}] есть новее: $latest (у нас $current)"
+                    outdated << "${name}: $current -> $latest"
+                } else {
+                    println "[${name}] актуально: $current"
+                }
+            } catch (Throwable e) {
+                println "[${name}] проверка не удалась: ${e.message}"
+            }
+        }
+        if (!outdated.isEmpty()) {
+            println ""
+            println "Новые версии библиотек:"
+            outdated.each { println "  - $it" }
+            if (project.hasProperty("failOnOutdated")) {
+                throw new GradleException("Обновите версии в ext.libVersions: " + outdated.join("; "))
+            }
+        }
+    }
 }
 
 tasks.withType(JavaCompile) { options.encoding = "UTF-8" }

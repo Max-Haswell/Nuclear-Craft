@@ -74,7 +74,56 @@ jobs:
           echo "$GITHUB_WORKSPACE/gradle-6.9.1/bin" >> $GITHUB_PATH
           gradle --version
 
+      - name: Проверка новых версий библиотек
+        id: libs
+        run: |
+          # Версии, закреплённые в build.gradle (ext.libVersions)
+          CCC_VER="1.5.2"
+          NEI_VER="2.9.28-GTNH"
+          IC2_VER="2.2.884-experimental"
+          echo "CCC_VER=$CCC_VER" >> "$GITHUB_ENV"
+          echo "NEI_VER=$NEI_VER" >> "$GITHUB_ENV"
+          echo "IC2_VER=$IC2_VER" >> "$GITHUB_ENV"
+
+          echo "## Версии библиотек" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Библиотека | Версия в сборке | Последняя опубликованная |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| :- | :- | :- |" >> "$GITHUB_STEP_SUMMARY"
+
+          # Последняя версия в maven-репозитории GTNH (nexus)
+          latest_maven() {
+            curl -fsSL --retry 2 --connect-timeout 20 \
+              "https://nexus.gtnewhorizons.com/repository/public/com/github/GTNewHorizons/$1/maven-metadata.xml" \
+              2>/dev/null | grep -o '<latest>[^<]*</latest>' | head -n 1 | sed -E 's/.*<latest>([^<]*)<\/latest>.*/\1/'
+          }
+          # Последний тег релиза в репозитории GitHub
+          latest_release() {
+            curl -fsSL --retry 2 --connect-timeout 20 \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/$1/releases/latest" \
+              2>/dev/null | grep -oP '"tag_name":\s*"v?\K[^"]+' | head -n 1
+          }
+          warn() { echo "::warning::$1"; echo "**Внимание:** $1" >> "$GITHUB_STEP_SUMMARY"; }
+
+          L=$(latest_maven CodeChickenCore); [ -z "$L" ] && L="не удалось проверить"
+          echo "| CodeChickenCore (GTNH) | $CCC_VER | $L |" >> "$GITHUB_STEP_SUMMARY"
+          [ "$L" = "$CCC_VER" ] || [ "$L" = "не удалось проверить" ] || \
+            warn "У CodeChickenCore вышла новая версия: $L (в сборке $CCC_VER)"
+
+          L=$(latest_maven NotEnoughItems); [ -z "$L" ] && L="не удалось проверить"
+          echo "| NotEnoughItems (GTNH) | $NEI_VER | $L |" >> "$GITHUB_STEP_SUMMARY"
+          [ "$L" = "$NEI_VER" ] || [ "$L" = "не удалось проверить" ] || \
+            warn "У NotEnoughItems вышла новая версия: $L (в сборке $NEI_VER)"
+
+          L=$(latest_release Max-Haswell/Industrial-Craft-2); [ -z "$L" ] && L="не удалось проверить"
+          echo "| API IC2 (форк) | $IC2_VER | $L |" >> "$GITHUB_STEP_SUMMARY"
+          [ "$L" = "$IC2_VER" ] || [ "$L" = "не удалось проверить" ] || \
+            warn "У API IC2 вышла новая версия: $L (в сборке $IC2_VER)"
+
       - name: Подготовка папки lib с зависимостями
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p lib
 
@@ -94,25 +143,15 @@ jobs:
             return 1
           }
 
-          # Основное зеркало maven ChickenBones (covers1624), запасное — chickenbones.net
-          CC1="https://maven.covers1624.net/repository/maven-hosted/codechicken"
-          CC2="https://chickenbones.net/maven/codechicken"
-
+          # CodeChickenCore, NotEnoughItems и API IC2 форка — обычные ассеты релизов.
+          # CodeChickenLib отдельно НЕ скачиваем: в CodeChickenCore GTNH он уже внутри.
           rc=0
-          get CodeChickenLib-1.7.10-1.1.3.140-dev.jar \
-            "$CC1/CodeChickenLib/1.7.10-1.1.3.140/CodeChickenLib-1.7.10-1.1.3.140-dev.jar" \
-            "$CC2/CodeChickenLib/1.7.10-1.1.3.140/CodeChickenLib-1.7.10-1.1.3.140-dev.jar" || rc=1
-          get CodeChickenCore-1.7.10-1.0.7.47-dev.jar \
-            "$CC1/CodeChickenCore/1.7.10-1.0.7.47/CodeChickenCore-1.7.10-1.0.7.47-dev.jar" \
-            "$CC2/CodeChickenCore/1.7.10-1.0.7.47/CodeChickenCore-1.7.10-1.0.7.47-dev.jar" || rc=1
-          get NotEnoughItems-1.7.10-1.0.5.120-dev.jar \
-            "$CC1/NotEnoughItems/1.7.10-1.0.5.120/NotEnoughItems-1.7.10-1.0.5.120-dev.jar" \
-            "$CC2/NotEnoughItems/1.7.10-1.0.5.120/NotEnoughItems-1.7.10-1.0.5.120-dev.jar" || rc=1
-
-          IC1="http://maven.ic2.player.to/net/industrial-craft/industrialcraft-2/2.2.811-experimental"
-          get industrialcraft-2-2.2.811-experimental-api.jar \
-            "$IC1/industrialcraft-2-2.2.811-experimental-api.jar" \
-            "https://maven.ic2.player.to/net/industrial-craft/industrialcraft-2/2.2.811-experimental/industrialcraft-2-2.2.811-experimental-api.jar" || rc=1
+          get CodeChickenCore-dev.jar \
+            "https://github.com/GTNewHorizons/CodeChickenCore/releases/download/$CCC_VER/CodeChickenCore-$CCC_VER-dev.jar" || rc=1
+          get NotEnoughItems-dev.jar \
+            "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/$NEI_VER/NotEnoughItems-$NEI_VER-dev.jar" || rc=1
+          get "Industrial.Craft.2-v$IC2_VER-api.jar" \
+            "https://github.com/Max-Haswell/Industrial-Craft-2/releases/download/v$IC2_VER/Industrial.Craft.2-v$IC2_VER-api.jar" || rc=1
 
           echo "Содержимое папки lib:"
           ls -lh lib/
@@ -120,6 +159,22 @@ jobs:
             echo "::error::Не все зависимости скачались — сборка невозможна без них."
             exit 1
           fi
+
+          # API IC2 должен содержать именно те классы, которые использует мод.
+          echo "Проверка содержимого API IC2:"
+          unzip -l "lib/Industrial.Craft.2-v$IC2_VER-api.jar" | grep -E "ic2/api/recipe/" | awk '{print $4}' | head -n 20
+          for cls in \
+            ic2/api/recipe/IRecipeInput.class \
+            ic2/api/recipe/RecipeInputItemStack.class \
+            ic2/api/recipe/RecipeInputOreDict.class \
+            ic2/api/recipe/Recipes.class ; do
+            if unzip -l "lib/Industrial.Craft.2-v$IC2_VER-api.jar" | grep -q "$cls"; then
+              echo "  ок — $cls"
+            else
+              echo "::error::В API IC2 нет $cls — версия форка не подходит для этого мода."
+              exit 1
+            fi
+          done
 
       - name: Подготовка списка ресурсов Minecraft
         run: |

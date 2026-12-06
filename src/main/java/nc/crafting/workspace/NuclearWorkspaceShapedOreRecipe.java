@@ -166,6 +166,12 @@ public class NuclearWorkspaceShapedOreRecipe implements IRecipe {
     @Override
     public ItemStack getRecipeOutput(){ return output; }
 
+    /** Ширина сетки рецепта (используется NEI-обработчиком). */
+    public int getWidth(){ return width; }
+
+    /** Высота сетки рецепта (используется NEI-обработчиком). */
+    public int getHeight(){ return height; }
+
     /**
      * Used to check if a recipe matches current crafting inventory
      */

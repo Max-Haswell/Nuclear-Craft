@@ -20,10 +20,10 @@ if errorlevel 1 (
 echo Версия Java подходит.
 
 REM 2. Проверка папки lib
-if not exist lib\CodeChickenLib-1.7.10-1.1.3.140-dev.jar goto nolib
-if not exist lib\CodeChickenCore-1.7.10-1.0.7.47-dev.jar goto nolib
-if not exist lib\NotEnoughItems-1.7.10-1.0.5.120-dev.jar goto nolib
-if not exist lib\industrialcraft-2-2.2.811-experimental-api.jar goto nolib
+REM CodeChickenLib больше не нужен: он вшит внутрь CodeChickenCore версии GTNH.
+if not exist lib\CodeChickenCore-dev.jar goto nolib
+if not exist lib\NotEnoughItems-dev.jar goto nolib
+if not exist lib\Industrial.Craft.2-v2.2.884-experimental-api.jar goto nolib
 echo Банки в lib\ на месте.
 goto havegradle
 :nolib

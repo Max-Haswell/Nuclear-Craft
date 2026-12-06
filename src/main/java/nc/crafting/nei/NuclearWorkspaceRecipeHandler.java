@@ -15,7 +15,6 @@ import net.minecraft.item.crafting.IRecipe;
 
 import org.lwjgl.opengl.GL11;
 
-import codechicken.core.ReflectionManager;
 import codechicken.lib.gui.GuiDraw;
 import codechicken.nei.NEIClientConfig;
 import codechicken.nei.NEIServerUtils;
@@ -153,8 +152,10 @@ public class NuclearWorkspaceRecipeHandler extends TemplateRecipeHandler
     
     public CachedShapedRecipe forgeShapedRecipe(NuclearWorkspaceShapedOreRecipe recipe) {
         try {
-            int width = ReflectionManager.getField(NuclearWorkspaceShapedOreRecipe.class, Integer.class, recipe, 4);
-            int height = ReflectionManager.getField(NuclearWorkspaceShapedOreRecipe.class, Integer.class, recipe, 5);
+            // Берём размеры сетки обычными геттерами: доступ к полю по номеру
+            // в CodeChickenCore 1.5 объявлен устаревшим и может исчезнуть.
+            int width = recipe.getWidth();
+            int height = recipe.getHeight();
 
             Object[] items = recipe.getInput();
             for (Object item : items)
