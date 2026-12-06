@@ -14,10 +14,14 @@ maven {
 name = "sonatype"
 url = "https://oss.sonatype.org/content/repositories/snapshots/"
 }
+maven {
+name = "jitpack"
+url = "https://jitpack.io"
+}
 }
 dependencies
 {
-classpath "net.minecraftforge.gradle:ForgeGradle:1.2-SNAPSHOT"
+classpath "com.github.GTNewHorizons:ForgeGradle:1.2.11"
 }
 }
 
@@ -60,3 +64,8 @@ version = "1.9g--1.7.10"
 minecraft {
     version = "1.7.10-10.13.4.1614-1.7.10"
 }
+tasks.withType(JavaCompile) { options.encoding = "UTF-8" }
+task sourcesJar(type: Jar, dependsOn: classes) { classifier = "sources"; from sourceSets.main.allSource }
+task devJar(type: Jar, dependsOn: classes) { classifier = "dev"; from sourceSets.main.output }
+artifacts { archives sourcesJar; archives devJar }
+

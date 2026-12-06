@@ -157,20 +157,20 @@ jobs:
       - name: Проверка готового файла
         run: |
           ls -lh build/libs/
-          test -f build/libs/NuclearCraft-1.9g--1.7.10.jar
+          test -n "$(ls build/libs/NuclearCraft-1.9g--1.7.10*.jar 2>/dev/null)"
 
       - name: Сохранение готового мода как артефакта
         uses: actions/upload-artifact@v4
         with:
           name: NuclearCraft-1.9g--1.7.10
-          path: build/libs/NuclearCraft-1.9g--1.7.10.jar
+          path: build/libs/NuclearCraft-1.9g--1.7.10*.jar
           if-no-files-found: error
 
       - name: Публикация в GitHub Release по тегу
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: build/libs/NuclearCraft-1.9g--1.7.10.jar
+          files: build/libs/NuclearCraft-1.9g--1.7.10*.jar
           body: |
             NuclearCraft 1.9g для Minecraft 1.7.10.
             Готовый мод: NuclearCraft-1.9g--1.7.10.jar — положите его в папку mods.
