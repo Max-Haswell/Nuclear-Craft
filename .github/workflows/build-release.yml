@@ -94,6 +94,19 @@ jobs:
           curl -fsSL "$ASSET_URL" -o "$IDX/1.7.10.json"
           ls -lh "$IDX"
 
+      - name: Подготовка файла Minecraft 1.7.10
+        run: |
+          # ForgeGradle 1.2 качает сам файл игры с мёртвого адреса s3.amazonaws.com.
+          # Кладём его в кэш заранее — официальным адресом Mojang.
+          CACHE="$HOME/.gradle/caches/minecraft/net/minecraft/minecraft/1.7.10"
+          mkdir -p "$CACHE"
+          JAR_URL=$(curl -fsSL https://launchermeta.mojang.com/mc/game/version_manifest.json \
+            | jq -r '.versions[] | select(.id=="1.7.10") | .url' | head -n 1 \
+            | xargs curl -fsSL | jq -r '.downloads.client.url')
+          echo "Адрес файла игры: $JAR_URL"
+          curl -fsSL "$JAR_URL" -o "$CACHE/minecraft-1.7.10.jar"
+          ls -lh "$CACHE"
+
       - name: Исправление списка ресурсов Minecraft
         run: |
           # Старый ForgeGradle 1.2 тянет список ресурсов с мёртвого адреса
