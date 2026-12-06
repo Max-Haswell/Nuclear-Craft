@@ -216,6 +216,8 @@ jobs:
       - name: Проверка готового файла
         run: |
           ls -lh build/libs/
+          # Файлы дублируем как замечания — так имя видно без скачивания журнала
+          for f in build/libs/*.jar; do echo "::error::ФАЙЛ $f"; done
           test -f "build/libs/NuclearCraft-$MOD_VERSION--1.7.10.jar"
 
       - name: Подготовка релизного файла и списка изменений
