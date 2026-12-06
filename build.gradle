@@ -4,7 +4,11 @@ repositories
 mavenCentral()
 maven {
 name = "forge"
-url = "http://files.minecraftforge.net/maven"
+url = "https://maven.minecraftforge.net/"
+}
+maven {
+name = "sponge"
+url = "https://repo.spongepowered.org/repository/maven-public/"
 }
 maven {
 name = "sonatype"
@@ -26,6 +30,8 @@ configurations {
 
 repositories {
     mavenCentral()
+    maven { url = "https://maven.minecraftforge.net/" }
+    maven { url = "https://chickenbones.net/maven/" }
     maven { url = "http://chickenbones.net/maven/" }
 }
 
@@ -40,8 +46,8 @@ sourceSets
 {
 main
 {
-java { srcDirs = ["$projectDir/java"] }
-resources { srcDirs = ["$projectDir/resources"] }
+java { srcDirs = ["src/main/java"] }
+resources { srcDirs = ["src/main/resources"] }
 }
 }
 
@@ -51,5 +57,5 @@ exclude '**/Thumbs.db'
 }
 
 archivesBaseName = "NuclearCraft"
-version = "1.9f--1.7.10"
+version = "1.9g--1.7.10"
 minecraft.version = "10.13.4.1558-1.7.10"

@@ -45,3 +45,9 @@ $RECYCLE.BIN/
 Network Trash Folder
 Temporary Items
 .apdisk
+
+# Сборка мода (результат сборки, не хранить в репозитории)
+build/
+.gradle/
+release/
+*.log
