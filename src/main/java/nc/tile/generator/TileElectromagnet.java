@@ -25,12 +25,18 @@ public class TileElectromagnet extends TileInventory implements IEnergyHandler, 
 	public boolean flag1;
 	public int energy;
 	public EnergyStorage storage;
-	public static int power = NuclearCraft.electromagnetRF*NuclearCraft.EMUpdateRate;
+	/**
+	 * Мощность берётся из конфига в момент обращения, а не один раз при загрузке
+	 * класса: иначе изменение настроек не подхватывалось бы без перезапуска.
+	 */
+	public static int power() {
+		return NuclearCraft.electromagnetRF*NuclearCraft.EMUpdateRate;
+	}
 	private Random rand = new Random();
 	private int tickCount = 0;
 	
 	public TileElectromagnet() {
-		storage = new EnergyStorage(power*10, power*10);
+		storage = new EnergyStorage(power()*10, power()*10);
 		localizedName = "Electromagnet";
 		slots = new ItemStack[1];
 	}
@@ -57,8 +63,8 @@ public class TileElectromagnet extends TileInventory implements IEnergyHandler, 
 	}
 	
 	public void energy() {
-		 if (this.storage.getEnergyStored() >= power) {
-			 this.storage.extractEnergy(power, false);
+		 if (this.storage.getEnergyStored() >= power()) {
+			 this.storage.extractEnergy(power(), false);
 		 	flag = true;
 		 } else {
 			 flag = false;

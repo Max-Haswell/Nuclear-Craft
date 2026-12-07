@@ -36,7 +36,6 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 	public int EShown;
 	public int size = 1;
 	public String problem = StatCollector.translateToLocal("gui.connectorsIncomplete");
-    public static double pMult = NuclearCraft.fusionRF;
     private Random rand = new Random();
     
     private int checkCount = 0;
@@ -385,7 +384,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 	   	
 	   	if (this.HLevel > 0 && this.HLevel2 > 0) {
 		   	if (this.HLevel >= size*TileFusionReactor.requiredHH && this.HLevel2 >= size*TileFusionReactor.requiredHH) {
-		   		this.heatVar = NuclearCraft.heatHH; newE += efficiency*pMult*size*NuclearCraft.baseRFHH/100; this.HLevel -= size*TileFusionReactor.requiredHH; this.HLevel2 -= size*TileFusionReactor.requiredHH; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+		   		this.heatVar = NuclearCraft.heatHH; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHH/100; this.HLevel -= size*TileFusionReactor.requiredHH; this.HLevel2 -= size*TileFusionReactor.requiredHH; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 		   		this.DOut += size*TileFusionReactor.requiredHH;
 		   	}
 		   	if (this.HLevel < size*TileFusionReactor.requiredHH) {this.HLevel = 0;}
@@ -394,7 +393,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 	    	
 	   	else if (this.HLevel > 0 && this.DLevel2 > 0) {
 		   	if (this.HLevel >= size*TileFusionReactor.requiredHD && this.DLevel2 >= size*TileFusionReactor.requiredHD) {
-		   		this.heatVar = NuclearCraft.heatHD; newE += efficiency*pMult*size*NuclearCraft.baseRFHD/100; this.HLevel -= size*TileFusionReactor.requiredHD; this.DLevel2 -= size*TileFusionReactor.requiredHD; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+		   		this.heatVar = NuclearCraft.heatHD; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHD/100; this.HLevel -= size*TileFusionReactor.requiredHD; this.DLevel2 -= size*TileFusionReactor.requiredHD; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 		   		this.HE3Out += size*TileFusionReactor.requiredHD;
 		    }
 		   	if (this.HLevel < size*TileFusionReactor.requiredHD) {this.HLevel = 0;}
@@ -403,7 +402,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 	    	
 	   	else if (this.DLevel > 0 && this.HLevel2 > 0) {
 	    	if (this.DLevel >= size*TileFusionReactor.requiredHD && this.HLevel2 >= size*TileFusionReactor.requiredHD) {
-	    		this.heatVar = NuclearCraft.heatHD; newE += efficiency*pMult*size*NuclearCraft.baseRFHD/100; this.DLevel -= size*TileFusionReactor.requiredHD; this.HLevel2 -= size*TileFusionReactor.requiredHD; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+	    		this.heatVar = NuclearCraft.heatHD; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHD/100; this.DLevel -= size*TileFusionReactor.requiredHD; this.HLevel2 -= size*TileFusionReactor.requiredHD; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 	    		this.HE3Out += size*TileFusionReactor.requiredHD;
 	    	}
 	    	if (this.DLevel < size*TileFusionReactor.requiredHD) {this.DLevel = 0;}
@@ -412,7 +411,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		    
 	   	else if (this.HLevel > 0 && this.TLevel2 > 0) {
 	    	if (this.HLevel >= size*TileFusionReactor.requiredHT && this.TLevel2 >= size*TileFusionReactor.requiredHT) {
-	    		this.heatVar = NuclearCraft.heatHT; newE += efficiency*pMult*size*NuclearCraft.baseRFHT/100; this.HLevel -= size*TileFusionReactor.requiredHT; this.TLevel2 -= size*TileFusionReactor.requiredHT; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+	    		this.heatVar = NuclearCraft.heatHT; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHT/100; this.HLevel -= size*TileFusionReactor.requiredHT; this.TLevel2 -= size*TileFusionReactor.requiredHT; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 	    		this.HE3Out += size*TileFusionReactor.requiredHT; this.nOut += size*TileFusionReactor.requiredHT/8;
 	    	}
 	    	if (this.HLevel < size*TileFusionReactor.requiredHT) {this.HLevel = 0;}
@@ -421,7 +420,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		    
 	    else if (this.TLevel > 0 && this.HLevel2 > 0) {
 		    if (this.TLevel >= size*TileFusionReactor.requiredHT && this.HLevel2 >= size*TileFusionReactor.requiredHT) {
-		    	this.heatVar = NuclearCraft.heatHT; newE += efficiency*pMult*size*NuclearCraft.baseRFHT/100; this.TLevel -= size*TileFusionReactor.requiredHT; this.HLevel2 -= size*TileFusionReactor.requiredHT; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+		    	this.heatVar = NuclearCraft.heatHT; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHT/100; this.TLevel -= size*TileFusionReactor.requiredHT; this.HLevel2 -= size*TileFusionReactor.requiredHT; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 		    	this.HE3Out += size*TileFusionReactor.requiredHT; this.nOut += size*TileFusionReactor.requiredHT/8;
 		    }
 		    if (this.TLevel < size*TileFusionReactor.requiredHT) {this.TLevel = 0;}
@@ -430,7 +429,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 	    	
 	    else if (this.HLevel > 0 && this.HeLevel2 > 0) {
 	    	if (this.HLevel >= size*TileFusionReactor.requiredHHe && this.HeLevel2 >= size*TileFusionReactor.requiredHHe) {
-		   		this.heatVar = NuclearCraft.heatHHe; newE += efficiency*pMult*size*NuclearCraft.baseRFHHe/100; this.HLevel -= size*TileFusionReactor.requiredHHe; this.HeLevel2 -= size*TileFusionReactor.requiredHHe; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+		   		this.heatVar = NuclearCraft.heatHHe; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHHe/100; this.HLevel -= size*TileFusionReactor.requiredHHe; this.HeLevel2 -= size*TileFusionReactor.requiredHHe; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 		   		this.HE4Out += size*TileFusionReactor.requiredHHe;
 		   	}
 		   	if (this.HLevel < size*TileFusionReactor.requiredHHe) {this.HLevel = 0;}
@@ -439,7 +438,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 	    	
 	    else if (this.HeLevel > 0 && this.HLevel2 > 0) {
 		   	if (this.HeLevel >= size*TileFusionReactor.requiredHHe && this.HLevel2 >= size*TileFusionReactor.requiredHHe) {
-		   		this.heatVar = NuclearCraft.heatHHe; newE += efficiency*pMult*size*NuclearCraft.baseRFHHe/100; this.HeLevel -= size*TileFusionReactor.requiredHHe; this.HLevel2 -= size*TileFusionReactor.requiredHHe; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+		   		this.heatVar = NuclearCraft.heatHHe; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHHe/100; this.HeLevel -= size*TileFusionReactor.requiredHHe; this.HLevel2 -= size*TileFusionReactor.requiredHHe; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 		   		this.HE4Out += size*TileFusionReactor.requiredHHe;
 		    }
 		   	if (this.HeLevel < size*TileFusionReactor.requiredHHe) {this.HeLevel = 0;}
@@ -448,7 +447,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 	    	
 	    else if (this.HLevel > 0 && this.BLevel2 > 0) {
 		   	if (this.HLevel >= size*TileFusionReactor.requiredHB && this.BLevel2 >= size*TileFusionReactor.requiredHB) {
-		   		this.heatVar = NuclearCraft.heatHB; newE += efficiency*pMult*size*NuclearCraft.baseRFHB/100; this.HLevel -= size*TileFusionReactor.requiredHB; this.BLevel2 -= size*TileFusionReactor.requiredHB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+		   		this.heatVar = NuclearCraft.heatHB; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHB/100; this.HLevel -= size*TileFusionReactor.requiredHB; this.BLevel2 -= size*TileFusionReactor.requiredHB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 		   		this.HE4Out += size*TileFusionReactor.requiredHB*3;
 		   	}
 		   	if (this.HLevel < size*TileFusionReactor.requiredHB) {this.HLevel = 0;}
@@ -457,7 +456,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 	    	
 	    else if (this.BLevel > 0 && this.HLevel2 > 0) {
 		   	if (this.BLevel >= size*TileFusionReactor.requiredHB && this.HLevel2 >= size*TileFusionReactor.requiredHB) {
-		   		this.heatVar = NuclearCraft.heatHB; newE += efficiency*pMult*size*NuclearCraft.baseRFHB/100; this.BLevel -= size*TileFusionReactor.requiredHB; this.HLevel2 -= size*TileFusionReactor.requiredHB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+		   		this.heatVar = NuclearCraft.heatHB; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHB/100; this.BLevel -= size*TileFusionReactor.requiredHB; this.HLevel2 -= size*TileFusionReactor.requiredHB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 		   		this.HE4Out += size*TileFusionReactor.requiredHB*3;
 		   	}
 		   	if (this.BLevel < size*TileFusionReactor.requiredHB) {this.BLevel = 0;}
@@ -466,7 +465,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 	    	
 	    else if (this.HLevel > 0 && this.Li6Level2 > 0) {
 		   	if (this.HLevel >= size*TileFusionReactor.requiredHLi6 && this.Li6Level2 >= size*TileFusionReactor.requiredHLi6) {
-		   		this.heatVar = NuclearCraft.heatHLi6; newE += efficiency*pMult*size*NuclearCraft.baseRFHLi6/100; this.HLevel -= size*TileFusionReactor.requiredHLi6; this.Li6Level2 -= size*TileFusionReactor.requiredHLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+		   		this.heatVar = NuclearCraft.heatHLi6; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHLi6/100; this.HLevel -= size*TileFusionReactor.requiredHLi6; this.Li6Level2 -= size*TileFusionReactor.requiredHLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 		   		this.HE4Out += size*TileFusionReactor.requiredHLi6; this.TOut += size*TileFusionReactor.requiredHLi6;
 		   	}
 		   	if (this.HLevel < size*TileFusionReactor.requiredHLi6) {this.HLevel = 0;}
@@ -475,7 +474,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 	    	
 	    else if (this.Li6Level > 0 && this.HLevel2 > 0) {
 		   	if (this.Li6Level >= size*TileFusionReactor.requiredHLi6 && this.HLevel2 >= size*TileFusionReactor.requiredHLi6) {
-		   		this.heatVar = NuclearCraft.heatHLi6; newE += efficiency*pMult*size*NuclearCraft.baseRFHLi6/100; this.Li6Level -= size*TileFusionReactor.requiredHLi6; this.HLevel2 -= size*TileFusionReactor.requiredHLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+		   		this.heatVar = NuclearCraft.heatHLi6; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHLi6/100; this.Li6Level -= size*TileFusionReactor.requiredHLi6; this.HLevel2 -= size*TileFusionReactor.requiredHLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 		   		this.HE4Out += size*TileFusionReactor.requiredHLi6; this.TOut += size*TileFusionReactor.requiredHLi6;
 		   	}
 		   	if (this.Li6Level < size*TileFusionReactor.requiredHLi6) {this.Li6Level = 0;}
@@ -484,7 +483,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 	    	
 	    else if (this.HLevel > 0 && this.Li7Level2 > 0) {
 		   	if (this.HLevel >= size*TileFusionReactor.requiredHLi7 && this.Li7Level2 >= size*TileFusionReactor.requiredHLi7) {
-		   		this.heatVar = NuclearCraft.heatHLi7; newE += efficiency*pMult*size*NuclearCraft.baseRFHLi7/100; this.HLevel -= size*TileFusionReactor.requiredHLi7; this.Li7Level2 -= size*TileFusionReactor.requiredHLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+		   		this.heatVar = NuclearCraft.heatHLi7; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHLi7/100; this.HLevel -= size*TileFusionReactor.requiredHLi7; this.Li7Level2 -= size*TileFusionReactor.requiredHLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 		   		this.HE4Out += size*TileFusionReactor.requiredHLi7*2;
 		   	}
 		   	if (this.HLevel < size*TileFusionReactor.requiredHLi7) {this.HLevel = 0;}
@@ -493,7 +492,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 	    	
 	   	else if (this.Li7Level > 0 && this.HLevel2 > 0) {
 		   	if (this.Li7Level >= size*TileFusionReactor.requiredHLi7 && this.HLevel2 >= size*TileFusionReactor.requiredHLi7) {
-		   		this.heatVar = NuclearCraft.heatHLi7; newE += efficiency*pMult*size*NuclearCraft.baseRFHLi7/100; this.Li7Level -= size*TileFusionReactor.requiredHLi7; this.HLevel2 -= size*TileFusionReactor.requiredHLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+		   		this.heatVar = NuclearCraft.heatHLi7; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHLi7/100; this.Li7Level -= size*TileFusionReactor.requiredHLi7; this.HLevel2 -= size*TileFusionReactor.requiredHLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 		   		this.HE4Out += size*TileFusionReactor.requiredHLi7*2;
 		   	}
 		   	if (this.Li7Level < size*TileFusionReactor.requiredHLi7) {this.Li7Level = 0;}
@@ -504,7 +503,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		    	
 	    else if (this.DLevel > 0 && this.DLevel2 > 0) {
 		   	if (this.DLevel >= size*TileFusionReactor.requiredDD && this.DLevel2 >= size*TileFusionReactor.requiredDD) {
-		   		this.heatVar = NuclearCraft.heatDD; newE += efficiency*pMult*size*NuclearCraft.baseRFDD/100; this.DLevel -= size*TileFusionReactor.requiredDD; this.DLevel2 -= size*TileFusionReactor.requiredDD; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+		   		this.heatVar = NuclearCraft.heatDD; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFDD/100; this.DLevel -= size*TileFusionReactor.requiredDD; this.DLevel2 -= size*TileFusionReactor.requiredDD; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 		   		this.HE3Out += size*TileFusionReactor.requiredDD/2; this.TOut += size*TileFusionReactor.requiredDD/2; this.nOut += size*TileFusionReactor.requiredDD/16; this.HOut += size*TileFusionReactor.requiredDD/2;
 		   	}
 		   	if (this.DLevel < size*TileFusionReactor.requiredDD) {this.DLevel = 0;}
@@ -513,7 +512,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 	 
 	    else if (this.DLevel > 0 && this.TLevel2 > 0) {
 			if (this.DLevel >= size*TileFusionReactor.requiredDT && this.TLevel2 >= size*TileFusionReactor.requiredDT) {
-				this.heatVar = NuclearCraft.heatDT; newE += efficiency*pMult*size*NuclearCraft.baseRFDT/100; this.DLevel -= size*TileFusionReactor.requiredDT; this.TLevel2 -= size*TileFusionReactor.requiredDT; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatDT; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFDT/100; this.DLevel -= size*TileFusionReactor.requiredDT; this.TLevel2 -= size*TileFusionReactor.requiredDT; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredDT; this.nOut += size*TileFusionReactor.requiredDT/8;
 			}
 			if (this.DLevel < size*TileFusionReactor.requiredDT) {this.DLevel = 0;}
@@ -522,7 +521,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.TLevel > 0 && this.DLevel2 > 0) {
 			if (this.TLevel >= size*TileFusionReactor.requiredDT && this.DLevel2 >= size*TileFusionReactor.requiredDT) {
-				this.heatVar = NuclearCraft.heatDT; newE += efficiency*pMult*size*NuclearCraft.baseRFDT/100; this.TLevel -= size*TileFusionReactor.requiredDT; this.DLevel2 -= size*TileFusionReactor.requiredDT; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatDT; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFDT/100; this.TLevel -= size*TileFusionReactor.requiredDT; this.DLevel2 -= size*TileFusionReactor.requiredDT; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredDT; this.nOut += size*TileFusionReactor.requiredDT/8;
 			}
 			if (this.TLevel < size*TileFusionReactor.requiredDT) {this.TLevel = 0;}
@@ -531,7 +530,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.DLevel > 0 && this.HeLevel2 > 0) {
 			if (this.DLevel >= size*TileFusionReactor.requiredDHe && this.HeLevel2 >= size*TileFusionReactor.requiredDHe) {
-				this.heatVar = NuclearCraft.heatDHe; newE += efficiency*pMult*size*NuclearCraft.baseRFDHe/100; this.DLevel -= size*TileFusionReactor.requiredDHe; this.HeLevel2 -= size*TileFusionReactor.requiredDHe; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatDHe; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFDHe/100; this.DLevel -= size*TileFusionReactor.requiredDHe; this.HeLevel2 -= size*TileFusionReactor.requiredDHe; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredDHe; this.HOut += size*TileFusionReactor.requiredDHe;
 			}
 			if (this.DLevel < size*TileFusionReactor.requiredDHe) {this.DLevel = 0;}
@@ -540,7 +539,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.HeLevel > 0 && this.DLevel2 > 0) {
 			if (this.HeLevel >= size*TileFusionReactor.requiredDHe && this.DLevel2 >= size*TileFusionReactor.requiredDHe) {
-				this.heatVar = NuclearCraft.heatDHe; newE += efficiency*pMult*size*NuclearCraft.baseRFDHe/100; this.HeLevel -= size*TileFusionReactor.requiredDHe; this.DLevel2 -= size*TileFusionReactor.requiredDHe; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatDHe; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFDHe/100; this.HeLevel -= size*TileFusionReactor.requiredDHe; this.DLevel2 -= size*TileFusionReactor.requiredDHe; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredDHe; this.HOut += size*TileFusionReactor.requiredDHe;
 			}
 			if (this.HeLevel < size*TileFusionReactor.requiredDHe) {this.HeLevel = 0;}
@@ -549,7 +548,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.DLevel > 0 && this.BLevel2 > 0) {
 			if (this.DLevel >= size*TileFusionReactor.requiredDB && this.BLevel2 >= size*TileFusionReactor.requiredDB) {
-				this.heatVar = NuclearCraft.heatDB; newE += efficiency*pMult*size*NuclearCraft.baseRFDB/100; this.DLevel -= size*TileFusionReactor.requiredDB; this.BLevel2 -= size*TileFusionReactor.requiredDB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatDB; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFDB/100; this.DLevel -= size*TileFusionReactor.requiredDB; this.BLevel2 -= size*TileFusionReactor.requiredDB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredDB*3; this.nOut += size*TileFusionReactor.requiredDB/8;
 			}
 			if (this.DLevel < size*TileFusionReactor.requiredDB) {this.DLevel = 0;}
@@ -558,7 +557,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.BLevel > 0 && this.DLevel2 > 0) {
 			if (this.BLevel >= size*TileFusionReactor.requiredDB && this.DLevel2 >= size*TileFusionReactor.requiredDB) {
-				this.heatVar = NuclearCraft.heatDB; newE += efficiency*pMult*size*NuclearCraft.baseRFDB/100; this.BLevel -= size*TileFusionReactor.requiredDB; this.DLevel2 -= size*TileFusionReactor.requiredDB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatDB; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFDB/100; this.BLevel -= size*TileFusionReactor.requiredDB; this.DLevel2 -= size*TileFusionReactor.requiredDB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredDB*3; this.nOut += size*TileFusionReactor.requiredDB/8;
 			}
 			if (this.BLevel < size*TileFusionReactor.requiredDB) {this.BLevel = 0;}
@@ -567,7 +566,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.DLevel > 0 && this.Li6Level2 > 0) {
 			if (this.DLevel >= size*TileFusionReactor.requiredDLi6 && this.Li6Level2 >= size*TileFusionReactor.requiredDLi6) {
-				this.heatVar = NuclearCraft.heatDLi6; newE += efficiency*pMult*size*NuclearCraft.baseRFDLi6/100; this.DLevel -= size*TileFusionReactor.requiredDLi6; this.Li6Level2 -= size*TileFusionReactor.requiredDLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatDLi6; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFDLi6/100; this.DLevel -= size*TileFusionReactor.requiredDLi6; this.Li6Level2 -= size*TileFusionReactor.requiredDLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredDLi6*2;
 			}
 			if (this.DLevel < size*TileFusionReactor.requiredDLi6) {this.DLevel = 0;}
@@ -576,7 +575,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.Li6Level > 0 && this.DLevel2 > 0) {
 			if (this.Li6Level >= size*TileFusionReactor.requiredDLi6 && this.DLevel2 >= size*TileFusionReactor.requiredDLi6) {
-				this.heatVar = NuclearCraft.heatDLi6; newE += efficiency*pMult*size*NuclearCraft.baseRFDLi6/100; this.Li6Level -= size*TileFusionReactor.requiredDLi6; this.DLevel2 -= size*TileFusionReactor.requiredDLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatDLi6; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFDLi6/100; this.Li6Level -= size*TileFusionReactor.requiredDLi6; this.DLevel2 -= size*TileFusionReactor.requiredDLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredDLi6*2;
 			}
 			if (this.Li6Level < size*TileFusionReactor.requiredDLi6) {this.Li6Level = 0;}
@@ -585,7 +584,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.DLevel > 0 && this.Li7Level2 > 0) {
 			if (this.DLevel >= size*TileFusionReactor.requiredDLi7 && this.Li7Level2 >= size*TileFusionReactor.requiredDLi7) {
-				this.heatVar = NuclearCraft.heatDLi7; newE += efficiency*pMult*size*NuclearCraft.baseRFDLi7/100; this.DLevel -= size*TileFusionReactor.requiredDLi7; this.Li7Level2 -= size*TileFusionReactor.requiredDLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatDLi7; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFDLi7/100; this.DLevel -= size*TileFusionReactor.requiredDLi7; this.Li7Level2 -= size*TileFusionReactor.requiredDLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredDLi7*2; this.nOut += size*TileFusionReactor.requiredDLi7/8;
 			}
 			if (this.DLevel < size*TileFusionReactor.requiredDLi7) {this.DLevel = 0;}
@@ -594,7 +593,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.Li7Level > 0 && this.DLevel2 > 0) {
 			if (this.Li7Level >= size*TileFusionReactor.requiredDLi7 && this.DLevel2 >= size*TileFusionReactor.requiredDLi7) {
-				this.heatVar = NuclearCraft.heatDLi7; newE += efficiency*pMult*size*NuclearCraft.baseRFDLi7/100; this.Li7Level -= size*TileFusionReactor.requiredDLi7; this.DLevel2 -= size*TileFusionReactor.requiredDLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatDLi7; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFDLi7/100; this.Li7Level -= size*TileFusionReactor.requiredDLi7; this.DLevel2 -= size*TileFusionReactor.requiredDLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredDLi7*2; this.nOut += size*TileFusionReactor.requiredDLi7/8;
 			}
 			if (this.Li7Level < size*TileFusionReactor.requiredDLi7) {this.Li7Level = 0;}
@@ -605,7 +604,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 			
 		else if (this.TLevel > 0 && this.TLevel2 > 0) {
 			if (this.TLevel >= size*TileFusionReactor.requiredTT && this.TLevel2 >= size*TileFusionReactor.requiredTT) {
-				this.heatVar = NuclearCraft.heatTT; newE += efficiency*pMult*size*NuclearCraft.baseRFTT/100; this.TLevel -= size*TileFusionReactor.requiredTT; this.TLevel2 -= size*TileFusionReactor.requiredTT; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatTT; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFTT/100; this.TLevel -= size*TileFusionReactor.requiredTT; this.TLevel2 -= size*TileFusionReactor.requiredTT; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredTT; this.nOut += size*TileFusionReactor.requiredTT/4;
 			}
 			if (this.TLevel < size*TileFusionReactor.requiredTT) {this.TLevel = 0;}
@@ -614,7 +613,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.TLevel > 0 && this.HeLevel2 > 0) {
 			if (this.TLevel >= size*TileFusionReactor.requiredTHe && this.HeLevel2 >= size*TileFusionReactor.requiredTHe) {
-				this.heatVar = NuclearCraft.heatTHe; newE += efficiency*pMult*size*NuclearCraft.baseRFTHe/100; this.TLevel -= size*TileFusionReactor.requiredTHe; this.HeLevel2 -= size*TileFusionReactor.requiredTHe; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatTHe; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFTHe/100; this.TLevel -= size*TileFusionReactor.requiredTHe; this.HeLevel2 -= size*TileFusionReactor.requiredTHe; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredTHe; this.nOut += size*TileFusionReactor.requiredTHe/8; this.HOut += size*TileFusionReactor.requiredTHe;
 			}
 			if (this.TLevel < size*TileFusionReactor.requiredTHe) {this.TLevel = 0;}
@@ -623,7 +622,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.HeLevel > 0 && this.TLevel2 > 0) {
 			if (this.HeLevel >= size*TileFusionReactor.requiredTHe && this.TLevel2 >= size*TileFusionReactor.requiredTHe) {
-				this.heatVar = NuclearCraft.heatTHe; newE += efficiency*pMult*size*NuclearCraft.baseRFTHe/100; this.HeLevel -= size*TileFusionReactor.requiredTHe; this.TLevel2 -= size*TileFusionReactor.requiredTHe; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatTHe; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFTHe/100; this.HeLevel -= size*TileFusionReactor.requiredTHe; this.TLevel2 -= size*TileFusionReactor.requiredTHe; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredTHe; this.nOut += size*TileFusionReactor.requiredTHe/8; this.HOut += size*TileFusionReactor.requiredTHe;
 			}
 			if (this.HeLevel < size*TileFusionReactor.requiredTHe) {this.HeLevel = 0;}
@@ -632,7 +631,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.TLevel > 0 && this.BLevel2 > 0) {
 			if (this.TLevel >= size*TileFusionReactor.requiredTB && this.BLevel2 >= size*TileFusionReactor.requiredTB) {
-				this.heatVar = NuclearCraft.heatTB; newE += efficiency*pMult*size*NuclearCraft.baseRFTB/100; this.TLevel -= size*TileFusionReactor.requiredTB; this.BLevel2 -= size*TileFusionReactor.requiredTB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatTB; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFTB/100; this.TLevel -= size*TileFusionReactor.requiredTB; this.BLevel2 -= size*TileFusionReactor.requiredTB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredTB*3; this.nOut += size*TileFusionReactor.requiredTB/4;
 			}
 			if (this.TLevel < size*TileFusionReactor.requiredTB) {this.TLevel = 0;}
@@ -641,7 +640,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.BLevel > 0 && this.TLevel2 > 0) {
 			if (this.BLevel >= size*TileFusionReactor.requiredTB && this.TLevel2 >= size*TileFusionReactor.requiredTB) {
-				this.heatVar = NuclearCraft.heatTB; newE += efficiency*pMult*size*NuclearCraft.baseRFTB/100; this.BLevel -= size*TileFusionReactor.requiredTB; this.TLevel2 -= size*TileFusionReactor.requiredTB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatTB; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFTB/100; this.BLevel -= size*TileFusionReactor.requiredTB; this.TLevel2 -= size*TileFusionReactor.requiredTB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredTB*3; this.nOut += size*TileFusionReactor.requiredTB/4;
 			}
 			if (this.BLevel < size*TileFusionReactor.requiredTB) {this.BLevel = 0;}
@@ -650,7 +649,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.TLevel > 0 && this.Li6Level2 > 0) {
 			if (this.TLevel >= size*TileFusionReactor.requiredTLi6 && this.Li6Level2 >= size*TileFusionReactor.requiredTLi6) {
-				this.heatVar = NuclearCraft.heatTLi6; newE += efficiency*pMult*size*NuclearCraft.baseRFTLi6/100; this.TLevel -= size*TileFusionReactor.requiredTLi6; this.Li6Level2 -= size*TileFusionReactor.requiredTLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatTLi6; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFTLi6/100; this.TLevel -= size*TileFusionReactor.requiredTLi6; this.Li6Level2 -= size*TileFusionReactor.requiredTLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredTLi6*2; this.nOut += size*TileFusionReactor.requiredTLi6/8;
 			}
 			if (this.TLevel < size*TileFusionReactor.requiredTLi6) {this.TLevel = 0;}
@@ -659,7 +658,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.Li6Level > 0 && this.TLevel2 > 0) {
 			if (this.Li6Level >= size*TileFusionReactor.requiredTLi6 && this.TLevel2 >= size*TileFusionReactor.requiredTLi6) {
-				this.heatVar = NuclearCraft.heatTLi6; newE += efficiency*pMult*size*NuclearCraft.baseRFTLi6/100; this.Li6Level -= size*TileFusionReactor.requiredTLi6; this.TLevel2 -= size*TileFusionReactor.requiredTLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatTLi6; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFTLi6/100; this.Li6Level -= size*TileFusionReactor.requiredTLi6; this.TLevel2 -= size*TileFusionReactor.requiredTLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredTLi6*2; this.nOut += size*TileFusionReactor.requiredTLi6/8;
 			}
 			if (this.Li6Level < size*TileFusionReactor.requiredTLi6) {this.Li6Level = 0;}
@@ -668,7 +667,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.TLevel > 0 && this.Li7Level2 > 0) {
 			if (this.TLevel >= size*TileFusionReactor.requiredTLi7 && this.Li7Level2 >= size*TileFusionReactor.requiredTLi7) {
-				this.heatVar = NuclearCraft.heatTLi7; newE += efficiency*pMult*size*NuclearCraft.baseRFTLi7/100; this.TLevel -= size*TileFusionReactor.requiredTLi7; this.Li7Level2 -= size*TileFusionReactor.requiredTLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatTLi7; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFTLi7/100; this.TLevel -= size*TileFusionReactor.requiredTLi7; this.Li7Level2 -= size*TileFusionReactor.requiredTLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredTLi7*2; this.nOut += size*TileFusionReactor.requiredTLi7/4;
 			}
 			if (this.TLevel < size*TileFusionReactor.requiredTLi7) {this.TLevel = 0;}
@@ -677,7 +676,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.Li7Level > 0 && this.TLevel2 > 0) {
 			if (this.Li7Level >= size*TileFusionReactor.requiredTLi7 && this.TLevel2 >= size*TileFusionReactor.requiredTLi7) {
-				this.heatVar = NuclearCraft.heatTLi7; newE += efficiency*pMult*size*NuclearCraft.baseRFTLi7/100; this.Li7Level -= size*TileFusionReactor.requiredTLi7; this.TLevel2 -= size*TileFusionReactor.requiredTLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatTLi7; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFTLi7/100; this.Li7Level -= size*TileFusionReactor.requiredTLi7; this.TLevel2 -= size*TileFusionReactor.requiredTLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredTLi7*2; this.nOut += size*TileFusionReactor.requiredTLi7/4;
 			}
 			if (this.Li7Level < size*TileFusionReactor.requiredTLi7) {this.Li7Level = 0;}
@@ -688,7 +687,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 			
 		else if (this.HeLevel > 0 && this.HeLevel2 > 0) {
 			if (this.HeLevel >= size*TileFusionReactor.requiredHeHe && this.HeLevel2 >= size*TileFusionReactor.requiredHeHe) {
-				this.heatVar = NuclearCraft.heatHeHe; newE += efficiency*pMult*size*NuclearCraft.baseRFHeHe/100; this.HeLevel -= size*TileFusionReactor.requiredHeHe; this.HeLevel2 -= size*TileFusionReactor.requiredHeHe; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatHeHe; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHeHe/100; this.HeLevel -= size*TileFusionReactor.requiredHeHe; this.HeLevel2 -= size*TileFusionReactor.requiredHeHe; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredHeHe; this.HOut += size*TileFusionReactor.requiredHeHe*2;
 			}
 			if (this.HeLevel < size*TileFusionReactor.requiredHeHe) {this.HeLevel = 0;}
@@ -697,7 +696,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.HeLevel > 0 && this.BLevel2 > 0) {
 			if (this.HeLevel >= size*TileFusionReactor.requiredHeB && this.BLevel2 >= size*TileFusionReactor.requiredHeB) {
-				this.heatVar = NuclearCraft.heatHeB; newE += efficiency*pMult*size*NuclearCraft.baseRFHeB/100; this.HeLevel -= size*TileFusionReactor.requiredHeB; this.BLevel2 -= size*TileFusionReactor.requiredHeB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatHeB; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHeB/100; this.HeLevel -= size*TileFusionReactor.requiredHeB; this.BLevel2 -= size*TileFusionReactor.requiredHeB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredHeB*3; this.DOut += size*TileFusionReactor.requiredHeB;
 			}
 			if (this.HeLevel < size*TileFusionReactor.requiredHeB) {this.HeLevel = 0;}
@@ -706,7 +705,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.BLevel > 0 && this.HeLevel2 > 0) {
 			if (this.BLevel >= size*TileFusionReactor.requiredHeB && this.HeLevel2 >= size*TileFusionReactor.requiredHeB) {
-				this.heatVar = NuclearCraft.heatHeB; newE += efficiency*pMult*size*NuclearCraft.baseRFHeB/100; this.BLevel -= size*TileFusionReactor.requiredHeB; this.HeLevel2 -= size*TileFusionReactor.requiredHeB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatHeB; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHeB/100; this.BLevel -= size*TileFusionReactor.requiredHeB; this.HeLevel2 -= size*TileFusionReactor.requiredHeB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredHeB*3; this.DOut += size*TileFusionReactor.requiredHeB;
 			}
 			if (this.BLevel < size*TileFusionReactor.requiredHeB) {this.BLevel = 0;}
@@ -715,7 +714,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.HeLevel > 0 && this.Li6Level2 > 0) {
 			if (this.HeLevel >= size*TileFusionReactor.requiredHeLi6 && this.Li6Level2 >= size*TileFusionReactor.requiredHeLi6) {
-				this.heatVar = NuclearCraft.heatHeLi6; newE += efficiency*pMult*size*NuclearCraft.baseRFHeLi6/100; this.HeLevel -= size*TileFusionReactor.requiredHeLi6; this.Li6Level2 -= size*TileFusionReactor.requiredHeLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatHeLi6; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHeLi6/100; this.HeLevel -= size*TileFusionReactor.requiredHeLi6; this.Li6Level2 -= size*TileFusionReactor.requiredHeLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredHeLi6*2; this.HOut += size*TileFusionReactor.requiredHeLi6;
 			}
 			if (this.HeLevel < size*TileFusionReactor.requiredHeLi6) {this.HeLevel = 0;}
@@ -724,7 +723,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.Li6Level > 0 && this.HeLevel2 > 0) {
 			if (this.Li6Level >= size*TileFusionReactor.requiredHeLi6 && this.HeLevel2 >= size*TileFusionReactor.requiredHeLi6) {
-				this.heatVar = NuclearCraft.heatHeLi6; newE += efficiency*pMult*size*NuclearCraft.baseRFHeLi6/100; this.Li6Level -= size*TileFusionReactor.requiredHeLi6; this.HeLevel2 -= size*TileFusionReactor.requiredHeLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatHeLi6; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHeLi6/100; this.Li6Level -= size*TileFusionReactor.requiredHeLi6; this.HeLevel2 -= size*TileFusionReactor.requiredHeLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredHeLi6*2; this.HOut += size*TileFusionReactor.requiredHeLi6;
 			}
 			if (this.Li6Level < size*TileFusionReactor.requiredHeLi6) {this.Li6Level = 0;}
@@ -733,7 +732,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.HeLevel > 0 && this.Li7Level2 > 0) {
 			if (this.HeLevel >= size*TileFusionReactor.requiredHeLi7 && this.Li7Level2 >= size*TileFusionReactor.requiredHeLi7) {
-				this.heatVar = NuclearCraft.heatHeLi7; newE += efficiency*pMult*size*NuclearCraft.baseRFHeLi7/100; this.HeLevel -= size*TileFusionReactor.requiredHeLi7; this.Li7Level2 -= size*TileFusionReactor.requiredHeLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatHeLi7; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHeLi7/100; this.HeLevel -= size*TileFusionReactor.requiredHeLi7; this.Li7Level2 -= size*TileFusionReactor.requiredHeLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredHeLi7*2; this.DOut += size*TileFusionReactor.requiredHeLi7;
 			}
 			if (this.HeLevel < size*TileFusionReactor.requiredHeLi7) {this.HeLevel = 0;}
@@ -742,7 +741,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.Li7Level > 0 && this.HeLevel2 > 0) {
 			if (this.Li7Level >= size*TileFusionReactor.requiredHeLi7 && this.HeLevel2 >= size*TileFusionReactor.requiredHeLi7) {
-				this.heatVar = NuclearCraft.heatHeLi7; newE += efficiency*pMult*size*NuclearCraft.baseRFHeLi7/100; this.Li7Level -= size*TileFusionReactor.requiredHeLi7; this.HeLevel2 -= size*TileFusionReactor.requiredHeLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatHeLi7; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFHeLi7/100; this.Li7Level -= size*TileFusionReactor.requiredHeLi7; this.HeLevel2 -= size*TileFusionReactor.requiredHeLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredHeLi7*2; this.DOut += size*TileFusionReactor.requiredHeLi7;
 			}
 			if (this.Li7Level < size*TileFusionReactor.requiredHeLi7) {this.Li7Level = 0;}
@@ -753,7 +752,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 			
 		else if (this.BLevel > 0 && this.BLevel2 > 0) {
 			if (this.BLevel >= size*TileFusionReactor.requiredBB && this.BLevel2 >= size*TileFusionReactor.requiredBB) {
-				this.heatVar = NuclearCraft.heatBB; newE += efficiency*pMult*size*NuclearCraft.baseRFBB/100; this.BLevel -= size*TileFusionReactor.requiredBB; this.BLevel2 -= size*TileFusionReactor.requiredBB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatBB; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFBB/100; this.BLevel -= size*TileFusionReactor.requiredBB; this.BLevel2 -= size*TileFusionReactor.requiredBB; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredBB*5; this.nOut += size*TileFusionReactor.requiredBB/4;
 			}
 			if (this.BLevel < size*TileFusionReactor.requiredBB) {this.BLevel = 0;}
@@ -762,7 +761,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.BLevel > 0 && this.Li6Level2 > 0) {
 			if (this.BLevel >= size*TileFusionReactor.requiredBLi6 && this.Li6Level2 >= size*TileFusionReactor.requiredBLi6) {
-				this.heatVar = NuclearCraft.heatBLi6; newE += efficiency*pMult*size*NuclearCraft.baseRFBLi6/100; this.BLevel -= size*TileFusionReactor.requiredBLi6; this.Li6Level2 -= size*TileFusionReactor.requiredBLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatBLi6; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFBLi6/100; this.BLevel -= size*TileFusionReactor.requiredBLi6; this.Li6Level2 -= size*TileFusionReactor.requiredBLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredBLi6*4; this.nOut += size*TileFusionReactor.requiredBLi6/8;
 			}
 			if (this.BLevel < size*TileFusionReactor.requiredBLi6) {this.BLevel = 0;}
@@ -771,7 +770,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.Li6Level > 0 && this.BLevel2 > 0) {
 			if (this.Li6Level >= size*TileFusionReactor.requiredBLi6 && this.BLevel2 >= size*TileFusionReactor.requiredBLi6) {
-				this.heatVar = NuclearCraft.heatBLi6; newE += efficiency*pMult*size*NuclearCraft.baseRFBLi6/100; this.Li6Level -= size*TileFusionReactor.requiredBLi6; this.BLevel2 -= size*TileFusionReactor.requiredBLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatBLi6; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFBLi6/100; this.Li6Level -= size*TileFusionReactor.requiredBLi6; this.BLevel2 -= size*TileFusionReactor.requiredBLi6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredBLi6*4; this.nOut += size*TileFusionReactor.requiredBLi6/8;
 			}
 			if (this.Li6Level < size*TileFusionReactor.requiredBLi6) {this.Li6Level = 0;}
@@ -780,7 +779,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.BLevel > 0 && this.Li7Level2 > 0) {
 			if (this.BLevel >= size*TileFusionReactor.requiredBLi7 && this.Li7Level2 >= size*TileFusionReactor.requiredBLi7) {
-				this.heatVar = NuclearCraft.heatBLi7; newE += efficiency*pMult*size*NuclearCraft.baseRFBLi7/100; this.BLevel -= size*TileFusionReactor.requiredBLi7; this.Li7Level2 -= size*TileFusionReactor.requiredBLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatBLi7; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFBLi7/100; this.BLevel -= size*TileFusionReactor.requiredBLi7; this.Li7Level2 -= size*TileFusionReactor.requiredBLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredBLi7*4; this.nOut += size*TileFusionReactor.requiredBLi7/4;
 			}
 			if (this.BLevel < size*TileFusionReactor.requiredBLi7) {this.BLevel = 0;}
@@ -789,7 +788,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.Li7Level > 0 && this.BLevel2 > 0) {
 			if (this.Li7Level >= size*TileFusionReactor.requiredBLi7 && this.BLevel2 >= size*TileFusionReactor.requiredBLi7) {
-				this.heatVar = NuclearCraft.heatBLi7; newE += efficiency*pMult*size*NuclearCraft.baseRFBLi7/100; this.Li7Level -= size*TileFusionReactor.requiredBLi7; this.BLevel2 -= size*TileFusionReactor.requiredBLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatBLi7; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFBLi7/100; this.Li7Level -= size*TileFusionReactor.requiredBLi7; this.BLevel2 -= size*TileFusionReactor.requiredBLi7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredBLi7*4; this.nOut += size*TileFusionReactor.requiredBLi7/4;
 			}
 			if (this.Li7Level < size*TileFusionReactor.requiredBLi7) {this.Li7Level = 0;}
@@ -800,7 +799,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 			
 		else if (this.Li6Level > 0 && this.Li6Level2 > 0) {
 			if (this.Li6Level >= size*TileFusionReactor.requiredLi6Li6 && this.Li6Level2 >= size*TileFusionReactor.requiredLi6Li6) {
-				this.heatVar = NuclearCraft.heatLi6Li6; newE += efficiency*pMult*size*NuclearCraft.baseRFLi6Li6/100; this.Li6Level -= size*TileFusionReactor.requiredLi6Li6; this.Li6Level2 -= size*TileFusionReactor.requiredLi6Li6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatLi6Li6; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFLi6Li6/100; this.Li6Level -= size*TileFusionReactor.requiredLi6Li6; this.Li6Level2 -= size*TileFusionReactor.requiredLi6Li6; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredLi6Li6*3;
 			}
 			if (this.Li6Level < size*TileFusionReactor.requiredLi6Li6) {this.Li6Level = 0;}
@@ -809,7 +808,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.Li6Level > 0 && this.Li7Level2 > 0) {
 			if (this.Li6Level >= size*TileFusionReactor.requiredLi6Li7 && this.Li7Level2 >= size*TileFusionReactor.requiredLi6Li7) {
-				this.heatVar = NuclearCraft.heatLi6Li7; newE += efficiency*pMult*size*NuclearCraft.baseRFLi6Li7/100; this.Li6Level -= size*TileFusionReactor.requiredLi6Li7; this.Li7Level2 -= size*TileFusionReactor.requiredLi6Li7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatLi6Li7; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFLi6Li7/100; this.Li6Level -= size*TileFusionReactor.requiredLi6Li7; this.Li7Level2 -= size*TileFusionReactor.requiredLi6Li7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredLi6Li7*3; this.nOut += size*TileFusionReactor.requiredLi6Li7/8;
 			}
 			if (this.Li6Level < size*TileFusionReactor.requiredLi6Li7) {this.Li6Level = 0;}
@@ -818,7 +817,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		
 		else if (this.Li7Level > 0 && this.Li6Level2 > 0) {
 			if (this.Li7Level >= size*TileFusionReactor.requiredLi6Li7 && this.Li6Level2 >= size*TileFusionReactor.requiredLi6Li7) {
-				this.heatVar = NuclearCraft.heatLi6Li7; newE += efficiency*pMult*size*NuclearCraft.baseRFLi6Li7/100; this.Li7Level -= size*TileFusionReactor.requiredLi6Li7; this.Li6Level2 -= size*TileFusionReactor.requiredLi6Li7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatLi6Li7; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFLi6Li7/100; this.Li7Level -= size*TileFusionReactor.requiredLi6Li7; this.Li6Level2 -= size*TileFusionReactor.requiredLi6Li7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredLi6Li7*3; this.nOut += size*TileFusionReactor.requiredLi6Li7/8;
 			}
 			if (this.Li7Level < size*TileFusionReactor.requiredLi6Li7) {this.Li7Level = 0;}
@@ -829,7 +828,7 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 			
 		else if (this.Li7Level > 0 && this.Li7Level2 > 0) {
 			if (this.Li7Level >= size*TileFusionReactor.requiredLi7Li7 && this.Li7Level2 >= size*TileFusionReactor.requiredLi7Li7) {
-				this.heatVar = NuclearCraft.heatLi7Li7; newE += efficiency*pMult*size*NuclearCraft.baseRFLi7Li7/100; this.Li7Level -= size*TileFusionReactor.requiredLi7Li7; this.Li7Level2 -= size*TileFusionReactor.requiredLi7Li7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
+				this.heatVar = NuclearCraft.heatLi7Li7; newE += efficiency*NuclearCraft.fusionRF*size*NuclearCraft.baseRFLi7Li7/100; this.Li7Level -= size*TileFusionReactor.requiredLi7Li7; this.Li7Level2 -= size*TileFusionReactor.requiredLi7Li7; heat += NuclearCraft.fusionHeat*(100 - ((NuclearCraft.fusionEfficiencyConverge ? 1 : 0.9)*efficiency))/200000; flag = true;
 				this.HE4Out += size*TileFusionReactor.requiredLi7Li7*3; this.nOut += size*TileFusionReactor.requiredLi7Li7/4;
 			}
 			if (this.Li7Level < size*TileFusionReactor.requiredLi7Li7) {this.Li7Level = 0;}

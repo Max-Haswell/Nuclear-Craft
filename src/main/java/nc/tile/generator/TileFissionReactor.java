@@ -55,8 +55,6 @@ public class TileFissionReactor extends TileGeneratorInventory {
 	public int heat;
 	public int efficiency;
 	public int numberOfCells;
-	private static double pMult = NuclearCraft.fissionRF;
-	private static double hMult = NuclearCraft.fissionHeat;
 	public String typeoffuel = StatCollector.translateToLocal("gui.noFuel");
 	public int MBNumber;
 	public String problem = StatCollector.translateToLocal("gui.casingIncomplete");
@@ -391,7 +389,7 @@ public class TileFissionReactor extends TileGeneratorInventory {
 	            	baseHeat = NuclearCraft.baseHeatTBUOx;
 	        	}
 				
-				energyThisTick += baseRF*(10000*pMult + heat)*(numberOfCells + 2*adj1 + 3*adj2 + 4*adj3 + 5*adj4 + 6*adj5 + 7*adj6) /* *Math.cbrt((lx - 2)*(ly - 2)*(lz - 2)) */ /1000000;
+				energyThisTick += baseRF*(10000*NuclearCraft.fissionRF + heat)*(numberOfCells + 2*adj1 + 3*adj2 + 4*adj3 + 5*adj4 + 6*adj5 + 7*adj6) /* *Math.cbrt((lx - 2)*(ly - 2)*(lz - 2)) */ /1000000;
 				heatThisTick += baseHeat*(numberOfCells + 3*adj1 + 6*adj2 + 10*adj3 + 15*adj4 + 21*adj5 + 28*adj6);
 				fuelThisTick += (numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)*baseFuel/NuclearCraft.fissionEfficiency;
 				
@@ -399,8 +397,8 @@ public class TileFissionReactor extends TileGeneratorInventory {
 					for (int x = x0 + 1; x <= x1 - 1; x++) {
 						for (int y = y0 + 1; y <= y1 - 1; y++) {
 							if(find(NCBlocks.graphiteBlock, x, y, z)) {
-								heatThisTick += (hMult/100)*baseRF*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/5;
-								if (surroundOr(NCBlocks.cellBlock, x, y, z)) energyThisTick += (10000*pMult + heat)*baseRF*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/10000000;
+								heatThisTick += (NuclearCraft.fissionHeat/100)*baseRF*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/5;
+								if (surroundOr(NCBlocks.cellBlock, x, y, z)) energyThisTick += (10000*NuclearCraft.fissionRF + heat)*baseRF*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/10000000;
 							}
 							if(find(NCBlocks.speedBlock, x, y, z) && (numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6) > 0) {
 								if (lx - 2 + ly - 2 + lz - 2 > 0) fuelThisTick += (numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)*baseFuel/(NuclearCraft.fissionEfficiency*(lx - 2 + ly - 2 + lz - 2));
@@ -551,15 +549,15 @@ public class TileFissionReactor extends TileGeneratorInventory {
 	            	baseHeat = NuclearCraft.baseHeatTBUOx;
 	        	}
 				
-				fakeEnergyThisTick += baseRF*(10000*pMult + heat)*(numberOfCells + 2*adj1 + 3*adj2 + 4*adj3 + 5*adj4 + 6*adj5 + 7*adj6) /* *Math.cbrt((lx - 2)*(ly - 2)*(lz - 2))*/ /1000000;
-				fakeHeatThisTick += baseHeat*(hMult/100)*(numberOfCells + 3*adj1 + 6*adj2 + 10*adj3 + 15*adj4 + 21*adj5 + 28*adj6);
+				fakeEnergyThisTick += baseRF*(10000*NuclearCraft.fissionRF + heat)*(numberOfCells + 2*adj1 + 3*adj2 + 4*adj3 + 5*adj4 + 6*adj5 + 7*adj6) /* *Math.cbrt((lx - 2)*(ly - 2)*(lz - 2))*/ /1000000;
+				fakeHeatThisTick += baseHeat*(NuclearCraft.fissionHeat/100)*(numberOfCells + 3*adj1 + 6*adj2 + 10*adj3 + 15*adj4 + 21*adj5 + 28*adj6);
 				
 				for (int z = z0 + 1; z <= z1 - 1; z++) {
 					for (int x = x0 + 1; x <= x1 - 1; x++) {
 						for (int y = y0 + 1; y <= y1 - 1; y++) {
 							if (find(NCBlocks.graphiteBlock, x, y, z)) {
-								fakeHeatThisTick += (hMult/100)*baseRF*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/5;
-								if (surroundOr(NCBlocks.cellBlock, x, y, z)) fakeEnergyThisTick += (10000*pMult + heat)*baseRF*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/10000000;
+								fakeHeatThisTick += (NuclearCraft.fissionHeat/100)*baseRF*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/5;
+								if (surroundOr(NCBlocks.cellBlock, x, y, z)) fakeEnergyThisTick += (10000*NuclearCraft.fissionRF + heat)*baseRF*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/10000000;
 							}
 						}
 					}
@@ -621,7 +619,7 @@ public class TileFissionReactor extends TileGeneratorInventory {
 			HReal = (int) (heatThisTick  + coolerHeatThisTick);
 			HCooling = (int) coolerHeatThisTick;
 			
-			if (complete == 1) efficiency = (int) (100*(energyThisTick + fakeEnergyThisTick)/(baseRF*(pMult/100)*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6) /* *Math.cbrt((lx - 2)*(ly - 2)*(lz - 2)) */ )); else efficiency = 0;
+			if (complete == 1) efficiency = (int) (100*(energyThisTick + fakeEnergyThisTick)/(baseRF*(NuclearCraft.fissionRF/100)*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6) /* *Math.cbrt((lx - 2)*(ly - 2)*(lz - 2)) */ )); else efficiency = 0;
 			
 			if (complete == 1) this.numberOfCells = (int) ((numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)); else this.numberOfCells = 0;
 			

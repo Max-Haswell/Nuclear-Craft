@@ -23,11 +23,14 @@ public class TileSupercooler extends TileInventory implements IFluidHandler, ISi
 	public boolean flag1;
 	public int fluid;
 	public FluidTank tank;
-	public static int usage = NuclearCraft.electromagnetHe*NuclearCraft.EMUpdateRate/20;
+	/** Расход гелия берётся из конфига на месте, а не кэшируется при загрузке класса. */
+	public static int usage() {
+		return NuclearCraft.electromagnetHe*NuclearCraft.EMUpdateRate/20;
+	}
 	private int tickCount = 0;
 	
 	public TileSupercooler() {
-		tank = new FluidTank(usage*10);
+		tank = new FluidTank(usage()*10);
 		localizedName = "Supercooler";
 		slots = new ItemStack[1];
 	}
@@ -43,8 +46,8 @@ public class TileSupercooler extends TileInventory implements IFluidHandler, ISi
 	}
 	
 	public void helium() {
-		if (this.tank.getFluidAmount() >= usage) {
-			this.tank.fill(new FluidStack(NuclearCraft.liquidHelium, -usage), true);
+		if (this.tank.getFluidAmount() >= usage()) {
+			this.tank.fill(new FluidStack(NuclearCraft.liquidHelium, -usage()), true);
 			flag = true;
 		} else {
 			flag = false;

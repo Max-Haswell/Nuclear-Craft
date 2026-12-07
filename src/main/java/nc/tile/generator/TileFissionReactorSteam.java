@@ -58,7 +58,6 @@ public class TileFissionReactorSteam extends TileSteamProducer {
 	public int efficiency;
 	public int numberOfCells;
     private static double sMult = 0.75*NuclearCraft.fissionSteam; // 2 RF per mB
-    private static double hMult = NuclearCraft.fissionHeat;
     public String typeoffuel = StatCollector.translateToLocal("gui.noFuel");
     public int MBNumber;
     public String problem = StatCollector.translateToLocal("gui.casingIncomplete");
@@ -399,7 +398,7 @@ public class TileFissionReactorSteam extends TileSteamProducer {
 	        		for (int x = x0 + 1; x <= x1 - 1; x++) {
 	        			for (int y = y0 + 1; y <= y1 - 1; y++) {
 	        				if(find(NCBlocks.graphiteBlock, x, y, z)) {
-		        				heatThisTick += (hMult/100)*baseSteam*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/5;
+		        				heatThisTick += (NuclearCraft.fissionHeat/100)*baseSteam*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/5;
 		        				if (surroundOr(NCBlocks.cellBlock, x, y, z)) steamThisTick += (10000*sMult + heat)*baseSteam*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/10000000;
 	        				}
 	        				if(find(NCBlocks.speedBlock, x, y, z) && (numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6) > 0) {
@@ -552,13 +551,13 @@ public class TileFissionReactorSteam extends TileSteamProducer {
 	        	}
 	        	
 	        	fakeSteamThisTick += baseSteam*(10000*sMult + heat)*(numberOfCells + 2*adj1 + 3*adj2 + 4*adj3 + 5*adj4 + 6*adj5 + 7*adj6) /* *Math.cbrt((lx - 2)*(ly - 2)*(lz - 2))*/ /1000000;
-	    		fakeHeatThisTick += baseHeat*(hMult/100)*(numberOfCells + 3*adj1 + 6*adj2 + 10*adj3 + 15*adj4 + 21*adj5 + 28*adj6);
+	    		fakeHeatThisTick += baseHeat*(NuclearCraft.fissionHeat/100)*(numberOfCells + 3*adj1 + 6*adj2 + 10*adj3 + 15*adj4 + 21*adj5 + 28*adj6);
 	        	
 	    		for (int z = z0 + 1; z <= z1 - 1; z++) {
 	        		for (int x = x0 + 1; x <= x1 - 1; x++) {
 	        			for (int y = y0 + 1; y <= y1 - 1; y++) {
 	        				if (find(NCBlocks.graphiteBlock, x, y, z)) {
-		        				fakeHeatThisTick += (hMult/100)*baseSteam*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/5;
+		        				fakeHeatThisTick += (NuclearCraft.fissionHeat/100)*baseSteam*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/5;
 		        				if (surroundOr(NCBlocks.cellBlock, x, y, z)) fakeSteamThisTick += (10000*sMult + heat)*baseSteam*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/10000000;
 	        				}
 	        			}

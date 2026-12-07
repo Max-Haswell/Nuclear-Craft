@@ -10,7 +10,10 @@ import net.minecraft.nbt.NBTTagCompound;
 public class TileReactionGenerator extends TileGeneratorInventory {
 	public int reactantlevel;
 	public int fuellevel;
-	public static int power = NuclearCraft.reactionGeneratorRF;
+	/** Мощность читается из конфига на месте, а не при загрузке класса. */
+	public static int power() {
+		return NuclearCraft.reactionGeneratorRF;
+	}
 	public int reactantMax = 500000;
 	public int requiredReactant = 500/NuclearCraft.reactionGeneratorEfficiency;
 	public int lastE;
@@ -41,8 +44,8 @@ public class TileReactionGenerator extends TileGeneratorInventory {
 
 	private void energy() {
 		lastE = storage.getEnergyStored();
-		if (this.fuellevel >= this.requiredFuel && this.storage.getEnergyStored() <= this.storage.getMaxEnergyStored() - TileReactionGenerator.power && this.reactantlevel >= this.requiredReactant) {
-			this.storage.receiveEnergy(TileReactionGenerator.power, false);
+		if (this.fuellevel >= this.requiredFuel && this.storage.getEnergyStored() <= this.storage.getMaxEnergyStored() - TileReactionGenerator.power() && this.reactantlevel >= this.requiredReactant) {
+			this.storage.receiveEnergy(TileReactionGenerator.power(), false);
 			this.reactantlevel -= this.requiredReactant;
 			this.fuellevel -= 2*this.requiredFuel;
 			flag = true;
