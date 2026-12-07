@@ -3,6 +3,7 @@ package nc;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraftforge.common.ChestGenHooks;
+import nc.block.NCBlocks;
 import nc.item.NCItems;
 
 /**
