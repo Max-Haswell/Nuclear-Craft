@@ -10,6 +10,9 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 import cpw.mods.fml.common.FMLLog;
+import nc.crafting.recipe.MachineRecipe;
+import nc.crafting.recipe.RecipeInput;
+import nc.crafting.recipe.RecipeOutput;
 
 public abstract class NCRecipeHelper {
 
@@ -25,6 +28,19 @@ public abstract class NCRecipeHelper {
 		this.addRecipes();
 	}
 
+	/**
+	 * Рецепты в новом представлении. Старый API (Object[] -> Object[]) оставлен
+	 * для совместимости, но внутри всё хранится как {@link MachineRecipe}.
+	 */
+	private final java.util.List<MachineRecipe> recipes = new java.util.ArrayList<MachineRecipe>();
+	
+	/**
+	 * Индекс «предмет -> рецепты, где он подходит как вход». Позволяет не
+	 * перебирать все рецепты при каждом крафте.
+	 */
+	private final Map<ItemStack, java.util.List<MachineRecipe>> byInput = new HashMap<ItemStack, java.util.List<MachineRecipe>>();
+	
+	/** Для совместимости со старым кодом: рецепты в виде массивов. */
 	private Map<Object[], Object[]> recipeList = new HashMap<Object[], Object[]>();
 
 	/** get the full list of recipes */
@@ -156,6 +172,110 @@ public abstract class NCRecipeHelper {
 	/** adds the two input and output lists */
 	private void addRecipe(Object[] input, Object[] output) {
 		recipeList.put(convertToArrays(input), output);
+		addMachineRecipe(input, output);
+	}
+	
+	/**
+	 * Переводит старые массивы во входы/выходы нового вида и кладёт рецепт
+	 * в индекс. Пустые позиции (null) становятся «необязательными входами».
+	 */
+	private void addMachineRecipe(Object[] input, Object[] output) {
+		java.util.List<RecipeInput> ins = new java.util.ArrayList<RecipeInput>();
+		for (int i = 0; i < input.length; i++) {
+			ins.add(toInput(input[i]));
+		}
+		java.util.List<RecipeOutput> outs = new java.util.ArrayList<RecipeOutput>();
+		for (int i = 0; i < output.length; i++) {
+			RecipeOutput o = toOutput(output[i]);
+			if (o != null) outs.add(o);
+		}
+		MachineRecipe recipe = new MachineRecipe(ins, outs, 0);
+		recipes.add(recipe);
+		for (int i = 0; i < ins.size(); i++) {
+			RecipeInput in = ins.get(i);
+			if (in.isEmpty()) continue;
+			for (ItemStack variant : in.variants()) {
+				if (variant == null) continue;
+				ItemStack key = keyOf(variant);
+				java.util.List<MachineRecipe> list = byInput.get(key);
+				if (list == null) {
+					list = new java.util.ArrayList<MachineRecipe>();
+					byInput.put(key, list);
+				}
+				if (!list.contains(recipe)) list.add(recipe);
+			}
+		}
+	}
+	
+	/** Ключ индекса: предмет + метаданные, без количества. */
+	private static ItemStack keyOf(ItemStack stack) {
+		ItemStack key = stack.copy();
+		key.stackSize = 1;
+		return key;
+	}
+	
+	private RecipeInput toInput(Object obj) {
+		if (obj == null) return RecipeInput.empty();
+		if (obj instanceof ItemStack[]) {
+			ItemStack[] arr = (ItemStack[]) obj;
+			return RecipeInput.of(arr);
+		}
+		if (obj instanceof ItemStack) return RecipeInput.of((ItemStack) obj);
+		if (obj instanceof OreStack) {
+			OreStack ore = (OreStack) obj;
+			ItemStack[] arr = oreVariants(ore);
+			return arr.length == 0 ? RecipeInput.empty() : RecipeInput.of(arr);
+		}
+		return RecipeInput.empty();
+	}
+	
+	private RecipeOutput toOutput(Object obj) {
+		if (obj == null) return null;
+		if (obj instanceof ItemStack) return RecipeOutput.of((ItemStack) obj);
+		if (obj instanceof OreStack) {
+			ItemStack[] arr = oreVariants((OreStack) obj);
+			return arr.length == 0 ? null : RecipeOutput.of(arr[0]);
+		}
+		return null;
+	}
+	
+	/** Все варианты предмета для ore dictionary записи. */
+	private static ItemStack[] oreVariants(OreStack ore) {
+		java.util.ArrayList<ItemStack> ores = OreDictionary.getOres(ore.oreString);
+		ItemStack[] arr = new ItemStack[ores.size()];
+		for (int i = 0; i < ores.size(); i++) {
+			arr[i] = new ItemStack(ores.get(i).getItem(), ore.stackSize, ores.get(i).getItemDamage());
+		}
+		return arr;
+	}
+	
+	/** Поиск рецепта по входам через индекс, а не перебором всех записей. */
+	public MachineRecipe findRecipe(ItemStack... input) {
+		if (input == null || input.length == 0) return null;
+		java.util.List<MachineRecipe> candidates = null;
+		for (int i = 0; i < input.length; i++) {
+			if (input[i] == null) continue;
+			java.util.List<MachineRecipe> list = byInput.get(keyOf(input[i]));
+			if (list == null) return null;
+			if (candidates == null) {
+				candidates = list;
+			} else {
+				java.util.List<MachineRecipe> both = new java.util.ArrayList<MachineRecipe>();
+				for (MachineRecipe r : candidates) if (list.contains(r)) both.add(r);
+				candidates = both;
+			}
+			if (candidates.isEmpty()) return null;
+		}
+		if (candidates == null) return null;
+		for (MachineRecipe r : candidates) {
+			if (r.matches(input)) return r;
+		}
+		return null;
+	}
+	
+	/** Все рецепты в новом представлении (для NEI, JEI, отладки). */
+	public java.util.List<MachineRecipe> recipes() {
+		return java.util.Collections.unmodifiableList(recipes);
 	}
 
 	/**
