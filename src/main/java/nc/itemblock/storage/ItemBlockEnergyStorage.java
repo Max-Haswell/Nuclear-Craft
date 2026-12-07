@@ -1,5 +1,7 @@
 package nc.itemblock.storage;
 
+import static nc.util.InfoNC.text;
+
 import nc.util.InfoNC;
 import java.util.List;
 

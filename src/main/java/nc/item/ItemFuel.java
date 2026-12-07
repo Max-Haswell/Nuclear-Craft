@@ -1,5 +1,8 @@
 package nc.item;
 
+import static nc.util.InfoNC.params;
+import static nc.util.InfoNC.text;
+
 import java.util.List;
 
 import nc.NuclearCraft;
@@ -65,9 +68,9 @@ public class ItemFuel extends ItemMeta {
 	
 	public String[] fuelInfo(int power, int time, int heat) {
 		String[] inf = {
-			InfoNC.params("nc.tooltip.params.base_power_s_rft", power*NuclearCraft.fissionRF/100),
-			InfoNC.params("nc.tooltip.params.base_lifetime_s_s", (10000000/(time*20))*NuclearCraft.fissionEfficiency),
-			InfoNC.params("nc.tooltip.params.base_heat_s_ht", heat),
+			params("nc.tooltip.params.base_power_s_rft", power*NuclearCraft.fissionRF/100),
+			params("nc.tooltip.params.base_lifetime_s_s", (10000000/(time*20))*NuclearCraft.fissionEfficiency),
+			params("nc.tooltip.params.base_heat_s_ht", heat),
 			text("nc.tooltip.for_a_fission_reactor_with_c_cell_compartments_and_an_efficiency_of_e"),
 			text("nc.tooltip.multiply_the_base_power_by_ce100_and_multiply_the_base_lifetime_by_1c"),
 			"",

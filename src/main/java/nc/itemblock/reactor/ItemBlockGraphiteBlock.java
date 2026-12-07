@@ -1,5 +1,6 @@
 package nc.itemblock.reactor;
 
+import static nc.util.InfoNC.text;
 
 import nc.util.InfoNC;
 import nc.itemblock.ItemBlockNC;

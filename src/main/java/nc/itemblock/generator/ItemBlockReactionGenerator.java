@@ -1,5 +1,7 @@
 package nc.itemblock.generator;
 
+import static nc.util.InfoNC.text;
+
 import nc.util.InfoNC;
 import nc.itemblock.ItemBlockNC;
 import nc.tile.generator.TileReactionGenerator;

@@ -1,5 +1,7 @@
 package nc.crafting.nei;
 
+import static nc.util.InfoNC.params;
+
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -141,11 +143,11 @@ public class InfoRecipes {
 	}
 
 	public void fissionFuelInfo(int meta, int power, int time, int heat) {
-		addRecipe(new ItemStack(NCItems.fuel, 1, meta), InfoNC.params("nc.tooltip.params.base_power__s_rft", power*NuclearCraft.fissionRF/100) + "\n" + InfoNC.params("nc.tooltip.params.base_lifetime__s_s", (10000000/(time*20))*NuclearCraft.fissionEfficiency) + "\n" + InfoNC.params("nc.tooltip.params.base_heat__s_ht", heat) + "\n" + text("nc.tooltip.for_a_nmk_reactor_with") + "\n" + text("nc.tooltip.c_cells_and_efficiency_e") + "\n" + text("nc.tooltip.multiply_base_power_by") + "\n" + text("nc.tooltip.ce100") + "\n" + text("nc.tooltip.multiply_base_lifetime_by") + "\n" + text("nc.tooltip.1c") + "\n" + text("nc.tooltip.heat_produced_is_determined") + "\n" + text("nc.tooltip.by_the_positions_of_cells"));
+		addRecipe(new ItemStack(NCItems.fuel, 1, meta), params("nc.tooltip.params.base_power__s_rft", power*NuclearCraft.fissionRF/100) + "\n" + params("nc.tooltip.params.base_lifetime__s_s", (10000000/(time*20))*NuclearCraft.fissionEfficiency) + "\n" + params("nc.tooltip.params.base_heat__s_ht", heat) + "\n" + text("nc.tooltip.for_a_nmk_reactor_with") + "\n" + text("nc.tooltip.c_cells_and_efficiency_e") + "\n" + text("nc.tooltip.multiply_base_power_by") + "\n" + text("nc.tooltip.ce100") + "\n" + text("nc.tooltip.multiply_base_lifetime_by") + "\n" + text("nc.tooltip.1c") + "\n" + text("nc.tooltip.heat_produced_is_determined") + "\n" + text("nc.tooltip.by_the_positions_of_cells"));
 	}
 	
 	public void coolerInfo(Block cooler, int heat, String extra) {
-		addRecipe(new ItemStack(cooler), text("nc.tooltip.removes_heat_from") + "\n" + text("nc.tooltip.fission_reactors") + "\n" + InfoNC.params("nc.tooltip.params.each_block_removes_s_ht", heat) + "\n" + text("nc.tooltip." + extra));
+		addRecipe(new ItemStack(cooler), text("nc.tooltip.removes_heat_from") + "\n" + text("nc.tooltip.fission_reactors") + "\n" + params("nc.tooltip.params.each_block_removes_s_ht", heat) + "\n" + text("nc.tooltip." + extra));
 	}
 		
 	@SuppressWarnings("unchecked")
