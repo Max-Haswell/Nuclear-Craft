@@ -926,3 +926,8 @@ nc.tooltip.uses_rf_to_press_dusts_into_ingots_and_plates=Использует RF
 tile.crystallizerIdle.name=Кристаллизатор
 tile.crystallizerActive.name=Кристаллизатор
 nc.tooltip.uses_rf_to_grow_crystals_from_small_parts=Использует RF, чтобы выращивать целый материал из девяти мелких частиц
+
+# Инфузер (порт из NuclearCraft 2.19d)
+tile.infuserIdle.name=Инфузер
+tile.infuserActive.name=Инфузер
+nc.tooltip.uses_rf_and_water_to_infuse_items=Использует RF и воду, чтобы пропитывать предметы

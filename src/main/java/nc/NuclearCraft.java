@@ -52,6 +52,7 @@ import nc.tile.machine.TileFurnace;
 import nc.tile.machine.TileHastener;
 import nc.tile.machine.TileMelter;
 import nc.tile.machine.TileCrystallizer;
+import nc.tile.machine.TileInfuser;
 import nc.tile.machine.TilePressurizer;
 import nc.tile.machine.TileHeliumExtractor;
 import nc.tile.machine.TileIoniser;
@@ -147,6 +148,7 @@ public class NuclearCraft {
 	public static final int guiIdMelter = 24;
 	public static final int guiIdPressurizer = 25;
 	public static final int guiIdCrystallizer = 26;
+	public static final int guiIdInfuser = 27;
 	
 	// Config File
 	public static boolean workspace;
@@ -222,6 +224,8 @@ public class NuclearCraft {
 	public static int pressurizerEfficiency;
 	public static int crystallizerSpeed;
 	public static int crystallizerEfficiency;
+	public static int infuserSpeed;
+	public static int infuserEfficiency;
 	public static int collectorSpeed;
 	public static int electrolyserSpeed;
 	public static int electrolyserEfficiency;
@@ -755,6 +759,7 @@ public class NuclearCraft {
 		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TileMelter.class.getCanonicalName());
 		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TilePressurizer.class.getCanonicalName());
 		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TileCrystallizer.class.getCanonicalName());
+		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TileInfuser.class.getCanonicalName());
 		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TileCollector.class.getCanonicalName());
 		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TileFissionReactor.class.getCanonicalName());
 		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TileFissionReactorSteam.class.getCanonicalName());
