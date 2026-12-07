@@ -894,3 +894,4 @@ nc.tooltip.uses_rf_to_separate_materials_into_different_isotopes=Uses RF to sepa
 nc.tooltip.uses_rf_to_smelt_items_and_can_accept=Uses RF to smelt items, and can accept
 nc.tooltip.will_only_produce_additional_power_if_adjacent=Will only produce additional power if adjacent
 nc.tooltip.with_no_speed_blocks_installed=with no Speed Blocks installed.
+nc.tooltip.params.stores_s=Stores %s

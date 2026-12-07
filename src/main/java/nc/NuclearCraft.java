@@ -1499,7 +1499,7 @@ public class NuclearCraft {
 		GameRegistry.registerItem(NCItems.antimatter, "antimatter");
 		
 		//Batteries
-		NCItems.lithiumIonBattery = new ItemBattery(lithiumIonRF, (int) Math.ceil(lithiumIonRF/20), "lithiumIonBattery", "A battery capable of storing " + (NuclearCraft.lithiumIonRF >= 1000000 ? NuclearCraft.lithiumIonRF/1000000 + " M" : (NuclearCraft.lithiumIonRF >= 1000 ? NuclearCraft.lithiumIonRF/1000 + " k" : NuclearCraft.lithiumIonRF + " ")) + "RF.");
+		NCItems.lithiumIonBattery = new ItemBattery(lithiumIonRF, (int) Math.ceil(lithiumIonRF/20), "lithiumIonBattery", nc.util.InfoNC.params("nc.tooltip.params.stores_s", (NuclearCraft.lithiumIonRF >= 1000000 ? NuclearCraft.lithiumIonRF/1000000 + " M" : (NuclearCraft.lithiumIonRF >= 1000 ? NuclearCraft.lithiumIonRF/1000 + " k" : NuclearCraft.lithiumIonRF + " "))) + "RF.");
 		GameRegistry.registerItem(NCItems.lithiumIonBattery, "lithiumIonBattery");
 		
 		// Block Crafting Recipes

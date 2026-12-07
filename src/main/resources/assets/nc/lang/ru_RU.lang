@@ -900,3 +900,4 @@ nc.tooltip.uses_rf_to_separate_materials_into_different_isotopes=Разделя�
 nc.tooltip.uses_rf_to_smelt_items_and_can_accept=Переплавляет предметы за счёт RF и принимает
 nc.tooltip.will_only_produce_additional_power_if_adjacent=Дополнительную энергию даёт только при соседстве
 nc.tooltip.with_no_speed_blocks_installed=без блоков скорости.
+nc.tooltip.params.stores_s=Хранит %s
