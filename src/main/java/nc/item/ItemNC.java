@@ -53,7 +53,7 @@ public class ItemNC extends Item {
 	@SideOnly(Side.CLIENT)
 	@Override
 	public void registerIcons(IIconRegister iconRegister) {
-		itemIcon = iconRegister.registerIcon("nc:" + folders + (folders == "" ? "" : "/") + name);
+		itemIcon = iconRegister.registerIcon("nc:" + folders + (folders.isEmpty() ? "" : "/") + name);
 	}
 	
 	@SuppressWarnings({ "rawtypes" })

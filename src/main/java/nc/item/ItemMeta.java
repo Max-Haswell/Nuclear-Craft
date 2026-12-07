@@ -42,11 +42,11 @@ public class ItemMeta extends Item {
 	public void registerIcons(IIconRegister reg) {
 		for (int i = 0; i < (subItems - (subItems % 6))/6; i++) {
 		    for (int j = 0; j < 6; j ++) {
-		        icons[i][j] = reg.registerIcon("nc:" + folders + (folders == "" ? "" : "/") + (j + 6*i));
+		        icons[i][j] = reg.registerIcon("nc:" + folders + (folders.isEmpty() ? "" : "/") + (j + 6*i));
 		    }
 		}
 	    for (int j = 0; j < subItems % 6; j ++) {
-	        icons[(subItems - (subItems % 6))/6][j] = reg.registerIcon("nc:" + folders + (folders == "" ? "" : "/") + (j + subItems - (subItems % 6)));
+	        icons[(subItems - (subItems % 6))/6][j] = reg.registerIcon("nc:" + folders + (folders.isEmpty() ? "" : "/") + (j + subItems - (subItems % 6)));
 	    }
 	}
 	
