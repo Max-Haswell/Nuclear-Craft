@@ -1,10 +1,14 @@
 package nc.tile.accelerator;
 
+import cofh.api.energy.EnergyStorage;
+import cofh.api.energy.IEnergyHandler;
+import cofh.api.energy.IEnergyReceiver;
 import nc.NuclearCraft;
 import nc.block.NCBlocks;
 import nc.block.accelerator.BlockSynchrotron;
 import nc.item.NCItems;
 import nc.tile.machine.TileInventory;
+import nc.util.NCDirty;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -19,10 +23,6 @@ import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
-import cofh.api.energy.EnergyStorage;
-import cofh.api.energy.IEnergyHandler;
-import cofh.api.energy.IEnergyReceiver;
-
 public class TileSynchrotron extends TileInventory implements IEnergyHandler, IEnergyReceiver, ISidedInventory {
 	public int maxStorage;
 	public boolean flag;
@@ -73,6 +73,9 @@ public class TileSynchrotron extends TileInventory implements IEnergyHandler, IE
     	}
     }
 	
+	/** Состояние для сравнения: помечать блок изменённым только при изменениях. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
     	super.updateEntity();
     	if(!this.worldObj.isRemote) {
@@ -101,7 +104,8 @@ public class TileSynchrotron extends TileInventory implements IEnergyHandler, IE
 			soundCount = 0;
 		} else soundCount ++;
         
-        markDirty();
+        // Помечаем блок изменённым только при реальном изменении данных
+        dirtyState = NCDirty.update(this, dirtyState, storage.getEnergyStored());
         
         if (this.fuel < 0) this.fuel = 0;
         

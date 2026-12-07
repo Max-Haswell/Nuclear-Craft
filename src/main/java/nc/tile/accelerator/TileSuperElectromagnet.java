@@ -1,8 +1,12 @@
 package nc.tile.accelerator;
 
+import cofh.api.energy.EnergyStorage;
+import cofh.api.energy.IEnergyHandler;
+import cofh.api.energy.IEnergyReceiver;
 import nc.NuclearCraft;
 import nc.block.accelerator.BlockSuperElectromagnet;
 import nc.tile.machine.TileInventory;
+import nc.util.NCDirty;
 import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -11,10 +15,6 @@ import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
-import cofh.api.energy.EnergyStorage;
-import cofh.api.energy.IEnergyHandler;
-import cofh.api.energy.IEnergyReceiver;
-
 public class TileSuperElectromagnet extends TileInventory implements IEnergyHandler, IEnergyReceiver, ISidedInventory {
 	public int maxStorage;
 	public boolean flag;
@@ -30,6 +30,9 @@ public class TileSuperElectromagnet extends TileInventory implements IEnergyHand
 		slots = new ItemStack[1];
 	}
 	
+	/** Состояние для сравнения: помечать блок изменённым только при изменениях. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
 		super.updateEntity();
 		if (tickCount >= NuclearCraft.EMUpdateRate) {
@@ -37,7 +40,8 @@ public class TileSuperElectromagnet extends TileInventory implements IEnergyHand
 			if (flag != flag1) { flag1 = flag; BlockSuperElectromagnet.updateBlockState(flag, this.worldObj, this.xCoord, this.yCoord, this.zCoord); }
 			tickCount = 0;
 		} else tickCount ++;
-		markDirty();
+		// Помечаем блок изменённым только при реальном изменении данных
+	    dirtyState = NCDirty.update(this, dirtyState, storage.getEnergyStored());
 	}
 	
 	public void energy() {

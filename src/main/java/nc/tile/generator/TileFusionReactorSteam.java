@@ -2,6 +2,11 @@ package nc.tile.generator;
 
 import java.util.Random;
 
+import cofh.api.energy.EnergyStorage;
+import cofh.api.energy.IEnergyConnection;
+import cofh.api.energy.IEnergyHandler;
+import cofh.api.energy.IEnergyProvider;
+import cofh.api.energy.IEnergyReceiver;
 import mekanism.api.gas.Gas;
 import mekanism.api.gas.GasRegistry;
 import mekanism.api.gas.GasStack;
@@ -15,6 +20,7 @@ import nc.handler.BombType;
 import nc.handler.EntityBomb;
 import nc.handler.NCExplosion;
 import nc.item.NCItems;
+import nc.util.NCDirty;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
@@ -29,12 +35,6 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.FluidStack;
-import cofh.api.energy.EnergyStorage;
-import cofh.api.energy.IEnergyConnection;
-import cofh.api.energy.IEnergyHandler;
-import cofh.api.energy.IEnergyProvider;
-import cofh.api.energy.IEnergyReceiver;
-
 public class TileFusionReactorSteam extends TileSteamProducer implements IEnergyHandler, IEnergyProvider, IEnergyConnection, IEnergyReceiver, IGasHandler, ITubeConnection {
 	
 	public GasTank gasTank;
@@ -142,6 +142,9 @@ public class TileFusionReactorSteam extends TileSteamProducer implements IEnergy
 		return this.worldObj.getBlock(x, y, z) == NCBlocks.blockFusionPlasma;
 	}
 
+	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
+	public long[] dirtyState;
+	
 	public void updateEntity() {
 		super.updateEntity();
 		if (checkCount >= NuclearCraft.fusionUpdateRate) {
@@ -184,7 +187,8 @@ public class TileFusionReactorSteam extends TileSteamProducer implements IEnergy
 			soundCount = 0;
 		} else soundCount ++;
 	    
-	    markDirty();
+	    // Только при реальном изменении данных: иначе чанк грязный каждый тик
+	    dirtyState = NCDirty.update(this, dirtyState, energy, (long) (heat * 1000));
 	    }
 	    
 	public void overheat(World world, double x, double y, double z, float radius, BombType type) {

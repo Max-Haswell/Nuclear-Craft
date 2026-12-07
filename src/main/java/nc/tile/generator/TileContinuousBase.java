@@ -1,18 +1,18 @@
 package nc.tile.generator;
  
+import cofh.api.energy.EnergyStorage;
+import cofh.api.energy.IEnergyConnection;
+import cofh.api.energy.IEnergyHandler;
+import cofh.api.energy.IEnergyProvider;
+import cofh.api.energy.IEnergyReceiver;
 import nc.NuclearCraft;
+import nc.util.NCDirty;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
-import cofh.api.energy.EnergyStorage;
-import cofh.api.energy.IEnergyConnection;
-import cofh.api.energy.IEnergyHandler;
-import cofh.api.energy.IEnergyProvider;
-import cofh.api.energy.IEnergyReceiver;
-
 public abstract class TileContinuousBase extends TileEntity implements IEnergyHandler, IEnergyProvider, IEnergyConnection {
 	public int maxStorage;
 	public int energy;
@@ -24,13 +24,17 @@ public abstract class TileContinuousBase extends TileEntity implements IEnergyHa
 		power = pow;
 	}
 	
+	/** Состояние для сравнения: помечать блок изменённым только при изменениях. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
     	super.updateEntity();
     	if(!worldObj.isRemote) {
     		energy();
     		addEnergy();
     	}
-        markDirty();
+        // Помечаем блок изменённым только при реальном изменении данных
+        dirtyState = NCDirty.update(this, dirtyState, storage.getEnergyStored());
     }
 	
 	public void energy() {

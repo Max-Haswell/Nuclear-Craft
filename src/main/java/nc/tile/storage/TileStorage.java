@@ -1,13 +1,5 @@
 package nc.tile.storage;
 
-import nc.packet.PacketHandler;
-import nc.packet.PacketSideConfig;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.NetworkManager;
-import net.minecraft.network.Packet;
-import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraftforge.common.util.ForgeDirection;
 import cofh.api.energy.EnergyStorage;
 import cofh.api.energy.IEnergyConnection;
 import cofh.api.energy.IEnergyHandler;
@@ -15,7 +7,15 @@ import cofh.api.energy.IEnergyProvider;
 import cofh.api.energy.IEnergyReceiver;
 import cofh.api.tileentity.IReconfigurableSides;
 import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
-
+import nc.packet.PacketHandler;
+import nc.packet.PacketSideConfig;
+import nc.util.NCDirty;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.NetworkManager;
+import net.minecraft.network.Packet;
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraftforge.common.util.ForgeDirection;
 public abstract class TileStorage extends TileEntity implements IEnergyHandler, IEnergyReceiver, IEnergyProvider, IEnergyConnection, IReconfigurableSides {
 	public int maxStorage;
 	public boolean flag;
@@ -29,12 +29,16 @@ public abstract class TileStorage extends TileEntity implements IEnergyHandler, 
 		storage = new EnergyStorage(energyMax, energyMax);
 	}
 	
+	/** Состояние для сравнения: помечать блок изменённым только при изменениях. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
 		super.updateEntity();
 		if(!worldObj.isRemote) {
     		addEnergy();
     	}
-		markDirty();
+		// Помечаем блок изменённым только при реальном изменении данных
+	    dirtyState = NCDirty.update(this, dirtyState, storage.getEnergyStored());
 	}
 
 	public void addEnergy() {

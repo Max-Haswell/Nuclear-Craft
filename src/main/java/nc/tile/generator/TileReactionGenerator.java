@@ -3,10 +3,10 @@ package nc.tile.generator;
 import nc.NuclearCraft;
 import nc.block.generator.BlockReactionGenerator;
 import nc.item.NCItems;
+import nc.util.NCDirty;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-
 public class TileReactionGenerator extends TileGeneratorInventory {
 	public int reactantlevel;
 	public int fuellevel;
@@ -23,6 +23,9 @@ public class TileReactionGenerator extends TileGeneratorInventory {
 		super("reactionGenerator", 100000, 2);
 	}
 
+	/** Состояние для сравнения: помечать блок изменённым только при изменениях. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
 		super.updateEntity();
 		if(!this.worldObj.isRemote) {
@@ -32,7 +35,8 @@ public class TileReactionGenerator extends TileGeneratorInventory {
 			addEnergy();
 		}
 		if (flag != flag1) { flag1 = flag; BlockReactionGenerator.updateBlockState(flag, this.worldObj, this.xCoord, this.yCoord, this.zCoord); }
-		markDirty();
+		// Помечаем блок изменённым только при реальном изменении данных
+	    dirtyState = NCDirty.update(this, dirtyState, storage.getEnergyStored());
 	}
 
 	private void energy() {

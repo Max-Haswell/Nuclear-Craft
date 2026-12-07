@@ -2,6 +2,8 @@ package nc.tile.generator;
 
 import java.util.Random;
 
+import cofh.api.energy.IEnergyHandler;
+import cofh.api.energy.IEnergyReceiver;
 import mekanism.api.gas.Gas;
 import mekanism.api.gas.GasRegistry;
 import mekanism.api.gas.GasStack;
@@ -15,6 +17,7 @@ import nc.handler.BombType;
 import nc.handler.EntityBomb;
 import nc.handler.NCExplosion;
 import nc.item.NCItems;
+import nc.util.NCDirty;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
@@ -25,9 +28,6 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
-import cofh.api.energy.IEnergyHandler;
-import cofh.api.energy.IEnergyReceiver;
-
 public class TileFusionReactor extends TileGeneratorInventory implements IEnergyReceiver, IGasHandler, ITubeConnection {
 	
 	public GasTank gasTank;
@@ -124,6 +124,9 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 		return this.worldObj.getBlock(x, y, z) == NCBlocks.blockFusionPlasma;
 	}
 
+	/** Состояние для сравнения: помечать блок изменённым только при изменениях. */
+	public long[] dirtyState;
+	
 	public void updateEntity() {
 		super.updateEntity();
 		if (checkCount >= NuclearCraft.fusionUpdateRate) {
@@ -166,7 +169,8 @@ public class TileFusionReactor extends TileGeneratorInventory implements IEnergy
 			soundCount = 0;
 		} else soundCount ++;
 	    
-	    markDirty();
+	    // Только при реальном изменении данных (иначе чанк грязный каждый тик)
+	    dirtyState = NCDirty.update(this, dirtyState, storage.getEnergyStored(), (long) (heat * 1000), heatVar > 0 ? (long) (1000000 / heatVar) : 0);
 	    }
 	    
 	public void overheat(World world, double x, double y, double z, float radius, BombType type) {

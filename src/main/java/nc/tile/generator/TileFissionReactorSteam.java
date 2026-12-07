@@ -6,6 +6,7 @@ import nc.block.generator.BlockFissionReactorSteam;
 import nc.handler.BombType;
 import nc.handler.EntityBomb;
 import nc.handler.NCExplosion;
+import nc.util.NCDirty;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -13,7 +14,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.oredict.OreDictionary;
-
 public class TileFissionReactorSteam extends TileSteamProducer {
 	
 	private int tickCount = 0;
@@ -110,6 +110,9 @@ public class TileFissionReactorSteam extends TileSteamProducer {
 		"TBU-Ox"
 	};
 
+    /** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
+    private long[] dirtyState;
+    
     public void updateEntity() {
     	super.updateEntity();
     	checkStructure();
@@ -124,7 +127,8 @@ public class TileFissionReactorSteam extends TileSteamProducer {
         	flag1 = flag;
         	BlockFissionReactorSteam.updateBlockState(flag, worldObj, xCoord, yCoord, zCoord);
         }
-        markDirty();
+        // Только при реальном изменении данных: иначе чанк грязный каждый тик
+        dirtyState = NCDirty.update(this, dirtyState, heat, fueltime, flag ? 1 : 0);
         if (fueltime < 0) fueltime = 0;
     }
     

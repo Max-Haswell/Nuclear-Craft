@@ -6,13 +6,13 @@ import nc.block.generator.BlockFissionReactor;
 import nc.handler.BombType;
 import nc.handler.EntityBomb;
 import nc.handler.NCExplosion;
+import nc.util.NCDirty;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.oredict.OreDictionary;
-
 public class TileFissionReactor extends TileGeneratorInventory {
 	
 	private int tickCount = 0;
@@ -108,6 +108,9 @@ public class TileFissionReactor extends TileGeneratorInventory {
 		"TBU-Ox"
 	};
 
+	/** Состояние для сравнения: помечать блок изменённым только при изменениях. */
+	private long[] dirtyState;
+	
 	public void updateEntity() {
 		super.updateEntity();
 		checkStructure();
@@ -123,7 +126,9 @@ public class TileFissionReactor extends TileGeneratorInventory {
 			flag1 = flag;
 			BlockFissionReactor.updateBlockState(flag, worldObj, xCoord, yCoord, zCoord);
 		}
-		markDirty();
+		// Помечаем блок изменённым только при реальном изменении данных,
+		// иначе чанк считается грязным каждый тик (лишние записи на диск).
+		dirtyState = NCDirty.update(this, dirtyState, storage.getEnergyStored(), heat, fueltime);
 		if (fueltime < 0) fueltime = 0;
 	}
 	
