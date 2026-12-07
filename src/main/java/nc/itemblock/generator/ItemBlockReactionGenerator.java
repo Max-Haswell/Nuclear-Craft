@@ -1,5 +1,6 @@
 package nc.itemblock.generator;
 
+import nc.util.InfoNC;
 import nc.itemblock.ItemBlockNC;
 import nc.tile.generator.TileReactionGenerator;
 import net.minecraft.block.Block;
@@ -7,6 +8,6 @@ import net.minecraft.block.Block;
 public class ItemBlockReactionGenerator extends ItemBlockNC {
 
 	public ItemBlockReactionGenerator(Block block) {
-		super(block, "Uses basic nuclear fuel and Universal Reactant", "to generate " + (TileReactionGenerator.power) + " RF/t");
+		super(block,new String[] {text("nc.tooltip.uses_basic_nuclear_fuel_and_universal_reactant"), text("nc.tooltip.to_generate_") + (TileReactionGenerator.power) + text("nc.tooltip._rft")});
 	}
 }

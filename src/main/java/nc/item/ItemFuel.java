@@ -65,19 +65,19 @@ public class ItemFuel extends ItemMeta {
 	
 	public String[] fuelInfo(int power, int time, int heat) {
 		String[] inf = {
-			"Base Power: " + power*NuclearCraft.fissionRF/100 + " RF/t",
-			"Base Lifetime: " + (10000000/(time*20))*NuclearCraft.fissionEfficiency + " s",
-			"Base Heat: " + heat + " H/t",
-			"For a Fission Reactor with c Cell Compartments and an Efficiency of e,",
-			"multiply the Base Power by c*(e/100) and multiply the Base Lifetime by 1/c",
+			InfoNC.params("nc.tooltip.params.base_power_s_rft", power*NuclearCraft.fissionRF/100),
+			InfoNC.params("nc.tooltip.params.base_lifetime_s_s", (10000000/(time*20))*NuclearCraft.fissionEfficiency),
+			InfoNC.params("nc.tooltip.params.base_heat_s_ht", heat),
+			text("nc.tooltip.for_a_fission_reactor_with_c_cell_compartments_and_an_efficiency_of_e"),
+			text("nc.tooltip.multiply_the_base_power_by_ce100_and_multiply_the_base_lifetime_by_1c"),
 			"",
-			"The heat produced is determined by the positions of the Cell Compartments.",
-			"Each Cell Compartment adjacent to n other Cell Compartments, or Graphite",
-			"blocks followed", "by Cell Compartments in the same direction produces",
-			"(n+1)(n+2)/2 times the Base Heat of the fuel.",
+			text("nc.tooltip.the_heat_produced_is_determined_by_the_positions_of_the_cell_compartments"),
+			text("nc.tooltip.each_cell_compartment_adjacent_to_n_other_cell_compartments_or_graphite"),
+			text("nc.tooltip.blocks_followed"), text("nc.tooltip.by_cell_compartments_in_the_same_direction_produces"),
+			text("nc.tooltip.n1n22_times_the_base_heat_of_the_fuel"),
 			"",
-			"In addition, the higher the heat level of the reactor, the more efficient",
-			"the fuel will be."
+			text("nc.tooltip.in_addition_the_higher_the_heat_level_of_the_reactor_the_more_efficient"),
+			text("nc.tooltip.the_fuel_will_be")
 		};
 		return inf;
 	}

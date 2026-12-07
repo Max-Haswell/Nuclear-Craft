@@ -1,12 +1,13 @@
 package nc.itemblock.reactor;
 
 
+import nc.util.InfoNC;
 import nc.itemblock.ItemBlockNC;
 import net.minecraft.block.Block;
 
 public class ItemBlockGraphiteBlock extends ItemBlockNC {
 
 	public ItemBlockGraphiteBlock(Block block) {
-		super(block, "Generates additional power and heat in", "Fission Reactors. In a Fission Reactor of", "c fuel cell compartments, using a fuel of", "base power P, each Graphite block produces", "c*P/10 RF/t and c*P/5 H/t", "Will only produce additional power if adjacent", "to at least one Fuel Cell Compartment.");
+		super(block,new String[] {text("nc.tooltip.generates_additional_power_and_heat_in"), text("nc.tooltip.fission_reactors_in_a_fission_reactor_of"), text("nc.tooltip.c_fuel_cell_compartments_using_a_fuel_of"), text("nc.tooltip.base_power_p_each_graphite_block_produces"), text("nc.tooltip.cp10_rft_and_cp5_ht"), text("nc.tooltip.will_only_produce_additional_power_if_adjacent"), text("nc.tooltip.to_at_least_one_fuel_cell_compartment")});
 	}
 }

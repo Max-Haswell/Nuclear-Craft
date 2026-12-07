@@ -1,11 +1,12 @@
 package nc.itemblock.nuke;
 
+import nc.util.InfoNC;
 import nc.itemblock.ItemBlockNC;
 import net.minecraft.block.Block;
 
 public class ItemBlockAntimatterBomb extends ItemBlockNC {
 
 	public ItemBlockAntimatterBomb(Block block) {
-		super(block, "Show the world what would have happened", "if Ewan McGregor did not have a helicopter", "at his disposal...");
+		super(block,new String[] {text("nc.tooltip.show_the_world_what_would_have_happened"), text("nc.tooltip.if_ewan_mcgregor_did_not_have_a_helicopter"), text("nc.tooltip.at_his_disposal")});
 	}
 }

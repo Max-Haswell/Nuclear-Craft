@@ -24,6 +24,11 @@ public class ItemBlockNC extends ItemBlock {
 	@SuppressWarnings({ "rawtypes" })
 	public void addInformation(ItemStack itemStack, EntityPlayer player, List list, boolean whatIsThis) {
         super.addInformation(itemStack, player, list, whatIsThis);
-        if (info.length > 0) InfoNC.infoFull(list, info);
+        // Пустые строки-разделители не считаем описанием
+        boolean any = false;
+        for (int i = 0; i < info.length; i++) {
+            if (info[i] != null && !info[i].trim().isEmpty()) any = true;
+        }
+        if (any) InfoNC.infoFull(list, info);
     }
 }

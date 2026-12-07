@@ -1,11 +1,12 @@
 package nc.itemblock.nuke;
 
+import nc.util.InfoNC;
 import nc.itemblock.ItemBlockNC;
 import net.minecraft.block.Block;
 
 public class ItemBlockNuke extends ItemBlockNC {
 
 	public ItemBlockNuke(Block block) {
-		super(block, "A cruel joke, a fun time, or just a big hole.", "Nuff said.");
+		super(block,new String[] {text("nc.tooltip.a_cruel_joke_a_fun_time_or_just_a_big_hole"), text("nc.tooltip.nuff_said")});
 	}
 }

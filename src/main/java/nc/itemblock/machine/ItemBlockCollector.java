@@ -1,11 +1,12 @@
 package nc.itemblock.machine;
 
+import nc.util.InfoNC;
 import nc.itemblock.ItemBlockNC;
 import net.minecraft.block.Block;
 
 public class ItemBlockCollector extends ItemBlockNC {
 
 	public ItemBlockCollector(Block block) {
-		super(block, "Slowly generates Helium-4 from the Thorium inside it.");
+		super(block,new String[] {text("nc.tooltip.slowly_generates_helium_4_from_the_thorium_inside_it")});
 	}
 }

@@ -7,6 +7,7 @@ import java.util.Map;
 import nc.NuclearCraft;
 import nc.block.NCBlocks;
 import nc.item.NCItems;
+import nc.util.InfoNC;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 
@@ -22,9 +23,9 @@ public class InfoRecipes {
 		return infoBase;
 	}
 	
-	/*private String text(String s) {
-		return StatCollector.translateToLocal(s);
-	}*/
+	private static String text(String s) {
+		return InfoNC.text(s);
+	}
 	
 	private InfoRecipes() {
 		
@@ -108,18 +109,18 @@ public class InfoRecipes {
 		fissionFuelInfo(62, NuclearCraft.baseRFHEPOx, NuclearCraft.baseFuelHEPOx, NuclearCraft.baseHeatHEPOx);
 		fissionFuelInfo(66, NuclearCraft.baseRFHEPOx, NuclearCraft.baseFuelHEPOx, NuclearCraft.baseHeatHEPOx);
 		
-		addRecipe(new ItemStack(NCBlocks.graphiteBlock), "-Generates additional power-and heat in Fission Reactors");
+		addRecipe(new ItemStack(NCBlocks.graphiteBlock), text("nc.tooltip.generates_additional_power") + "\n" + text("nc.tooltip.and_heat_in_fission_reactors"));
 		
-		addRecipe(new ItemStack(NCBlocks.speedBlock), "-Causes nuclear fuels to-deplete faster in Fission-Reactors");
+		addRecipe(new ItemStack(NCBlocks.speedBlock), text("nc.tooltip.causes_nuclear_fuels_to") + "\n" + text("nc.tooltip.deplete_faster_in_fission") + "\n" + text("nc.tooltip.reactors"));
 		
-		coolerInfo(NCBlocks.coolerBlock, NuclearCraft.standardCool, "Doubly effective when adjacent-to another Standard Reactor-Cooler");
-		coolerInfo(NCBlocks.waterCoolerBlock, NuclearCraft.waterCool, "Doubly effective when adjacent-to Reactor Casing");
-		coolerInfo(NCBlocks.cryotheumCoolerBlock, NuclearCraft.cryotheumCool, "Doubly effective when not-adjacent to any other-Cryotheum Reactor Coolers");
-		coolerInfo(NCBlocks.redstoneCoolerBlock, NuclearCraft.redstoneCool, "Doubly effective when adjacent-to a Fuel Cell Compartment");
-		coolerInfo(NCBlocks.enderiumCoolerBlock, NuclearCraft.enderiumCool, "Doubly effective when adjacent-to Graphite");
-		coolerInfo(NCBlocks.glowstoneCoolerBlock, NuclearCraft.glowstoneCool, "Quadrupally effective when-adjacent to Graphite on-all six sides");
-		coolerInfo(NCBlocks.heliumCoolerBlock, NuclearCraft.heliumCool, "Not affected by its-position in the structure");
-		coolerInfo(NCBlocks.coolantCoolerBlock, NuclearCraft.coolantCool, "Doubly effective when adjacent-to a Water Reactor Cooler");
+		coolerInfo(NCBlocks.coolerBlock, NuclearCraft.standardCool, "doubly_effective_when_adjacent_to_another_standard_reactor_cooler");
+		coolerInfo(NCBlocks.waterCoolerBlock, NuclearCraft.waterCool, "doubly_effective_when_adjacent_to_reactor_casing");
+		coolerInfo(NCBlocks.cryotheumCoolerBlock, NuclearCraft.cryotheumCool, "doubly_effective_when_not_adjacent_to_any_other_cryotheum_reactor_coolers");
+		coolerInfo(NCBlocks.redstoneCoolerBlock, NuclearCraft.redstoneCool, "doubly_effective_when_adjacent_to_a_fuel_cell_compartment");
+		coolerInfo(NCBlocks.enderiumCoolerBlock, NuclearCraft.enderiumCool, "doubly_effective_when_adjacent_to_graphite");
+		coolerInfo(NCBlocks.glowstoneCoolerBlock, NuclearCraft.glowstoneCool, "quadrupally_effective_when_adjacent_to_graphite_on_all_six_sides");
+		coolerInfo(NCBlocks.heliumCoolerBlock, NuclearCraft.heliumCool, "not_affected_by_its_position_in_the_structure");
+		coolerInfo(NCBlocks.coolantCoolerBlock, NuclearCraft.coolantCool, "doubly_effective_when_adjacent_to_a_water_reactor_cooler");
 		/*
 		addRecipe(new ItemStack(NCItems.dominoes), "-Paul's Favourite: He'll-follow anyone he sees-carrying this in their hand...--Restores 16 hunger");
 		addRecipe(new ItemStack(NCItems.boiledEgg), "-Restores 5 hunger");
@@ -129,22 +130,22 @@ public class InfoRecipes {
 		addRecipe(new ItemStack(NCItems.ricecake), "-Healthy meal,-especially with fish--Restores 4 hunger");
 		addRecipe(new ItemStack(NCItems.fishAndRicecake), "-At 8 in the morning he'll have-fish and a ricecake, at 10 he'll-have fish, at 12 he'll have fish-and a ricecake, at 2 he'll-have fish, at 4, just before he-trains, he'll have fish and a-ricecake, he'll train, he'll have-his fish, he'll come home and-have some more fish with a-ricecake and then have some-fish before he goes to bed");
 		*/
-		addRecipe(new ItemStack(NCItems.fuel, 1, 35), "-Used to oxidise and-improve fission fuels");
-		addRecipe(new ItemStack(NCItems.fuel, 1, 36), "-Fusion fuel--Best combined with Boron11-or Lithium7");
-		addRecipe(new ItemStack(NCItems.fuel, 1, 37), "-Fusion fuel--Best combined with Deuterium,-Tritium, Helium3 or Lithium6");
-		addRecipe(new ItemStack(NCItems.fuel, 1, 38), "-Fusion fuel--Best combined with Deuterium-or Tritium");
-		addRecipe(new ItemStack(NCItems.fuel, 1, 39), "-Fusion fuel--Best combined with Helium3-or Lithium6");
-		addRecipe(new ItemStack(NCItems.fuel, 1, 41), "-Fusion fuel--Best combined with Deuterium-or Helium3");
-		addRecipe(new ItemStack(NCItems.fuel, 1, 42), "-Fusion fuel--Best combined with Hydrogen");
-		addRecipe(new ItemStack(NCItems.fuel, 1, 44), "-Fusion fuel--Best combined with Hydrogen");
+		addRecipe(new ItemStack(NCItems.fuel, 1, 35), text("nc.tooltip.used_to_oxidise_and") + "\n" + text("nc.tooltip.improve_fission_fuels"));
+		addRecipe(new ItemStack(NCItems.fuel, 1, 36), text("nc.tooltip.fusion_fuel") + "\n" + text("nc.tooltip.best_combined_with_boron11") + "\n" + text("nc.tooltip.or_lithium7"));
+		addRecipe(new ItemStack(NCItems.fuel, 1, 37), text("nc.tooltip.fusion_fuel") + "\n" + text("nc.tooltip.best_combined_with_deuterium") + "\n" + text("nc.tooltip.tritium_helium3_or_lithium6"));
+		addRecipe(new ItemStack(NCItems.fuel, 1, 38), text("nc.tooltip.fusion_fuel") + "\n" + text("nc.tooltip.best_combined_with_deuterium") + "\n" + text("nc.tooltip.or_tritium"));
+		addRecipe(new ItemStack(NCItems.fuel, 1, 39), text("nc.tooltip.fusion_fuel") + "\n" + text("nc.tooltip.best_combined_with_helium3") + "\n" + text("nc.tooltip.or_lithium6"));
+		addRecipe(new ItemStack(NCItems.fuel, 1, 41), text("nc.tooltip.fusion_fuel") + "\n" + text("nc.tooltip.best_combined_with_deuterium") + "\n" + text("nc.tooltip.or_helium3"));
+		addRecipe(new ItemStack(NCItems.fuel, 1, 42), text("nc.tooltip.fusion_fuel") + "\n" + text("nc.tooltip.best_combined_with_hydrogen"));
+		addRecipe(new ItemStack(NCItems.fuel, 1, 44), text("nc.tooltip.fusion_fuel") + "\n" + text("nc.tooltip.best_combined_with_hydrogen"));
 	}
 
 	public void fissionFuelInfo(int meta, int power, int time, int heat) {
-		addRecipe(new ItemStack(NCItems.fuel, 1, meta), "Base Power = " + power*NuclearCraft.fissionRF/100 + " RF/t-Base Lifetime = " + (10000000/(time*20))*NuclearCraft.fissionEfficiency + " s-Base Heat = " + heat + " H/t-For a n*m*k Reactor with-c cells and efficiency e:-Multiply Base Power by:-c*(e/100)-Multiply Base Lifetime by:-1/c-Heat produced is determined-by the positions of cells");
+		addRecipe(new ItemStack(NCItems.fuel, 1, meta), InfoNC.params("nc.tooltip.params.base_power__s_rft", power*NuclearCraft.fissionRF/100) + "\n" + InfoNC.params("nc.tooltip.params.base_lifetime__s_s", (10000000/(time*20))*NuclearCraft.fissionEfficiency) + "\n" + InfoNC.params("nc.tooltip.params.base_heat__s_ht", heat) + "\n" + text("nc.tooltip.for_a_nmk_reactor_with") + "\n" + text("nc.tooltip.c_cells_and_efficiency_e") + "\n" + text("nc.tooltip.multiply_base_power_by") + "\n" + text("nc.tooltip.ce100") + "\n" + text("nc.tooltip.multiply_base_lifetime_by") + "\n" + text("nc.tooltip.1c") + "\n" + text("nc.tooltip.heat_produced_is_determined") + "\n" + text("nc.tooltip.by_the_positions_of_cells"));
 	}
 	
 	public void coolerInfo(Block cooler, int heat, String extra) {
-		addRecipe(new ItemStack(cooler), "-Removes heat from-Fission Reactors--Each block removes " + heat + " H/t--" + extra);
+		addRecipe(new ItemStack(cooler), text("nc.tooltip.removes_heat_from") + "\n" + text("nc.tooltip.fission_reactors") + "\n" + InfoNC.params("nc.tooltip.params.each_block_removes_s_ht", heat) + "\n" + text("nc.tooltip." + extra));
 	}
 		
 	@SuppressWarnings("unchecked")

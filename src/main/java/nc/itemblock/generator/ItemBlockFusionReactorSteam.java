@@ -1,12 +1,13 @@
 package nc.itemblock.generator;
 
 
+import nc.util.InfoNC;
 import nc.itemblock.ItemBlockNC;
 import net.minecraft.block.Block;
 
 public class ItemBlockFusionReactorSteam extends ItemBlockNC {
 
 	public ItemBlockFusionReactorSteam(Block block) {
-		super(block, "An advanced steam generator that fuses Hydrogen, Deuterium,", "Tritium, Helium-3, Lithium-6, Lithium-7 and Boron-11 to", "generate a very large amount of steam.", "Requires a ring of powered electromagnets to function.", "Mekanism gas can be used as a fuel if pumped in.");
+		super(block,new String[] {text("nc.tooltip.an_advanced_steam_generator_that_fuses_hydrogen_deuterium"), text("nc.tooltip.tritium_helium_3_lithium_6_lithium_7_and_boron_11_to"), text("nc.tooltip.generate_a_very_large_amount_of_steam"), text("nc.tooltip.requires_a_ring_of_powered_electromagnets_to_function"), text("nc.tooltip.mekanism_gas_can_be_used_as_a_fuel_if_pumped_in")});
 	}
 }
