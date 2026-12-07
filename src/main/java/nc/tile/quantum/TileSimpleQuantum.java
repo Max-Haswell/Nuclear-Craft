@@ -1,5 +1,6 @@
 package nc.tile.quantum;
 
+import nc.util.NCDirty;
 import nc.block.quantum.BlockSimpleQuantum;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
@@ -17,13 +18,18 @@ public class TileSimpleQuantum extends TileEntity {
 		super();
     }
 	
+	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
     	super.updateEntity();
     	if (spin != spin1) {
     		spin1 = spin;
     		BlockSimpleQuantum.set(angle, spin, this.worldObj, this.xCoord, this.yCoord, this.zCoord);
     	}
-    	markDirty();
+
+		// Помечаем изменённым только при реальном изменении данных
+		dirtyState = NCDirty.update(this, dirtyState, (long) (angle * 1000), spin ? 1 : 0);
     }
 	
 	public void readFromNBT(NBTTagCompound nbt) {

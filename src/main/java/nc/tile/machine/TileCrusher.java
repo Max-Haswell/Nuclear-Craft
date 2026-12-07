@@ -1,5 +1,6 @@
 package nc.tile.machine;
 
+import nc.util.NCDirty;
 import nc.NuclearCraft;
 import nc.block.machine.BlockCrusher;
 import nc.crafting.machine.CrusherRecipes;
@@ -21,6 +22,9 @@ public class TileCrusher extends TileFuelUser {
 		super(16000/NuclearCraft.crusherCrushSpeed, "crusher");
 	}
 	
+	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
 		boolean flag = burnTime > 0;
 		boolean flag1 = false;
@@ -33,7 +37,8 @@ public class TileCrusher extends TileFuelUser {
 			}
 		}
 		if(flag1) {
-			markDirty();
+			// Помечаем изменённым только при реальном изменении данных
+			dirtyState = NCDirty.update(this, dirtyState, burnTime, cookTime);
 		}
 	}
 	

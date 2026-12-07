@@ -1,5 +1,6 @@
 package nc.tile.machine;
  
+import nc.util.NCDirty;
 import nc.NuclearCraft;
 import nc.block.machine.BlockOxidiser;
 import nc.crafting.machine.OxidiserRecipes;
@@ -15,13 +16,17 @@ public class TileOxidiser extends TileMachineBase {
 		super("oxidiser", 250000, 2, 2, true, true, 600, 60000, NuclearCraft.oxidiserSpeed, NuclearCraft.oxidiserEfficiency, OxidiserRecipes.instance());
 	}
 	
+	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
 		super.updateEntity();
 		if (flag != flag1) {
 			flag1 = flag;
 			BlockOxidiser.updateBlockState(flag, worldObj, xCoord, yCoord, zCoord);
 		}
-		markDirty();
+		// Помечаем изменённым только при реальном изменении данных
+		dirtyState = NCDirty.update(this, dirtyState, energyStorage.getEnergyStored());
 	}
 	
 	public boolean isOxygen(ItemStack stack) {

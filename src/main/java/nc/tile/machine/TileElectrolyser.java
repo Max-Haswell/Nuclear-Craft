@@ -1,5 +1,6 @@
 package nc.tile.machine;
  
+import nc.util.NCDirty;
 import nc.NuclearCraft;
 import nc.block.machine.BlockElectrolyser;
 import nc.crafting.machine.ElectrolyserRecipes;
@@ -11,12 +12,16 @@ public class TileElectrolyser extends TileMachineFluidIn {
 		super("electrolyser", 250000, 48000, 1, 4, true, true, 20000, 1000000, FluidRegistry.WATER, 12000, NuclearCraft.electrolyserSpeed, NuclearCraft.electrolyserEfficiency, ElectrolyserRecipes.instance());
 	}
 	
+	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
 		super.updateEntity();
 		if (flag != flag1) {
 			flag1 = flag;
 			BlockElectrolyser.updateBlockState(flag, worldObj, xCoord, yCoord, zCoord);
 		}
-		markDirty();
+		// Помечаем изменённым только при реальном изменении данных
+		dirtyState = NCDirty.update(this, dirtyState, energyStorage.getEnergyStored());
 	}
 }

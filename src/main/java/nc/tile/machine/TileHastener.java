@@ -1,5 +1,6 @@
 package nc.tile.machine;
 
+import nc.util.NCDirty;
 import nc.NuclearCraft;
 import nc.block.machine.BlockHastener;
 import nc.crafting.machine.HastenerRecipes;
@@ -10,12 +11,16 @@ public class TileHastener extends TileMachineBase {
 		super("decayHastener", 250000, 1, 1, true, true, 200, 8000, NuclearCraft.hastenerSpeed, NuclearCraft.hastenerEfficiency, HastenerRecipes.instance());
 	}
 	
+	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
 		super.updateEntity();
 		if (flag != flag1) {
 			flag1 = flag;
 			BlockHastener.updateBlockState(flag, worldObj, xCoord, yCoord, zCoord);
 		}
-		markDirty();
+		// Помечаем изменённым только при реальном изменении данных
+		dirtyState = NCDirty.update(this, dirtyState, energyStorage.getEnergyStored());
 	}
 }

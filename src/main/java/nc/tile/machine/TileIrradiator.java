@@ -1,5 +1,6 @@
 package nc.tile.machine;
  
+import nc.util.NCDirty;
 import nc.NuclearCraft;
 import nc.block.machine.BlockIrradiator;
 import nc.crafting.machine.IrradiatorRecipes;
@@ -13,13 +14,17 @@ public class TileIrradiator extends TileMachineBase {
 		super("irradiator", 250000, 2, 3, true, true, 2000, 200000, NuclearCraft.irradiatorSpeed, NuclearCraft.irradiatorEfficiency, IrradiatorRecipes.instance());
 	}
 	
+	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
 		super.updateEntity();
 		if (flag != flag1) {
 			flag1 = flag;
 			BlockIrradiator.updateBlockState(flag, worldObj, xCoord, yCoord, zCoord);
 		}
-		markDirty();
+		// Помечаем изменённым только при реальном изменении данных
+		dirtyState = NCDirty.update(this, dirtyState, energyStorage.getEnergyStored());
 	}
 	
 	public boolean isNeutronCapsule(ItemStack stack) {

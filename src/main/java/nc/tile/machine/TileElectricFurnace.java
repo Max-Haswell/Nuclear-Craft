@@ -1,5 +1,6 @@
 package nc.tile.machine;
  
+import nc.util.NCDirty;
 import nc.NuclearCraft;
 import nc.block.machine.BlockElectricFurnace;
 import nc.item.NCItems;
@@ -39,6 +40,9 @@ public class TileElectricFurnace extends TileInventory implements IEnergyHandler
 	  slots = new ItemStack[4];
 	}
 	
+	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
 		super.updateEntity();
 		upgradeSpeed();
@@ -61,7 +65,8 @@ public class TileElectricFurnace extends TileInventory implements IEnergyHandler
 	}
 		   
 		   if (flag != flag1) { flag1 = flag; BlockElectricFurnace.updateBlockState(flag, worldObj, xCoord, yCoord, zCoord); }
-			markDirty();
+			// Помечаем изменённым только при реальном изменении данных
+			dirtyState = NCDirty.update(this, dirtyState, cookTime);
 	}
 	
 	public ItemStack getOutput(ItemStack stack) {

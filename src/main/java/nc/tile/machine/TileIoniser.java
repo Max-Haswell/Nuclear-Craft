@@ -1,5 +1,6 @@
 package nc.tile.machine;
  
+import nc.util.NCDirty;
 import nc.NuclearCraft;
 import nc.block.machine.BlockIoniser;
 import nc.crafting.machine.IoniserRecipes;
@@ -13,13 +14,17 @@ public class TileIoniser extends TileMachineBase {
 		super("ioniser", 250000, 2, 2, true, true, 600, 60000, NuclearCraft.ioniserSpeed, NuclearCraft.ioniserEfficiency, IoniserRecipes.instance());
 	}
 	
+	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
 		super.updateEntity();
 		if (flag != flag1) {
 			flag1 = flag;
 			BlockIoniser.updateBlockState(flag, worldObj, xCoord, yCoord, zCoord);
 		}
-		markDirty();
+		// Помечаем изменённым только при реальном изменении данных
+		dirtyState = NCDirty.update(this, dirtyState, energyStorage.getEnergyStored());
 	}
 	
 	public boolean isHydrogen(ItemStack stack) {

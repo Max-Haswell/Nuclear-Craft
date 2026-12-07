@@ -1,5 +1,6 @@
 package nc.tile.generator;
 
+import nc.util.NCDirty;
 import nc.NuclearCraft;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
@@ -26,13 +27,18 @@ public class TileSteamDecompressor extends TileEntity implements IFluidHandler {
 		tank2 = new FluidTank(NuclearCraft.steamDecompressRate*1000);
 	}
 	
+	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
     	super.updateEntity();
     	if(!this.worldObj.isRemote) {
     		steam();
     		addSteam();
     	}
-        markDirty();
+
+		// Помечаем изменённым только при реальном изменении данных
+		dirtyState = NCDirty.update(this, dirtyState, (tank != null ? tank.getFluidAmount() : 0));
     }
 	
 	public void addSteam() {

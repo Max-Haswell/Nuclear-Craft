@@ -1,5 +1,6 @@
 package nc.tile.accelerator;
 
+import nc.util.NCDirty;
 import nc.NuclearCraft;
 import nc.block.accelerator.BlockSupercooler;
 import nc.tile.machine.TileInventory;
@@ -35,6 +36,9 @@ public class TileSupercooler extends TileInventory implements IFluidHandler, ISi
 		slots = new ItemStack[1];
 	}
 	
+	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
+	protected long[] dirtyState;
+	
 	public void updateEntity() {
 		super.updateEntity();
 		if (tickCount >= NuclearCraft.EMUpdateRate) {
@@ -42,7 +46,8 @@ public class TileSupercooler extends TileInventory implements IFluidHandler, ISi
 			if (flag != flag1) { flag1 = flag; BlockSupercooler.updateBlockState(flag, this.worldObj, this.xCoord, this.yCoord, this.zCoord); }
 			tickCount = 0;
 		} else tickCount ++;
-		markDirty();
+		// Помечаем изменённым только при реальном изменении данных
+		dirtyState = NCDirty.update(this, dirtyState, (tank != null ? tank.getFluidAmount() : 0), flag ? 1 : 0, flag1 ? 1 : 0);
 	}
 	
 	public void helium() {

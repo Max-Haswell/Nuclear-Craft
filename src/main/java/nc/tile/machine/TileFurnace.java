@@ -1,5 +1,6 @@
 package nc.tile.machine;
 
+import nc.util.NCDirty;
 import nc.NuclearCraft;
 import nc.block.machine.BlockFurnace;
 
@@ -8,6 +9,9 @@ public class TileFurnace extends TileFuelUser {
 	public TileFurnace() {
 		super(8000/NuclearCraft.metalFurnaceCookSpeed, "furnace");
 	}
+	
+	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
+	protected long[] dirtyState;
 	
 	public void updateEntity() {
 		boolean flag = burnTime > 0;
@@ -21,7 +25,8 @@ public class TileFurnace extends TileFuelUser {
 			}
 		}
 		if(flag1) {
-			markDirty();
+			// Помечаем изменённым только при реальном изменении данных
+			dirtyState = NCDirty.update(this, dirtyState, burnTime, cookTime);
 		}
 	}
 }
