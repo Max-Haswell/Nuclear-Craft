@@ -1,8 +1,8 @@
 package nc.itemblock.storage;
 
 import static nc.util.InfoNC.text;
+import static nc.util.InfoNC.params;
 
-import nc.util.InfoNC;
 import java.util.List;
 
 import nc.itemblock.ItemBlockNC;
@@ -18,7 +18,7 @@ public abstract class ItemBlockEnergyStorage extends ItemBlockNC implements IEne
 	public int storedRF;
 
 	public ItemBlockEnergyStorage(Block block, int storage) {
-		super(block,new String[] {text("nc.tooltip.stores_") + (storage >= 10000000 ? storage/1000000 + text("nc.tooltip._m") : (storage >= 10000 ? storage/1000 + text("nc.tooltip._k") : storage + " ")) + text("nc.tooltip.rf_right_click_on_a_side_without_sneaking_to"), text("nc.tooltip.change_the_side_mode_to_input_output_or_disabled")});
+		super(block,new String[] {params("nc.tooltip.params.stores_s_rf_right_click_on_a_side_without_sneaking_to", storage >= 10000000 ? storage/1000000 + " " + text("nc.tooltip._m") : (storage >= 10000 ? storage/1000 + " " + text("nc.tooltip._k") : storage + " ")), text("nc.tooltip.change_the_side_mode_to_input_output_or_disabled")});
 		storedRF = storage;
 	}
 	

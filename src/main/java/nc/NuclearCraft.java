@@ -1,5 +1,7 @@
 package nc;
 
+import static nc.util.InfoNC.params;
+
 import java.io.File;
 
 import nc.block.NCBlocks;

@@ -895,3 +895,14 @@ nc.tooltip.uses_rf_to_smelt_items_and_can_accept=Uses RF to smelt items, and can
 nc.tooltip.will_only_produce_additional_power_if_adjacent=Will only produce additional power if adjacent
 nc.tooltip.with_no_speed_blocks_installed=with no Speed Blocks installed.
 nc.tooltip.params.stores_s=Stores %s
+
+# Описания с числами (шаблоны %s)
+nc.tooltip.params.requires_s_rft_to_run_continuously=Requires %s RF/t to run continuously.
+nc.tooltip.params.generates_a_constant_stream_of_s_rft_during_the_day=Generates a constant stream of %s RF/t during the day
+nc.tooltip.params.generates_rf_from_steam_at_a_maximum_rate_of_s_mbt_to_s_rft=Generates RF from steam at a maximum rate of %s mB/t to %s RF/t
+nc.tooltip.params.takes_in_dense_steam_and_decompresses_it_to_form_steam_at_a_maximum_rate_of_s_mbt_of_dense_steam_to_s_mbt_of_steam=Takes in dense steam and decompresses it to form steam at a maximum rate of %s mB/t of dense steam to %s mB/t of steam
+nc.tooltip.params.takes_in_superdense_steam_and_decompresses_it_to_form_dense_steam_at_a_maximum_rate_of_s_mbt_of_superdense_steam_to_s_mbt_of_dense_steam=Takes in superdense steam and decompresses it to form dense steam at a maximum rate of %s mB/t of superdense steam to %s mB/t of dense steam
+nc.tooltip.params.cool_the_superconducting_electromagnets_requires_s_mb_of_liquid_helium_per_second_to_run_continuously=cool the superconducting electromagnets. Requires %s mB of Liquid Helium per second to run continuously.
+nc.tooltip.params.uses_basic_nuclear_fuel_and_universal_reactant_to_generate_s_rft=Uses basic nuclear fuel and Universal Reactant to generate %s RF/t
+nc.tooltip.params.a_devastating_weapon_which_removes_all_rf_from_every_block_in_a_s_block_radius=A devastating weapon which removes all RF from every block in a %s block radius.
+nc.tooltip.params.stores_s_rf_right_click_on_a_side_without_sneaking_to=Stores %sRF. Right click on a side without sneaking to

@@ -80,7 +80,7 @@ public class EventHelperCompat {
 			for (int i = 0; i < methods.length; i++) {
 				if (methods[i].getName().equals(name)) return methods[i];
 			}
-		} catch (Throwable ignored) {}
+		} catch (Throwable ignored) { /* EventHelper может отсутствовать — это нормально */ }
 		return null;
 	}
 	
@@ -116,7 +116,7 @@ public class EventHelperCompat {
 			if (setFakePlayer == null) setFakePlayer = findMethod("setFakePlayer");
 			if (setFakePlayer == null) return;
 			setFakePlayer.invoke(null, player);
-		} catch (Throwable ignored) {}
+		} catch (Throwable ignored) { /* EventHelper может отсутствовать — это нормально */ }
 	}
 	
 	/** Снимает «подставного» игрока */
@@ -126,7 +126,7 @@ public class EventHelperCompat {
 			if (clearFakePlayer == null) clearFakePlayer = findMethod("clearFakePlayer");
 			if (clearFakePlayer == null) return;
 			clearFakePlayer.invoke(null);
-		} catch (Throwable ignored) {}
+		} catch (Throwable ignored) { /* EventHelper может отсутствовать — это нормально */ }
 	}
 	
 	/** Итоговая строка для лога при запуске сервера */

@@ -901,3 +901,14 @@ nc.tooltip.uses_rf_to_smelt_items_and_can_accept=Переплавляет пре
 nc.tooltip.will_only_produce_additional_power_if_adjacent=Дополнительную энергию даёт только при соседстве
 nc.tooltip.with_no_speed_blocks_installed=без блоков скорости.
 nc.tooltip.params.stores_s=Хранит %s
+
+# Описания с числами (шаблоны %s)
+nc.tooltip.params.requires_s_rft_to_run_continuously=Требует %s RF/t для непрерывной работы.
+nc.tooltip.params.generates_a_constant_stream_of_s_rft_during_the_day=Вырабатывает постоянный поток %s RF/t днём
+nc.tooltip.params.generates_rf_from_steam_at_a_maximum_rate_of_s_mbt_to_s_rft=Вырабатывает RF из пара со скоростью до %s мВ/т, то есть до %s RF/t
+nc.tooltip.params.takes_in_dense_steam_and_decompresses_it_to_form_steam_at_a_maximum_rate_of_s_mbt_of_dense_steam_to_s_mbt_of_steam=Принимает плотный пар и разжимает его в пар со скоростью до %s мВ/т плотного пара, получая до %s мВ/т пара
+nc.tooltip.params.takes_in_superdense_steam_and_decompresses_it_to_form_dense_steam_at_a_maximum_rate_of_s_mbt_of_superdense_steam_to_s_mbt_of_dense_steam=Принимает сверхплотный пар и разжимает его в плотный пар со скоростью до %s мВ/т сверхплотного пара, получая до %s мВ/т плотного пара
+nc.tooltip.params.cool_the_superconducting_electromagnets_requires_s_mb_of_liquid_helium_per_second_to_run_continuously=для охлаждения сверхпроводящих электромагнитов. Требует %s мВ жидкого гелия в секунду для непрерывной работы.
+nc.tooltip.params.uses_basic_nuclear_fuel_and_universal_reactant_to_generate_s_rft=Использует простое ядерное топливо и универсальный реагент, чтобы вырабатывать %s RF/t
+nc.tooltip.params.a_devastating_weapon_which_removes_all_rf_from_every_block_in_a_s_block_radius=Опустошающее оружие: убирает всю RF у всех блоков в радиусе %s блоков.
+nc.tooltip.params.stores_s_rf_right_click_on_a_side_without_sneaking_to=Хранит %sRF. Щёлкните правой кнопкой по стороне без приседания, чтобы
