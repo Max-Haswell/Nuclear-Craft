@@ -97,7 +97,7 @@ public class BlockSimpleQuantum extends BlockContainer {
 					t.angle = /*180 +*/ newAngle;
 				}
 			}
-			//if (world.isRemote) player.addChatMessage(new ChatComponentText(EnumChatFormatting.WHITE + ("Angle: " + Math.round(displayedAngle) + "°")));
+			//if (world.isRemote) player.addChatMessage(new ChatComponentText(EnumChatFormatting.WHITE + ("Angle: " + Math.round(displayedAngle) + "ï¿½")));
 		}
 		return true;
 	}
@@ -110,13 +110,6 @@ public class BlockSimpleQuantum extends BlockContainer {
 		
 		//if (world.isRemote) ((ICommandSender) elb).addChatMessage(new ChatComponentText(EnumChatFormatting.WHITE + ("Angle: " + Math.round(t.angle))));
 		
-		/*m(world, elb, Matrix.spinZ(1, 0.5, 1));
-		m(world, elb, Matrix.spinX(1, 0.5, 1));
-		m(world, elb, Matrix.spinY(1, 0.5, 1));
-		
-		m(world, elb, Matrix.spinZ(2, 0.5, 1));
-		m(world, elb, Matrix.spinX(2, 0.5, 1));
-		m(world, elb, Matrix.spinY(2, 0.5, 1));*/
 	}
 
 	public boolean canCreatureSpawn(EnumCreatureType type, IBlockAccess world, int x, int y, int z) {

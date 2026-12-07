@@ -93,12 +93,6 @@ public class BlockPlasma extends BlockFluidClassic {
 	}
     
     public void updateTick(World world, int x, int y, int z, Random rand) {
-    	/*if (rand1.nextFloat() > 0.0F && g(world, x, y - 1, z) && !this.isSourceBlock(world, x, y, z)) world.setBlock(x, y, z, NCBlocks.plasmaFire);
-    	if (tickCount >= 20) {
-    		if (this.isSourceBlock(world, x, y, z) && (world.getBlock(x, y + 1, z) == Blocks.air || world.getBlock(x, y + 1, z) == NCBlocks.plasmaFire || world.getBlock(x, y + 1, z) == NCBlocks.blockFusionPlasma)) {
-    			world.setBlock(x, y, z, Blocks.air); world.setBlock(x, y + 1, z, NCBlocks.blockFusionPlasma);
-    		}
-    	} else tickCount ++;*/
     	super.updateTick(world, x, y, z, rand);
     	if (world.getBlock(x, y + 1, z) != NCBlocks.blockFusionPlasma) {
     		if (isSourceBlock(world, x, y, z)) {

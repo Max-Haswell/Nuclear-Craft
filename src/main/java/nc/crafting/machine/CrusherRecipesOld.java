@@ -53,13 +53,6 @@ public class CrusherRecipesOld
     	this.AddRecipe("oreTin", new ItemStack(NCItems.material, 2, 16));
     	this.AddRecipe("oreSilver", new ItemStack(NCItems.material, 2, 18));
     	this.AddRecipe("oreUranium", new ItemStack(NCItems.material, 2, 19));
-    	/*if (OreDictionary.doesOreNameExist("oreYellorite") && OreDictionary.doesOreNameExist("dustYellorite")) {
-    		this.AddRecipe("oreYellorite", new ItemStack(OreDictionary.getOres("dustYellorite").get(0).getItem(), 2, OreDictionary.getOres("dustYellorite").get(0).getItemDamage()));
-    		this.AddRecipe("oreYellorium", new ItemStack(OreDictionary.getOres("dustYellorite").get(0).getItem(), 2, OreDictionary.getOres("dustYellorite").get(0).getItemDamage()));
-    	} else if (OreDictionary.doesOreNameExist("oreYellorium") && OreDictionary.doesOreNameExist("dustYellorium")) {
-    		this.AddRecipe("oreYellorite", new ItemStack(OreDictionary.getOres("dustYellorium").get(0).getItem(), 2, OreDictionary.getOres("dustYellorium").get(0).getItemDamage()));
-    		this.AddRecipe("oreYellorium", new ItemStack(OreDictionary.getOres("dustYellorium").get(0).getItem(), 2, OreDictionary.getOres("dustYellorium").get(0).getItemDamage()));
-    	}*/
     	this.AddRecipe("oreThorium", new ItemStack(NCItems.material, 2, 20));
     	this.AddRecipe("orePlutonium", new ItemStack(NCItems.material, 2, 33));
     	this.AddRecipe("oreLithium", new ItemStack(NCItems.material, 2, 44));
@@ -84,13 +77,6 @@ public class CrusherRecipesOld
     	this.AddRecipe("ingotSilver", new ItemStack(NCItems.material, 1, 18));
     	this.AddRecipe("ingotUranium", new ItemStack(NCItems.material, 1, 19));
     	this.AddRecipe("ingotTough", new ItemStack(NCItems.material, 1, 22));
-    	/*if (OreDictionary.doesOreNameExist("ingotYellorite") && OreDictionary.doesOreNameExist("dustYellorite")) {
-    		this.AddRecipe("oreYellorite", new ItemStack(OreDictionary.getOres("dustYellorite").get(0).getItem(), 1, OreDictionary.getOres("dustYellorite").get(0).getItemDamage()));
-    		this.AddRecipe("oreYellorium", new ItemStack(OreDictionary.getOres("dustYellorite").get(0).getItem(), 1, OreDictionary.getOres("dustYellorite").get(0).getItemDamage()));
-    	} else if (OreDictionary.doesOreNameExist("oreYellorium") && OreDictionary.doesOreNameExist("dustYellorium")) {
-    		this.AddRecipe("oreYellorite", new ItemStack(OreDictionary.getOres("dustYellorium").get(0).getItem(), 1, OreDictionary.getOres("dustYellorium").get(0).getItemDamage()));
-    		this.AddRecipe("oreYellorium", new ItemStack(OreDictionary.getOres("dustYellorium").get(0).getItem(), 1, OreDictionary.getOres("dustYellorium").get(0).getItemDamage()));
-    	}*/
     	this.AddRecipe("ingotThorium", new ItemStack(NCItems.material, 1, 20));
     	this.AddRecipe("ingotBronze", new ItemStack(NCItems.material, 1, 21));
     	this.AddRecipe("ingotLithium", new ItemStack(NCItems.material, 1, 44));

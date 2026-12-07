@@ -102,7 +102,4 @@ public class ContainerNuclearWorkspace extends Container {
         return itemstack;
     }
 	
-	/*public boolean func_94530_a(ItemStack stack, Slot slot) {
-        return slot.inventory != this.craftResult && super.func_94530_a(stack, slot);
-    }*/
 }

@@ -37,10 +37,6 @@ public class TileSuperElectromagnet extends TileInventory implements IEnergyHand
 			if (flag != flag1) { flag1 = flag; BlockSuperElectromagnet.updateBlockState(flag, this.worldObj, this.xCoord, this.yCoord, this.zCoord); }
 			tickCount = 0;
 		} else tickCount ++;
-		/*if (soundCount >= 67) {
-			if (flag1) worldObj.playSoundEffect(this.xCoord, this.yCoord, this.zCoord, "nc:shield5", 0.5F, 1F);
-			soundCount = 0;
-		} else soundCount ++;*/
 		markDirty();
 	}
 	
