@@ -906,3 +906,7 @@ nc.tooltip.params.cool_the_superconducting_electromagnets_requires_s_mb_of_liqui
 nc.tooltip.params.uses_basic_nuclear_fuel_and_universal_reactant_to_generate_s_rft=Uses basic nuclear fuel and Universal Reactant to generate %s RF/t
 nc.tooltip.params.a_devastating_weapon_which_removes_all_rf_from_every_block_in_a_s_block_radius=A devastating weapon which removes all RF from every block in a %s block radius.
 nc.tooltip.params.stores_s_rf_right_click_on_a_side_without_sneaking_to=Stores %sRF. Right click on a side without sneaking to
+# Плавильня (порт из NuclearCraft 2.19d)
+tile.melterIdle.name=Melter
+tile.melterActive.name=Melter
+nc.tooltip.uses_rf_to_melt_dusts_into_ingots=Uses RF to melt dusts into ingots

@@ -912,3 +912,7 @@ nc.tooltip.params.cool_the_superconducting_electromagnets_requires_s_mb_of_liqui
 nc.tooltip.params.uses_basic_nuclear_fuel_and_universal_reactant_to_generate_s_rft=Использует простое ядерное топливо и универсальный реагент, чтобы вырабатывать %s RF/t
 nc.tooltip.params.a_devastating_weapon_which_removes_all_rf_from_every_block_in_a_s_block_radius=Опустошающее оружие: убирает всю RF у всех блоков в радиусе %s блоков.
 nc.tooltip.params.stores_s_rf_right_click_on_a_side_without_sneaking_to=Хранит %sRF. Щёлкните правой кнопкой по стороне без приседания, чтобы
+# Плавильня (порт из NuclearCraft 2.19d)
+tile.melterIdle.name=Плавильня
+tile.melterActive.name=Плавильня
+nc.tooltip.uses_rf_to_melt_dusts_into_ingots=Использует RF, чтобы плавить пыль в слитки

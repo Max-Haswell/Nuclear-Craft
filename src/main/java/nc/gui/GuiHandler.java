@@ -18,6 +18,7 @@ import nc.container.machine.ContainerElectrolyser;
 import nc.container.machine.ContainerFactory;
 import nc.container.machine.ContainerFurnace;
 import nc.container.machine.ContainerHastener;
+import nc.container.machine.ContainerMelter;
 import nc.container.machine.ContainerHeliumExtractor;
 import nc.container.machine.ContainerIoniser;
 import nc.container.machine.ContainerIrradiator;
@@ -42,6 +43,7 @@ import nc.gui.machine.GuiElectrolyser;
 import nc.gui.machine.GuiFactory;
 import nc.gui.machine.GuiFurnace;
 import nc.gui.machine.GuiHastener;
+import nc.gui.machine.GuiMelter;
 import nc.gui.machine.GuiHeliumExtractor;
 import nc.gui.machine.GuiIoniser;
 import nc.gui.machine.GuiIrradiator;
@@ -66,6 +68,7 @@ import nc.tile.machine.TileElectrolyser;
 import nc.tile.machine.TileFactory;
 import nc.tile.machine.TileFurnace;
 import nc.tile.machine.TileHastener;
+import nc.tile.machine.TileMelter;
 import nc.tile.machine.TileHeliumExtractor;
 import nc.tile.machine.TileIoniser;
 import nc.tile.machine.TileIrradiator;
@@ -113,6 +116,9 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 7:
 					if(entity instanceof TileHastener) return new ContainerHastener(player.inventory, (TileHastener) entity);
+					return null;
+				case 24:
+					if(entity instanceof TileMelter) return new ContainerMelter(player.inventory, (TileMelter) entity);
 					return null;
 				case 8:
 					if(entity instanceof TileFissionReactor) return new ContainerFissionReactor(player.inventory, (TileFissionReactor) entity);
@@ -194,6 +200,9 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 7:
 					if(entity instanceof TileHastener) return new GuiHastener(player.inventory, (TileHastener) entity);
+					return null;
+				case 24:
+					if(entity instanceof TileMelter) return new GuiMelter(player.inventory, (TileMelter) entity);
 					return null;
 				case 8:
 					if(entity instanceof TileFissionReactor) return new GuiFissionReactor(player.inventory, (TileFissionReactor) entity);

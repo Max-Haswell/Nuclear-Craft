@@ -33,6 +33,14 @@ public abstract class NCRecipeHelper {
 	 * для совместимости, но внутри всё хранится как {@link MachineRecipe}.
 	 */
 	private final java.util.List<MachineRecipe> recipes = new java.util.ArrayList<MachineRecipe>();
+
+	/**
+	 * Только рецепты с шансовыми выходами. Хранятся отдельно, потому что
+	 * основной поиск (старая карта) должен оставаться детерминированным:
+	 * машина сначала проверяет, поместится ли гарантированный результат,
+	 * и лишь потом добавляет то, что выпало по шансу.
+	 */
+	private final java.util.List<MachineRecipe> chanceRecipes = new java.util.ArrayList<MachineRecipe>();
 	
 	/**
 	 * Индекс «предмет -> рецепты, где он подходит как вход». Позволяет не
@@ -292,7 +300,24 @@ public abstract class NCRecipeHelper {
 		}
 		MachineRecipe recipe = new MachineRecipe(ins, outs, 0);
 		recipes.add(recipe);
+		chanceRecipes.add(recipe);
 		indexRecipe(recipe);
+	}
+	
+	/**
+	 * Прокрутить шансовые выходы для набора входов. Возвращает только то,
+	 * что реально выпало; для каждой подходящей записи бросок свой.
+	 */
+	public java.util.List<ItemStack> rollChanceOutputs(java.util.Random random, ItemStack... input) {
+		java.util.List<ItemStack> out = new java.util.ArrayList<ItemStack>();
+		for (MachineRecipe recipe : chanceRecipes) {
+			if (!recipe.matches(input)) continue;
+			ItemStack[] rolled = recipe.results(random);
+			for (int i = 0; i < rolled.length; i++) {
+				if (rolled[i] != null) out.add(rolled[i]);
+			}
+		}
+		return out;
 	}
 	
 	/**

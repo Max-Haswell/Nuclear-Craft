@@ -22,6 +22,8 @@ public class NCBlocks {
 	public static Block separatorActive;
 	public static Block hastenerIdle;
 	public static Block hastenerActive;
+	public static Block melterIdle;
+	public static Block melterActive;
 	public static Block graphiteBlock;
 	public static Block cellBlock;
 	public static Block reactorBlock;
