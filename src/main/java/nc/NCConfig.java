@@ -86,6 +86,9 @@ public final class NCConfig {
 	// Melter (плавильня) — перенесена из NuclearCraft 2.19d
 	NuclearCraft.melterSpeed = config.getInt("Melter Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.melterEfficiency = config.getInt("Melter Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	// Pressurizer (пресс)
+	NuclearCraft.pressurizerSpeed = config.getInt("Pressurizer Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.pressurizerEfficiency = config.getInt("Pressurizer Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserSpeed = config.getInt("Electrolyser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserEfficiency = config.getInt("Electrolyser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.oxidiserSpeed = config.getInt("Oxidiser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");

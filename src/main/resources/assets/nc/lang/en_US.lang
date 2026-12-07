@@ -910,3 +910,8 @@ nc.tooltip.params.stores_s_rf_right_click_on_a_side_without_sneaking_to=Stores %
 tile.melterIdle.name=Melter
 tile.melterActive.name=Melter
 nc.tooltip.uses_rf_to_melt_dusts_into_ingots=Uses RF to melt dusts into ingots
+
+# Пресс (порт из NuclearCraft 2.19d)
+tile.pressurizerIdle.name=Pressurizer
+tile.pressurizerActive.name=Pressurizer
+nc.tooltip.uses_rf_to_press_dusts_into_ingots=Uses RF to press dusts into ingots and gems
