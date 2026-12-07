@@ -211,4 +211,13 @@ public class BlockFissionReactor extends BlockContainer {
 	public ItemStack getPickBlock(MovingObjectPosition target, World world, int x, int y, int z, EntityPlayer player) {
 		return new ItemStack(NCBlocks.fissionReactorGraphiteIdle);
 	}
+	
+	@Override
+	public void onNeighborBlockChange(World world, int x, int y, int z, Block block) {
+		super.onNeighborBlockChange(world, x, y, z, block);
+		// Рядом изменился блок — просим реактор сразу перепроверить структуру,
+		// а не ждать плановой проверки.
+		TileEntity tile = world.getTileEntity(x, y, z);
+		if (tile instanceof TileFissionReactor) ((TileFissionReactor) tile).markStructureDirty();
+	}
 }

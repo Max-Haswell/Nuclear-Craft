@@ -16,6 +16,19 @@ import net.minecraftforge.oredict.OreDictionary;
 public class TileFissionReactor extends TileGeneratorInventory {
 	
 	private int tickCount = 0;
+	/**
+	 * Проверка структуры (полный обход всех блоков) — дорогая операция.
+	 * Пока реактор собран и блоки рядом не менялись, обходим реже;
+	 * при любом изменении блока рядом проверка запускается сразу (см. markStructureDirty).
+	 */
+	private boolean structureDirty = true;
+	private int structureTicks = 0;
+	
+	/** Сообщает реактору, что рядом изменился блок: структуру нужно перепроверить. */
+	public void markStructureDirty() {
+		this.structureDirty = true;
+	}
+
 	public int complete;
 	
 	public int x0 = 0;
@@ -857,7 +870,11 @@ public class TileFissionReactor extends TileGeneratorInventory {
 	}
 	
 	private boolean checkStructure() {
-		if (tickCount >= NuclearCraft.fissionUpdateRate) {
+		// Полный обход структуры — дорого. Пока ничего рядом не менялось, проверяем
+			// её редко (раз в 10 циклов); после изменения блока — сразу.
+			if (tickCount >= NuclearCraft.fissionUpdateRate && (structureDirty || structureTicks++ >= NuclearCraft.fissionUpdateRate * 10)) {
+				structureDirty = false;
+				structureTicks = 0;
 			int l = NuclearCraft.fissionMaxLength + 2;
 			Block b = NCBlocks.reactorBlock;
 			Block r = NCBlocks.fissionReactorGraphiteIdle;
