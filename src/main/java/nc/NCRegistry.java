@@ -283,26 +283,26 @@ public final class NCRegistry {
 	// Fluid Registry
 	NuclearCraft.liquidHelium = new FluidHelium("NuclearCraft.liquidHelium");
 	FluidRegistry.registerFluid(NuclearCraft.liquidHelium);
-	NCBlocks.blockHelium = new BlockHelium(NuclearCraft.liquidHelium, liquidhelium.setReplaceable(), NuclearCraft.heliumfreeze).setCreativeTab(NuclearCraft.tabNC).setBlockName("liquidHeliumBlock");
+	NCBlocks.blockHelium = new BlockHelium(NuclearCraft.liquidHelium, NuclearCraft.liquidhelium.setReplaceable(), NuclearCraft.heliumfreeze).setCreativeTab(NuclearCraft.tabNC).setBlockName("liquidHeliumBlock");
 	GameRegistry.registerBlock(NCBlocks.blockHelium, "liquidHeliumBlock");
 	NuclearCraft.fusionPlasma = new FluidPlasma("NuclearCraft.fusionPlasma");
 	FluidRegistry.registerFluid(NuclearCraft.fusionPlasma);
-	NCBlocks.blockFusionPlasma = new BlockPlasma(NuclearCraft.fusionPlasma, fusionplasma.setReplaceable(), NuclearCraft.plasmaburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("fusionPlasmaBlock");
+	NCBlocks.blockFusionPlasma = new BlockPlasma(NuclearCraft.fusionPlasma, NuclearCraft.fusionplasma.setReplaceable(), NuclearCraft.plasmaburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("fusionPlasmaBlock");
 	GameRegistry.registerBlock(NCBlocks.blockFusionPlasma, "fusionPlasmaBlock");
 	
 	NuclearCraft.steam = new FluidSteam("NuclearCraft.steam");
 	FluidRegistry.registerFluid(NuclearCraft.steam);
-	NCBlocks.blockSteam = new BlockSteam(NuclearCraft.steam, steamMaterial.setReplaceable(), NuclearCraft.steamburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("steamBlock");
+	NCBlocks.blockSteam = new BlockSteam(NuclearCraft.steam, NuclearCraft.steamMaterial.setReplaceable(), NuclearCraft.steamburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("steamBlock");
 	GameRegistry.registerBlock(NCBlocks.blockSteam, "steamBlock");
 	
 	NuclearCraft.denseSteam = new FluidDenseSteam("NuclearCraft.denseSteam");
 	FluidRegistry.registerFluid(NuclearCraft.denseSteam);
-	NCBlocks.blockDenseSteam = new BlockDenseSteam(NuclearCraft.denseSteam, steamMaterial.setReplaceable(), NuclearCraft.steamburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("denseSteamBlock");
+	NCBlocks.blockDenseSteam = new BlockDenseSteam(NuclearCraft.denseSteam, NuclearCraft.steamMaterial.setReplaceable(), NuclearCraft.steamburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("denseSteamBlock");
 	GameRegistry.registerBlock(NCBlocks.blockDenseSteam, "denseSteamBlock");
 	
 	NuclearCraft.superdenseSteam = new FluidSuperdenseSteam("NuclearCraft.superdenseSteam");
 	FluidRegistry.registerFluid(NuclearCraft.superdenseSteam);
-	NCBlocks.blockSuperdenseSteam = new BlockSuperdenseSteam(NuclearCraft.superdenseSteam, steamMaterial.setReplaceable(), NuclearCraft.steamburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("superdenseSteamBlock");
+	NCBlocks.blockSuperdenseSteam = new BlockSuperdenseSteam(NuclearCraft.superdenseSteam, NuclearCraft.steamMaterial.setReplaceable(), NuclearCraft.steamburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("superdenseSteamBlock");
 	GameRegistry.registerBlock(NCBlocks.blockSuperdenseSteam, "superdenseSteamBlock");
 	
 	// Ore Registry
