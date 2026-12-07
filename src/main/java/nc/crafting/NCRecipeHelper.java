@@ -32,15 +32,46 @@ public abstract class NCRecipeHelper {
 		return this.recipeList;
 	}
 
+	/** Имя рецепта для сообщений в лог (задаётся наследниками для понятных предупреждений). */
+	protected String recipeName() {
+		return getClass().getSimpleName();
+	}
+	
+	/** Сообщает о пропущенном рецепте: пустой вход/выход обычно значит, что не хватает предмета или руды. */
+	private void warnSkipped(String why, Object... objects) {
+		FMLLog.warning("[NuclearCraft] Рецепт " + recipeName() + " пропущен: " + why + " — " + describe(objects));
+	}
+	
+	private static String describe(Object... objects) {
+		StringBuilder sb = new StringBuilder();
+		for (int i = 0; i < objects.length; i++) {
+			if (i > 0) sb.append(", ");
+			Object o = objects[i];
+			if (o == null) { sb.append("null"); continue; }
+			if (o instanceof String) { sb.append(o); continue; }
+			if (o instanceof OreStack) { sb.append(((OreStack) o).oreString); continue; }
+			if (o instanceof ItemStack) { sb.append(descr((ItemStack) o)); continue; }
+			if (o instanceof Item) { sb.append(((Item) o).getUnlocalizedName()).append(" (item)"); continue; }
+			if (o instanceof Block) { sb.append(((Block) o).getUnlocalizedName()).append(" (block)"); continue; }
+			sb.append(o.getClass().getSimpleName());
+		}
+		return sb.toString();
+	}
+	
+	private static String descr(ItemStack st) {
+		return st.getItem() == null ? "null" : st.getItem().getUnlocalizedName() + (st.getItemDamage() == 0 ? "" : ":" + st.getItemDamage()) + " x" + st.stackSize;
+	}
+	
 	/** makes sure each item/block is an itemstack */
 	public void addRecipe(Object... objects) {
 		Object[] stack = new Object[objects.length];
 		if(objects.length>this.inputSize+this.outputSize){
-			FMLLog.warning("RecipeHelper - A recipe was removed because it was too long!");
+			warnSkipped("слишком много предметов (" + objects.length + " > " + (inputSize + outputSize) + ")", objects);
 			return;
 		}
 		for (int i = 0; i < objects.length; i++) {
 			if (objects[i] == null) {
+				warnSkipped("пустой предмет в позиции " + i, objects);
 				return;
 			}
 			if (objects[i] instanceof String) {
@@ -48,6 +79,7 @@ public abstract class NCRecipeHelper {
 					if (OreDictionary.getOres(((String) objects[i])).size() > 0) {
 						stack[i] = new OreStack((String)objects[i],1);
 					} else {
+						warnSkipped("нет руды \"" + objects[i] + "\" (вход " + i + ")", objects);
 						return;
 					}
 				} else if (!(i - inputSize > outputSize)) {
@@ -55,6 +87,7 @@ public abstract class NCRecipeHelper {
 					if(ores.size()>0){
 					stack[i] = ores.get(0);
 					}else{
+						warnSkipped("нет руды \"" + objects[i] + "\" (выход " + i + ")", objects);
 						return;
 					}
 				}
@@ -63,6 +96,7 @@ public abstract class NCRecipeHelper {
 					if (OreDictionary.getOres(((OreStack) objects[i]).oreString).size() > 0) {
 						stack[i] = objects[i];
 					} else {
+						warnSkipped("нет руды \"" + ((OreStack) objects[i]).oreString + "\" (вход " + i + ")", objects);
 						return;
 					}
 				} else if (!(i - inputSize > outputSize)) {
@@ -70,12 +104,14 @@ public abstract class NCRecipeHelper {
 					if (ores.size() > 0) {
 						stack[i] = new ItemStack(ores.get(0).getItem(),((OreStack) objects[i]).stackSize, ores.get(0).getItemDamage());
 					} else {
+						warnSkipped("нет руды \"" + ((OreStack) objects[i]).oreString + "\" (выход " + i + ")", objects);
 						return;
 					}
 				}
 			} else if (objects[i] instanceof ItemStack[]) {
-				for (int s = 0; s < ((ItemStack[]) objects[i]).length; i++) {
+				for (int s = 0; s < ((ItemStack[]) objects[i]).length; s++) {   // было i++ — счётчик не менялся
 					if (((ItemStack[]) objects[i])[s] == null) {
+						warnSkipped("пустой вариант предмета " + s + " в позиции " + i, objects);
 						return;
 					}
 				}
