@@ -273,6 +273,60 @@ public abstract class NCRecipeHelper {
 		return null;
 	}
 	
+	/**
+	 * Добавить рецепт с шансовым выходом: побочный продукт выпадает не всегда.
+	 * Например, «дробить руду -> пыль, с 25% ещё и самородок».
+	 */
+	public void addChanceRecipe(float chance, Object[] inputs, Object[] outputs) {
+		java.util.List<RecipeInput> ins = new java.util.ArrayList<RecipeInput>();
+		for (int i = 0; i < inputs.length; i++) ins.add(toInput(inputs[i]));
+		java.util.List<RecipeOutput> outs = new java.util.ArrayList<RecipeOutput>();
+		for (int i = 0; i < outputs.length; i++) {
+			Object o = outputs[i];
+			if (o instanceof ItemStack) {
+				outs.add(RecipeOutput.chance((ItemStack) o, ((ItemStack) o).stackSize, chance));
+			} else if (o instanceof OreStack) {
+				ItemStack[] arr = oreVariants((OreStack) o);
+				if (arr.length > 0) outs.add(RecipeOutput.chance(arr[0], arr[0].stackSize, chance));
+			}
+		}
+		MachineRecipe recipe = new MachineRecipe(ins, outs, 0);
+		recipes.add(recipe);
+		indexRecipe(recipe);
+	}
+	
+	/**
+	 * Добавить обычный рецепт в новом виде: полный контроль над входами
+	 * (пустые позиции, шансы) и выходами.
+	 */
+	public void addRecipe(MachineRecipe recipe) {
+		recipes.add(recipe);
+		indexRecipe(recipe);
+	}
+	
+	private void indexRecipe(MachineRecipe recipe) {
+		for (RecipeInput in : recipe.inputs()) {
+			if (in.isEmpty()) continue;
+			for (ItemStack variant : in.variants()) {
+				if (variant == null) continue;
+				ItemStack key = keyOf(variant);
+				java.util.List<MachineRecipe> list = byInput.get(key);
+				if (list == null) {
+					list = new java.util.ArrayList<MachineRecipe>();
+					byInput.put(key, list);
+				}
+				if (!list.contains(recipe)) list.add(recipe);
+			}
+		}
+	}
+	
+	/** Результаты рецепта с учётом шансов (для машин). */
+	public ItemStack[] getOutputWithChance(java.util.Random random, ItemStack... input) {
+		MachineRecipe recipe = findRecipe(input);
+		if (recipe == null) return new ItemStack[outputSize];
+		return recipe.results(random);
+	}
+	
 	/** Все рецепты в новом представлении (для NEI, JEI, отладки). */
 	public java.util.List<MachineRecipe> recipes() {
 		return java.util.Collections.unmodifiableList(recipes);

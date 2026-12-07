@@ -33,10 +33,10 @@ public class CrusherRecipes extends NCRecipeHelper {
     	oreDust("Tin", 2);
     	oreDust("Silver", 2);
     	oreDust("Lead", 2);
-    	oreDust("Uranium", 2);
+    	oreDustWithBonus("Uranium", 2, 25);
     	addRecipe(oreStack("oreYellorite", 1), oreStack("dustYellorite", 2));
     	addRecipe(oreStack("oreYellorium", 1), oreStack("dustYellorium", 2));
-    	oreDust("Thorium", 2);
+    	oreDustWithBonus("Thorium", 2, 25);
     	addRecipe(oreStack("orePlutonium", 1), new ItemStack(NCItems.material, 2, 33));
     	oreDust("Lithium", 2);
     	oreDust("Boron", 2);
@@ -172,6 +172,18 @@ public class CrusherRecipes extends NCRecipeHelper {
 	
 	public void oreDust(String type, int amount) {
 		addRecipe(oreStack("ore" + type, 1), oreStack("dust" + type, amount));
+	}
+	
+	/**
+	 * Дробление руды с шансовым побочным продуктом: помимо пыли иногда
+	 * выпадает самородок/слиток. Механизм шансов появился в новой системе
+	 * рецептов (см. NCRecipeHelper.addChanceRecipe).
+	 */
+	public void oreDustWithBonus(String type, int amount, int bonusChance) {
+		addRecipe(oreStack("ore" + type, 1), oreStack("dust" + type, amount));
+		addChanceRecipe(bonusChance / 100F,
+			new Object[] {oreStack("ore" + type, 1)},
+			new Object[] {oreStack("ingot" + type, 1)});
 	}
 	
 	public void oreGem(String type, int amount) {
