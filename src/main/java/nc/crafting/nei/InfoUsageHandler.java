@@ -66,7 +66,9 @@ public class InfoUsageHandler extends TemplateRecipeHandler {
 	public void drawExtras(int recipe) {
 		ItemStack stack = ((TemplateRecipeHandler.CachedRecipe)this.arecipes.get(recipe)).getResult().item;
 		String info = InfoRecipes.info().getInfo(stack);
-		String[] parts = info.split("-");
+		// Описания вынесены в локализацию и разделяются переносом строки;
+		// старый английский вариант разделял строки дефисом — поддерживаем оба.
+		String[] parts = info.split(info.contains("\n") ? "\n" : "-");
 		int length = parts.length;
     
 		fontRenderer.drawString(stack.getDisplayName(), 5, 4, 4210752);

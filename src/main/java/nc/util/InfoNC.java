@@ -147,21 +147,9 @@ public class InfoNC {
 	}
 	
 	public static void infoList(List list, String... lines) {
-		// Сначала пробуем перевод всего описания целиком: ключ
-		// nc.tooltip.multi.<весь текст>. Так можно переписать фразу в один
-		// аккуратный абзац, даже если в коде она разбита на несколько строк.
-		String joined = join(lines);
-		if (joined.contains(keyPrefix)) {
-			addLines(list, translate(joined));
-			return;
-		}
-		String multiKey = keyPrefix + "multi." + joinedKey(joined);
-		String translated = StatCollector.translateToLocal(multiKey);
-		if (!translated.equals(multiKey)) {
-			addLines(list, translated);
-			return;
-		}
-		// Иначе переводим построчно: у каждого куска текста свой ключ.
+		// Каждая строка описания — отдельная строка подсказки (как в оригинале).
+		// Переводим построчно, чтобы описание оставалось компактным и не
+		// превращалось в одну длинную строку.
 		for (int i = 0; i < lines.length; i++) {
 			addLines(list, translate(lines[i]));
 		}
