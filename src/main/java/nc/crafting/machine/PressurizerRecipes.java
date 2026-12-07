@@ -32,10 +32,8 @@ public class PressurizerRecipes extends NCRecipeHelper {
 		addRecipe(new ItemStack(NCItems.material, 1, 72), new ItemStack(NCItems.material, 1, 71)); // диборид магния
 		addRecipe(new ItemStack(NCItems.material, 1, 81), new ItemStack(NCItems.material, 1, 80)); // LiMnO2
 		
-		// Пыль -> кристалл
-		addRecipe(new ItemStack(NCItems.material, 1, 11), new ItemStack(Items.diamond, 1)); // алмазная пыль
-		addRecipe(new ItemStack(NCItems.material, 1, 13), new ItemStack(Items.quartz, 1)); // кварцевая пыль
-		addRecipe(new ItemStack(NCItems.material, 1, 14), new ItemStack(Items.coal, 1)); // угольная пыль
+		// Кристаллизация пыли в самоцвет — задача кристаллизатора, поэтому
+		// здесь её нет: пресс отвечает только за металл и плотные блоки.
 		
 		// Спрессованный блок: четыре пыли обсидиана в блок обсидиана
 		pressOre("dustObsidian", 4, "obsidian", 1);

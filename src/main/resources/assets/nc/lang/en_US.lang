@@ -914,4 +914,4 @@ nc.tooltip.uses_rf_to_melt_dusts_into_ingots=Uses RF to melt dusts into ingots
 # Пресс (порт из NuclearCraft 2.19d)
 tile.pressurizerIdle.name=Pressurizer
 tile.pressurizerActive.name=Pressurizer
-nc.tooltip.uses_rf_to_press_dusts_into_ingots=Uses RF to press dusts into ingots and gems
+nc.tooltip.uses_rf_to_press_dusts_into_ingots_and_plates=Uses RF to press dusts into ingots and ingots into plates
