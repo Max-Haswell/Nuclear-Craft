@@ -248,6 +248,9 @@ jobs:
             # Ключевые строки дублируем как замечания к сборке — они видны без скачивания журнала
             grep -i -m 6 -E "What went wrong|Could not|Caused by|FAILURE" gradle.log | cut -c1-400 | \
               while IFS= read -r line; do echo "::error::$line"; done
+            # Ошибки компиляции Java — самое важное: файл, строка и текст ошибки
+            grep -m 12 -E "\.java:[0-9]+: (error|ошибка)" gradle.log | cut -c1-400 | \
+              while IFS= read -r line; do echo "::error::Компиляция: $line"; done
             echo "::error::Gradle завершился с кодом $CODE (подробности выше в журнале шага)"
           else
             tail -n 30 gradle.log
