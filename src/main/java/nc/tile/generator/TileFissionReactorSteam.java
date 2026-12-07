@@ -860,211 +860,71 @@ public class TileFissionReactorSteam extends TileSteamProducer {
     public boolean canExtractItem(int slot, ItemStack stack, int slots) {
         return slot == 1;
     }
-    
-    private boolean find(Block block, int x, int y, int z) {
-    	int xc = xCoord;
-    	int yc = yCoord + y;
-    	int zc = zCoord;
-    	
-    	if (getBlockMetadata() == 4) return (worldObj.getBlock(xc+x, yc, zc+z) == block);
-    	else if (getBlockMetadata() == 2) return (worldObj.getBlock(xc-z, yc, zc+x) == block);
-    	else if (getBlockMetadata() == 5) return (worldObj.getBlock(xc-x, yc, zc-z) == block);
-    	else if (getBlockMetadata() == 3) return (worldObj.getBlock(xc+z, yc, zc-x) == block);
-    	else return false;
-    }
-    
-    private boolean find(Block block, Block block2, Block block3, Block block4, int x, int y, int z) {
-    	int xc = xCoord;
-    	int yc = yCoord + y;
-    	int zc = zCoord;
-    	
-    	if (getBlockMetadata() == 4) return (worldObj.getBlock(xc+x, yc, zc+z) == block || worldObj.getBlock(xc+x, yc, zc+z) == block2 || worldObj.getBlock(xc+x, yc, zc+z) == block3 || worldObj.getBlock(xc+x, yc, zc+z) == block4);
-    	else if (getBlockMetadata() == 2) return (worldObj.getBlock(xc-z, yc, zc+x) == block || worldObj.getBlock(xc-z, yc, zc+x) == block2 || worldObj.getBlock(xc-z, yc, zc+x) == block3 || worldObj.getBlock(xc-z, yc, zc+x) == block4);
-    	else if (getBlockMetadata() == 5) return (worldObj.getBlock(xc-x, yc, zc-z) == block || worldObj.getBlock(xc-x, yc, zc-z) == block2 || worldObj.getBlock(xc-x, yc, zc-z) == block3 || worldObj.getBlock(xc-x, yc, zc-z) == block4);
-    	else if (getBlockMetadata() == 3) return (worldObj.getBlock(xc+z, yc, zc-x) == block || worldObj.getBlock(xc+z, yc, zc-x) == block2 || worldObj.getBlock(xc+z, yc, zc-x) == block3 || worldObj.getBlock(xc+z, yc, zc-x) == block4);
-    	else return false;
-    }
-    
-    private boolean find(Block block, Block block2, Block block3, Block block4, Block block5, int x, int y, int z) {
-    	int xc = xCoord;
-    	int yc = yCoord + y;
-    	int zc = zCoord;
-    	
-    	if (getBlockMetadata() == 4) return (worldObj.getBlock(xc+x, yc, zc+z) == block || worldObj.getBlock(xc+x, yc, zc+z) == block2 || worldObj.getBlock(xc+x, yc, zc+z) == block3 || worldObj.getBlock(xc+x, yc, zc+z) == block4 || worldObj.getBlock(xc+x, yc, zc+z) == block5);
-    	else if (getBlockMetadata() == 2) return (worldObj.getBlock(xc-z, yc, zc+x) == block || worldObj.getBlock(xc-z, yc, zc+x) == block2 || worldObj.getBlock(xc-z, yc, zc+x) == block3 || worldObj.getBlock(xc-z, yc, zc+x) == block4 || worldObj.getBlock(xc-z, yc, zc+x) == block5);
-    	else if (getBlockMetadata() == 5) return (worldObj.getBlock(xc-x, yc, zc-z) == block || worldObj.getBlock(xc-x, yc, zc-z) == block2 || worldObj.getBlock(xc-x, yc, zc-z) == block3 || worldObj.getBlock(xc-x, yc, zc-z) == block4 || worldObj.getBlock(xc-x, yc, zc-z) == block5);
-    	else if (getBlockMetadata() == 3) return (worldObj.getBlock(xc+z, yc, zc-x) == block || worldObj.getBlock(xc+z, yc, zc-x) == block2 || worldObj.getBlock(xc+z, yc, zc-x) == block3 || worldObj.getBlock(xc+z, yc, zc-x) == block4 || worldObj.getBlock(xc+z, yc, zc-x) == block5);
-    	else return false;
-    }
-    
-    private boolean checkStructure() {
-    	// Полный обход структуры — дорого. Пока ничего рядом не менялось, проверяем
-			// её редко (раз в 10 циклов); после изменения блока — сразу.
-			if (tickCount >= NuclearCraft.fissionUpdateRate && (structureDirty || structureTicks++ >= NuclearCraft.fissionUpdateRate * 10)) {
-				structureDirty = false;
-				structureTicks = 0;
-	    	int l = NuclearCraft.fissionMaxLength + 2;
-	    	Block b = NCBlocks.reactorBlock;
-	    	Block r = NCBlocks.fissionReactorGraphiteIdle;
-	    	Block rr = NCBlocks.fissionReactorGraphiteActive;
-	    	Block rs = NCBlocks.fissionReactorSteamIdle;
-	    	Block rrs = NCBlocks.fissionReactorSteamActive;
-	    	boolean f = false;
-	    	int rz = 0;
-	    	int z0 = 0;
-	    	int x0 = 0;
-	    	int y0 = 0;
-	    	int z1 = 0;
-	    	int x1 = 0;
-	    	int y1 = 0;
-	    	for (int z = 0; z <= l; z++) {
-	    		if ((find(b, 0, 1, 0) || find(b, 0, -1, 0)) || ((find(b, 1, 1, 0) || find(b, 1, -1, 0)) && find(b, 1, 0, 0)) || ((find(b, 1, 1, 0) && !find(b, 1, -1, 0)) && !find(b, 1, 0, 0)) || ((!find(b, 1, 1, 0) && find(b, 1, -1, 0)) && !find(b, 1, 0, 0))) {
-		    		if (/*!find(b, 0, 0, -z) &&*/ !find(b, 0, 1, -z) && !find(b, 0, -1, -z) && (find(b, r, rr, rs, rrs, 0, 0, -z + 1) || find(b, r, rr, rs, rrs, 0, 1, -z + 1) || find(b, r, rr, rs, rrs, 0, -1, -z + 1))) {
-		    			rz = l - z;
-		    			z0 = -z;
-		    			f = true;
-		    			break;
-		    		}
-	    		} else if (!find(b, 0, 0, -z) && !find(b, 1, 1, -z) && !find(b, 1, -1, -z) && find(b, r, rr, rs, rrs, 0, 0, -z + 1) && find(b, 1, 0, -z) && find(b, 1, 1, -z + 1) && find(b, 1, -1, -z + 1)) {
-	    			rz = l - z;
-	    			z0 = -z;
-	    			f = true;
-	    			break;
-	    		}
-	    	}
-	    	if (!f) {
-	    		complete = 0; problem = StatCollector.translateToLocal("gui.casingIncomplete"); return false;
-	    	}
-	    	f = false;
-	    	for (int y = 0; y <= l; y++) {
-	    		if (/*!find(b, x0, -y, z0) && */!find(b, x0, -y + 1, z0) && !find(b, x0 + 1, -y, z0) && !find(b, x0, -y, z0 + 1) && find(b, r, rr, rs, rrs, x0 + 1, -y, z0 + 1) && find(b, r, rr, rs, rrs, x0, -y + 1, z0 + 1) && find(b, r, rr, rs, rrs, x0 + 1, -y + 1, z0)) {
-	    			y0 = -y;
-	    			f = true;
-	    			break;
-	    		}
-	    	}
-	    	if (!f) {
-	    		complete = 0; problem = StatCollector.translateToLocal("gui.casingIncomplete"); return false;
-	    	}
-	    	f = false;
-	    	for (int z = 0; z <= rz; z++) {
-	    		if (/*!find(b, x0, y0, z) &&*/ !find(b, x0, y0 + 1, z) && !find(b, x0 + 1, y0, z) && !find(b, x0, y0, z - 1) && find(b, r, rr, rs, rrs, x0 + 1, y0, z - 1) && find(b, r, rr, rs, rrs, x0, y0 + 1, z - 1) && find(b, r, rr, rs, rrs, x0 + 1, y0 + 1, z)) {
-	    			z1 = z;
-	    			f = true;
-	    			break;
-	    		}
-	    	}
-	    	if (!f) {
-	    		complete = 0; problem = StatCollector.translateToLocal("gui.casingIncomplete"); return false;
-	    	}
-	    	f = false;
-	    	for (int x = 0; x <= l; x++) {
-	    		if (/*!find(b, x0 + x, y0, z0) &&*/ !find(b, x0 + x, y0 + 1, z0) && !find(b, x0 + x - 1, y0, z0) && !find(b, x0 + x, y0, z0 + 1) && find(b, r, rr, rs, rrs, x0 + x - 1, y0, z0 + 1) && find(b, r, rr, rs, rrs, x0 + x, y0 + 1, z0 + 1) && find(b, r, rr, rs, rrs, x0 + x - 1, y0 + 1, z0)) {
-	    			x1 = x0 + x;
-	    			f = true;
-	    			break;
-	    		}
-	    	}
-	    	if (!f) {
-	    		complete = 0; problem = StatCollector.translateToLocal("gui.casingIncomplete"); return false;
-	    	}
-	    	f = false;
-	    	for (int y = 0; y <= l; y++) {
-	    		if (/*!find(b, x0, y0 + y, z0) &&*/ !find(b, x0, y0 + y - 1, z0) && !find(b, x0 + 1, y0 + y, z0) && !find(b, x0, y0 + y, z0 + 1) && find(b, r, rr, rs, rrs, x0 + 1, y0 + y, z0 + 1) && find(b, r, rr, rs, rrs, x0, y0 + y - 1, z0 + 1) && find(b, r, rr, rs, rrs, x0 + 1, y0 + y - 1, z0)) {
-	    			y1 = y0 + y;
-	    			f = true;
-	    			break;
-	    		}
-	    	}
-	    	if (!f) {
-	    		complete = 0; problem = StatCollector.translateToLocal("gui.casingIncomplete"); return false;
-	    	}
-	    	f = false;
-	    	if ((x0 > 0 || x1 < 0) || (y0 > 0 || y1 < 0) || (z0 > 0 || z1 < 0) || x1 - x0 < 1 || y1 - y0 < 1 || z1 - z0 < 1) {
-	    		problem = StatCollector.translateToLocal("gui.invalidStructure");
-	    		complete = 0;
-				return false;
-	    	}
-	    	for (int z = z0; z <= z1; z++) {
-	    		for (int x = x0; x <= x1; x++) {
-	    			for (int y = y0; y <= y1; y++) {
-	    				if(find(r, rr, rs, rrs, x, y, z)) {
-	    					if (x == 0 && y == 0 && z == 0) {} else {
-	    						problem = StatCollector.translateToLocal("gui.multipleControllers");
-	    						complete = 0;
-	    						return false;
-	    					}
-	    				}
-	    			}
-	    		}
-	    	}
-	    	for (int z = z0 + 1; z <= z1 - 1; z++) {
-	    		for (int x = x0 + 1; x <= x1 - 1; x++) {
-	    			if(!find(b, x, y0, z) && !(x == 0 && y0 == 0 && z == 0)) {
-	    				problem = StatCollector.translateToLocal("gui.casingIncomplete");
-	    				complete = 0;
-	    				return false;
-	    			}
-	    			if(!find(b, x, y1, z) && !(x == 0 && y1 == 0 && z == 0)) {
-	    				problem = StatCollector.translateToLocal("gui.casingIncomplete");
-	    				complete = 0;
-	    				return false;
-	    			}
-	    		}
-	    	}
-	    	for (int y = y0 + 1; y <= y1 - 1; y++) {
-	    		for (int x = x0 + 1; x <= x1 - 1; x++) {
-	    			if(!find(b, x, y, z0) && !(x == 0 && y == 0 && z0 == 0)) {
-	    				problem = StatCollector.translateToLocal("gui.casingIncomplete");
-	    				complete = 0;
-	    				return false;
-	    			}
-	    			if(!find(b, x, y, z1) && !(x == 0 && y == 0 && z1 == 0)) {
-	    				problem = StatCollector.translateToLocal("gui.casingIncomplete");
-	    				complete = 0;
-	    				return false;
-	    			}
-	    		}
-	    		for (int z = z0 + 1; z <= z1 - 1; z++) {
-	    			if(!find(b, x0, y, z) && !(x0 == 0 && y == 0 && z == 0)) {
-	    				problem = StatCollector.translateToLocal("gui.casingIncomplete");
-	    				complete = 0;
-	    				return false;
-	    			}
-	    			if(!find(b, x1, y, z) && !(x1 == 0 && y == 0 && z == 0)) {
-	    				problem = StatCollector.translateToLocal("gui.casingIncomplete");
-	    				complete = 0;
-	    				return false;
-	    			}
-	    		}
-	    	}
-	    	for (int z = z0 + 1; z <= z1 - 1; z++) {
-	    		for (int x = x0 + 1; x <= x1 - 1; x++) {
-	    			for (int y = y0 + 1; y <= y1 - 1; y++) {
-	    				if(find(b, r, rr, rs, rrs, x, y, z)) {
-	    					problem = StatCollector.translateToLocal("gui.casingInInterior");
-	    					complete = 0;
-	    					return false;
-	    				}
-	    			}
-	    		}
-	    	}
-	    	//problem = StatCollector.translateToLocal("gui.casingIncomplete");
-	    	complete = 1;
-	    	tickCount = 0;
-	    	this.x0 = x0;
-	    	this.y0 = y0;
-	    	this.z0 = z0;
-	    	this.x1 = x1;
-	    	this.y1 = y1;
-	    	this.z1 = z1;
-	    	lx = x1 + 1 - x0;
-	    	ly = y1 + 1 - y0;
-	    	lz = z1 + 1 - z0;
-	    	return true;
-		} else {
-			tickCount ++;
-			return complete == 1;
+	private boolean find(Block block, int x, int y, int z) {
+		int xc = xCoord;
+		int yc = yCoord + y;
+		int zc = zCoord;
+		
+		if (getBlockMetadata() == 4) return (worldObj.getBlock(xc+x, yc, zc+z) == block);
+		else if (getBlockMetadata() == 2) return (worldObj.getBlock(xc-z, yc, zc+x) == block);
+		else if (getBlockMetadata() == 5) return (worldObj.getBlock(xc-x, yc, zc-z) == block);
+		else if (getBlockMetadata() == 3) return (worldObj.getBlock(xc+z, yc, zc-x) == block);
+		else return false;
+	}
+	
+	private boolean find(Block block, Block block2, Block block3, Block block4, int x, int y, int z) {
+		int xc = xCoord;
+		int yc = yCoord + y;
+		int zc = zCoord;
+		
+		if (getBlockMetadata() == 4) return (worldObj.getBlock(xc+x, yc, zc+z) == block || worldObj.getBlock(xc+x, yc, zc+z) == block2 || worldObj.getBlock(xc+x, yc, zc+z) == block3 || worldObj.getBlock(xc+x, yc, zc+z) == block4);
+		else if (getBlockMetadata() == 2) return (worldObj.getBlock(xc-z, yc, zc+x) == block || worldObj.getBlock(xc-z, yc, zc+x) == block2 || worldObj.getBlock(xc-z, yc, zc+x) == block3 || worldObj.getBlock(xc-z, yc, zc+x) == block4);
+		else if (getBlockMetadata() == 5) return (worldObj.getBlock(xc-x, yc, zc-z) == block || worldObj.getBlock(xc-x, yc, zc-z) == block2 || worldObj.getBlock(xc-x, yc, zc-z) == block3 || worldObj.getBlock(xc-x, yc, zc-z) == block4);
+		else if (getBlockMetadata() == 3) return (worldObj.getBlock(xc+z, yc, zc-x) == block || worldObj.getBlock(xc+z, yc, zc-x) == block2 || worldObj.getBlock(xc+z, yc, zc-x) == block3 || worldObj.getBlock(xc+z, yc, zc-x) == block4);
+		else return false;
+	}
+	
+	private boolean find(Block block, Block block2, Block block3, Block block4, Block block5, int x, int y, int z) {
+		int xc = xCoord;
+		int yc = yCoord + y;
+		int zc = zCoord;
+		
+		if (getBlockMetadata() == 4) return (worldObj.getBlock(xc+x, yc, zc+z) == block || worldObj.getBlock(xc+x, yc, zc+z) == block2 || worldObj.getBlock(xc+x, yc, zc+z) == block3 || worldObj.getBlock(xc+x, yc, zc+z) == block4 || worldObj.getBlock(xc+x, yc, zc+z) == block5);
+		else if (getBlockMetadata() == 2) return (worldObj.getBlock(xc-z, yc, zc+x) == block || worldObj.getBlock(xc-z, yc, zc+x) == block2 || worldObj.getBlock(xc-z, yc, zc+x) == block3 || worldObj.getBlock(xc-z, yc, zc+x) == block4 || worldObj.getBlock(xc-z, yc, zc+x) == block5);
+		else if (getBlockMetadata() == 5) return (worldObj.getBlock(xc-x, yc, zc-z) == block || worldObj.getBlock(xc-x, yc, zc-z) == block2 || worldObj.getBlock(xc-x, yc, zc-z) == block3 || worldObj.getBlock(xc-x, yc, zc-z) == block4 || worldObj.getBlock(xc-x, yc, zc-z) == block5);
+		else if (getBlockMetadata() == 3) return (worldObj.getBlock(xc+z, yc, zc-x) == block || worldObj.getBlock(xc+z, yc, zc-x) == block2 || worldObj.getBlock(xc+z, yc, zc-x) == block3 || worldObj.getBlock(xc+z, yc, zc-x) == block4 || worldObj.getBlock(xc+z, yc, zc-x) == block5);
+		else return false;
+	}
+
+	/** Общая проверка структуры мультиблока (см. {@link ReactorStructure}). */
+	private boolean checkStructure() {
+		// Полный обход дорогой: пока рядом ничего не менялось, проверяем редко,
+		// после изменения блока — сразу (см. markStructureDirty).
+		if (tickCount >= NuclearCraft.fissionUpdateRate && (structureDirty || structureTicks++ >= NuclearCraft.fissionUpdateRate * 10)) {
+			structureDirty = false;
+			structureTicks = 0;
+			return ReactorStructure.checkStructure(structureHost);
 		}
-    }
+		return complete == 1;
+	}
+	
+	private final ReactorStructure.Host structureHost = new ReactorStructure.Host() {
+		public net.minecraft.world.World world() { return worldObj; }
+		public int meta() { return getBlockMetadata(); }
+		public int xCoord() { return TileFissionReactorSteam.this.xCoord; }
+		public int yCoord() { return TileFissionReactorSteam.this.yCoord; }
+		public int zCoord() { return TileFissionReactorSteam.this.zCoord; }
+		public net.minecraft.block.Block casing() { return NCBlocks.reactorBlock; }
+		public net.minecraft.block.Block[] controllerBlocks() {
+			return new net.minecraft.block.Block[] {NCBlocks.fissionReactorGraphiteIdle, NCBlocks.fissionReactorGraphiteActive, NCBlocks.fissionReactorSteamIdle, NCBlocks.fissionReactorSteamActive};
+		}
+		public void setBounds(int x0, int y0, int z0, int x1, int y1, int z1) {
+			TileFissionReactorSteam.this.x0 = x0; TileFissionReactorSteam.this.y0 = y0; TileFissionReactorSteam.this.z0 = z0;
+			TileFissionReactorSteam.this.x1 = x1; TileFissionReactorSteam.this.y1 = y1; TileFissionReactorSteam.this.z1 = z1;
+			TileFissionReactorSteam.this.lx = x1 + 1 - x0; TileFissionReactorSteam.this.ly = y1 + 1 - y0; TileFissionReactorSteam.this.lz = z1 + 1 - z0;
+		}
+		public void setProblem(String key) { TileFissionReactorSteam.this.problem = StatCollector.translateToLocal(key); }
+		public void setComplete(int complete) { TileFissionReactorSteam.this.complete = complete; }
+		public int complete() { return TileFissionReactorSteam.this.complete; }
+	};
 }
