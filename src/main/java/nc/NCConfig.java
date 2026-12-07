@@ -89,6 +89,9 @@ public final class NCConfig {
 	// Pressurizer (пресс)
 	NuclearCraft.pressurizerSpeed = config.getInt("Pressurizer Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.pressurizerEfficiency = config.getInt("Pressurizer Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	// Crystallizer (кристаллизатор)
+	NuclearCraft.crystallizerSpeed = config.getInt("Crystallizer Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.crystallizerEfficiency = config.getInt("Crystallizer Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserSpeed = config.getInt("Electrolyser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserEfficiency = config.getInt("Electrolyser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.oxidiserSpeed = config.getInt("Oxidiser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");

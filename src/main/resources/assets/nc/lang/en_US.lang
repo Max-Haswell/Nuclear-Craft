@@ -915,3 +915,8 @@ nc.tooltip.uses_rf_to_melt_dusts_into_ingots=Uses RF to melt dusts into ingots
 tile.pressurizerIdle.name=Pressurizer
 tile.pressurizerActive.name=Pressurizer
 nc.tooltip.uses_rf_to_press_dusts_into_ingots_and_plates=Uses RF to press dusts into ingots and ingots into plates
+
+# Кристаллизатор (порт из NuclearCraft 2.19d)
+tile.crystallizerIdle.name=Crystallizer
+tile.crystallizerActive.name=Crystallizer
+nc.tooltip.uses_rf_to_grow_crystals_from_small_parts=Uses RF to grow a whole material out of nine small parts
