@@ -314,7 +314,7 @@ jobs:
             echo "1. Установите Minecraft 1.7.10 и совместимый Forge (сборка использует Forge 10.13.4.1614)."
             echo "2. На клиенте поместите \`NuclearCraft-v$VERSION-client.jar\` в папку \`mods\`."
             echo "3. На сервере поместите \`NuclearCraft-v$VERSION-server.jar\` в папку \`mods\` вместо клиентского JAR."
-            echo "4. Установите на сервер [++EventHelper++]($INSTALL_LINK). Клиентская сборка EventHelper не требует."
+            echo "4. Установите на сервер [**EventHelper**]($INSTALL_LINK). Клиентская сборка EventHelper не требует."
             echo "5. Удалите предыдущие версии NuclearCraft из соответствующих папок \`mods\` и перезапустите клиент и сервер."
             echo
           } > release/NOTES.md
