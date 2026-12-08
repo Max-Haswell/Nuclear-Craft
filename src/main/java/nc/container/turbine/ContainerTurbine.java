@@ -18,6 +18,7 @@ public class ContainerTurbine extends Container {
 	
 	private TileTurbine entity;
 	public int lastRpm;
+	public int lastSteam;
 	public int lastBlades;
 	public int lastGeneration;
 	
@@ -40,6 +41,7 @@ public class ContainerTurbine extends Container {
 			icrafting.sendProgressBarUpdate(this, 1, this.entity.rpm);
 			icrafting.sendProgressBarUpdate(this, 2, this.entity.blades);
 			icrafting.sendProgressBarUpdate(this, 3, this.entity.generation);
+			icrafting.sendProgressBarUpdate(this, 4, this.entity.tank.getFluidAmount());
 		}
 	}
 	
@@ -47,6 +49,7 @@ public class ContainerTurbine extends Container {
 		if (slot == 1) { this.lastRpm = value; }
 		if (slot == 2) { this.lastBlades = value; }
 		if (slot == 3) { this.lastGeneration = value; }
+		if (slot == 4) { this.lastSteam = value; }
 	}
 	
 	/** Турбина — не инвентарь, поэтому близость проверяем сами. */

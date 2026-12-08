@@ -37,6 +37,8 @@ public class GuiTurbine extends GuiContainer {
 		this.fontRendererObj.drawString(speed, this.xSize / 2 - this.fontRendererObj.getStringWidth(speed) / 2, 62, 4210752);
 		String blades = this.entity.blades + "/" + TurbineShaft.MAX_LENGTH;
 		this.fontRendererObj.drawString(blades, this.xSize - 26 - this.fontRendererObj.getStringWidth(blades), 20, 4210752);
+		String steam = this.entity.tank.getFluidAmount() + " mB";
+		this.fontRendererObj.drawString(steam, 28, 22, 4210752);
 	}
 	
 	protected void drawGuiContainerBackgroundLayer(float var1, int var2, int var3) {
@@ -45,5 +47,10 @@ public class GuiTurbine extends GuiContainer {
 		this.drawTexturedModalRect(this.guiLeft, this.guiTop, 0, 0, this.xSize, this.ySize);
 		int k = this.entity.storage.getEnergyStored() * 64 / TileTurbine.CAPACITY;
 		this.drawTexturedModalRect(this.guiLeft + 56, this.guiTop + 57, 176, 153, k, 23);
+		// Уровень пара в баке: полоска той же текстуры, но выше.
+		int steam = this.entity.tank.getFluidAmount() * 50 / TileTurbine.TANK_CAPACITY;
+		if (steam > 0) {
+			this.drawTexturedModalRect(this.guiLeft + 8, this.guiTop + 22 + 50 - steam, 176, 3 + 74 - steam, 10, steam);
+		}
 	}
 }

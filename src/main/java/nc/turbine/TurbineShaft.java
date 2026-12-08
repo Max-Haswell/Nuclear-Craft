@@ -49,4 +49,19 @@ public final class TurbineShaft {
 		if (blades <= 0) return 0;
 		return blades * blades * 20;
 	}
+	
+	/**
+	 * Сколько пара турбина прокачивает за тик, мВ.
+	 * Длинный вал создаёт большее разрежение, поэтому расход растёт линейно,
+	 * а мощность — квадратично: так короткий вал не окупает трубу.
+	 */
+	public static int steamPerTick(int blades) {
+		return blades <= 0 ? 0 : blades * 100;
+	}
+	
+	/** Сколько RF даёт милливедро пара при такой длине вала. */
+	public static int rfPerMillibucket(int blades) {
+		if (blades <= 0) return 0;
+		return 2 * blades;
+	}
 }
