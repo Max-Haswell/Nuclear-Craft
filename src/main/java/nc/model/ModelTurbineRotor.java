@@ -57,6 +57,14 @@ public class ModelTurbineRotor extends ModelBase {
 		blade4.setTextureSize(64, 32);
 		blade4.mirror = true;
 		setRotation(blade4, 0F, 0.7853982F, 0F);
+
+	}
+	
+	/** Модель не умеет поворачивать кубы сама — углы задаём полям. */
+	private void setRotation(ModelRenderer model, float x, float y, float z) {
+		model.rotateAngleX = x;
+		model.rotateAngleY = y;
+		model.rotateAngleZ = z;
 	}
 	
 	public void render(Entity entity, float f, float f1, float f2, float f3, float f4, float f5) {
