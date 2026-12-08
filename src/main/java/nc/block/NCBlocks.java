@@ -129,6 +129,10 @@ public class NCBlocks {
 	public static Block blockDenseSteam;
 	public static Block blockSuperdenseSteam;
 	
+	public static Block geigerBlock;
+	public static Block scrubber;
+	public static Block scrubberActive;
+	
 	public static Block steamGenerator;
 	public static Block steamDecompressor;
 	public static Block denseSteamDecompressor;

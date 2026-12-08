@@ -294,6 +294,10 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.geiger, 1), true, new Object[] {"AAA", "BCB", "AAA", 'A', "plateTin", 'B', "dustRedstone", 'C', "blockGlass"}));
 	// Рад-X: таблетки на основе угольной пыли и олова
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.radX, 2), new Object[] {"dustCoal", "dustTin", new ItemStack(NCItems.fuel, 1, 34)}));
+	// Блок-счётчик: датчик из предмета-счётчика и корпуса
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.geigerBlock, 1), true, new Object[] {"AAA", "BCB", "AAA", 'A', "plateTin", 'B', new ItemStack(NCItems.geiger, 1), 'C', "dustRedstone"}));
+	// Скруббер: корпус из стальных пластин и вентилятор-фильтр
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.scrubber, 1), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateSteel", 'B', "dustCoal", 'C', new ItemStack(NCItems.geiger, 1)}));
 	// Турбина: контроллер на корпусе машины и лопатки из прочных пластин
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineIdle), true, new Object[] {"ABA", "BCB", "ADA", 'A', "plateIron", 'B', "plateReinforced", 'C', NCBlocks.machineBlock, 'D', "blockCopper"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineBlade, 4), true, new Object[] {" A ", "ABA", " A ", 'A', "plateBasic", 'B', "ingotCopper"}));

@@ -1,6 +1,8 @@
 package nc;
 
 import cpw.mods.fml.common.registry.GameRegistry;
+import nc.block.radiation.BlockGeigerBlock;
+import nc.block.radiation.BlockScrubber;
 import nc.block.NCBlocks;
 import nc.crafting.NCRecipeHelper;
 import nc.block.accelerator.BlockSuperElectromagnet;
@@ -176,6 +178,7 @@ import nc.itemblock.reactor.ItemBlockReactorBlock;
 import nc.itemblock.reactor.ItemBlockSpeedBlock;
 import nc.itemblock.storage.ItemBlockLithiumIonBattery;
 import nc.itemblock.storage.ItemBlockVoltaicPile;
+import nc.tile.radiation.TileScrubber;
 import nc.tile.accelerator.TileSuperElectromagnet;
 import nc.tile.accelerator.TileSupercooler;
 import nc.tile.accelerator.TileSynchrotron;
@@ -543,6 +546,12 @@ public final class NCRegistry {
 	NCBlocks.recyclerActive = new BlockRecycler(true).setBlockName("recyclerActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.recyclerActive, ItemBlockRecycler.class, "recyclerActive");
 	
+	NCBlocks.geigerBlock = new BlockGeigerBlock().setBlockName("geigerBlock").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerBlock(NCBlocks.geigerBlock, "geigerBlock");
+	NCBlocks.scrubber = new BlockScrubber(false).setBlockName("scrubber").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerBlock(NCBlocks.scrubber, "scrubber");
+	NCBlocks.scrubberActive = new BlockScrubber(true).setBlockName("scrubberActive");
+	GameRegistry.registerBlock(NCBlocks.scrubberActive, "scrubberActive");
 	NCBlocks.steamGenerator = new BlockSteamGenerator().setBlockName("steamGenerator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.steamGenerator, ItemBlockSteamGenerator.class, "steamGenerator");
 	NCBlocks.steamDecompressor = new BlockSteamDecompressor().setBlockName("steamDecompressor").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
@@ -604,6 +613,7 @@ public final class NCRegistry {
 	GameRegistry.registerTileEntity(TileCfRTG.class, "CfRTGNC");
 	GameRegistry.registerTileEntity(TileWRTG.class, "WRTGNC");
 	GameRegistry.registerTileEntity(TileSteamGenerator.class, "steamGeneratorNC");
+	GameRegistry.registerTileEntity(TileScrubber.class, "scrubberNC");
 	GameRegistry.registerTileEntity(TileSteamDecompressor.class, "steamDecompressorNC");
 	GameRegistry.registerTileEntity(TileDenseSteamDecompressor.class, "denseSteamDecompressorNC");
 	GameRegistry.registerTileEntity(TileFusionReactorBlock.class, "fusionReactorBlockNC");
