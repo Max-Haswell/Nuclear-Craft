@@ -286,6 +286,26 @@ public final class NCRecipeRegistry {
 	GameRegistry.addShapelessRecipe(new ItemStack(NCBlocks.waterCoolerBlock, 1), (new ItemStack (Items.water_bucket, 1)), (new ItemStack (NCBlocks.emptyCoolerBlock, 1)));
 	
 	GameRegistry.addShapelessRecipe(new ItemStack(NCBlocks.heliumCoolerBlock, 1), (new ItemStack (NCBlocks.emptyCoolerBlock, 1)), (new ItemStack (NCItems.fuel, 1, 75)), (new ItemStack (NCItems.fuel, 1, 75)), (new ItemStack (NCItems.fuel, 1, 75)), (new ItemStack (NCItems.fuel, 1, 75)));
+
+	// Девять «продвинутых» реакторных охладителей 2.19d: пустой охладитель + материал
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.quartzCoolerBlock, 1), true, new Object[] {"DQD", "DCD", "DQD", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'Q', new ItemStack(Blocks.quartz_block, 1), 'D', "dustQuartz"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.goldCoolerBlock, 1), true, new Object[] {"GGG", "GCG", "GGG", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'G', "ingotGold"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.lapisCoolerBlock, 1), true, new Object[] {"BCB", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'B', "blockLapis"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.diamondCoolerBlock, 1), true, new Object[] {"DDD", "DCD", "DDD", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'D', "gemDiamond"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.ironCoolerBlock, 1), true, new Object[] {"III", "ICI", "III", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'I', "ingotIron"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.emeraldCoolerBlock, 1), true, new Object[] {"EEE", " C ", "EEE", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'E', "gemEmerald"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.copperCoolerBlock, 1), true, new Object[] {"III", "ICI", "III", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'I', "ingotCopper"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.tinCoolerBlock, 1), true, new Object[] {"TTT", "TCT", "TTT", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'T', "ingotTin"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.magnesiumCoolerBlock, 1), true, new Object[] {"MMM", "MCM", "MMM", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'M', "ingotMagnesium"}));
+
+	// Одноблочные механизмы 2.19d
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.buffer, 1), true, new Object[] {"PSP", "BHB", "PSP", 'S', "plateTin", 'P', "plateBasic", 'H', Blocks.hopper, 'B', Items.bucket}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.activeCooler, 1), true, new Object[] {"PSP", "BCB", "PSP", 'S', "ingotTin", 'P', "plateBasic", 'C', Items.cauldron, 'B', "ingotCopper"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.machineInterface, 1), true, new Object[] {"PSP", "PCP", "PSP", 'S', "plateTin", 'P', "plateBasic", 'C', Blocks.hopper}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.bin, 1), true, new Object[] {"PSP", "PCP", "PSP", 'S', "ingotTough", 'P', "plateBasic", 'C', Blocks.hopper}));
+
+	// Сборщик азота: особая воронка с фильтром
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.nitrogenCollector, 1), true, new Object[] {"PSP", "PCP", "PSP", 'S', "plateTin", 'P', "plateBasic", 'C', Items.cauldron}));
 	
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 2, 79), new Object[] {"dustGraphite", "dustDiamond"}));
 	// Радвей: лекарство от облучения

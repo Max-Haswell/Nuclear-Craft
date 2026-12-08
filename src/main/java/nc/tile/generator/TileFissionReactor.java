@@ -296,6 +296,42 @@ public class TileFissionReactor extends TileGeneratorInventory {
 								coolerHeatThisTick -= NuclearCraft.coolantCool;
 								if (surroundOr(NCBlocks.waterCoolerBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.coolantCool;
 							}
+							if(find(NCBlocks.quartzCoolerBlock, x, y, z)) {
+								coolerHeatThisTick -= NuclearCraft.quartzCool;
+								if (surroundOr(NCBlocks.graphiteBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.quartzCool;
+							}
+							if(find(NCBlocks.goldCoolerBlock, x, y, z)) {
+								coolerHeatThisTick -= NuclearCraft.goldCool;
+								if (surroundOr(NCBlocks.waterCoolerBlock, x, y, z) && surroundOr(NCBlocks.redstoneCoolerBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.goldCool;
+							}
+							if(find(NCBlocks.lapisCoolerBlock, x, y, z)) {
+								coolerHeatThisTick -= NuclearCraft.lapisCool;
+								if (surroundOr(NCBlocks.cellBlock, x, y, z) && surroundOr(NCBlocks.reactorBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.lapisCool;
+							}
+							if(find(NCBlocks.diamondCoolerBlock, x, y, z)) {
+								coolerHeatThisTick -= NuclearCraft.diamondCool;
+								if (surroundOr(NCBlocks.waterCoolerBlock, x, y, z) && surroundOr(NCBlocks.quartzCoolerBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.diamondCool;
+							}
+							if(find(NCBlocks.ironCoolerBlock, x, y, z)) {
+								coolerHeatThisTick -= NuclearCraft.ironCool;
+								if (surroundOr(NCBlocks.goldCoolerBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.ironCool;
+							}
+							if(find(NCBlocks.emeraldCoolerBlock, x, y, z)) {
+								coolerHeatThisTick -= NuclearCraft.emeraldCool;
+								if (surroundOr(NCBlocks.graphiteBlock, x, y, z) && surroundOr(NCBlocks.cellBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.emeraldCool;
+							}
+							if(find(NCBlocks.copperCoolerBlock, x, y, z)) {
+								coolerHeatThisTick -= NuclearCraft.copperCool;
+								if (surroundOr(NCBlocks.glowstoneCoolerBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.copperCool;
+							}
+							if(find(NCBlocks.tinCoolerBlock, x, y, z)) {
+								coolerHeatThisTick -= NuclearCraft.tinCool;
+								if (between(NCBlocks.lapisCoolerBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.tinCool;
+							}
+							if(find(NCBlocks.magnesiumCoolerBlock, x, y, z)) {
+								coolerHeatThisTick -= NuclearCraft.magnesiumCool;
+								if (surroundOr(NCBlocks.reactorBlock, x, y, z) && surroundOr(NCBlocks.graphiteBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.magnesiumCool;
+							}
 							if(find(Blocks.water, x, y, z)) coolerHeatThisTick -= 1;
 						}
 					}

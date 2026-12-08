@@ -147,6 +147,7 @@ public class NCBlocks {
 	public static Block blockSteam;
 	public static Block blockDenseSteam;
 	public static Block blockSuperdenseSteam;
+	public static Block blockNitrogen;
 	
 	public static Block geigerBlock;
 	public static Block scrubber;
@@ -167,4 +168,23 @@ public class NCBlocks {
 	public static Block cobblestoneGenerator;
 	public static Block cobblestoneGeneratorCompact;
 	public static Block cobblestoneGeneratorDense;
+	
+	public static Block nitrogenCollector;
+	public static Block nitrogenCollectorCompact;
+	public static Block nitrogenCollectorDense;
+	
+	public static Block buffer;
+	public static Block bin;
+	public static Block machineInterface;
+	public static Block activeCooler;
+	
+	public static Block ironCoolerBlock;
+	public static Block goldCoolerBlock;
+	public static Block lapisCoolerBlock;
+	public static Block quartzCoolerBlock;
+	public static Block diamondCoolerBlock;
+	public static Block emeraldCoolerBlock;
+	public static Block copperCoolerBlock;
+	public static Block tinCoolerBlock;
+	public static Block magnesiumCoolerBlock;
 }

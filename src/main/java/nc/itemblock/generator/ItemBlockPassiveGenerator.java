@@ -6,7 +6,7 @@ import nc.itemblock.ItemBlockNC;
 import net.minecraft.block.Block;
 
 /**
- * Предмет-блок для трёх пассивных генераторов (гелий, вода, булыжник).
+ * Предмет-блок для пассивных генераторов (гелий, вода, булыжник, азот).
  *
  * {@code GameRegistry.registerBlock} принимает класс предмета, а не готовый
  * экземпляр, поэтому каждый набор подсказок — отдельный небольшой класс.
@@ -39,6 +39,13 @@ public class ItemBlockPassiveGenerator extends ItemBlockNC {
 	public static class Cobblestone extends ItemBlockPassiveGenerator {
 		public Cobblestone(Block block) {
 			super(block, "nc.tooltip.cobblestone_generator");
+		}
+	}
+
+	/** Сборщик азота (все три плотности). */
+	public static class Nitrogen extends ItemBlockPassiveGenerator {
+		public Nitrogen(Block block) {
+			super(block, "nc.tooltip.nitrogen_collector");
 		}
 	}
 }

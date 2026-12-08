@@ -404,6 +404,15 @@ public class NuclearCraft {
 	public static int glowstoneCool;
 	public static int heliumCool;
 	public static int coolantCool;
+	public static int quartzCool;
+	public static int goldCool;
+	public static int lapisCool;
+	public static int diamondCool;
+	public static int ironCool;
+	public static int emeraldCool;
+	public static int copperCool;
+	public static int tinCool;
+	public static int magnesiumCool;
 	
 	public static int fusionMaxRadius;
 	public static int fusionRF;
@@ -574,6 +583,7 @@ public class NuclearCraft {
 	public static Fluid steam;
 	public static Fluid denseSteam;
 	public static Fluid superdenseSteam;
+	public static Fluid nitrogen;
 	
 	@SidedProxy(clientSide = "nc.proxy.ClientProxy", serverSide = "nc.proxy.CommonProxy")
 	public static CommonProxy NCProxy;
@@ -583,6 +593,7 @@ public class NuclearCraft {
 	public static final Material fusionplasma = (new MaterialLiquid(MapColor.purpleColor));
 	public static DamageSource plasmaburn = (new DamageSource("plasmaburn")).setDamageBypassesArmor();
 	public static final Material steamMaterial = (new MaterialLiquid(MapColor.grayColor));
+	public static final Material gasMaterial = (new MaterialLiquid(MapColor.greenColor));
 	public static DamageSource steamburn = (new DamageSource("steamburn")).setDamageBypassesArmor();
 	
 	public static Achievements achievements;

@@ -34,6 +34,15 @@ public class ItemBlockCoolerBlock extends ItemBlockNC {
 		else if (block == NCBlocks.glowstoneCoolerBlock) return NuclearCraft.glowstoneCool;
 		else if (block == NCBlocks.heliumCoolerBlock) return NuclearCraft.heliumCool;
 		else if (block == NCBlocks.coolantCoolerBlock) return NuclearCraft.coolantCool;
+		else if (block == NCBlocks.quartzCoolerBlock) return NuclearCraft.quartzCool;
+		else if (block == NCBlocks.goldCoolerBlock) return NuclearCraft.goldCool;
+		else if (block == NCBlocks.lapisCoolerBlock) return NuclearCraft.lapisCool;
+		else if (block == NCBlocks.diamondCoolerBlock) return NuclearCraft.diamondCool;
+		else if (block == NCBlocks.ironCoolerBlock) return NuclearCraft.ironCool;
+		else if (block == NCBlocks.emeraldCoolerBlock) return NuclearCraft.emeraldCool;
+		else if (block == NCBlocks.copperCoolerBlock) return NuclearCraft.copperCool;
+		else if (block == NCBlocks.tinCoolerBlock) return NuclearCraft.tinCool;
+		else if (block == NCBlocks.magnesiumCoolerBlock) return NuclearCraft.magnesiumCool;
 		else return 0;
 	}
 	
@@ -69,6 +78,42 @@ public class ItemBlockCoolerBlock extends ItemBlockNC {
 		else if (block == NCBlocks.coolantCoolerBlock) return new String[] {
 			"Doubly effective when adjacent to at",
 			"least one Water Reactor Cooler."
+		};
+		else if (block == NCBlocks.quartzCoolerBlock) return new String[] {
+			"Doubly effective when adjacent to",
+			"at least one Quartz destination block."
+		};
+		else if (block == NCBlocks.goldCoolerBlock) return new String[] {
+			"Doubly effective when adjacent to",
+			"one Water and one Redstone Cooler."
+		};
+		else if (block == NCBlocks.lapisCoolerBlock) return new String[] {
+			"Doubly effective when adjacent to",
+			"a Reactor Cell and Reactor Casing."
+		};
+		else if (block == NCBlocks.diamondCoolerBlock) return new String[] {
+			"Doubly effective when adjacent to",
+			"one Water and one Quartz Cooler."
+		};
+		else if (block == NCBlocks.ironCoolerBlock) return new String[] {
+			"Doubly effective when adjacent to",
+			"at least one Gold Cooler."
+		};
+		else if (block == NCBlocks.emeraldCoolerBlock) return new String[] {
+			"Doubly effective when adjacent to",
+			"a Graphite Block and a Reactor Cell."
+		};
+		else if (block == NCBlocks.copperCoolerBlock) return new String[] {
+			"Doubly effective when adjacent to",
+			"at least one Glowstone Cooler."
+		};
+		else if (block == NCBlocks.tinCoolerBlock) return new String[] {
+			"Doubly effective when adjacent to",
+			"two Lapis Coolers along one axis."
+		};
+		else if (block == NCBlocks.magnesiumCoolerBlock) return new String[] {
+			"Doubly effective when adjacent to",
+			"a Casing and a Graphite Block."
 		};
 		else return new String[] {
 				"",

@@ -37,7 +37,9 @@ public class TilePassiveGenerator extends TileEntity implements IFluidHandler {
 		/** Вода — источник воды. */
 		WATER,
 		/** Булыжник — генератор булыжника. */
-		COBBLESTONE
+		COBBLESTONE,
+		/** Азот — сборщик азота. */
+		NITROGEN
 	}
 
 	/** Сколько тиков между порциями ресурса при плотности ×1. */
@@ -68,9 +70,11 @@ public class TilePassiveGenerator extends TileEntity implements IFluidHandler {
 	}
 
 	private Fluid producedFluid() {
-		String name = type == Type.HELIUM ? "helium" : "water";
-		Fluid fluid = FluidRegistry.getFluid(name);
-		return fluid;
+		String name;
+		if (type == Type.HELIUM) name = "helium";
+		else if (type == Type.WATER) name = "water";
+		else name = "nitrogen";
+		return FluidRegistry.getFluid(name);
 	}
 
 	/** Сколько единиц ресурса даёт один шаг при текущей плотности. */

@@ -4,6 +4,12 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import nc.block.radiation.BlockGeigerBlock;
 import nc.block.radiation.BlockScrubber;
 import nc.block.decor.BlockDryEarth;
+import nc.block.machine.BlockSimpleMachine;
+import nc.itemblock.machine.ItemBlockSimpleMachine;
+import nc.tile.other.TileBuffer;
+import nc.tile.other.TileBin;
+import nc.tile.other.TileMachineInterface;
+import nc.tile.other.TileActiveCooler;
 import nc.block.decor.BlockGlowingMushroom;
 import nc.block.decor.BlockTritiumLamp;
 import nc.block.NCBlocks;
@@ -17,6 +23,8 @@ import nc.block.basic.BlockOre;
 import nc.block.crafting.BlockNuclearWorkspace;
 import nc.block.fluid.BlockDenseSteam;
 import nc.block.fluid.BlockHelium;
+import nc.block.fluid.BlockNitrogen;
+import nc.block.fluid.FluidNitrogen;
 import nc.block.fluid.BlockPlasma;
 import nc.block.fluid.BlockSteam;
 import nc.block.fluid.BlockSuperdenseSteam;
@@ -323,6 +331,12 @@ public final class NCRegistry {
 	NCBlocks.blockFusionPlasma = new BlockPlasma(NuclearCraft.fusionPlasma, NuclearCraft.fusionplasma.setReplaceable(), NuclearCraft.plasmaburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("fusionPlasmaBlock");
 	GameRegistry.registerBlock(NCBlocks.blockFusionPlasma, "fusionPlasmaBlock");
 	
+	// Азот: газ, который добывает сборщик азота (в 1.12.2 — FluidType.GAS)
+	NuclearCraft.nitrogen = new FluidNitrogen("nitrogen");
+	FluidRegistry.registerFluid(NuclearCraft.nitrogen);
+	NCBlocks.blockNitrogen = new BlockNitrogen(NuclearCraft.nitrogen, NuclearCraft.gasMaterial.setReplaceable()).setBlockName("nitrogenBlock");
+	GameRegistry.registerBlock(NCBlocks.blockNitrogen, "nitrogenBlock");
+
 	NuclearCraft.steam = new FluidSteam("NuclearCraft.steam");
 	FluidRegistry.registerFluid(NuclearCraft.steam);
 	NCBlocks.blockSteam = new BlockSteam(NuclearCraft.steam, NuclearCraft.steamMaterial.setReplaceable(), NuclearCraft.steamburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("steamBlock");
@@ -377,6 +391,26 @@ public final class NCRegistry {
 	NCBlocks.heliumCoolerBlock = new BlockCoolerBlock().setBlockName("heliumCoolerBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(2.0F);
 	GameRegistry.registerBlock(NCBlocks.heliumCoolerBlock, ItemBlockCoolerBlock.class, "heliumCoolerBlock");
 	
+	// Продвинутые реакторные охладители 2.19d
+	NCBlocks.ironCoolerBlock = new BlockCoolerBlock().setBlockName("ironCoolerBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(2.0F);
+	GameRegistry.registerBlock(NCBlocks.ironCoolerBlock, ItemBlockCoolerBlock.class, "ironCoolerBlock");
+	NCBlocks.goldCoolerBlock = new BlockCoolerBlock().setBlockName("goldCoolerBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(2.0F);
+	GameRegistry.registerBlock(NCBlocks.goldCoolerBlock, ItemBlockCoolerBlock.class, "goldCoolerBlock");
+	NCBlocks.lapisCoolerBlock = new BlockCoolerBlock().setBlockName("lapisCoolerBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(2.0F);
+	GameRegistry.registerBlock(NCBlocks.lapisCoolerBlock, ItemBlockCoolerBlock.class, "lapisCoolerBlock");
+	NCBlocks.quartzCoolerBlock = new BlockCoolerBlock().setBlockName("quartzCoolerBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(2.0F).setLightLevel(0.25F);
+	GameRegistry.registerBlock(NCBlocks.quartzCoolerBlock, ItemBlockCoolerBlock.class, "quartzCoolerBlock");
+	NCBlocks.diamondCoolerBlock = new BlockCoolerBlock().setBlockName("diamondCoolerBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(2.0F);
+	GameRegistry.registerBlock(NCBlocks.diamondCoolerBlock, ItemBlockCoolerBlock.class, "diamondCoolerBlock");
+	NCBlocks.emeraldCoolerBlock = new BlockCoolerBlock().setBlockName("emeraldCoolerBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(2.0F);
+	GameRegistry.registerBlock(NCBlocks.emeraldCoolerBlock, ItemBlockCoolerBlock.class, "emeraldCoolerBlock");
+	NCBlocks.copperCoolerBlock = new BlockCoolerBlock().setBlockName("copperCoolerBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(2.0F);
+	GameRegistry.registerBlock(NCBlocks.copperCoolerBlock, ItemBlockCoolerBlock.class, "copperCoolerBlock");
+	NCBlocks.tinCoolerBlock = new BlockCoolerBlock().setBlockName("tinCoolerBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(2.0F);
+	GameRegistry.registerBlock(NCBlocks.tinCoolerBlock, ItemBlockCoolerBlock.class, "tinCoolerBlock");
+	NCBlocks.magnesiumCoolerBlock = new BlockCoolerBlock().setBlockName("magnesiumCoolerBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(2.0F);
+	GameRegistry.registerBlock(NCBlocks.magnesiumCoolerBlock, ItemBlockCoolerBlock.class, "magnesiumCoolerBlock");
+
 	NCBlocks.speedBlock = new BlockSpeedBlock().setBlockName("speedBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(2.0F);
 	GameRegistry.registerBlock(NCBlocks.speedBlock, ItemBlockSpeedBlock.class, "speedBlock");
 	NCBlocks.blastBlock = new BlockBlastBlock().setBlockName("blastBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(6000.0F).setHardness(10.0F);
@@ -645,6 +679,23 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.glowingMushroom, ItemBlockDecor.GlowingMushroom.class, "glowingMushroom");
 	NCBlocks.dryEarth = new BlockDryEarth();
 	GameRegistry.registerBlock(NCBlocks.dryEarth, ItemBlockDecor.DryEarth.class, "dryEarth");
+	NCBlocks.nitrogenCollector = new BlockPassiveGenerator(BlockPassiveGenerator.Type.NITROGEN, 1).setBlockName("nitrogenCollector");
+	GameRegistry.registerBlock(NCBlocks.nitrogenCollector, ItemBlockPassiveGenerator.Nitrogen.class, "nitrogenCollector");
+	NCBlocks.nitrogenCollectorCompact = new BlockPassiveGenerator(BlockPassiveGenerator.Type.NITROGEN, 8).setBlockName("nitrogenCollectorCompact");
+	GameRegistry.registerBlock(NCBlocks.nitrogenCollectorCompact, ItemBlockPassiveGenerator.Nitrogen.class, "nitrogenCollectorCompact");
+	NCBlocks.nitrogenCollectorDense = new BlockPassiveGenerator(BlockPassiveGenerator.Type.NITROGEN, 64).setBlockName("nitrogenCollectorDense");
+	GameRegistry.registerBlock(NCBlocks.nitrogenCollectorDense, ItemBlockPassiveGenerator.Nitrogen.class, "nitrogenCollectorDense");
+
+	// Одноблочные механизмы 2.19d: буфер, мусорка, интерфейс машины, активный охладитель
+	NCBlocks.buffer = new BlockSimpleMachine("buffer", net.minecraft.block.material.Material.iron, TileBuffer.class).setBlockName("buffer");
+	GameRegistry.registerBlock(NCBlocks.buffer, ItemBlockSimpleMachine.Buffer.class, "buffer");
+	NCBlocks.bin = new BlockSimpleMachine("bin", net.minecraft.block.material.Material.iron, TileBin.class).setBlockName("bin");
+	GameRegistry.registerBlock(NCBlocks.bin, ItemBlockSimpleMachine.Bin.class, "bin");
+	NCBlocks.machineInterface = new BlockSimpleMachine("machineInterface", net.minecraft.block.material.Material.iron, TileMachineInterface.class).setBlockName("machineInterface");
+	GameRegistry.registerBlock(NCBlocks.machineInterface, ItemBlockSimpleMachine.MachineInterface.class, "machineInterface");
+	NCBlocks.activeCooler = new BlockSimpleMachine("activeCooler", net.minecraft.block.material.Material.iron, TileActiveCooler.class).setBlockName("activeCooler");
+	GameRegistry.registerBlock(NCBlocks.activeCooler, ItemBlockSimpleMachine.ActiveCooler.class, "activeCooler");
+
 	NCBlocks.steamGenerator = new BlockSteamGenerator().setBlockName("steamGenerator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.steamGenerator, ItemBlockSteamGenerator.class, "steamGenerator");
 	NCBlocks.steamDecompressor = new BlockSteamDecompressor().setBlockName("steamDecompressor").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
@@ -713,6 +764,10 @@ public final class NCRegistry {
 	GameRegistry.registerTileEntity(TileSteamGenerator.class, "steamGeneratorNC");
 	GameRegistry.registerTileEntity(TileScrubber.class, "scrubberNC");
 	GameRegistry.registerTileEntity(TilePassiveGenerator.class, "passiveGeneratorNC");
+	GameRegistry.registerTileEntity(TileBuffer.class, "bufferNC");
+	GameRegistry.registerTileEntity(TileBin.class, "binNC");
+	GameRegistry.registerTileEntity(TileMachineInterface.class, "machineInterfaceNC");
+	GameRegistry.registerTileEntity(TileActiveCooler.class, "activeCoolerNC");
 	GameRegistry.registerTileEntity(TileSteamDecompressor.class, "steamDecompressorNC");
 	GameRegistry.registerTileEntity(TileDenseSteamDecompressor.class, "denseSteamDecompressorNC");
 	GameRegistry.registerTileEntity(TileFusionReactorBlock.class, "fusionReactorBlockNC");

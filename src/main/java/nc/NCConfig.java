@@ -270,6 +270,15 @@ public final class NCConfig {
 	NuclearCraft.glowstoneCool = fissionConfig.getInt("Glowstone Cooler", "5: Cooler Base Cooling Rates (H/t)", 80, 1, 250, "");
 	NuclearCraft.heliumCool = fissionConfig.getInt("Liquid Helium Cooler", "5: Cooler Base Cooling Rates (H/t)", 125, 1, 250, "");
 	NuclearCraft.coolantCool = fissionConfig.getInt("IC2 Coolant Cooler", "5: Cooler Base Cooling Rates (H/t)", 80, 1, 250, "");
+	NuclearCraft.quartzCool = fissionConfig.getInt("Quartz Cooler", "5: Cooler Base Cooling Rates (H/t)", 60, 1, 250, "");
+	NuclearCraft.goldCool = fissionConfig.getInt("Gold Cooler", "5: Cooler Base Cooling Rates (H/t)", 80, 1, 250, "");
+	NuclearCraft.lapisCool = fissionConfig.getInt("Lapis Cooler", "5: Cooler Base Cooling Rates (H/t)", 80, 1, 250, "");
+	NuclearCraft.diamondCool = fissionConfig.getInt("Diamond Cooler", "5: Cooler Base Cooling Rates (H/t)", 100, 1, 250, "");
+	NuclearCraft.ironCool = fissionConfig.getInt("Iron Cooler", "5: Cooler Base Cooling Rates (H/t)", 55, 1, 250, "");
+	NuclearCraft.emeraldCool = fissionConfig.getInt("Emerald Cooler", "5: Cooler Base Cooling Rates (H/t)", 105, 1, 250, "");
+	NuclearCraft.copperCool = fissionConfig.getInt("Copper Cooler", "5: Cooler Base Cooling Rates (H/t)", 55, 1, 250, "");
+	NuclearCraft.tinCool = fissionConfig.getInt("Tin Cooler", "5: Cooler Base Cooling Rates (H/t)", 80, 1, 250, "");
+	NuclearCraft.magnesiumCool = fissionConfig.getInt("Magnesium Cooler", "5: Cooler Base Cooling Rates (H/t)", 75, 1, 250, "");
 	
 	NuclearCraft.fusionUpdateRate = fusionConfig.getInt("Number of ticks per update of Fusion Reactors", "!: Update Rate", 20, 1, 1000, "");
 	NuclearCraft.fusionSounds = fusionConfig.getBoolean("Enable Fusion Reactor Sound Effects", "!: Sounds", true, "");

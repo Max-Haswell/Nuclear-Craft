@@ -27,7 +27,8 @@ public class BlockPassiveGenerator extends BlockContainer {
 	public enum Type {
 		HELIUM("heliumCollector"),
 		WATER("waterSource"),
-		COBBLESTONE("cobblestoneGenerator");
+		COBBLESTONE("cobblestoneGenerator"),
+		NITROGEN("nitrogenCollector");
 
 		public final String textureName;
 
@@ -75,6 +76,7 @@ public class BlockPassiveGenerator extends BlockContainer {
 		TilePassiveGenerator.Type tileType;
 		if (type == Type.HELIUM) tileType = TilePassiveGenerator.Type.HELIUM;
 		else if (type == Type.WATER) tileType = TilePassiveGenerator.Type.WATER;
+		else if (type == Type.NITROGEN) tileType = TilePassiveGenerator.Type.NITROGEN;
 		else tileType = TilePassiveGenerator.Type.COBBLESTONE;
 		return new TilePassiveGenerator(tileType, density);
 	}
