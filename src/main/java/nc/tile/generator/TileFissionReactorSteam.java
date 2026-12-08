@@ -147,7 +147,7 @@ public class TileFissionReactorSteam extends TileSteamProducer {
     }
     
     public void overheat() {
-    	if (heat >= 1000000 && meltedDown) return;
+    		if (heat >= 1000000 && meltedDown) return;
 		if (heat >= 1000000) {
 			meltedDown = true;
         	
