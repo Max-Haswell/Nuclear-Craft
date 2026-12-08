@@ -303,7 +303,7 @@ jobs:
             esac
           }
           {
-            echo "## Внесённые изменения"
+            echo "### Внесённые изменения"
             echo
             echo "| # | Тип | Описание изменения | Коммит |"
             echo "| :- | :- | :- | :- |"
@@ -320,7 +320,9 @@ jobs:
                 "$NUM" "$(classify "$SUBJECT")" "$SUBJECT" "$SHA" "$REPO_URL" "$SHA"
             done < /tmp/nc_commits.txt
             echo
-            echo "## Установка"
+            echo "---"
+            echo
+            echo "### Установка"
             echo
             echo "1. Установите Minecraft 1.7.10 и совместимый Forge (сборка использует Forge 10.13.4.1614)."
             echo "2. На клиенте поместите \`NuclearCraft-v$VERSION-client.jar\` в папку \`mods\`."
