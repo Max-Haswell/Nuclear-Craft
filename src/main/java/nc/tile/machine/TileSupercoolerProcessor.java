@@ -16,7 +16,7 @@ public class TileSupercoolerProcessor extends TileMachineBase {
 	
 	public TileSupercoolerProcessor() {
 		super("supercooler", 250000, 1, 1, true, true, 200, 8000,
-			NuclearCraft.supercoolerSpeed, NuclearCraft.supercoolerEfficiency, SupercoolerProcessorRecipes.instance());
+			NuclearCraft.supercoolerProcessorSpeed, NuclearCraft.supercoolerProcessorEfficiency, SupercoolerProcessorRecipes.instance());
 	}
 	
 	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
