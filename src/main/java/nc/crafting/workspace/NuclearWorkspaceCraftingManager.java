@@ -142,7 +142,10 @@ public class NuclearWorkspaceCraftingManager {
 	    	this.addRecipe(new NuclearWorkspaceShapedOreRecipe(new ItemStack(NCItems.lithiumIonBattery, 1), true, new Object[] {"AAAA", "BCCB", "BCCB", "DDDD", 'A', "ingotLithiumManganeseDioxide", 'B', "plateAdvanced", 'C', "dustLithium", 'D', "ingotHardCarbon"}));
     	}
     	
-        Collections.sort(this.recipes, new NuclearWorkspaceRecipeSorter());
+        // Сортируем тем же экземпляром, что зарегистрировал категории и
+        // приоритеты: у нового объекта статические таблицы те же, но bake()
+        // сбрасывает карту приоритетов, а внутри уже ничего не добавлено.
+        Collections.sort(this.recipes, NuclearWorkspaceRecipeSorter.INSTANCE);
     }
 
     @SuppressWarnings("unchecked")
