@@ -298,6 +298,12 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.tinCoolerBlock, 1), true, new Object[] {"TTT", "TCT", "TTT", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'T', "ingotTin"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.magnesiumCoolerBlock, 1), true, new Object[] {"MMM", "MCM", "MMM", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'M', "ingotMagnesium"}));
 
+	// Репроцессор отработавшего топлива и экстрактор 2.19d
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fuelReprocessorIdle, 1), true, new Object[] {"PMP", "MCM", "PSP", 'P', "plateAdvanced", 'M', "motor", 'C', "chassis", 'S', "servo"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.extractorIdle, 1), true, new Object[] {"PMP", "BCB", "PSP", 'P', "plateBasic", 'M', "ingotMagnesium", 'B', Items.bucket, 'C', "chassis", 'S', "servo"}));
+	// Прозрачная обшивка камеры: обшивка + стекло
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.reactorCasingTransparent, 1), new Object[] {new ItemStack(NCBlocks.reactorBlock, 1), "blockGlass"}));
+
 	// Сверхпроводящий охладитель электромагнита: олово, лёд и электромагнит
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.electromagnetSupercoolerIdle, 1), true, new Object[] {"TIT", "IEI", "TIT", 'T', "ingotTin", 'I', new ItemStack(NCBlocks.blockIce, 1), 'E', new ItemStack(NCBlocks.electromagnetIdle, 1)}));
 

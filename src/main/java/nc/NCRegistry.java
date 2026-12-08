@@ -81,6 +81,8 @@ import nc.block.turbine.BlockTurbine;
 import nc.block.turbine.BlockTurbineBlade;
 import nc.block.multiblock.BlockHeatExchanger;
 import nc.block.machine.BlockFluidExtractor;
+import nc.block.machine.BlockFuelReprocessor;
+import nc.block.machine.BlockExtractor;
 import nc.block.machine.BlockInfuser;
 import nc.block.machine.BlockPressurizer;
 import nc.block.machine.BlockHeliumExtractor;
@@ -184,6 +186,8 @@ import nc.itemblock.machine.ItemBlockDissolver;
 import nc.itemblock.turbine.ItemBlockTurbine;
 import nc.itemblock.multiblock.ItemBlockHeatExchanger;
 import nc.itemblock.machine.ItemBlockFluidExtractor;
+import nc.itemblock.machine.ItemBlockFuelReprocessor;
+import nc.itemblock.machine.ItemBlockExtractor;
 import nc.itemblock.machine.ItemBlockInfuser;
 import nc.itemblock.machine.ItemBlockPressurizer;
 import nc.itemblock.machine.ItemBlockHeliumExtractor;
@@ -252,6 +256,8 @@ import nc.tile.machine.TileCrystallizer;
 import nc.tile.generator.TileDecayGenerator;
 import nc.tile.machine.TileDissolver;
 import nc.tile.machine.TileFluidExtractor;
+import nc.tile.machine.TileFuelReprocessor;
+import nc.tile.machine.TileExtractor;
 import nc.tile.machine.TileInfuser;
 import nc.tile.machine.TilePressurizer;
 import nc.tile.machine.TileHeliumExtractor;
@@ -377,6 +383,8 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.cellBlock, ItemBlockCellBlock.class, "cellBlock");
 	NCBlocks.reactorBlock = new BlockReactorBlock().setBlockName("reactorBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(3.0F);
 	GameRegistry.registerBlock(NCBlocks.reactorBlock, ItemBlockReactorBlock.class, "reactorBlock");
+	NCBlocks.reactorCasingTransparent = new BlockReactorBlock("reactorCasingTransparent").setBlockName("reactorCasingTransparent").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(3.0F).setLightOpacity(0);
+	GameRegistry.registerBlock(NCBlocks.reactorCasingTransparent, ItemBlockReactorBlock.class, "reactorCasingTransparent");
 	NCBlocks.fusionConnector = new BlockFusionConnector().setBlockName("fusionConnector").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(3.0F);
 	GameRegistry.registerBlock(NCBlocks.fusionConnector, ItemBlockFusionConnector.class, "fusionConnector");
 	
@@ -711,6 +719,15 @@ public final class NCRegistry {
 	NCBlocks.denseSteamDecompressor = new BlockDenseSteamDecompressor().setBlockName("denseSteamDecompressor").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.denseSteamDecompressor, ItemBlockDenseSteamDecompressor.class, "denseSteamDecompressor");
 	
+	NCBlocks.fuelReprocessorIdle = new BlockFuelReprocessor(false).setBlockName("fuelReprocessorIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.fuelReprocessorIdle, ItemBlockFuelReprocessor.class, "fuelReprocessorIdle");
+	NCBlocks.fuelReprocessorActive = new BlockFuelReprocessor(true).setBlockName("fuelReprocessorActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.fuelReprocessorActive, ItemBlockFuelReprocessor.class, "fuelReprocessorActive");
+	NCBlocks.extractorIdle = new BlockExtractor(false).setBlockName("extractorIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.extractorIdle, ItemBlockExtractor.class, "extractorIdle");
+	NCBlocks.extractorActive = new BlockExtractor(true).setBlockName("extractorActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.extractorActive, ItemBlockExtractor.class, "extractorActive");
+
 	NCBlocks.electromagnetSupercoolerIdle = new BlockElectromagnetSupercooler(false).setBlockName("electromagnetSupercoolerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(8.0F).setHardness(3.0F);
 	GameRegistry.registerBlock(NCBlocks.electromagnetSupercoolerIdle, ItemBlockElectromagnetSupercooler.class, "electromagnetSupercoolerIdle");
 	NCBlocks.electromagnetSupercoolerActive = new BlockElectromagnetSupercooler(true).setBlockName("electromagnetSupercoolerActive").setStepSound(Block.soundTypeMetal).setResistance(8.0F).setHardness(3.0F);
@@ -775,6 +792,8 @@ public final class NCRegistry {
 	GameRegistry.registerTileEntity(TileChemicalReactor.class, "chemicalReactorNC");
 	GameRegistry.registerTileEntity(TileSaltMixer.class, "saltMixerNC");
 	GameRegistry.registerTileEntity(TileSupercoolerProcessor.class, "supercoolerProcessorNC");
+	GameRegistry.registerTileEntity(TileFuelReprocessor.class, "fuelReprocessorNC");
+	GameRegistry.registerTileEntity(TileExtractor.class, "extractorNC");
 	GameRegistry.registerTileEntity(TileIngotFormer.class, "ingotFormerNC");
 	GameRegistry.registerTileEntity(TilePressurizer.class, "pressurizerNC");
 	GameRegistry.registerTileEntity(TileCrystallizer.class, "crystallizerNC");

@@ -112,6 +112,10 @@ public final class NCConfig {
 	NuclearCraft.saltMixerEfficiency = config.getInt("Salt Mixer Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.supercoolerProcessorSpeed = config.getInt("Supercooler Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.supercoolerProcessorEfficiency = config.getInt("Supercooler Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.fuelReprocessorSpeed = config.getInt("Fuel Reprocessor Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.fuelReprocessorEfficiency = config.getInt("Fuel Reprocessor Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.extractorSpeed = config.getInt("Extractor Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.extractorEfficiency = config.getInt("Extractor Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.ingotFormerSpeed = config.getInt("Ingot Former Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.ingotFormerEfficiency = config.getInt("Ingot Former Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	// Decay Generator — мощность генератора распада

@@ -30,6 +30,8 @@ import nc.container.machine.ContainerHastener;
 import nc.container.machine.ContainerHeliumExtractor;
 import nc.container.machine.ContainerInfuser;
 import nc.container.machine.ContainerIngotFormer;
+import nc.container.machine.ContainerFuelReprocessor;
+import nc.container.machine.ContainerExtractor;
 import nc.container.machine.ContainerIoniser;
 import nc.container.machine.ContainerIrradiator;
 import nc.container.machine.ContainerManufactory;
@@ -71,6 +73,8 @@ import nc.gui.machine.GuiHastener;
 import nc.gui.machine.GuiHeliumExtractor;
 import nc.gui.machine.GuiInfuser;
 import nc.gui.machine.GuiIngotFormer;
+import nc.gui.machine.GuiFuelReprocessor;
+import nc.gui.machine.GuiExtractor;
 import nc.gui.machine.GuiIoniser;
 import nc.gui.machine.GuiIrradiator;
 import nc.gui.machine.GuiManufactory;
@@ -112,6 +116,8 @@ import nc.tile.machine.TileHastener;
 import nc.tile.machine.TileHeliumExtractor;
 import nc.tile.machine.TileInfuser;
 import nc.tile.machine.TileIngotFormer;
+import nc.tile.machine.TileFuelReprocessor;
+import nc.tile.machine.TileExtractor;
 import nc.tile.machine.TileIoniser;
 import nc.tile.machine.TileIrradiator;
 import nc.tile.machine.TileManufactory;
@@ -181,6 +187,12 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 40:
 					if(entity instanceof TileIngotFormer) return new ContainerIngotFormer(player.inventory, (TileIngotFormer) entity);
+					return null;
+				case 41:
+					if(entity instanceof TileFuelReprocessor) return new ContainerFuelReprocessor(player.inventory, (TileFuelReprocessor) entity);
+					return null;
+				case 42:
+					if(entity instanceof TileExtractor) return new ContainerExtractor(player.inventory, (TileExtractor) entity);
 					return null;
 				case 39:
 					if(entity instanceof TileSupercoolerProcessor) return new ContainerSupercoolerProcessor(player.inventory, (TileSupercoolerProcessor) entity);
@@ -313,6 +325,12 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 40:
 					if(entity instanceof TileIngotFormer) return new GuiIngotFormer(player.inventory, (TileIngotFormer) entity);
+					return null;
+				case 41:
+					if(entity instanceof TileFuelReprocessor) return new GuiFuelReprocessor(player.inventory, (TileFuelReprocessor) entity);
+					return null;
+				case 42:
+					if(entity instanceof TileExtractor) return new GuiExtractor(player.inventory, (TileExtractor) entity);
 					return null;
 				case 39:
 					if(entity instanceof TileSupercoolerProcessor) return new GuiSupercoolerProcessor(player.inventory, (TileSupercoolerProcessor) entity);

@@ -60,6 +60,7 @@ public class NCBlocks {
 	public static Block graphiteBlock;
 	public static Block cellBlock;
 	public static Block reactorBlock;
+	public static Block reactorCasingTransparent;
 	public static Block machineBlock;
 	public static Block coolerBlock;
 	public static Block emptyCoolerBlock;
@@ -203,4 +204,9 @@ public class NCBlocks {
 	
 	public static Block electromagnetSupercoolerIdle;
 	public static Block electromagnetSupercoolerActive;
+	
+	public static Block fuelReprocessorIdle;
+	public static Block fuelReprocessorActive;
+	public static Block extractorIdle;
+	public static Block extractorActive;
 }
