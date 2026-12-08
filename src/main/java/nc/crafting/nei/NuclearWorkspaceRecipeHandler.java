@@ -87,7 +87,9 @@ public class NuclearWorkspaceRecipeHandler extends TemplateRecipeHandler
 
     @Override
     public String getRecipeName() {
-        return nc.util.NCChat.text("tile.nuclearWorkspace.name");
+        // Тот же ключ, что у заголовка GUI и у имени инвентаря в TileEntity:
+        // иначе NEI показывал "Heavy Duty Workspace", а окно — "Тяжёлый верстак".
+        return nc.util.NCChat.text("gui.heavyDutyWorkspace");
     }
 
 	@SuppressWarnings("unchecked")

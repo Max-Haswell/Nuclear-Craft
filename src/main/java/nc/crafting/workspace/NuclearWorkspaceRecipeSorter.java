@@ -162,52 +162,66 @@ public class NuclearWorkspaceRecipeSorter implements Comparator<IRecipe>
 
     public static Category getCategory(Class<?> recipe)
     {
-        Class<?> cls = recipe;
-        Category ret = categories.get(cls);
+        Category ret = categories.get(recipe);
+        if (ret != null) return ret;
 
-        if (ret == null)
+        // Ищем категорию у предка: рецепты верстака наследуются от базовых
+        // вариантов, и без этого они попадали в UNKNOWN и сортировались
+        // наугад (страница рецептов NEI могла «прыгать»).
+        Class<?> cls = recipe.getSuperclass();
+        while (cls != null && cls != Object.class)
         {
-            while (cls != Object.class)
+            ret = categories.get(cls);
+            if (ret != null)
             {
-                cls = cls.getSuperclass();
-                ret = categories.get(cls);
-                if (ret != null)
-                {
-                    categories.put(recipe, ret);
-                    return ret;
-                }
+                categories.put(recipe, ret);
+                return ret;
             }
+            cls = cls.getSuperclass();
         }
 
-        return ret == null ? UNKNOWN : ret;
+        return UNKNOWN;
     }
 
+    /**
+     * Приоритет рецепта. Сначала ищем точный класс, затем поднимаемся по
+     * цепочке предков.
+     *
+     * Ванильный ForgeRecipeSorter искал только точное совпадение и печатал
+     * «Unknown recipe class!» на каждый рецепт, чей класс зарегистрирован не
+     * был. У нас рецепты верстака — собственные классы
+     * (NuclearWorkspaceShapedOreRecipe, NuclearWorkspaceShapelessOreRecipe),
+     * которые наследуются от своих «базовых» вариантов, поэтому поиск по
+     * предкам нужен обязательно. Предупреждение осталось только для
+     * действительно незнакомого класса — и то один раз на класс.
+     */
     private static int getPriority(IRecipe recipe)
     {
         Class<?> cls = recipe.getClass();
         Integer ret = priorities.get(cls);
 
-        if (ret == null)
+        if (ret != null) return ret.intValue();
+
+        Class<?> parent = cls.getSuperclass();
+        while (parent != null && parent != Object.class)
         {
-            if (!warned.contains(cls))
+            ret = priorities.get(parent);
+            if (ret != null)
             {
-                FMLLog.info("  Unknown recipe class! %s Modder please refer to %s", cls.getName(), NuclearWorkspaceRecipeSorter.class.getName());
-                warned.add(cls);
+                priorities.put(cls, ret);
+                FMLLog.fine("    Parent Found: %d - %s", ret.intValue(), parent.getName());
+                return ret.intValue();
             }
-            cls = cls.getSuperclass();
-            while (cls != Object.class)
-            {
-                ret = priorities.get(cls);
-                if (ret != null)
-                {
-                    priorities.put(recipe.getClass(), ret);
-                    FMLLog.fine("    Parent Found: %d - %s", ret.intValue(), cls.getName());
-                    return ret.intValue();
-                }
-            }
+            parent = parent.getSuperclass();
         }
 
-        return ret == null ? 0 : ret.intValue();
+        // Незнакомый класс: сообщаем один раз на класс, а не на каждый рецепт.
+        if (!warned.contains(cls))
+        {
+            FMLLog.fine("  Unknown recipe class! %s Modder please refer to %s", cls.getName(), NuclearWorkspaceRecipeSorter.class.getName());
+            warned.add(cls);
+        }
+        return 0;
     }
 
     private static void bake()

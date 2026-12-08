@@ -83,7 +83,10 @@ public class TileNuclearWorkspace extends TileEntity implements IInventory, ISid
     }
 
     public String getInventoryName() {
-        return  "Heavy Duty Workspace";
+        // Имя для логов и инвентаря: unlocalized-имя блока, а не литерал.
+        // Клиент переводит его сам, поэтому в консоли сервера больше не
+        // появляется английское "Heavy Duty Workspace" при русском клиенте.
+        return getBlockType() != null ? getBlockType().getUnlocalizedName() : "container.nuclearWorkspace";
     }
 
     public boolean hasCustomInventoryName() {
