@@ -79,7 +79,7 @@ public class CrusherRecipeHandler extends TemplateRecipeHandler
     }
 
     public String getRecipeName() {
-        return "Crusher";
+        return nc.util.NCChat.text("tile.crusherIdle.name");
     }
 
     public TemplateRecipeHandler newInstance() {

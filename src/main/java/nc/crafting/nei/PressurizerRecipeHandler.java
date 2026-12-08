@@ -44,7 +44,7 @@ public class PressurizerRecipeHandler extends TemplateRecipeHandler {
     }
 
     public String getRecipeName() {
-        return "Pressurizer";
+        return nc.util.NCChat.text("tile.pressurizerIdle.name");
     }
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

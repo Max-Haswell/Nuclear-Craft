@@ -50,7 +50,7 @@ public class SeparatorRecipeHandler extends TemplateRecipeHandler {
 	}
 
 	public String getRecipeName() {
-		return "Isotope Separator";
+		return nc.util.NCChat.text("tile.separatorIdle.name");
 	}
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

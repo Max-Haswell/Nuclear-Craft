@@ -973,3 +973,5 @@ nc.chat.energy_mode=Energy mode: %s
 gui.storage.output=Output
 gui.storage.disabled=Disabled
 gui.storage.input=Input
+
+nc.nei.info=NuclearCraft Info

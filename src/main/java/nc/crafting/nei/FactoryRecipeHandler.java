@@ -44,7 +44,7 @@ public class FactoryRecipeHandler extends TemplateRecipeHandler {
     }
 
     public String getRecipeName() {
-        return "Manufactory";
+        return nc.util.NCChat.text("tile.factoryIdle.name");
     }
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

@@ -44,7 +44,7 @@ public class HeliumExtractorRecipeHandler extends TemplateRecipeHandler {
     }
 
     public String getRecipeName() {
-        return "Helium Extractor";
+        return nc.util.NCChat.text("tile.heliumExtractorIdle.name");
     }
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

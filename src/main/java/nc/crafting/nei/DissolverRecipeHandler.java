@@ -44,7 +44,7 @@ public class DissolverRecipeHandler extends TemplateRecipeHandler {
     }
 
     public String getRecipeName() {
-        return "Dissolver";
+        return nc.util.NCChat.text("tile.dissolverIdle.name");
     }
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

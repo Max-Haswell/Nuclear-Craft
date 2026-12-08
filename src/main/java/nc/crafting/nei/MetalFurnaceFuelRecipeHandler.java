@@ -44,7 +44,7 @@ public class MetalFurnaceFuelRecipeHandler extends MetalFurnaceRecipeHandler
     }
 
     public String getRecipeName() {
-        return "Metal Furnace Fuel";
+        return nc.util.NCChat.text("tile.furnaceIdle.name");
     }
 
     private void loadAllSmelting() {

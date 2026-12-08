@@ -73,7 +73,7 @@ public class NuclearFurnaceRecipeHandler extends TemplateRecipeHandler
     }
 
     public String getRecipeName() {
-    	return "Nuclear Furnace";
+    	return nc.util.NCChat.text("tile.nuclearFurnaceIdle.name");
     }
 
     public TemplateRecipeHandler newInstance() {

@@ -93,7 +93,7 @@ public class FusionSteamRecipeHandler extends TemplateRecipeHandler {
 	}
 
 	public String getRecipeName() {
-		return "Fusion Reactor";
+		return nc.util.NCChat.text("tile.fusionReactorSteam.name");
 	}
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

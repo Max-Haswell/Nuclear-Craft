@@ -44,7 +44,7 @@ public class CoolerRecipeHandler extends TemplateRecipeHandler {
     }
 
     public String getRecipeName() {
-        return "Helium Liquifier";
+        return nc.util.NCChat.text("tile.coolerIdle.name");
     }
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

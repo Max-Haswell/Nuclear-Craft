@@ -52,7 +52,7 @@ public class IoniserRecipeHandler extends TemplateRecipeHandler {
 	}
 
 	public String getRecipeName() {
-		return "Ioniser";
+		return nc.util.NCChat.text("tile.ioniserIdle.name");
 	}
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

@@ -44,7 +44,7 @@ public class FluidExtractorRecipeHandler extends TemplateRecipeHandler {
     }
 
     public String getRecipeName() {
-        return "Fluid Extractor";
+        return nc.util.NCChat.text("tile.fluidExtractorIdle.name");
     }
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

@@ -79,7 +79,7 @@ public class MetalFurnaceRecipeHandler extends TemplateRecipeHandler
     }
 
     public String getRecipeName() {
-        return "Metal Furnace";
+        return nc.util.NCChat.text("tile.furnaceIdle.name");
     }
 
     public TemplateRecipeHandler newInstance() {

@@ -68,7 +68,7 @@ public class IrradiatorRecipeHandler extends TemplateRecipeHandler {
 	}
 
 	public String getRecipeName() {
-		return "Irradiator";
+		return nc.util.NCChat.text("tile.irradiatorIdle.name");
 	}
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

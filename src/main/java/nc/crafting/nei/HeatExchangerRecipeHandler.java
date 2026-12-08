@@ -51,7 +51,7 @@ public class HeatExchangerRecipeHandler extends TemplateRecipeHandler {
 	}
 	
 	public String getRecipeName() {
-		return "Heat Exchanger";
+		return nc.util.NCChat.text("tile.heatExchangerIdle.name");
 	}
 	
 	public String getGuiTexture() {

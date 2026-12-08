@@ -44,7 +44,7 @@ public class DecayGeneratorRecipeHandler extends TemplateRecipeHandler {
     }
 
     public String getRecipeName() {
-        return "Decay Generator";
+        return nc.util.NCChat.text("tile.decayGeneratorIdle.name");
     }
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

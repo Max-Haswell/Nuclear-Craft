@@ -48,7 +48,7 @@ public class ElectricFurnaceRecipeHandler extends TemplateRecipeHandler {
     }
 
     public String getRecipeName() {
-        return "Electric Furnace";
+        return nc.util.NCChat.text("tile.electricFurnaceIdle.name");
     }
 
     public TemplateRecipeHandler newInstance() {

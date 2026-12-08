@@ -52,7 +52,7 @@ public class OxidiserRecipeHandler extends TemplateRecipeHandler {
 	}
 
 	public String getRecipeName() {
-		return "Oxidiser";
+		return nc.util.NCChat.text("tile.oxidiserIdle.name");
 	}
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

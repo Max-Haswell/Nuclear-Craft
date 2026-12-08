@@ -44,7 +44,7 @@ public class InfuserRecipeHandler extends TemplateRecipeHandler {
     }
 
     public String getRecipeName() {
-        return "Infuser";
+        return nc.util.NCChat.text("tile.infuserIdle.name");
     }
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

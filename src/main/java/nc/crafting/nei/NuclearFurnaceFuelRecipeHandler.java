@@ -44,7 +44,7 @@ public class NuclearFurnaceFuelRecipeHandler extends NuclearFurnaceRecipeHandler
     }
 
     public String getRecipeName() {
-        return "Nuclear Furnace Fuel";
+        return nc.util.NCChat.text("tile.nuclearFurnaceIdle.name");
     }
 
     private void loadAllSmelting() {

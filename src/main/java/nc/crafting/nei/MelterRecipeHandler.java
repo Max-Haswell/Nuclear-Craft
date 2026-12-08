@@ -44,7 +44,7 @@ public class MelterRecipeHandler extends TemplateRecipeHandler {
     }
 
     public String getRecipeName() {
-        return "Melter";
+        return nc.util.NCChat.text("tile.melterIdle.name");
     }
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

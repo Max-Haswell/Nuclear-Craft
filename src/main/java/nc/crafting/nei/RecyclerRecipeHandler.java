@@ -74,7 +74,7 @@ public class RecyclerRecipeHandler extends TemplateRecipeHandler {
 	}
 
 	public String getRecipeName() {
-		return "Reprocessing Plant";
+		return nc.util.NCChat.text("tile.recyclerIdle.name");
 	}
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

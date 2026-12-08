@@ -44,7 +44,7 @@ public class CrusherFuelRecipeHandler extends CrusherRecipeHandler
     }
 
     public String getRecipeName() {
-        return "Crusher Fuel";
+        return nc.util.NCChat.text("tile.crusherIdle.name");
     }
 
     private void loadAllCrushing() {

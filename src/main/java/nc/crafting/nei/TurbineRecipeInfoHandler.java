@@ -50,7 +50,7 @@ public class TurbineRecipeInfoHandler extends TemplateRecipeHandler {
 	}
 	
 	public String getRecipeName() {
-		return "Turbine";
+		return nc.util.NCChat.text("tile.turbineIdle.name");
 	}
 	
 	public String getGuiTexture() {

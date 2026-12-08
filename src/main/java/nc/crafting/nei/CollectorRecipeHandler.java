@@ -44,7 +44,7 @@ public class CollectorRecipeHandler extends TemplateRecipeHandler {
 	}
 
 	public String getRecipeName() {
-		return "Helium Collector";
+		return nc.util.NCChat.text("tile.collectorIdle.name");
 	}
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

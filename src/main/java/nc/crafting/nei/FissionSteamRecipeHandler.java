@@ -45,7 +45,7 @@ public class FissionSteamRecipeHandler extends TemplateRecipeHandler {
 	}
 
 	public String getRecipeName() {
-        return "Fission Reactor";
+        return nc.util.NCChat.text("tile.fissionReactorSteamIdle.name");
     }
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

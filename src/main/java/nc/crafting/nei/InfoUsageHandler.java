@@ -35,7 +35,7 @@ public class InfoUsageHandler extends TemplateRecipeHandler {
 	}
 
 	public String getRecipeName() {
-		return "NuclearCraft Info";
+		return nc.util.NCChat.text("nc.nei.info");
 	}
 	
 	public void loadCraftingRecipes(ItemStack result) {

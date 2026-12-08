@@ -74,7 +74,7 @@ public class ElectrolyserRecipeHandler extends TemplateRecipeHandler {
 	}
 
 	public String getRecipeName() {
-		return "Electrolyser";
+		return nc.util.NCChat.text("tile.electrolyserIdle.name");
 	}
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

@@ -87,7 +87,7 @@ public class NuclearWorkspaceRecipeHandler extends TemplateRecipeHandler
 
     @Override
     public String getRecipeName() {
-        return "Heavy Duty Workspace";
+        return nc.util.NCChat.text("tile.nuclearWorkspace.name");
     }
 
 	@SuppressWarnings("unchecked")

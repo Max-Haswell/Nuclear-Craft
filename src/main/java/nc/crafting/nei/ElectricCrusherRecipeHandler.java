@@ -44,7 +44,7 @@ public class ElectricCrusherRecipeHandler extends TemplateRecipeHandler {
 	}
 
 	public String getRecipeName() {
-		return "Electric Crusher";
+		return nc.util.NCChat.text("tile.electricCrusherIdle.name");
 	}
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

@@ -50,7 +50,7 @@ public class AssemblerRecipeHandler extends TemplateRecipeHandler {
 	}
 
 	public String getRecipeName() {
-		return "Assembler";
+		return nc.util.NCChat.text("tile.nuclearWorkspace.name");
 	}
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

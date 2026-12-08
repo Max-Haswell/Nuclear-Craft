@@ -44,7 +44,7 @@ public class HastenerRecipeHandler extends TemplateRecipeHandler {
     }
 
     public String getRecipeName() {
-        return "Decay Hastener";
+        return nc.util.NCChat.text("tile.hastenerIdle.name");
     }
 
 	public void loadCraftingRecipes(String outputId, Object... results) {

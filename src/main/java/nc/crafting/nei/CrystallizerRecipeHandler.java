@@ -44,7 +44,7 @@ public class CrystallizerRecipeHandler extends TemplateRecipeHandler {
     }
 
     public String getRecipeName() {
-        return "Crystallizer";
+        return nc.util.NCChat.text("tile.crystallizerIdle.name");
     }
 
 	public void loadCraftingRecipes(String outputId, Object... results) {
