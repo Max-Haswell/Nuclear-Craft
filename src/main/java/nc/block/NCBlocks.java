@@ -155,4 +155,16 @@ public class NCBlocks {
 	public static Block steamGenerator;
 	public static Block steamDecompressor;
 	public static Block denseSteamDecompressor;
+	public static Block glowingMushroom;
+	public static Block dryEarth;
+	public static Block tritiumLamp;
+	public static Block heliumCollector;
+	public static Block heliumCollectorCompact;
+	public static Block heliumCollectorDense;
+	public static Block waterSource;
+	public static Block waterSourceCompact;
+	public static Block waterSourceDense;
+	public static Block cobblestoneGenerator;
+	public static Block cobblestoneGeneratorCompact;
+	public static Block cobblestoneGeneratorDense;
 }

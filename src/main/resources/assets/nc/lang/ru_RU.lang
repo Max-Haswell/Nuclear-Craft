@@ -1047,3 +1047,23 @@ gui.storage.disabled=Отключено
 gui.storage.input=Приём
 
 nc.nei.info=Справка NuclearCraft
+
+# Пассивные генераторы и декоративные блоки (2.19d)
+tile.heliumCollector.name=Сборщик гелия
+tile.heliumCollectorCompact.name=Компактный сборщик гелия
+tile.heliumCollectorDense.name=Плотный сборщик гелия
+tile.waterSource.name=Источник воды
+tile.waterSourceCompact.name=Компактный источник воды
+tile.waterSourceDense.name=Плотный источник воды
+tile.cobblestoneGenerator.name=Генератор булыжника
+tile.cobblestoneGeneratorCompact.name=Компактный генератор булыжника
+tile.cobblestoneGeneratorDense.name=Плотный генератор булыжника
+tile.tritiumLamp.name=Тритиевая лампа
+tile.glowingMushroom.name=Светящийся гриб
+tile.dryEarth.name=Сухая земля
+nc.tooltip.helium_collector=Добывает гелий без затрат энергии; компактный в 8 раз быстрее, плотный — в 64
+nc.tooltip.water_source=Добывает воду без затрат энергии; компактный в 8 раз быстрее, плотный — в 64
+nc.tooltip.cobblestone_generator=Производит булыжник без затрат энергии; компактный в 8 раз быстрее, плотный — в 64
+nc.tooltip.tritium_lamp=Правый клик включает и выключает лампу
+nc.tooltip.glowing_mushroom=Медленно разрастается по твёрдой земле
+nc.tooltip.dry_earth=Выгоревшая земля: ничего не растёт, при разрушении выпадает обычная земля

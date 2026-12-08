@@ -351,6 +351,17 @@ public final class NCRecipeRegistry {
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.fluidExtractorIdle, true, new Object[] {"ABA", "CDC", "ABA", 'A', "plateTin", 'B', "plateLead", 'C', "ingotTough", 'D', NCBlocks.machineBlock}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.dissolverIdle, true, new Object[] {"ABA", "CDC", "ABA", 'A', "plateBasic", 'B', "universalReactant", 'C', "ingotTough", 'D', NCBlocks.machineBlock}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.collectorIdle, true, new Object[] {"ABA", "BBB", "ABA", 'A', "plateBasic", 'B', new ItemStack(NCItems.material, 1, 40)}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.heliumCollector, true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateBasic", 'B', "ingotIron", 'C', NCBlocks.collectorIdle}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.heliumCollectorCompact, true, new Object[] {"AAA", "ABA", "AAA", 'A', NCBlocks.heliumCollector, 'B', "blockTough"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.heliumCollectorDense, true, new Object[] {"AAA", "ABA", "AAA", 'A', NCBlocks.heliumCollectorCompact, 'B', "blockTough"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.waterSource, true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateBasic", 'B', net.minecraft.init.Items.bucket, 'C', NCBlocks.heliumCollector}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.waterSourceCompact, true, new Object[] {"AAA", "ABA", "AAA", 'A', NCBlocks.waterSource, 'B', "blockTough"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.waterSourceDense, true, new Object[] {"AAA", "ABA", "AAA", 'A', NCBlocks.waterSourceCompact, 'B', "blockTough"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.cobblestoneGenerator, true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateBasic", 'B', net.minecraft.init.Blocks.cobblestone, 'C', NCBlocks.heliumCollector}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.cobblestoneGeneratorCompact, true, new Object[] {"AAA", "ABA", "AAA", 'A', NCBlocks.cobblestoneGenerator, 'B', "blockTough"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.cobblestoneGeneratorDense, true, new Object[] {"AAA", "ABA", "AAA", 'A', NCBlocks.cobblestoneGeneratorCompact, 'B', "blockTough"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.tritiumLamp, true, new Object[] {" A ", "ABA", " A ", 'A', "ingotIron", 'B', new ItemStack(NCItems.fuel, 1, 0)}));
+		GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.glowingMushroom, 2), NCBlocks.dryEarth, net.minecraft.init.Blocks.brown_mushroom, net.minecraft.init.Items.glowstone_dust));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.reactionGeneratorIdle, true, new Object[] {"ABA", "CDC", "ABA", 'A', "plateLead", 'B', new ItemStack(NCItems.parts, 1, 5), 'C', "plateBasic", 'D', NCBlocks.machineBlock}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.electrolyserIdle, true, new Object[] {"ABA", "CDC", "ABA", 'A', "plateReinforced", 'B', new ItemStack(NCItems.parts, 1, 7), 'C', "universalReactant", 'D', NCBlocks.machineBlock}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.oxidiserIdle, true, new Object[] {"ABA", "CDC", "ABA", 'A', "plateDU", 'B', "universalReactant", 'C', "plateLead", 'D', NCBlocks.machineBlock}));

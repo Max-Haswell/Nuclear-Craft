@@ -1041,3 +1041,23 @@ gui.storage.disabled=Disabled
 gui.storage.input=Input
 
 nc.nei.info=NuclearCraft Info
+
+# Passive generators and decorative blocks (2.19d)
+tile.heliumCollector.name=Helium Collector
+tile.heliumCollectorCompact.name=Compact Helium Collector
+tile.heliumCollectorDense.name=Dense Helium Collector
+tile.waterSource.name=Water Source
+tile.waterSourceCompact.name=Compact Water Source
+tile.waterSourceDense.name=Dense Water Source
+tile.cobblestoneGenerator.name=Cobblestone Generator
+tile.cobblestoneGeneratorCompact.name=Compact Cobblestone Generator
+tile.cobblestoneGeneratorDense.name=Dense Cobblestone Generator
+tile.tritiumLamp.name=Tritium Lamp
+tile.glowingMushroom.name=Glowing Mushroom
+tile.dryEarth.name=Dry Earth
+nc.tooltip.helium_collector=Produces helium without energy; compact is 8x faster, dense 64x
+nc.tooltip.water_source=Produces water without energy; compact is 8x faster, dense 64x
+nc.tooltip.cobblestone_generator=Produces cobblestone without energy; compact is 8x faster, dense 64x
+nc.tooltip.tritium_lamp=Right click toggles the lamp
+nc.tooltip.glowing_mushroom=Slowly spreads over solid ground
+nc.tooltip.dry_earth=Burned earth: nothing grows here, drops plain dirt when broken
