@@ -59,7 +59,7 @@ public class BlockDryEarth extends Block {
 
 	/** На сухой земле ничего не приживается. */
 	@Override
-	public boolean canSustainPlant(World world, int x, int y, int z, net.minecraftforge.common.util.ForgeDirection direction, net.minecraftforge.common.IPlantable plant) {
+	public boolean canSustainPlant(net.minecraft.world.IBlockAccess world, int x, int y, int z, net.minecraftforge.common.util.ForgeDirection direction, net.minecraftforge.common.IPlantable plant) {
 		return false;
 	}
 
