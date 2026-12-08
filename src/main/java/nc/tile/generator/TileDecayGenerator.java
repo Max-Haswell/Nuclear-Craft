@@ -115,6 +115,10 @@ public class TileDecayGenerator extends TileGeneratorInventory {
 		}
 	}
 	
+	public boolean isItemValidForSlot(int slot, ItemStack stack) {
+		return slot == 0 && recipeFor(stack) != null;
+	}
+	
 	public boolean canExtractItem(int slot, ItemStack stack, int side) {
 		return false;
 	}
