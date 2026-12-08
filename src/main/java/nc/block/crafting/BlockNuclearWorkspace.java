@@ -9,19 +9,24 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.command.ICommandSender;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.IChatComponent;
 import net.minecraft.world.World;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockNuclearWorkspace extends BlockContainer {
+	
+	/**
+	 * Страница мода для кликабельной подсказки. Ссылка — оформление, а не
+	 * текст, поэтому она остаётся в коде; переводится только сам текст
+	 * (ключ nc.chat.nei_help).
+	 */
+	public static final String HELP_URL = "http://minecraft.curseforge.com/projects/nuclearcraft-mod";
 	
 	private Random rand = new Random();
 
@@ -62,10 +67,9 @@ public class BlockNuclearWorkspace extends BlockContainer {
 	}
 	
 	public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase entityLivingBase, ItemStack itemstack) {
-		 IChatComponent localIChatComponent;
-		 localIChatComponent = IChatComponent.Serializer.func_150699_a("[{text:\"Use NuclearCraft's NEI info system or click here for help with the mod!\",color:white,italic:false,clickEvent:{action:open_url,value:\"http://minecraft.curseforge.com/projects/nuclearcraft-mod\"}}]");
-
-		 if (world.isRemote) {((ICommandSender) entityLivingBase).addChatMessage(localIChatComponent);}
+		// Текст берётся из файлов локализации (nc.chat.nei_help), поэтому у
+		// клиента с русским языком подсказка тоже русская.
+		nc.util.NCChat.sendClient(entityLivingBase, nc.util.NCChat.link("nc.chat.nei_help", HELP_URL));
 	}
 	
 	public Block idPicked(World world, int x, int y, int z) {

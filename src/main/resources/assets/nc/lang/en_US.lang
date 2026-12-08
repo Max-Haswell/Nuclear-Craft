@@ -964,3 +964,12 @@ nc.tooltip.heat_exchanger_controller=Controller of a heat exchanger. Build a cas
 nc.tooltip.heat_exchanger_steam=Pump Steam into it: condenser size sets how much steam it can turn into RF.
 
 gui.condensate=Condensate
+
+# Сообщения в чат (порт: раньше текст был зашит в код)
+nc.chat.nei_help=Use NuclearCraft's NEI info system or click here for help with the mod!
+nc.chat.efficiency=Synchrotron efficiency: %s%%
+nc.chat.energy_stored=Energy Stored: %s / %s RF
+nc.chat.energy_mode=Energy mode: %s
+gui.storage.output=Output
+gui.storage.disabled=Disabled
+gui.storage.input=Input

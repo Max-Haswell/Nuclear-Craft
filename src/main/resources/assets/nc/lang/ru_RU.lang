@@ -970,3 +970,12 @@ nc.tooltip.heat_exchanger_controller=Контроллер теплообменн
 nc.tooltip.heat_exchanger_steam=Подавайте пар: чем больше полость, тем больше пара он превращает в RF.
 
 gui.condensate=Конденсат
+
+# Сообщения в чат (порт: раньше текст был зашит в код)
+nc.chat.nei_help=Используйте информационную систему NEI мода NuclearCraft или нажмите сюда, чтобы открыть справку!
+nc.chat.efficiency=Эффективность синхротрона: %s%%
+nc.chat.energy_stored=Запас энергии: %s / %s RF
+nc.chat.energy_mode=Режим энергии: %s
+gui.storage.output=Выдача
+gui.storage.disabled=Отключено
+gui.storage.input=Приём

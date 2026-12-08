@@ -8,7 +8,6 @@ import nc.block.machine.BlockMachine;
 import nc.tile.accelerator.TileSynchrotron;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.command.ICommandSender;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -16,7 +15,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.IChatComponent;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import cpw.mods.fml.common.network.internal.FMLNetworkHandler;
@@ -47,21 +45,22 @@ public class BlockSynchrotron extends BlockMachine {
 			FMLNetworkHandler.openGui(player, NuclearCraft.instance, NuclearCraft.guiIdSynchrotron, world, x, y, z);
 		}
 		
-		IChatComponent localIChatComponent;
+		// Эффективность показываем переведённой строкой, а не голым числом
+		// в JSON-компоненте: см. nc.chat.efficiency.
 		TileSynchrotron s = (TileSynchrotron) world.getTileEntity(x, y, z);
-		double e = s.efficiency;
-    	localIChatComponent = IChatComponent.Serializer.func_150699_a(""+e);
-    	if (world.isRemote) {((ICommandSender) player).addChatMessage(localIChatComponent);}
+		if (world.isRemote) {
+			player.addChatMessage(nc.util.NCChat.message("nc.chat.efficiency",
+				String.format("%.2f", s.efficiency * 100D)));
+		}
 		return true;
 	}
 	
 	public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase entityLivingBase, ItemStack itemstack) {
 		super.onBlockPlacedBy(world, x, y, z, entityLivingBase, itemstack);
 		
-		IChatComponent localIChatComponent;
-    	localIChatComponent = IChatComponent.Serializer.func_150699_a("[{text:\"Use NuclearCraft's NEI info system or click here for help with the mod!\",color:white,italic:false,clickEvent:{action:open_url,value:\"http://minecraft.curseforge.com/projects/nuclearcraft-mod\"}}]");
-
-    	if (world.isRemote) {((ICommandSender) entityLivingBase).addChatMessage(localIChatComponent);}
+		// Текст из локализации: см. nc.chat.nei_help.
+		nc.util.NCChat.sendClient(entityLivingBase,
+			nc.util.NCChat.link("nc.chat.nei_help", nc.block.crafting.BlockNuclearWorkspace.HELP_URL));
 	}
 	
 	public static void updateBlockState(boolean active, World worldObj, int xCoord, int yCoord, int zCoord) {

@@ -11,8 +11,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ChatComponentText;
-import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.IBlockAccess;
@@ -81,8 +79,17 @@ public abstract class BlockEnergyStorage extends BlockContainer {
 			if (world.getTileEntity(x, y, z) instanceof TileStorage) {
 				TileStorage te = (TileStorage) world.getTileEntity(x, y, z);
 				if (world.isRemote) {
-					if (player.isSneaking()) player.addChatMessage(new ChatComponentText(EnumChatFormatting.WHITE + "Energy Stored: " + te.storage.getEnergyStored() + " / " + te.storage.getMaxEnergyStored() + " RF"));
-					else player.addChatMessage(new ChatComponentText(EnumChatFormatting.WHITE + "Mode: " + (te.sideMode[side] == 0 ? "Output" : (te.sideMode[side] == 1 ? "Disabled" : "Input"))));
+					// Текст из локализации: nc.chat.energy_stored / nc.chat.energy_mode,
+					// а режим стороны — из gui.storage.output/disabled/input.
+					if (player.isSneaking()) {
+						player.addChatMessage(nc.util.NCChat.message("nc.chat.energy_stored",
+							te.storage.getEnergyStored(), te.storage.getMaxEnergyStored()));
+					} else {
+						String mode = te.sideMode[side] == 0 ? "gui.storage.output"
+							: (te.sideMode[side] == 1 ? "gui.storage.disabled" : "gui.storage.input");
+						player.addChatMessage(nc.util.NCChat.message("nc.chat.energy_mode",
+							nc.util.NCChat.text(mode)));
+					}
 				}
 				if (!player.isSneaking()) te.incrSide(side);
 			}
