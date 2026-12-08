@@ -155,6 +155,7 @@ public class NuclearCraft {
 	public static final int guiIdDecayGenerator = 28;
 	public static final int guiIdFluidExtractor = 29;
 	public static final int guiIdDissolver = 30;
+	public static final int guiIdTurbine = 31;
 	
 	// Config File
 	public static boolean workspace;

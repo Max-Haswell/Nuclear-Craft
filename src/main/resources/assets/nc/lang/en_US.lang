@@ -946,3 +946,11 @@ nc.tooltip.uses_rf_and_water_to_dissolve_items=Uses RF and water to dissolve an 
 item.nc.radaway.name=RadAway
 nc.tooltip.current_dose=Current radiation dose: %s
 nc.tooltip.removes_dose_and_is_consumed=Removes 25000 of accumulated dose and is consumed.
+
+# Турбина (порт из NuclearCraft 2.19d)
+
+tile.turbineIdle.name=Turbine Controller
+tile.turbineActive.name=Turbine Controller
+tile.turbineBlade.name=Turbine Blade
+nc.tooltip.turbine_controller=Controller of a turbine. Place blades on top of it to spin the rotor.
+nc.tooltip.turbine_blades=Each blade adds speed and power; up to 8 blades in a shaft.

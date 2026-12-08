@@ -51,10 +51,10 @@ public abstract class BlockMachine extends BlockContainer {
 
 	@SideOnly(Side.CLIENT)
 	public void registerBlockIcons(IIconRegister iconRegister) {
-		this.blockIcon = iconRegister.registerIcon("nc:machine/" + textureName + "/" + "side");
-		this.iconFront = iconRegister.registerIcon("nc:machine/" + textureName + "/" + "front" + (this.isActive ? "Active" : "Idle"));
-		this.iconTop = iconRegister.registerIcon("nc:machine/" + textureName + "/" + "top");
-		this.iconBottom = iconRegister.registerIcon("nc:machine/" + textureName + "/" + "bottom");
+		this.blockIcon = iconRegister.registerIcon("nc:" + texturePath() + "side");
+		this.iconFront = iconRegister.registerIcon("nc:" + texturePath() + "front" + (this.isActive ? "Active" : "Idle"));
+		this.iconTop = iconRegister.registerIcon("nc:" + texturePath() + "top");
+		this.iconBottom = iconRegister.registerIcon("nc:" + texturePath() + "bottom");
 	}
 	
 	@SideOnly(Side.CLIENT)
@@ -152,8 +152,9 @@ public abstract class BlockMachine extends BlockContainer {
 		if (l == 3) {
 			world.setBlockMetadataWithNotify(x, y, z, 4, 2);
 		}
-		if (itemstack.hasDisplayName()) {
-			((TileMachineBase)world.getTileEntity(x, y, z)).setGuiDisplayName(itemstack.getDisplayName());
+		TileEntity placed = world.getTileEntity(x, y, z);
+		if (itemstack.hasDisplayName() && placed instanceof TileMachineBase) {
+			((TileMachineBase) placed).setGuiDisplayName(itemstack.getDisplayName());
 		}
 	}
 
@@ -163,12 +164,30 @@ public abstract class BlockMachine extends BlockContainer {
 		super.breakBlock(world, x, y, z, oldBlockID, oldMetadata);
 	}
 	
+	/**
+	 * Текстурный префикс: подклассы вне пакета machine (турбина) держат
+	 * свои текстуры в своей папке. По умолчанию — как у всех машин.
+	 */
+	protected String texturePath() {
+		return "machine/" + textureName + "/";
+	}
+	
 	public boolean hasComparatorInputOverride() {
 		return true;
 	}
 	
 	public int getComparatorInputOverride(World world, int x, int y, int z, int i) {
-		return Container.calcRedstoneFromInventory((IInventory)world.getTileEntity(x, y, z));
+		TileEntity tile = world.getTileEntity(x, y, z);
+		// Контроллер турбины — не инвентарь, но энергетическая машина.
+		if (tile instanceof IInventory) {
+			return Container.calcRedstoneFromInventory((IInventory) tile);
+		}
+		if (tile instanceof cofh.api.energy.IEnergyHandler) {
+			cofh.api.energy.IEnergyHandler handler = (cofh.api.energy.IEnergyHandler) tile;
+			return (int) (15D * handler.getEnergyStored(net.minecraftforge.common.util.ForgeDirection.UNKNOWN)
+				/ Math.max(1, handler.getMaxEnergyStored(net.minecraftforge.common.util.ForgeDirection.UNKNOWN)));
+		}
+		return 0;
 	}
 	
 	public ItemStack getPickBlock(MovingObjectPosition target, World world, int x, int y, int z, EntityPlayer player) {

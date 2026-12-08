@@ -952,3 +952,11 @@ nc.tooltip.uses_rf_and_water_to_dissolve_items=Использует RF и вод
 item.nc.radaway.name=Радвей
 nc.tooltip.current_dose=Текущая доза облучения: %s
 nc.tooltip.removes_dose_and_is_consumed=Снимает 25000 накопленной дозы и расходуется.
+
+# Турбина (порт из NuclearCraft 2.19d)
+
+tile.turbineIdle.name=Контроллер турбины
+tile.turbineActive.name=Контроллер турбины
+tile.turbineBlade.name=Лопатка турбины
+nc.tooltip.turbine_controller=Контроллер турбины. Ставьте лопатки сверху, чтобы раскрутить ротор.
+nc.tooltip.turbine_blades=Каждая лопатка добавляет обороты и мощность; вал — до 8 лопаток.

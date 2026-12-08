@@ -290,6 +290,9 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 2, 79), new Object[] {"dustGraphite", "dustDiamond"}));
 	// Радвей: лекарство от облучения
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.radaway, 2), true, new Object[] {"ABA", "BCB", "ABA", 'A', "dustCoal", 'B', "dustTinyLead", 'C', new ItemStack(NCItems.fuel, 1, 34)}));
+	// Турбина: контроллер на корпусе машины и лопатки из прочных пластин
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineIdle), true, new Object[] {"ABA", "BCB", "ADA", 'A', "plateIron", 'B', "plateReinforced", 'C', NCBlocks.machineBlock, 'D', "blockCopper"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineBlade, 4), true, new Object[] {" A ", "ABA", " A ", 'A', "plateBasic", 'B', "ingotCopper"}));
 	
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 2, 80), new Object[] {"ingotLithium", "ingotManganeseDioxide"}));
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 2, 81), new Object[] {"dustLithium", "dustManganeseDioxide"}));

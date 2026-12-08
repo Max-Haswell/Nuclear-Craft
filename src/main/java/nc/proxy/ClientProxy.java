@@ -29,12 +29,14 @@ import nc.render.RenderNuclearWorkspace;
 import nc.render.RenderNukePrimed;
 import nc.render.RenderPaul;
 import nc.render.RenderTubing1;
+import nc.render.RenderTurbineRotor;
 import nc.render.RenderTubing2;
 import nc.tile.crafting.TileNuclearWorkspace;
 import nc.tile.generator.TileFusionReactor;
 import nc.tile.generator.TileFusionReactorSteam;
 import nc.tile.other.TileTubing1;
 import nc.tile.other.TileTubing2;
+import nc.tile.turbine.TileTurbine;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.RenderSnowball;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
@@ -72,6 +74,9 @@ public void registerRenderThings() {
 		TileEntitySpecialRenderer render2 = new RenderTubing2();
 		ClientRegistry.bindTileEntitySpecialRenderer(TileTubing2.class, render2);
 		MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(NCBlocks.tubing2), new ItemRenderTubing2(render2, new TileTubing2()));
+		
+		//Turbine Rotor
+		ClientRegistry.bindTileEntitySpecialRenderer(TileTurbine.class, new RenderTurbineRotor());
 		
 		//Nuke Primed
 		RenderingRegistry.registerEntityRenderingHandler(EntityNukePrimed.class, new RenderNukePrimed());
