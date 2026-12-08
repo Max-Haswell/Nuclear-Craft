@@ -86,6 +86,7 @@ import nc.item.ItemEnderChest;
 import nc.item.ItemFoodNC;
 import nc.item.ItemFuel;
 import nc.item.ItemMaterial;
+import nc.item.ItemRadAway;
 import nc.item.ItemNC;
 import nc.item.ItemNuclearGrenade;
 import nc.item.ItemPart;
@@ -582,6 +583,7 @@ public final class NCRegistry {
 	// Item Registry
 	GameRegistry.registerItem(NCItems.fuel = new ItemFuel(), "fuel");
 	GameRegistry.registerItem(NCItems.material = new ItemMaterial(), "material");
+	GameRegistry.registerItem(NCItems.radaway = new ItemRadAway(), "radaway");
 	GameRegistry.registerItem(NCItems.parts = new ItemPart(), "parts");
 	
 	NCItems.dominoes = new ItemDominos(16, 1.4F, false, "dominoes", "Paul's favourite - he'll follow anyone", "he sees carrying this in their hand...", "Restores 16 hunger.");

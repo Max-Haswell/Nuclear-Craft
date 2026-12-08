@@ -946,3 +946,9 @@ nc.tooltip.uses_rf_to_extract_fluid_from_items=Использует RF, чтоб
 tile.dissolverIdle.name=Диссолвер
 tile.dissolverActive.name=Диссолвер
 nc.tooltip.uses_rf_and_water_to_dissolve_items=Использует RF и воду, чтобы растворять слиток на девять мелких частиц
+
+# Радиация: радвей (порт из NuclearCraft 2.19d)
+
+item.nc.radaway.name=Радвей
+nc.tooltip.current_dose=Текущая доза облучения: %s
+nc.tooltip.removes_dose_and_is_consumed=Снимает 25000 накопленной дозы и расходуется.

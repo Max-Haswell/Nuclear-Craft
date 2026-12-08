@@ -1,0 +1,97 @@
+package nc.radiation;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.world.WorldSavedData;
+
+/**
+ * Радиационный фон мира, который сохраняется вместе с миром.
+ *
+ * В NuclearCraft 2.19d у каждого чанка есть свой уровень радиоактивного
+ * загрязнения: авария на реакторе оставляет пятно, которое медленно спадает.
+ * В 1.7.10 у чанков нет своей памяти, поэтому фон хранится здесь, в
+ * {@link WorldSavedData}: координаты чанка -> уровень загрязнения.
+ *
+ * Данные ленивые: пока аварий не было, карта пуста и ничего не пишется.
+ */
+public class RadiationWorldData extends WorldSavedData {
+	
+	public static final String NAME = "NuclearCraftRadiation";
+	
+	/** Уровень загрязнения по ключу чанка, мкрад/тик. */
+	private final Map<Long, Double> chunks = new HashMap<Long, Double>();
+	
+	public RadiationWorldData() {
+		super(NAME);
+	}
+	
+	public RadiationWorldData(String name) {
+		super(name);
+	}
+	
+	/** Ключ чанка: старшие 32 бита — X, младшие — Z. */
+	public static long chunkKey(int chunkX, int chunkZ) {
+		return ((long) chunkX << 32) | (chunkZ & 0xFFFFFFFFL);
+	}
+	
+	public double get(int chunkX, int chunkZ) {
+		Double value = chunks.get(chunkKey(chunkX, chunkZ));
+		return value == null ? 0D : value;
+	}
+	
+	/** Добавить загрязнение к чанку (авария, разлив). */
+	public void add(int chunkX, int chunkZ, double amount) {
+		if (amount <= 0D) return;
+		long key = chunkKey(chunkX, chunkZ);
+		double now = get(chunkX, chunkZ);
+		chunks.put(key, now + amount);
+		markDirty();
+	}
+	
+	/**
+	 * Медленный спад загрязнения: раз в минуту фон падает на процент.
+	 * Возвращает true, если что-то изменилось.
+	 */
+	public boolean decay(double factor) {
+		if (chunks.isEmpty()) return false;
+		java.util.Iterator<Map.Entry<Long, Double>> iterator = chunks.entrySet().iterator();
+		while (iterator.hasNext()) {
+			Map.Entry<Long, Double> entry = iterator.next();
+			double value = entry.getValue() * factor;
+			if (value < 0.01D) {
+				iterator.remove();
+			} else {
+				entry.setValue(value);
+			}
+		}
+		markDirty();
+		return true;
+	}
+	
+	public boolean isEmpty() {
+		return chunks.isEmpty();
+	}
+	
+	public void readFromNBT(NBTTagCompound nbt) {
+		chunks.clear();
+		NBTTagList list = nbt.getTagList("chunks", 10);
+		for (int i = 0; i < list.tagCount(); i++) {
+			NBTTagCompound tag = list.getCompoundTagAt(i);
+			chunks.put(tag.getLong("key"), tag.getDouble("value"));
+		}
+	}
+	
+	public void writeToNBT(NBTTagCompound nbt) {
+		NBTTagList list = new NBTTagList();
+		for (Map.Entry<Long, Double> entry : chunks.entrySet()) {
+			NBTTagCompound tag = new NBTTagCompound();
+			tag.setLong("key", entry.getKey());
+			tag.setDouble("value", entry.getValue());
+			list.appendTag(tag);
+		}
+		nbt.setTag("chunks", list);
+	}
+}

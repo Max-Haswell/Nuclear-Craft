@@ -288,6 +288,8 @@ public final class NCRecipeRegistry {
 	GameRegistry.addShapelessRecipe(new ItemStack(NCBlocks.heliumCoolerBlock, 1), (new ItemStack (NCBlocks.emptyCoolerBlock, 1)), (new ItemStack (NCItems.fuel, 1, 75)), (new ItemStack (NCItems.fuel, 1, 75)), (new ItemStack (NCItems.fuel, 1, 75)), (new ItemStack (NCItems.fuel, 1, 75)));
 	
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 2, 79), new Object[] {"dustGraphite", "dustDiamond"}));
+	// Радвей: лекарство от облучения
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.radaway, 2), true, new Object[] {"ABA", "BCB", "ABA", 'A', "dustCoal", 'B', "dustTinyLead", 'C', new ItemStack(NCItems.fuel, 1, 34)}));
 	
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 2, 80), new Object[] {"ingotLithium", "ingotManganeseDioxide"}));
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 2, 81), new Object[] {"dustLithium", "dustManganeseDioxide"}));

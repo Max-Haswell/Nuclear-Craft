@@ -55,6 +55,7 @@ public class NCItems {
 
 	public static Item fuel;
 	public static Item material;
+	public static Item radaway;
 	public static Item parts;
 	
 	public static Item dominoes;

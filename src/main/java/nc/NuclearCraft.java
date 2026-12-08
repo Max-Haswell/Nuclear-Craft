@@ -237,6 +237,11 @@ public class NuclearCraft {
 	public static int fluidExtractorEfficiency;
 	public static int dissolverSpeed;
 	public static int dissolverEfficiency;
+	
+	// Radiation (радиация): пороги дозы в мкрад
+	public static boolean radiationEnabled;
+	public static int radiationHurtThreshold;
+	public static int radiationLethalThreshold;
 	public static int collectorSpeed;
 	public static int electrolyserSpeed;
 	public static int electrolyserEfficiency;
@@ -1246,6 +1251,12 @@ public class NuclearCraft {
 		// Seeds
 		MinecraftForge.addGrassSeed(extraDrops ? new ItemStack(Items.pumpkin_seeds) : new ItemStack(Items.wheat_seeds), 1);
 			
+		// Radiation: данные игрока и ежесекундный расчёт дозы
+		if (radiationEnabled) {
+			MinecraftForge.EVENT_BUS.register(new nc.radiation.RadiationPlayerData.Handler());
+			FMLCommonHandler.instance().bus().register(new nc.radiation.RadiationHandler());
+		}
+		
 		// Extra Block Drops
 		MinecraftForge.EVENT_BUS.register(new BlockDropHandler());
 		

@@ -940,3 +940,9 @@ nc.tooltip.uses_rf_to_extract_fluid_from_items=Uses RF to extract fluid from ite
 tile.dissolverIdle.name=Dissolver
 tile.dissolverActive.name=Dissolver
 nc.tooltip.uses_rf_and_water_to_dissolve_items=Uses RF and water to dissolve an ingot into nine small parts
+
+# Радиация: радвей (порт из NuclearCraft 2.19d)
+
+item.nc.radaway.name=RadAway
+nc.tooltip.current_dose=Current radiation dose: %s
+nc.tooltip.removes_dose_and_is_consumed=Removes 25000 of accumulated dose and is consumed.
