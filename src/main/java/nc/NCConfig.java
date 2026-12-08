@@ -104,6 +104,16 @@ public final class NCConfig {
 	// Rock Crusher (дробилка камня)
 	NuclearCraft.rockCrusherSpeed = config.getInt("Rock Crusher Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.rockCrusherEfficiency = config.getInt("Rock Crusher Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.centrifugeSpeed = config.getInt("Centrifuge Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.centrifugeEfficiency = config.getInt("Centrifuge Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.chemicalReactorSpeed = config.getInt("Chemical Reactor Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.chemicalReactorEfficiency = config.getInt("Chemical Reactor Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.saltMixerSpeed = config.getInt("Salt Mixer Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.saltMixerEfficiency = config.getInt("Salt Mixer Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.supercoolerProcessorSpeed = config.getInt("Supercooler Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.supercoolerProcessorEfficiency = config.getInt("Supercooler Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.ingotFormerSpeed = config.getInt("Ingot Former Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.ingotFormerEfficiency = config.getInt("Ingot Former Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	// Decay Generator — мощность генератора распада
 	NuclearCraft.decayGeneratorRF = config.getInt("Decay Generator RF/t", "1.1: RF Generators", 20, 1, 1000, "");
 	// Fluid Extractor (жидкостный экстрактор)

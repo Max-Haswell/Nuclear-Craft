@@ -30,6 +30,16 @@ public class NCBlocks {
 	public static Block manufactoryActive;
 	public static Block rockCrusherIdle;
 	public static Block rockCrusherActive;
+	public static Block centrifugeIdle;
+	public static Block centrifugeActive;
+	public static Block chemicalReactorIdle;
+	public static Block chemicalReactorActive;
+	public static Block saltMixerIdle;
+	public static Block saltMixerActive;
+	public static Block supercoolerProcessorIdle;
+	public static Block supercoolerProcessorActive;
+	public static Block ingotFormerIdle;
+	public static Block ingotFormerActive;
 	public static Block pressurizerIdle;
 	public static Block pressurizerActive;
 	public static Block crystallizerIdle;

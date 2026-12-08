@@ -955,6 +955,16 @@ tile.alloyFurnaceActive.name=Плавильная печь
 nc.tooltip.uses_rf_to_combine_two_items_into_one=Использует RF, чтобы сплавить два предмета в один сплав
 
 # Мануфактура (порт из NuclearCraft 2.19d)
+tile.centrifugeIdle.name=Центрифуга
+tile.centrifugeActive.name=Центрифуга
+tile.chemicalReactorIdle.name=Химический реактор
+tile.chemicalReactorActive.name=Химический реактор
+tile.saltMixerIdle.name=Солевой смеситель
+tile.saltMixerActive.name=Солевой смеситель
+tile.supercoolerProcessorIdle.name=Криогенная установка
+tile.supercoolerProcessorActive.name=Криогенная установка
+tile.ingotFormerIdle.name=Формовщик слитков
+tile.ingotFormerActive.name=Формовщик слитков
 tile.manufactoryIdle.name=Мануфактура
 tile.manufactoryActive.name=Мануфактура
 nc.tooltip.uses_rf_to_grind_materials_into_dusts=Использует RF, чтобы перемалывать материалы в пыль

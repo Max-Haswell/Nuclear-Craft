@@ -1,3 +1,8 @@
+import nc.container.machine.ContainerIngotFormer;
+import nc.container.machine.ContainerSupercoolerProcessor;
+import nc.container.machine.ContainerSaltMixer;
+import nc.container.machine.ContainerChemicalReactor;
+import nc.container.machine.ContainerCentrifuge;
 package nc.gui;
 
 import nc.NuclearCraft;
@@ -55,6 +60,11 @@ import nc.gui.machine.GuiFactory;
 import nc.gui.machine.GuiFurnace;
 import nc.gui.machine.GuiHastener;
 import nc.gui.machine.GuiAlloyFurnace;
+import nc.gui.machine.GuiCentrifuge;
+import nc.gui.machine.GuiChemicalReactor;
+import nc.gui.machine.GuiSaltMixer;
+import nc.gui.machine.GuiSupercoolerProcessor;
+import nc.gui.machine.GuiIngotFormer;
 import nc.gui.machine.GuiManufactory;
 import nc.gui.machine.GuiMelter;
 import nc.gui.machine.GuiRockCrusher;
@@ -109,6 +119,21 @@ import nc.tile.machine.TileNuclearFurnace;
 import nc.tile.machine.TileOxidiser;
 import nc.tile.machine.TileRecycler;
 import nc.tile.machine.TileSeparator;
+import nc.container.machine.ContainerCentrifuge;
+import nc.container.machine.ContainerChemicalReactor;
+import nc.container.machine.ContainerIngotFormer;
+import nc.container.machine.ContainerSaltMixer;
+import nc.container.machine.ContainerSupercoolerProcessor;
+import nc.gui.machine.GuiCentrifuge;
+import nc.gui.machine.GuiChemicalReactor;
+import nc.gui.machine.GuiIngotFormer;
+import nc.gui.machine.GuiSaltMixer;
+import nc.gui.machine.GuiSupercoolerProcessor;
+import nc.tile.machine.TileCentrifuge;
+import nc.tile.machine.TileChemicalReactor;
+import nc.tile.machine.TileIngotFormer;
+import nc.tile.machine.TileSaltMixer;
+import nc.tile.machine.TileSupercoolerProcessor;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
@@ -161,6 +186,21 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 35:
 					if(entity instanceof TileRockCrusher) return new ContainerRockCrusher(player.inventory, (TileRockCrusher) entity);
+					return null;
+				case 40:
+					if(entity instanceof TileIngotFormer) return new ContainerIngotFormer(player.inventory, (TileIngotFormer) entity);
+					return null;
+				case 39:
+					if(entity instanceof TileSupercoolerProcessor) return new ContainerSupercoolerProcessor(player.inventory, (TileSupercoolerProcessor) entity);
+					return null;
+				case 38:
+					if(entity instanceof TileSaltMixer) return new ContainerSaltMixer(player.inventory, (TileSaltMixer) entity);
+					return null;
+				case 37:
+					if(entity instanceof TileChemicalReactor) return new ContainerChemicalReactor(player.inventory, (TileChemicalReactor) entity);
+					return null;
+				case 36:
+					if(entity instanceof TileCentrifuge) return new ContainerCentrifuge(player.inventory, (TileCentrifuge) entity);
 					return null;
 				case 25:
 					if(entity instanceof TilePressurizer) return new ContainerPressurizer(player.inventory, (TilePressurizer) entity);
@@ -278,6 +318,21 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 35:
 					if(entity instanceof TileRockCrusher) return new GuiRockCrusher(player.inventory, (TileRockCrusher) entity);
+					return null;
+				case 40:
+					if(entity instanceof TileIngotFormer) return new GuiIngotFormer(player.inventory, (TileIngotFormer) entity);
+					return null;
+				case 39:
+					if(entity instanceof TileSupercoolerProcessor) return new GuiSupercoolerProcessor(player.inventory, (TileSupercoolerProcessor) entity);
+					return null;
+				case 38:
+					if(entity instanceof TileSaltMixer) return new GuiSaltMixer(player.inventory, (TileSaltMixer) entity);
+					return null;
+				case 37:
+					if(entity instanceof TileChemicalReactor) return new GuiChemicalReactor(player.inventory, (TileChemicalReactor) entity);
+					return null;
+				case 36:
+					if(entity instanceof TileCentrifuge) return new GuiCentrifuge(player.inventory, (TileCentrifuge) entity);
 					return null;
 				case 25:
 					if(entity instanceof TilePressurizer) return new GuiPressurizer(player.inventory, (TilePressurizer) entity);

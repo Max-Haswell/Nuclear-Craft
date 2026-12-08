@@ -297,6 +297,13 @@ public final class NCRecipeRegistry {
 	// Блок-счётчик: датчик из предмета-счётчика и корпуса
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.geigerBlock, 1), true, new Object[] {"AAA", "BCB", "AAA", 'A', "plateTin", 'B', new ItemStack(NCItems.geiger, 1), 'C', "dustRedstone"}));
 	// Скруббер: корпус из стальных пластин и вентилятор-фильтр
+	
+	// Процессоры 2.19d: общий каркас RF-машины + тематический компонент
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.centrifugeIdle, 1), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateSteel", 'B', "dustGraphite", 'C', new ItemStack(NCItems.parts, 1, 6)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.chemicalReactorIdle, 1), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateSteel", 'B', "blockGlass", 'C', new ItemStack(NCItems.parts, 1, 6)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltMixerIdle, 1), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "dustSalt", 'C', new ItemStack(NCItems.parts, 1, 6)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.supercoolerProcessorIdle, 1), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateTin", 'B', new ItemStack(Blocks.ice, 1), 'C', new ItemStack(NCItems.parts, 1, 6)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.ingotFormerIdle, 1), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateSteel", 'B', "ingotGraphite", 'C', new ItemStack(NCItems.parts, 1, 6)}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.scrubber, 1), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateSteel", 'B', "dustCoal", 'C', new ItemStack(NCItems.geiger, 1)}));
 	
 	// Химзащита: бор — штаны и ботинки, свинец — шлем и нагрудник

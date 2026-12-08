@@ -68,6 +68,16 @@ public class NEINCConfig implements IConfigureNEI {
 		API.registerUsageHandler(new ManufactoryRecipeHandler());
 		API.registerRecipeHandler(new RockCrusherRecipeHandler());
 		API.registerUsageHandler(new RockCrusherRecipeHandler());
+		API.registerRecipeHandler(new CentrifugeRecipeHandler());
+		API.registerUsageHandler(new CentrifugeRecipeHandler());
+		API.registerRecipeHandler(new ChemicalReactorRecipeHandler());
+		API.registerUsageHandler(new ChemicalReactorRecipeHandler());
+		API.registerRecipeHandler(new SaltMixerRecipeHandler());
+		API.registerUsageHandler(new SaltMixerRecipeHandler());
+		API.registerRecipeHandler(new SupercoolerProcessorRecipeHandler());
+		API.registerUsageHandler(new SupercoolerProcessorRecipeHandler());
+		API.registerRecipeHandler(new IngotFormerRecipeHandler());
+		API.registerUsageHandler(new IngotFormerRecipeHandler());
 		API.registerRecipeHandler(new AlloyFurnaceRecipeHandler());
 		API.registerUsageHandler(new AlloyFurnaceRecipeHandler());
 		API.registerRecipeHandler(new MelterRecipeHandler());

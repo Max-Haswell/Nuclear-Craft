@@ -163,6 +163,11 @@ public class NuclearCraft {
 	public static final int guiIdAlloyFurnace = 33;
 	public static final int guiIdManufactory = 34;
 	public static final int guiIdRockCrusher = 35;
+	public static final int guiIdCentrifuge = 36;
+	public static final int guiIdChemicalReactor = 37;
+	public static final int guiIdSaltMixer = 38;
+	public static final int guiIdSupercoolerProcessor = 39;
+	public static final int guiIdIngotFormer = 40;
 	
 	// Config File
 	public static boolean workspace;
@@ -247,6 +252,16 @@ public class NuclearCraft {
 	public static int manufactorySpeed;
 	public static int manufactoryEfficiency;
 	public static int rockCrusherSpeed;
+	public static int centrifugeSpeed;
+	public static int centrifugeEfficiency;
+	public static int chemicalReactorSpeed;
+	public static int chemicalReactorEfficiency;
+	public static int saltMixerSpeed;
+	public static int saltMixerEfficiency;
+	public static int supercoolerProcessorSpeed;
+	public static int supercoolerProcessorEfficiency;
+	public static int ingotFormerSpeed;
+	public static int ingotFormerEfficiency;
 	public static int rockCrusherEfficiency;
 	public static int decayGeneratorRF;
 	public static int fluidExtractorSpeed;

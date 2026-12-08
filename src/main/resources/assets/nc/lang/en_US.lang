@@ -949,6 +949,16 @@ tile.alloyFurnaceActive.name=Alloy Furnace
 nc.tooltip.uses_rf_to_combine_two_items_into_one=Uses RF to combine two items into one alloy
 
 # Manufactory (порт из NuclearCraft 2.19d)
+tile.centrifugeIdle.name=Centrifuge
+tile.centrifugeActive.name=Centrifuge
+tile.chemicalReactorIdle.name=Chemical Reactor
+tile.chemicalReactorActive.name=Chemical Reactor
+tile.saltMixerIdle.name=Salt Mixer
+tile.saltMixerActive.name=Salt Mixer
+tile.supercoolerProcessorIdle.name=Supercooler
+tile.supercoolerProcessorActive.name=Supercooler
+tile.ingotFormerIdle.name=Ingot Former
+tile.ingotFormerActive.name=Ingot Former
 tile.manufactoryIdle.name=Manufactory
 tile.manufactoryActive.name=Manufactory
 nc.tooltip.uses_rf_to_grind_materials_into_dusts=Uses RF to grind materials into dusts
