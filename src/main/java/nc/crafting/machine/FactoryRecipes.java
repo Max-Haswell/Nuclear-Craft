@@ -38,8 +38,12 @@ public class FactoryRecipes extends NCRecipeHelper {
     	oreIngot("Silver", 2);
     	oreIngot("Lead", 2);
     	oreIngot("Uranium", 2);
-    	addRecipe(oreStack("oreYellorite", 1), oreStack("ingotYellorite", 2));
-    	addRecipe(oreStack("oreYellorium", 1), oreStack("ingotYellorium", 2));
+    	// Yellorium/Yellorite — два имени одной руды в разных версиях Big Reactors.
+    	if (net.minecraftforge.oredict.OreDictionary.getOres("oreYellorium").size() > 0) {
+    		addRecipe(oreStack("oreYellorium", 1), oreStack("ingotYellorium", 2));
+    	} else {
+    		addRecipe(oreStack("oreYellorite", 1), oreStack("ingotYellorite", 2));
+    	}
     	oreIngot("Thorium", 2);
     	oreIngot("Lithium", 2);
     	oreIngot("Boron", 2);

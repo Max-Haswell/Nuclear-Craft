@@ -41,34 +41,34 @@ public final class IC2Recipes {
 			addCannerEnrich(FluidRegistry.getFluid("distilledWater"), 1);
 		}
 		
-		// Macerator
-		try {RecipesHelp.addMaceratorRecipe("oreThorium", 1, new ItemStack(NCItems.material, 2, 20));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addMaceratorRecipe): " + e.toString()); }
-		try {RecipesHelp.addMaceratorRecipe("orePlutonium", 1, new ItemStack(NCItems.material, 2, 33));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addMaceratorRecipe): " + e.toString()); }
-		try {RecipesHelp.addMaceratorRecipe("oreLithium", 1, new ItemStack(NCItems.material, 2, 44));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addMaceratorRecipe): " + e.toString()); }
-		try {RecipesHelp.addMaceratorRecipe("oreBoron", 1, new ItemStack(NCItems.material, 2, 45));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addMaceratorRecipe): " + e.toString()); }
-		try {RecipesHelp.addMaceratorRecipe("ingotUranium", 1, new ItemStack(NCItems.material, 1, 19));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addMaceratorRecipe): " + e.toString()); }
-		try {RecipesHelp.addMaceratorRecipe("ingotThorium", 1, new ItemStack(NCItems.material, 1, 20));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addMaceratorRecipe): " + e.toString()); }
-		try {RecipesHelp.addMaceratorRecipe("ingotTough", 1, new ItemStack(NCItems.material, 1, 22));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addMaceratorRecipe): " + e.toString()); }
-		try {RecipesHelp.addMaceratorRecipe("ingotLithium", 1, new ItemStack(NCItems.material, 1, 44));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addMaceratorRecipe): " + e.toString()); }
-		try {RecipesHelp.addMaceratorRecipe("ingotBoron", 1, new ItemStack(NCItems.material, 1, 45));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addMaceratorRecipe): " + e.toString()); }
-		try {RecipesHelp.addMaceratorRecipe("ingotMagnesium", 1, new ItemStack(NCItems.material, 1, 51));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addMaceratorRecipe): " + e.toString()); }
-		try {RecipesHelp.addMaceratorRecipe("ingotUraniumOxide", 1, new ItemStack(NCItems.material, 1, 54));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addMaceratorRecipe): " + e.toString()); }
-		try {RecipesHelp.addMaceratorRecipe("ingotMagnesiumDiboride", 1, new ItemStack(NCItems.material, 1, 72));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addMaceratorRecipe): " + e.toString()); }
+		// Дробление в IC2: только то, что есть в сборке. Проверка через словарь
+		// руд — иначе IC2 получает рецепт на несуществующий предмет.
+		addMacerator("oreThorium", 2, 20);
+		addMacerator("orePlutonium", 2, 33);
+		addMacerator("oreLithium", 2, 44);
+		addMacerator("oreBoron", 2, 45);
+		addMacerator("ingotUranium", 1, 19);
+		addMacerator("ingotThorium", 1, 20);
+		addMacerator("ingotTough", 1, 22);
+		addMacerator("ingotLithium", 1, 44);
+		addMacerator("ingotBoron", 1, 45);
+		addMacerator("ingotMagnesium", 1, 51);
+		addMacerator("ingotUraniumOxide", 1, 54);
+		addMacerator("ingotMagnesiumDiboride", 1, 72);
 		
 		// Compressor
 		try {RecipesHelp.addCompressorRecipe(new ItemStack(NCItems.parts, 1, 0), NuclearCraft.workspace ? 4 : 8, new ItemStack(NCItems.parts, 1, 3));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCompressorRecipe): " + e.toString()); }
 		try {RecipesHelp.addCompressorRecipe("ingotTough", 1, new ItemStack(NCItems.parts, 2, 0));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCompressorRecipe): " + e.toString()); }
 
-		// Thermal Centrifuge
-		try {RecipesHelp.addCentrifugeRecipe(new RecipeInputOreDict("ingotLithium", 1), 250, new ItemStack(NCItems.material, 1, 47), new ItemStack(NCItems.material, 1, 69));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCentrifugeRecipe): " + e.toString()); }
-	   	try {RecipesHelp.addCentrifugeRecipe(new RecipeInputOreDict("ingotBoron", 1), 250, new ItemStack(NCItems.material, 1, 49), new ItemStack(NCItems.material, 3, 70));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCentrifugeRecipe): " + e.toString()); }
-	   	try {RecipesHelp.addCentrifugeRecipe(new RecipeInputOreDict("dustLithium", 1), 250, new ItemStack(NCItems.material, 1, 47), new ItemStack(NCItems.material, 1, 69));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCentrifugeRecipe): " + e.toString()); }
-	   	try {RecipesHelp.addCentrifugeRecipe(new RecipeInputOreDict("dustBoron", 1), 250, new ItemStack(NCItems.material, 1, 49), new ItemStack(NCItems.material, 3, 70));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCentrifugeRecipe): " + e.toString()); }
-    
-	   	try {RecipesHelp.addCentrifugeRecipe(new ItemStack(NCItems.fuel, 1, 41), 1, 1000, new ItemStack(NCItems.material, 1, 46));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCentrifugeRecipe): " + e.toString()); }
-	   	try {RecipesHelp.addCentrifugeRecipe(new ItemStack(NCItems.fuel, 1, 42), 1, 1000, new ItemStack(NCItems.material, 1, 47));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCentrifugeRecipe): " + e.toString()); }
-	   	try {RecipesHelp.addCentrifugeRecipe(new ItemStack(NCItems.fuel, 1, 43), 1, 1000, new ItemStack(NCItems.material, 1, 48));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCentrifugeRecipe): " + e.toString()); }
-	   	try {RecipesHelp.addCentrifugeRecipe(new ItemStack(NCItems.fuel, 1, 44), 1, 1000, new ItemStack(NCItems.material, 1, 49));} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCentrifugeRecipe): " + e.toString()); }
+		// Thermal Centrifuge: также только для существующих руд/пылей.
+		addCentrifuge("ingotLithium", new ItemStack(NCItems.material, 1, 47), new ItemStack(NCItems.material, 1, 69));
+		addCentrifuge("ingotBoron", new ItemStack(NCItems.material, 1, 49), new ItemStack(NCItems.material, 3, 70));
+		addCentrifuge("dustLithium", new ItemStack(NCItems.material, 1, 47), new ItemStack(NCItems.material, 1, 69));
+		addCentrifuge("dustBoron", new ItemStack(NCItems.material, 1, 49), new ItemStack(NCItems.material, 3, 70));
+		try {RecipesHelp.addCentrifugeRecipe(new ItemStack(NCItems.fuel, 1, 41), 1, 1000, new ItemStack(NCItems.material, 1, 46));} catch(Exception e) { FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCentrifugeRecipe): " + e.toString()); }
+		try {RecipesHelp.addCentrifugeRecipe(new ItemStack(NCItems.fuel, 1, 42), 1, 1000, new ItemStack(NCItems.material, 1, 47));} catch(Exception e) { FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCentrifugeRecipe): " + e.toString()); }
+		try {RecipesHelp.addCentrifugeRecipe(new ItemStack(NCItems.fuel, 1, 43), 1, 1000, new ItemStack(NCItems.material, 1, 48));} catch(Exception e) { FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCentrifugeRecipe): " + e.toString()); }
+		try {RecipesHelp.addCentrifugeRecipe(new ItemStack(NCItems.fuel, 1, 44), 1, 1000, new ItemStack(NCItems.material, 1, 49));} catch(Exception e) { FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCentrifugeRecipe): " + e.toString()); }
 	}
 	
 	/**
@@ -88,6 +88,31 @@ public final class IC2Recipes {
 				new net.minecraftforge.fluids.FluidStack(FluidRegistry.getFluid("ic2coolant"), 1000));
 		} catch (Exception e) {
 			FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (cannerEnrich): " + e.toString());
+		}
+	}
+	
+	/**
+	 * Рецепт дробилки IC2 с проверкой руды. Порядок параметров: имя руды,
+	 * метаданные NCItems.material, количество.
+	 */
+	@Method(modid = "IC2")
+	private static void addMacerator(String ore, int count, int meta) {
+		if (net.minecraftforge.oredict.OreDictionary.getOres(ore).isEmpty()) return;
+		try {
+			RecipesHelp.addMaceratorRecipe(ore, 1, new ItemStack(NCItems.material, count, meta));
+		} catch (Exception e) {
+			FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addMaceratorRecipe): " + e.toString());
+		}
+	}
+	
+	/** Термоцентрифуга: рецепт только для руды, которая есть в словаре. */
+	@Method(modid = "IC2")
+	private static void addCentrifuge(String ore, ItemStack first, ItemStack second) {
+		if (net.minecraftforge.oredict.OreDictionary.getOres(ore).isEmpty()) return;
+		try {
+			RecipesHelp.addCentrifugeRecipe(new RecipeInputOreDict(ore, 1), 250, first, second);
+		} catch (Exception e) {
+			FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт IC2 (addCentrifugeRecipe): " + e.toString());
 		}
 	}
 }

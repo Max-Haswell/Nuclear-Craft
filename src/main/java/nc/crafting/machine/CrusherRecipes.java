@@ -34,8 +34,10 @@ public class CrusherRecipes extends NCRecipeHelper {
     	oreDust("Silver", 2);
     	oreDust("Lead", 2);
     	oreDustWithBonus("Uranium", 2, 25);
-    	addRecipe(oreStack("oreYellorite", 1), oreStack("dustYellorite", 2));
-    	addRecipe(oreStack("oreYellorium", 1), oreStack("dustYellorium", 2));
+    	// Big Reactors в разных версиях зовёт металл Yellorium или Yellorite:
+    	// регистрируем оба варианта только если руда реально есть, иначе
+    	// получаем две пыли-близнеца из одного и того же предмета.
+    	yelloriumOre("dust", 2);
     	oreDustWithBonus("Thorium", 2, 25);
     	addRecipe(oreStack("orePlutonium", 1), new ItemStack(NCItems.material, 2, 33));
     	oreDust("Lithium", 2);
@@ -82,8 +84,7 @@ public class CrusherRecipes extends NCRecipeHelper {
     	ingotDust("Silver");
     	ingotDust("Uranium");
     	ingotDust("Tough");
-    	addRecipe(oreStack("ingotYellorite", 1), oreStack("dustYellorite", 1));
-    	addRecipe(oreStack("ingotYellorium", 1), oreStack("dustYellorium", 1));
+    	yelloriumIngot("dust", 1);
     	ingotDust("Thorium");
     	ingotDust("Bronze");
     	ingotDust("Lithium");
@@ -169,6 +170,27 @@ public class CrusherRecipes extends NCRecipeHelper {
     	addRecipe(new ItemStack(NCItems.fuel, 1, 43), new ItemStack(NCItems.material, 1, 48));
     	addRecipe(new ItemStack(NCItems.fuel, 1, 44), new ItemStack(NCItems.material, 1, 49));
     }
+	
+	/**
+	 * Yellorium/Yellorite: одна и та же руда в разных версиях Big Reactors.
+	 * Регистрируем рецепт для того имени, которое есть в словаре руд, и не
+	 * создаём дубликат для второго.
+	 */
+	private void yelloriumOre(String prefix, int amount) {
+		if (net.minecraftforge.oredict.OreDictionary.getOres("oreYellorium").size() > 0) {
+			addRecipe(oreStack("oreYellorium", 1), oreStack(prefix + "Yellorium", amount));
+		} else {
+			addRecipe(oreStack("oreYellorite", 1), oreStack(prefix + "Yellorite", amount));
+		}
+	}
+	
+	private void yelloriumIngot(String prefix, int amount) {
+		if (net.minecraftforge.oredict.OreDictionary.getOres("ingotYellorium").size() > 0) {
+			addRecipe(oreStack("ingotYellorium", 1), oreStack(prefix + "Yellorium", amount));
+		} else {
+			addRecipe(oreStack("ingotYellorite", 1), oreStack(prefix + "Yellorite", amount));
+		}
+	}
 	
 	public void oreDust(String type, int amount) {
 		addRecipe(oreStack("ore" + type, 1), oreStack("dust" + type, amount));
