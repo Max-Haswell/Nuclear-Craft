@@ -107,6 +107,7 @@ public final class NCConfig {
 	NuclearCraft.radiationEnabled = config.getBoolean("Radiation Enabled", "2.0: Radiation", true, "Радиация: доза от предметов, блоков и фона чанка");
 	NuclearCraft.radiationHurtThreshold = config.getInt("Radiation Hurt Threshold", "2.0: Radiation", 1000, 1, 1000000, "Доза в мкрад, после которой появляются эффекты");
 	NuclearCraft.radiationLethalThreshold = config.getInt("Radiation Lethal Threshold", "2.0: Radiation", 100000, 1, 100000000, "Доза в мкрад, после которой начинается урон");
+	NuclearCraft.radiationMeltdownContamination = config.getInt("Meltdown Contamination", "2.0: Radiation", 400, 0, 100000, "Фон чанка в мкрад/тик после аварии реактора");
 	NuclearCraft.electrolyserSpeed = config.getInt("Electrolyser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserEfficiency = config.getInt("Electrolyser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.oxidiserSpeed = config.getInt("Oxidiser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");

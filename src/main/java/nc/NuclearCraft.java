@@ -243,6 +243,7 @@ public class NuclearCraft {
 	public static boolean radiationEnabled;
 	public static int radiationHurtThreshold;
 	public static int radiationLethalThreshold;
+	public static int radiationMeltdownContamination;
 	public static int collectorSpeed;
 	public static int electrolyserSpeed;
 	public static int electrolyserEfficiency;

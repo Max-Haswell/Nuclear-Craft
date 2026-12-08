@@ -27,6 +27,10 @@ public class RadiationHandler {
 	
 	/** Период пересчёта: раз в секунду. */
 	public static final int PERIOD = 20;
+	/** Спад загрязнения — раз в минуту, чтобы фон жил часами, а не тиками. */
+	public static final int DECAY_PERIOD = 1200;
+	/** Доля фона, которая остаётся после одного шага спада. */
+	public static final double DECAY_FACTOR = 0.99D;
 	
 	private int tick;
 	
@@ -34,7 +38,12 @@ public class RadiationHandler {
 	public void onWorldTick(TickEvent.WorldTickEvent event) {
 		if (event.phase != TickEvent.Phase.END) return;
 		if (event.world.isRemote) return;
-		if (++tick % PERIOD != 0) return;
+		tick++;
+		if (tick % DECAY_PERIOD == 0) {
+			// Раз в минуту фон «выветривается» на процент.
+			RadiationWorldDataHolder.get(event.world).decay(DECAY_FACTOR);
+		}
+		if (tick % PERIOD != 0) return;
 		World world = event.world;
 		List<?> players = world.playerEntities;
 		for (int i = 0; i < players.size(); i++) {

@@ -93,5 +93,17 @@ public class RadiationPlayerData implements IExtendedEntityProperties {
 				attach((EntityPlayer) event.entity);
 			}
 		}
+		
+		/**
+		 * Смерть снимает дозу: в 2.19d облучённый игрок, погибший от радиации,
+		 * возрождается «чистым», иначе смерть ничего бы не лечила.
+		 */
+		@SubscribeEvent
+		public void onClone(net.minecraftforge.event.entity.player.PlayerEvent.Clone event) {
+			if (!event.wasDeath || !event.entityPlayer.worldObj.getGameRules().getGameRuleBooleanValue("keepInventory")) {
+				RadiationPlayerData data = get(event.entityPlayer);
+				if (data != null) data.dose = 0D;
+			}
+		}
 	}
 }
