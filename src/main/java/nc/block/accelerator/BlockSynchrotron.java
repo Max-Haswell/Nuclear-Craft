@@ -32,6 +32,10 @@ public class BlockSynchrotron extends BlockMachine {
 		this.iconFront = iconRegister.registerIcon("nc:accelerator/synchrotron/" + "front" + (this.isActive ? "Active" : "Idle"));
 		this.iconTop = iconRegister.registerIcon("nc:accelerator/synchrotron/" + "top" + (this.isActive ? "Active" : "Idle"));
 		this.iconBottom = iconRegister.registerIcon("nc:accelerator/synchrotron/" + "bottom" + (this.isActive ? "Active" : "Idle"));
+		// Иконка предмета: в инвентаре игра запрашивает getIcon(3, 0), а в этой
+		// папке нет «front»-файлов, поэтому раньше блок был без текстуры.
+		// Для предмета берём бок активной/неактивной стороны.
+		this.iconItem = iconRegister.registerIcon("nc:accelerator/synchrotron/item");
 	}
 	
 	public TileEntity createNewTileEntity(World world, int par1) {
@@ -53,6 +57,14 @@ public class BlockSynchrotron extends BlockMachine {
 				String.format("%.2f", s.efficiency * 100D)));
 		}
 		return true;
+	}
+	
+	@SideOnly(Side.CLIENT)
+	public net.minecraft.util.IIcon getIcon(int side, int metadata) {
+		// Метаданные 0 и грань 3 — запрос иконки предмета: front-файлов здесь нет,
+		// поэтому отдаём бок, а не «битую» рамку.
+		if (metadata == 0 && side == 3) return this.iconItem;
+		return super.getIcon(side, metadata);
 	}
 	
 	public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase entityLivingBase, ItemStack itemstack) {
