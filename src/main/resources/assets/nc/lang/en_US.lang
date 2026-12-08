@@ -619,6 +619,12 @@ item.lithiumIonBattery.name=Lithium Ion Battery
 item.geiger.name=Geiger Counter
 item.radaway.name=RadAway
 item.radX.name=Rad-X
+nc.chat.geiger=Radiation dose: %s (%s% of lethal), current rate %s
+nc.tooltip.geiger_dose=Accumulated dose: %s (%s% of lethal)
+nc.tooltip.geiger_rate=Current rate: %s
+nc.chat.rad_x_applied=Rad-X protects you from radiation for %s seconds
+nc.tooltip.rad_x_protection=Blocks all radiation for %s seconds
+nc.tooltip.rad_x_remaining=Protection remaining: %s s
 
 achievement.nuclearFurnace=Speed Smelting
 achievement.nuclearFurnace.desc=Make a Nuclear Furnace

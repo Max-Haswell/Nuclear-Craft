@@ -62,6 +62,15 @@ public class RadiationHandler {
 		}
 		if (data == null) return;
 		
+		// Rad-X действует, пока идёт его таймер: доза не набирается, но и
+		// защита не бессрочна — она тикает и здесь.
+		if (data.radXTicks > 0) {
+			data.radXTicks -= PERIOD;
+			if (data.radXTicks < 0) data.radXTicks = 0;
+			data.exposure = 0D;
+			return;
+		}
+		
 		double exposure = background(world, player) + inventory(player);
 		data.add(exposure);
 		applyEffects(player, data);

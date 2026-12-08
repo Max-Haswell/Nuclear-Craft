@@ -29,6 +29,8 @@ public class RadiationPlayerData implements IExtendedEntityProperties {
 	public double exposure;
 	/** Сколько тиков игрок подряд получает дозу — для выбора эффектов. */
 	public int ticksExposed;
+	/** Остаток действия Rad-X, тиков. Пока > 0, новая доза не набирается. */
+	public int radXTicks;
 	
 	private final EntityPlayer player;
 	
@@ -51,6 +53,7 @@ public class RadiationPlayerData implements IExtendedEntityProperties {
 		NBTTagCompound tag = new NBTTagCompound();
 		tag.setDouble("dose", dose);
 		tag.setInteger("ticksExposed", ticksExposed);
+		tag.setInteger("radXTicks", radXTicks);
 		compound.setTag(TAG, tag);
 	}
 	
@@ -59,6 +62,7 @@ public class RadiationPlayerData implements IExtendedEntityProperties {
 		NBTTagCompound tag = compound.getCompoundTag(TAG);
 		dose = tag.getDouble("dose");
 		ticksExposed = tag.getInteger("ticksExposed");
+		radXTicks = tag.getInteger("radXTicks");
 	}
 	
 	public void init(Entity entity, net.minecraft.world.World world) {

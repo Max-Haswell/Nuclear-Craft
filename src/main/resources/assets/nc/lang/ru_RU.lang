@@ -619,6 +619,12 @@ item.lithiumIonBattery.name=Литий-ионный аккумулятор
 item.geiger.name=Счётчик Гейгера
 item.radaway.name=Антирад
 item.radX.name=Рад-X
+nc.chat.geiger=Доза радиации: %s (%s%% от смертельной), текущая скорость %s
+nc.tooltip.geiger_dose=Накопленная доза: %s (%s%% от смертельной)
+nc.tooltip.geiger_rate=Текущая скорость: %s
+nc.chat.rad_x_applied=Рад-X защищает от радиации %s с
+nc.tooltip.rad_x_protection=Блокирует радиацию на %s с
+nc.tooltip.rad_x_remaining=Защита ещё %s с
 
 achievement.nuclearFurnace=Скоростная плавка
 achievement.nuclearFurnace.desc=Создайте ядерную печь
