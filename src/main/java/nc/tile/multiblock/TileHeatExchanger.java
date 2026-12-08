@@ -133,11 +133,6 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	}
 	
 	/** Теплообменник принимает пар — обычный и плотный. */
-	public int fill(ForgeDirection from, net.minecraftforge.fluids.FluidStack resource, boolean doFill) {
-		if (resource == null || !canFill(from, resource.getFluid())) return 0;
-		return tank.fill(resource, doFill);
-	}
-	
 	public net.minecraftforge.fluids.FluidTankInfo[] getTankInfo(ForgeDirection from) {
 		return new net.minecraftforge.fluids.FluidTankInfo[] { tank.getInfo(), waterTank.getInfo() };
 	}

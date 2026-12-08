@@ -90,7 +90,13 @@ public abstract class TileMultiblockMachine extends TileEntity implements IEnerg
 	// --- жидкость ---------------------------------------------------------
 	
 	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
+		if (resource == null || !canFill(from, resource.getFluid())) return 0;
 		return tank.fill(resource, doFill);
+	}
+	
+	/** Какую жидкость принимает машина. По умолчанию — никакую. */
+	public boolean canFill(ForgeDirection from, net.minecraftforge.fluids.Fluid fluid) {
+		return false;
 	}
 	
 	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {

@@ -55,6 +55,8 @@ public class TileFissionReactorSteam extends TileSteamProducer {
     public int fueltime;
 	public int fueltype;
 	public int heat;
+	/** Авария уже случилась: взрыв и загрязнение не повторяются. */
+	public boolean meltedDown;
 	public int efficiency;
 	public int numberOfCells;
     private static double sMult = 0.75*NuclearCraft.fissionSteam; // 2 RF per mB
@@ -145,7 +147,9 @@ public class TileFissionReactorSteam extends TileSteamProducer {
     }
     
     public void overheat() {
-    	if (heat >= 1000000) {
+    	if (heat >= 1000000 && meltedDown) return;
+		if (heat >= 1000000) {
+			meltedDown = true;
         	
     		if (NuclearCraft.nuclearMeltdowns) {
     			if (getBlockMetadata() == 4) NCExplosion.createExplosion(new EntityBomb(worldObj).setType(BombType.BOMB_STANDARD), worldObj, xCoord+((x0 + x1)/2), yCoord+((y0 + y1)/2), zCoord+((z0 + z1)/2), 0.01F*(lx + ly + lz)*NuclearCraft.explosionRadius, 0.01F*(lx + ly + lz)*NuclearCraft.explosionRadius, nc.util.NCExplosionConfig.reactorCanGrief());
