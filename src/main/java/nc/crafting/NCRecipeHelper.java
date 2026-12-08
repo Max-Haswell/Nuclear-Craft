@@ -139,6 +139,7 @@ public abstract class NCRecipeHelper {
 	public static void initAll() {
 		if (initialised) return;
 		initialised = true;
+		nc.crafting.machine.AlloyFurnaceRecipes.instance();
 		nc.crafting.machine.AssemblerRecipes.instance();
 		nc.crafting.machine.CollectorRecipes.instance();
 		nc.crafting.machine.CoolerRecipes.instance();

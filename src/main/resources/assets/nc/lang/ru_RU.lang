@@ -917,6 +917,11 @@ tile.melterIdle.name=Плавильня
 tile.melterActive.name=Плавильня
 nc.tooltip.uses_rf_to_melt_dusts_into_ingots=Использует RF, чтобы плавить пыль в слитки
 
+# Плавильная печь (порт из NuclearCraft 2.19d)
+tile.alloyFurnaceIdle.name=Плавильная печь
+tile.alloyFurnaceActive.name=Плавильная печь
+nc.tooltip.uses_rf_to_combine_two_items_into_one=Использует RF, чтобы сплавить два предмета в один сплав
+
 # Пресс (порт из NuclearCraft 2.19d)
 tile.pressurizerIdle.name=Пресс
 tile.pressurizerActive.name=Пресс

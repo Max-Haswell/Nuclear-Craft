@@ -18,6 +18,7 @@ import nc.container.machine.ContainerElectrolyser;
 import nc.container.machine.ContainerFactory;
 import nc.container.machine.ContainerFurnace;
 import nc.container.machine.ContainerHastener;
+import nc.container.machine.ContainerAlloyFurnace;
 import nc.container.machine.ContainerMelter;
 import nc.container.machine.ContainerCrystallizer;
 import nc.container.generator.ContainerDecayGenerator;
@@ -51,6 +52,7 @@ import nc.gui.machine.GuiElectrolyser;
 import nc.gui.machine.GuiFactory;
 import nc.gui.machine.GuiFurnace;
 import nc.gui.machine.GuiHastener;
+import nc.gui.machine.GuiAlloyFurnace;
 import nc.gui.machine.GuiMelter;
 import nc.gui.machine.GuiCrystallizer;
 import nc.gui.generator.GuiDecayGenerator;
@@ -84,6 +86,7 @@ import nc.tile.machine.TileElectrolyser;
 import nc.tile.machine.TileFactory;
 import nc.tile.machine.TileFurnace;
 import nc.tile.machine.TileHastener;
+import nc.tile.machine.TileAlloyFurnace;
 import nc.tile.machine.TileMelter;
 import nc.tile.machine.TileCrystallizer;
 import nc.tile.generator.TileDecayGenerator;
@@ -143,6 +146,9 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 24:
 					if(entity instanceof TileMelter) return new ContainerMelter(player.inventory, (TileMelter) entity);
+					return null;
+				case 33:
+					if(entity instanceof TileAlloyFurnace) return new ContainerAlloyFurnace(player.inventory, (TileAlloyFurnace) entity);
 					return null;
 				case 25:
 					if(entity instanceof TilePressurizer) return new ContainerPressurizer(player.inventory, (TilePressurizer) entity);
@@ -251,6 +257,9 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 24:
 					if(entity instanceof TileMelter) return new GuiMelter(player.inventory, (TileMelter) entity);
+					return null;
+				case 33:
+					if(entity instanceof TileAlloyFurnace) return new GuiAlloyFurnace(player.inventory, (TileAlloyFurnace) entity);
 					return null;
 				case 25:
 					if(entity instanceof TilePressurizer) return new GuiPressurizer(player.inventory, (TilePressurizer) entity);

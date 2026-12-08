@@ -911,6 +911,11 @@ tile.melterIdle.name=Melter
 tile.melterActive.name=Melter
 nc.tooltip.uses_rf_to_melt_dusts_into_ingots=Uses RF to melt dusts into ingots
 
+# Alloy Furnace (порт из NuclearCraft 2.19d)
+tile.alloyFurnaceIdle.name=Alloy Furnace
+tile.alloyFurnaceActive.name=Alloy Furnace
+nc.tooltip.uses_rf_to_combine_two_items_into_one=Uses RF to combine two items into one alloy
+
 # Пресс (порт из NuclearCraft 2.19d)
 tile.pressurizerIdle.name=Pressurizer
 tile.pressurizerActive.name=Pressurizer
