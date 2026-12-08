@@ -310,6 +310,8 @@ jobs:
             echo "| # | Тип | Описание изменения | Коммит |"
             echo "| :- | :- | :- | :- |"
             INSTALL_LINK="https://github.com/Max-Haswell/EventHelper"
+            # в контейнере GITHUB_SERVER_URL пуст, поэтому адрес задаём явно
+            REPO_URL="https://github.com/${{ github.repository }}"
             # echo в конце: последняя строка git log идёт без перевода строки
             { git log "$RANGE" --no-merges --pretty=format:'%h%x09%s' | head -n 40; echo; } > /tmp/nc_commits.txt
             NUM=0
@@ -317,7 +319,7 @@ jobs:
               [ -z "$SHA" ] && continue
               NUM=$((NUM + 1))
               printf '| %d | %s | %s | [%s](%s/commit/%s) |\n' \
-                "$NUM" "$(classify "$SUBJECT")" "$SUBJECT" "$SHA" "$GITHUB_SERVER_URL" "$SHA"
+                "$NUM" "$(classify "$SUBJECT")" "$SUBJECT" "$SHA" "$REPO_URL" "$SHA"
             done < /tmp/nc_commits.txt
             echo
             echo "## Инструкция установки"
