@@ -29,6 +29,9 @@ public class BlockCollector extends BlockMachine {
 	public void registerBlockIcons(IIconRegister iconRegister) {
 		this.blockIcon = iconRegister.registerIcon("nc:machine/collector/texture");
 		this.iconBottom = iconRegister.registerIcon("nc:machine/collector/bottom");
+		this.iconFront = this.blockIcon;
+		this.iconTop = this.blockIcon;
+		this.iconItem = this.blockIcon;
 	}
 
 	@SideOnly(Side.CLIENT)

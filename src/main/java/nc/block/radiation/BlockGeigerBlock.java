@@ -39,8 +39,8 @@ public class BlockGeigerBlock extends Block {
 	
 	@SideOnly(Side.CLIENT)
 	public void registerBlockIcons(IIconRegister reg) {
-		this.blockIcon = reg.registerIcon("nc:geigerBlockSide");
-		this.iconTop = reg.registerIcon("nc:geigerBlockTop");
+		this.blockIcon = reg.registerIcon("nc:radiation/geigerBlockSide");
+		this.iconTop = reg.registerIcon("nc:radiation/geigerBlockTop");
 	}
 	
 	@SideOnly(Side.CLIENT)

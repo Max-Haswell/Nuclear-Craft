@@ -34,6 +34,14 @@ public abstract class BlockMachine extends BlockContainer {
 	public IIcon iconBottom;
 	@SideOnly(Side.CLIENT)
 	public IIcon iconTop;
+	/**
+	 * Иконка для инвентаря и дропа. В 1.7.10 предмет-блок рисуется тем же
+	 * getIcon(3, 0), что и грань, а у машины она анимированная — из-за этого
+	 * в инвентаре блоки выглядели «без текстуры». Отдельный статичный файл
+	 * решает это без хаков с метаданными.
+	 */
+	@SideOnly(Side.CLIENT)
+	public IIcon iconItem;
 	public static boolean keepInventory;
 	public int guiID;
 	public String particleEffect1;
@@ -55,11 +63,15 @@ public abstract class BlockMachine extends BlockContainer {
 		this.iconFront = iconRegister.registerIcon("nc:" + texturePath() + "front" + (this.isActive ? "Active" : "Idle"));
 		this.iconTop = iconRegister.registerIcon("nc:" + texturePath() + "top");
 		this.iconBottom = iconRegister.registerIcon("nc:" + texturePath() + "bottom");
+		this.iconItem = iconRegister.registerIcon("nc:" + texturePath() + "item");
 	}
 	
 	@SideOnly(Side.CLIENT)
 	public IIcon getIcon(int side, int metadata) {
-		return metadata == 0 && side == 3 ? this.iconFront : (side == metadata ? this.iconFront : (side == 0 ? this.iconBottom : (side == 1 ? this.iconTop : this.blockIcon)));
+		// Метаданные 0 и грань 3 — это ещё и «иконка предмета»: так игра
+		// запрашивает текстуру для инвентаря, поэтому отдаём статичный кадр.
+		if (metadata == 0 && side == 3) return this.iconItem;
+		return side == metadata ? this.iconFront : (side == 0 ? this.iconBottom : (side == 1 ? this.iconTop : this.blockIcon));
 	}
 
 	public Item getItemDropped(int par1, Random random, int par3) {
