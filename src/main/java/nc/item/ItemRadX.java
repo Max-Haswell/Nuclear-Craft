@@ -27,7 +27,7 @@ public class ItemRadX extends ItemMeta {
 	
 	public ItemRadX() {
 		super("radX", "radX", 1);
-		setUnlocalizedName("nc.radX");
+		setUnlocalizedName("radX");
 	}
 	
 	@SideOnly(Side.CLIENT)

@@ -71,8 +71,9 @@ public class RadiationHandler {
 			return;
 		}
 		
-		double exposure = background(world, player) + inventory(player);
+		double exposure = (background(world, player) + inventory(player)) * (1D - protection(player));
 		data.add(exposure);
+		chargeBadges(player, exposure);
 		applyEffects(player, data);
 	}
 	
@@ -104,6 +105,43 @@ public class RadiationHandler {
 			}
 		}
 		return value;
+	}
+	
+	/**
+	 * Суммарная защита от радиации, 0..1.
+	 *
+	 * Складываются две вещи: каждая надетая часть костюма химзащиты (по
+	 * {@link nc.item.armour.HazmatArmour#PROTECTION_PER_PIECE}) и экран
+	 * радиационной защиты, надетый в нагрудный слот — он надевается поверх
+	 * костюма и потому суммируется отдельно.
+	 */
+	public static double protection(EntityPlayer player) {
+		double value = 0D;
+		for (int slot = 0; slot < 4; slot++) {
+			ItemStack stack = player.inventory.armorInventory[slot];
+			if (stack != null && stack.getItem() instanceof nc.item.armour.HazmatArmour) {
+				value += nc.item.armour.HazmatArmour.PROTECTION_PER_PIECE;
+			}
+		}
+		ItemStack chest = player.inventory.armorInventory[2];
+		if (chest != null && chest.getItem() instanceof nc.item.ItemRadShielding) {
+			value += nc.item.ItemRadShielding.protectionOf(chest);
+		}
+		return Math.min(0.9D, value);
+	}
+	
+	/**
+	 * Значки радиации в инвентаре понемногу копят дозу игрока: значок нужен,
+	 * чтобы потом узнать, что тебя облучило, не таская счётчик в руке.
+	 */
+	private void chargeBadges(EntityPlayer player, double exposure) {
+		if (exposure <= 0D) return;
+		for (int i = 0; i < player.inventory.getSizeInventory(); i++) {
+			ItemStack stack = player.inventory.getStackInSlot(i);
+			if (stack != null && stack.getItem() instanceof nc.item.ItemRadiationBadge) {
+				((nc.item.ItemRadiationBadge) stack.getItem()).absorb(stack, player);
+			}
+		}
 	}
 	
 	/** Инвентарь игрока: каждый радиоактивный предмет в стаке. */

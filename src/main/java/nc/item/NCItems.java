@@ -57,6 +57,12 @@ public class NCItems {
 	public static Item material;
 	public static Item radaway;
 	public static Item geiger;
+	public static Item hazmatHelm;
+	public static Item hazmatChest;
+	public static Item hazmatLegs;
+	public static Item hazmatBoots;
+	public static Item radiationBadge;
+	public static Item radShielding;
 	public static Item radX;
 	public static Item parts;
 	

@@ -298,6 +298,18 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.geigerBlock, 1), true, new Object[] {"AAA", "BCB", "AAA", 'A', "plateTin", 'B', new ItemStack(NCItems.geiger, 1), 'C', "dustRedstone"}));
 	// Скруббер: корпус из стальных пластин и вентилятор-фильтр
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.scrubber, 1), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateSteel", 'B', "dustCoal", 'C', new ItemStack(NCItems.geiger, 1)}));
+	
+	// Химзащита: бор — штаны и ботинки, свинец — шлем и нагрудник
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.hazmatHelm, 1), true, new Object[] {"AAA", "ABA", 'A', "plateLead", 'B', "blockGlass"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.hazmatChest, 1), true, new Object[] {"A A", "ABA", "AAA", 'A', "plateLead", 'B', new ItemStack(NCItems.geiger, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.hazmatLegs, 1), true, new Object[] {"AAA", "A A", "A A", 'A', "plateLead"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.hazmatBoots, 1), true, new Object[] {"A A", "A A", 'A', "plateLead"}));
+	// Значок радиации
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.radiationBadge, 1), true, new Object[] {" A ", "ABA", " A ", 'A', "plateTin", 'B', "dustBoron"}));
+	// Экраны защиты: лёгкий -> средний -> тяжёлый
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.radShielding, 1, 0), true, new Object[] {"AA", "AA", 'A', "plateLead"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.radShielding, 1, 1), true, new Object[] {"AA", "AA", 'A', "ingotBoron"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.radShielding, 1, 2), true, new Object[] {"AB", "BA", 'A', "ingotBoron", 'B', "plateLead"}));
 	// Турбина: контроллер на корпусе машины и лопатки из прочных пластин
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineIdle), true, new Object[] {"ABA", "BCB", "ADA", 'A', "plateIron", 'B', "plateReinforced", 'C', NCBlocks.machineBlock, 'D', "blockCopper"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineBlade, 4), true, new Object[] {" A ", "ABA", " A ", 'A', "plateBasic", 'B', "ingotCopper"}));

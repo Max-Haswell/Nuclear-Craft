@@ -96,6 +96,8 @@ import nc.item.ItemFoodNC;
 import nc.item.ItemFuel;
 import nc.item.ItemMaterial;
 import nc.item.ItemGeigerCounter;
+import nc.item.ItemRadiationBadge;
+import nc.item.ItemRadShielding;
 import nc.item.ItemRadAway;
 import nc.item.ItemRadX;
 import nc.item.ItemNC;
@@ -113,6 +115,7 @@ import nc.item.NCRecord;
 import nc.item.NCShovel;
 import nc.item.NCSword;
 import nc.item.armour.BoronArmour;
+import nc.item.armour.HazmatArmour;
 import nc.item.armour.BronzeArmour;
 import nc.item.armour.DUArmour;
 import nc.item.armour.ToughArmour;
@@ -281,6 +284,8 @@ public final class NCRegistry {
 	ArmorMaterial BoronArmorMaterial = EnumHelper.addArmorMaterial("BoronArmorMaterial", 30, new int [] {3, 7, 5, 2}, 5);
 	ArmorMaterial BronzeArmorMaterial = EnumHelper.addArmorMaterial("BronzeArmorMaterial", 20, new int [] {2, 6, 5, 2}, 10);
 	ArmorMaterial dUArmorMaterial = EnumHelper.addArmorMaterial("dUArmorMaterial", 80, (NuclearCraft.workspace ? new int [] {5, 8, 5, 3} : new int [] {4, 8, 6, 3}), 50);
+	// Химзащита: прочность небольшая, весь смысл в защите от дозы.
+	ArmorMaterial HazmatArmorMaterial = EnumHelper.addArmorMaterial("HazmatArmorMaterial", 15, new int [] {1, 3, 2, 1}, 5);
 	
 	// Fluid Registry
 	NuclearCraft.liquidHelium = new FluidHelium("NuclearCraft.liquidHelium");
@@ -763,6 +768,18 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.dULegs, "dULegs");
 	NCItems.dUBoots = new DUArmour(dUArmorMaterial, NuclearCraft.dUBootsID, 3, "dUBoots");
 	GameRegistry.registerItem(NCItems.dUBoots, "dUBoots");
+	
+	NCItems.hazmatHelm = new HazmatArmour(HazmatArmorMaterial, NuclearCraft.hazmatHelmID, 0, "helm_hazmat", "hazmatHelm");
+	GameRegistry.registerItem(NCItems.hazmatHelm, "hazmatHelm");
+	NCItems.hazmatChest = new HazmatArmour(HazmatArmorMaterial, NuclearCraft.hazmatChestID, 1, "chest_hazmat", "hazmatChest");
+	GameRegistry.registerItem(NCItems.hazmatChest, "hazmatChest");
+	NCItems.hazmatLegs = new HazmatArmour(HazmatArmorMaterial, NuclearCraft.hazmatLegsID, 2, "legs_hazmat", "hazmatLegs");
+	GameRegistry.registerItem(NCItems.hazmatLegs, "hazmatLegs");
+	NCItems.hazmatBoots = new HazmatArmour(HazmatArmorMaterial, NuclearCraft.hazmatBootsID, 3, "boots_hazmat", "hazmatBoots");
+	GameRegistry.registerItem(NCItems.hazmatBoots, "hazmatBoots");
+	
+	GameRegistry.registerItem(NCItems.radiationBadge = new ItemRadiationBadge(), "radiationBadge");
+	GameRegistry.registerItem(NCItems.radShielding = new ItemRadShielding(), "radShielding");
 	
 	//Records
 	NCItems.recordPractice = new NCRecord(0, "Practice", "recordPractice", "Whenever Jimmy has some new discoveries", "to test out, his virtual practice labs are", "the best places to see what's possible...");

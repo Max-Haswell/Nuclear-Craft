@@ -31,7 +31,7 @@ public class ItemGeigerCounter extends ItemMeta {
 	
 	public ItemGeigerCounter() {
 		super("geiger", "geiger", 1);
-		setUnlocalizedName("nc.geiger");
+		setUnlocalizedName("geiger");
 		setMaxStackSize(1);
 	}
 	

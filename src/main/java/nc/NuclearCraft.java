@@ -549,6 +549,11 @@ public class NuclearCraft {
 	public static int dULegsID;
 	public static int dUBootsID;
 	
+	public static int hazmatHelmID;
+	public static int hazmatChestID;
+	public static int hazmatLegsID;
+	public static int hazmatBootsID;
+	
 	public static Fluid liquidHelium;
 	public static Fluid fusionPlasma;
 	public static Fluid steam;
