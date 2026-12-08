@@ -26,6 +26,7 @@ import nc.block.reactor.BlockIce;
 import nc.block.reactor.BlockReactorDoor;
 import nc.block.reactor.BlockReactorTrapdoor;
 import nc.itemblock.reactor.ItemBlockReactorDoor;
+import nc.itemblock.ItemBlockDepletedFuel;
 import nc.block.basic.BlockMachineBlock;
 import nc.block.basic.BlockOre;
 import nc.block.crafting.BlockNuclearWorkspace;
@@ -744,21 +745,21 @@ public final class NCRegistry {
 
 	// Блоки обеднённого топлива: сжатая форма отработавших изотопов
 	NCBlocks.blockDepletedThorium = new BlockDepletedFuel("blockDepletedThorium").setBlockName("blockDepletedThorium");
-	GameRegistry.registerBlock(NCBlocks.blockDepletedThorium, "blockDepletedThorium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedThorium, ItemBlockDepletedFuel.class, "blockDepletedThorium");
 	NCBlocks.blockDepletedUranium = new BlockDepletedFuel("blockDepletedUranium").setBlockName("blockDepletedUranium");
-	GameRegistry.registerBlock(NCBlocks.blockDepletedUranium, "blockDepletedUranium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedUranium, ItemBlockDepletedFuel.class, "blockDepletedUranium");
 	NCBlocks.blockDepletedNeptunium = new BlockDepletedFuel("blockDepletedNeptunium").setBlockName("blockDepletedNeptunium");
-	GameRegistry.registerBlock(NCBlocks.blockDepletedNeptunium, "blockDepletedNeptunium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedNeptunium, ItemBlockDepletedFuel.class, "blockDepletedNeptunium");
 	NCBlocks.blockDepletedPlutonium = new BlockDepletedFuel("blockDepletedPlutonium").setBlockName("blockDepletedPlutonium");
-	GameRegistry.registerBlock(NCBlocks.blockDepletedPlutonium, "blockDepletedPlutonium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedPlutonium, ItemBlockDepletedFuel.class, "blockDepletedPlutonium");
 	NCBlocks.blockDepletedAmericium = new BlockDepletedFuel("blockDepletedAmericium").setBlockName("blockDepletedAmericium");
-	GameRegistry.registerBlock(NCBlocks.blockDepletedAmericium, "blockDepletedAmericium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedAmericium, ItemBlockDepletedFuel.class, "blockDepletedAmericium");
 	NCBlocks.blockDepletedCurium = new BlockDepletedFuel("blockDepletedCurium").setBlockName("blockDepletedCurium");
-	GameRegistry.registerBlock(NCBlocks.blockDepletedCurium, "blockDepletedCurium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedCurium, ItemBlockDepletedFuel.class, "blockDepletedCurium");
 	NCBlocks.blockDepletedBerkelium = new BlockDepletedFuel("blockDepletedBerkelium").setBlockName("blockDepletedBerkelium");
-	GameRegistry.registerBlock(NCBlocks.blockDepletedBerkelium, "blockDepletedBerkelium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedBerkelium, ItemBlockDepletedFuel.class, "blockDepletedBerkelium");
 	NCBlocks.blockDepletedCalifornium = new BlockDepletedFuel("blockDepletedCalifornium").setBlockName("blockDepletedCalifornium");
-	GameRegistry.registerBlock(NCBlocks.blockDepletedCalifornium, "blockDepletedCalifornium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedCalifornium, ItemBlockDepletedFuel.class, "blockDepletedCalifornium");
 
 	NCBlocks.nuke = new BlockNuke().setBlockName("nuke").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeCloth).setHardness(0.0F);
 	GameRegistry.registerBlock(NCBlocks.nuke, ItemBlockNuke.class, "nuke");
@@ -880,6 +881,35 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.ricecake, "ricecake");
 	NCItems.fishAndRicecake = new ItemFoodNC(9, 1.0F, false, "fishAndRicecake", "At 8 in the morning he'll have fish and a ricecake, at 10 he'll have fish,", "at 12 he'll have fish and a ricecake, at 2 he'll have fish, at 4, just", "before he trains, he'll have fish and a ricecake, he'll train, he'll have", "his fish, he'll come home and have some more fish with a ricecake and then", "have some fish before he goes to bed.");
 	GameRegistry.registerItem(NCItems.fishAndRicecake, "fishAndRicecake");
+	// Выпечка и шоколад 2.19d: сначала ингредиенты, затем готовые блюда
+	NCItems.flour = new ItemFoodNC(2, 0.2F, false, "flour", "nc.tooltip.food.flour");
+	GameRegistry.registerItem(NCItems.flour, "flour");
+	NCItems.gelatin = new ItemFoodNC(1, 0.1F, false, "gelatin", "nc.tooltip.food.gelatin");
+	GameRegistry.registerItem(NCItems.gelatin, "gelatin");
+	NCItems.grahamCracker = new ItemFoodNC(2, 0.3F, false, "grahamCracker", "nc.tooltip.food.graham_cracker");
+	GameRegistry.registerItem(NCItems.grahamCracker, "grahamCracker");
+	NCItems.marshmallow = new ItemFoodNC(2, 0.3F, false, "marshmallow", "nc.tooltip.food.marshmallow");
+	GameRegistry.registerItem(NCItems.marshmallow, "marshmallow");
+	NCItems.smore = new ItemFoodNC(6, 0.7F, false, "smore", "nc.tooltip.food.smore");
+	GameRegistry.registerItem(NCItems.smore, "smore");
+	NCItems.moreSmore = new ItemFoodNC(9, 1.0F, false, "moreSmore", "nc.tooltip.food.more_smore");
+	GameRegistry.registerItem(NCItems.moreSmore, "moreSmore");
+	NCItems.fourSmore = new ItemFoodNC(12, 1.4F, false, "fourSmore", "nc.tooltip.food.four_smore");
+	GameRegistry.registerItem(NCItems.fourSmore, "fourSmore");
+	NCItems.cocoaSolids = new ItemFoodNC(1, 0.1F, false, "cocoaSolids", "nc.tooltip.food.cocoa_solids");
+	GameRegistry.registerItem(NCItems.cocoaSolids, "cocoaSolids");
+	NCItems.cocoaButter = new ItemFoodNC(1, 0.1F, false, "cocoaButter", "nc.tooltip.food.cocoa_butter");
+	GameRegistry.registerItem(NCItems.cocoaButter, "cocoaButter");
+	NCItems.groundCocoaNibs = new ItemFoodNC(1, 0.1F, false, "groundCocoaNibs", "nc.tooltip.food.ground_cocoa_nibs");
+	GameRegistry.registerItem(NCItems.groundCocoaNibs, "groundCocoaNibs");
+	NCItems.roastedCocoaBeans = new ItemFoodNC(1, 0.1F, false, "roastedCocoaBeans", "nc.tooltip.food.roasted_cocoa_beans");
+	GameRegistry.registerItem(NCItems.roastedCocoaBeans, "roastedCocoaBeans");
+	NCItems.unsweetenedChocolate = new ItemFoodNC(3, 0.3F, false, "unsweetenedChocolate", "nc.tooltip.food.unsweetened_chocolate");
+	GameRegistry.registerItem(NCItems.unsweetenedChocolate, "unsweetenedChocolate");
+	NCItems.darkChocolate = new ItemFoodNC(5, 0.5F, false, "darkChocolate", "nc.tooltip.food.dark_chocolate");
+	GameRegistry.registerItem(NCItems.darkChocolate, "darkChocolate");
+	NCItems.milkChocolate = new ItemFoodNC(6, 0.7F, false, "milkChocolate", "nc.tooltip.food.milk_chocolate");
+	GameRegistry.registerItem(NCItems.milkChocolate, "milkChocolate");
 	
 	NCItems.upgradeSpeed = new ItemUpgrade("upgradeSpeed", "Used to increase the speed of machines.", "Stacked upgrades increase the speed exponentially.").setMaxStackSize(8);
 	GameRegistry.registerItem(NCItems.upgradeSpeed, "upgradeSpeed");
@@ -1006,6 +1036,14 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.recordArea51, "recordArea51");
 	NCItems.recordNeighborhood = new NCRecord(0, "Neighborhood", "recordNeighborhood", "Jimmy's hometown - a quiet and green place", "with roads to many great places such as", "Retroland and Downtown...");
 	GameRegistry.registerItem(NCItems.recordNeighborhood, "recordNeighborhood");
+	NCItems.recordEndOfTheWorld = new NCRecord(0, "EndOfTheWorld", "recordEndOfTheWorld", "nc.tooltip.record.end_of_the_world");
+	GameRegistry.registerItem(NCItems.recordEndOfTheWorld, "recordEndOfTheWorld");
+	NCItems.recordHyperspace = new NCRecord(0, "Hyperspace", "recordHyperspace", "nc.tooltip.record.hyperspace");
+	GameRegistry.registerItem(NCItems.recordHyperspace, "recordHyperspace");
+	NCItems.recordMoneyForNothing = new NCRecord(0, "MoneyForNothing", "recordMoneyForNothing", "nc.tooltip.record.money_for_nothing");
+	GameRegistry.registerItem(NCItems.recordMoneyForNothing, "recordMoneyForNothing");
+	NCItems.recordWanderer = new NCRecord(0, "Wanderer", "recordWanderer", "nc.tooltip.record.wanderer");
+	GameRegistry.registerItem(NCItems.recordWanderer, "recordWanderer");
 	
 	//NCItems.recordJoe = new NCRecord(0, "Joe", "recordJoe");
 	//GameRegistry.registerItem(NCItems.recordJoe, "recordJoe");

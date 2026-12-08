@@ -298,6 +298,22 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.tinCoolerBlock, 1), true, new Object[] {"TTT", "TCT", "TTT", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'T', "ingotTin"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.magnesiumCoolerBlock, 1), true, new Object[] {"MMM", "MCM", "MMM", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'M', "ingotMagnesium"}));
 
+	// Выпечка и шоколад 2.19d
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.roastedCocoaBeans, 1), new Object[] {new ItemStack(Items.dye, 3, 3)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.groundCocoaNibs, 2), new Object[] {new ItemStack(NCItems.roastedCocoaBeans, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.cocoaSolids, 1), new Object[] {new ItemStack(NCItems.groundCocoaNibs, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.cocoaButter, 1), new Object[] {new ItemStack(NCItems.groundCocoaNibs, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.flour, 2), new Object[] {"cropWheat"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.gelatin, 1), new Object[] {new ItemStack(Items.bone, 1), new ItemStack(Items.sugar, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.grahamCracker, 4), true, new Object[] {"WWW", 'W', new ItemStack(NCItems.flour, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.marshmallow, 2), true, new Object[] {"GSG", 'G', new ItemStack(NCItems.gelatin, 1), 'S', new ItemStack(Items.sugar, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.smore, 1), new Object[] {new ItemStack(NCItems.grahamCracker, 1), new ItemStack(NCItems.marshmallow, 1), new ItemStack(Items.dye, 1, 3)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.moreSmore, 1), new Object[] {new ItemStack(NCItems.smore, 1), new ItemStack(NCItems.marshmallow, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.fourSmore, 1), new Object[] {new ItemStack(NCItems.moreSmore, 1), new ItemStack(NCItems.marshmallow, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.unsweetenedChocolate, 1), true, new Object[] {"CB", 'C', new ItemStack(NCItems.cocoaSolids, 1), 'B', new ItemStack(NCItems.cocoaButter, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.darkChocolate, 1), new Object[] {new ItemStack(NCItems.unsweetenedChocolate, 1), new ItemStack(Items.sugar, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.milkChocolate, 1), new Object[] {new ItemStack(NCItems.darkChocolate, 1), new ItemStack(Items.milk_bucket, 1)}));
+
 	// Репроцессор отработавшего топлива и экстрактор 2.19d
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fuelReprocessorIdle, 1), true, new Object[] {"PMP", "MCM", "PSP", 'P', "plateAdvanced", 'M', "motor", 'C', "chassis", 'S', "servo"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.extractorIdle, 1), true, new Object[] {"PMP", "BCB", "PSP", 'P', "plateBasic", 'M', "ingotMagnesium", 'B', Items.bucket, 'C', "chassis", 'S', "servo"}));
@@ -316,6 +332,15 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.blockDepletedCurium, 1), true, new Object[] {"AAA", "AAA", "AAA", 'A', new ItemStack(NCItems.material, 1, 100)}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.blockDepletedBerkelium, 1), true, new Object[] {"AAA", "AAA", "AAA", 'A', new ItemStack(NCItems.material, 1, 102)}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.blockDepletedCalifornium, 1), true, new Object[] {"AAA", "AAA", "AAA", 'A', new ItemStack(NCItems.material, 1, 122)}));
+	// Обратная разборка обеднённых блоков на осколки
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 40), new Object[] {new ItemStack(NCBlocks.blockDepletedThorium, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 24), new Object[] {new ItemStack(NCBlocks.blockDepletedUranium, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 88), new Object[] {new ItemStack(NCBlocks.blockDepletedNeptunium, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 34), new Object[] {new ItemStack(NCBlocks.blockDepletedPlutonium, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 94), new Object[] {new ItemStack(NCBlocks.blockDepletedAmericium, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 100), new Object[] {new ItemStack(NCBlocks.blockDepletedCurium, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 102), new Object[] {new ItemStack(NCBlocks.blockDepletedBerkelium, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 122), new Object[] {new ItemStack(NCBlocks.blockDepletedCalifornium, 1)}));
 
 	// Дверь и люк реактора: шесть блоков обшивки
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.reactorDoor, 1), true, new Object[] {"CC", "CC", "CC", 'C', new ItemStack(NCBlocks.reactorBlock, 1)}));

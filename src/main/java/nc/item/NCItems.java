@@ -76,10 +76,28 @@ public class NCItems {
 	public static Item boiledEgg;
 	public static Item ricecake;
 	public static Item fishAndRicecake;
+	public static Item flour;
+	public static Item gelatin;
+	public static Item grahamCracker;
+	public static Item marshmallow;
+	public static Item smore;
+	public static Item moreSmore;
+	public static Item fourSmore;
+	public static Item unsweetenedChocolate;
+	public static Item darkChocolate;
+	public static Item milkChocolate;
+	public static Item cocoaSolids;
+	public static Item cocoaButter;
+	public static Item groundCocoaNibs;
+	public static Item roastedCocoaBeans;
 	
 	public static Item recordPractice;
 	public static Item recordArea51;
 	public static Item recordNeighborhood;
+	public static Item recordEndOfTheWorld;
+	public static Item recordHyperspace;
+	public static Item recordMoneyForNothing;
+	public static Item recordWanderer;
 	//public static Item recordJoe;
 	public static Item blank;
 	

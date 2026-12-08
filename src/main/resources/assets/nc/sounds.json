@@ -12,6 +12,14 @@
 
 "records.Neighborhood": {"category": "record", "sounds": [{"name": "records/Neighborhood", "stream": "true"}]},
 
+"records.EndOfTheWorld": {"category": "record", "sounds": [{"name": "records/EndOfTheWorld", "stream": "true"}]},
+
+"records.Hyperspace": {"category": "record", "sounds": [{"name": "records/Hyperspace", "stream": "true"}]},
+
+"records.MoneyForNothing": {"category": "record", "sounds": [{"name": "records/MoneyForNothing", "stream": "true"}]},
+
+"records.Wanderer": {"category": "record", "sounds": [{"name": "records/Wanderer", "stream": "true"}]},
+
 "shield1": {"category": "ambient", "sounds": ["shield1"]},
 "shield2": {"category": "ambient", "sounds": ["shield2"]},
 "shield3": {"category": "ambient", "sounds": ["shield3"]},
