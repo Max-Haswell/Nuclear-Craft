@@ -1,7 +1,5 @@
 package nc.tile.generator;
 
-import java.util.List;
-
 import nc.NuclearCraft;
 import nc.block.generator.BlockDecayGenerator;
 import nc.crafting.machine.DecayGeneratorRecipes;
@@ -92,8 +90,8 @@ public class TileDecayGenerator extends TileGeneratorInventory {
 		MachineRecipe recipe = recipeFor(slots[0]);
 		ItemStack product = null;
 		if (recipe != null) {
-			List<ItemStack> out = recipe.results(worldObj.rand);
-			if (!out.isEmpty()) product = out.get(0);
+			ItemStack[] out = recipe.results(worldObj.rand);
+			if (out.length > 0) product = out[0];
 		}
 		slots[0].stackSize--;
 		if (slots[0].stackSize <= 0) slots[0] = null;
@@ -115,6 +113,10 @@ public class TileDecayGenerator extends TileGeneratorInventory {
 			worldObj.spawnEntityInWorld(drop);
 			reset();
 		}
+	}
+	
+	public boolean canExtractItem(int slot, ItemStack stack, int side) {
+		return false;
 	}
 	
 	private void reset() {
