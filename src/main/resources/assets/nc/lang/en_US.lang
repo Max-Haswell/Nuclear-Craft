@@ -935,3 +935,8 @@ nc.tooltip.uses_decaying_fuel_blocks_to_generate_rf=Slowly decays the fuel block
 tile.fluidExtractorIdle.name=Fluid Extractor
 tile.fluidExtractorActive.name=Fluid Extractor
 nc.tooltip.uses_rf_to_extract_fluid_from_items=Uses RF to extract fluid from items and to empty coolers
+
+# Диссолвер (порт из NuclearCraft 2.19d)
+tile.dissolverIdle.name=Dissolver
+tile.dissolverActive.name=Dissolver
+nc.tooltip.uses_rf_and_water_to_dissolve_items=Uses RF and water to dissolve an ingot into nine small parts

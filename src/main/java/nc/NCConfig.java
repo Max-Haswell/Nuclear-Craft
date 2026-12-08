@@ -100,6 +100,9 @@ public final class NCConfig {
 	// Fluid Extractor (жидкостный экстрактор)
 	NuclearCraft.fluidExtractorSpeed = config.getInt("Fluid Extractor Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.fluidExtractorEfficiency = config.getInt("Fluid Extractor Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	// Dissolver (диссолвер)
+	NuclearCraft.dissolverSpeed = config.getInt("Dissolver Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.dissolverEfficiency = config.getInt("Dissolver Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserSpeed = config.getInt("Electrolyser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserEfficiency = config.getInt("Electrolyser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.oxidiserSpeed = config.getInt("Oxidiser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
