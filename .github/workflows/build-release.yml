@@ -320,8 +320,6 @@ jobs:
                 "$NUM" "$(classify "$SUBJECT")" "$SUBJECT" "$SHA" "$REPO_URL" "$SHA"
             done < /tmp/nc_commits.txt
             echo
-            echo "---"
-            echo
             echo "## Установка"
             echo
             echo "1. Установите Minecraft 1.7.10 и совместимый Forge (сборка использует Forge 10.13.4.1614)."
