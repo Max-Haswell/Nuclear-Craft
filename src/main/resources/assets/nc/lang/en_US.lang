@@ -916,6 +916,16 @@ tile.alloyFurnaceIdle.name=Alloy Furnace
 tile.alloyFurnaceActive.name=Alloy Furnace
 nc.tooltip.uses_rf_to_combine_two_items_into_one=Uses RF to combine two items into one alloy
 
+# Manufactory (порт из NuclearCraft 2.19d)
+tile.manufactoryIdle.name=Manufactory
+tile.manufactoryActive.name=Manufactory
+nc.tooltip.uses_rf_to_grind_materials_into_dusts=Uses RF to grind materials into dusts
+
+# Rock Crusher (порт из NuclearCraft 2.19d)
+tile.rockCrusherIdle.name=Rock Crusher
+tile.rockCrusherActive.name=Rock Crusher
+nc.tooltip.uses_rf_to_crush_rock_and_ores_into_dusts=Uses RF to crush rock and ores into dusts
+
 # Пресс (порт из NuclearCraft 2.19d)
 tile.pressurizerIdle.name=Pressurizer
 tile.pressurizerActive.name=Pressurizer

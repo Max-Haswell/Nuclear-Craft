@@ -26,6 +26,10 @@ public class NCBlocks {
 	public static Block melterActive;
 	public static Block alloyFurnaceIdle;
 	public static Block alloyFurnaceActive;
+	public static Block manufactoryIdle;
+	public static Block manufactoryActive;
+	public static Block rockCrusherIdle;
+	public static Block rockCrusherActive;
 	public static Block pressurizerIdle;
 	public static Block pressurizerActive;
 	public static Block crystallizerIdle;

@@ -922,6 +922,16 @@ tile.alloyFurnaceIdle.name=Плавильная печь
 tile.alloyFurnaceActive.name=Плавильная печь
 nc.tooltip.uses_rf_to_combine_two_items_into_one=Использует RF, чтобы сплавить два предмета в один сплав
 
+# Мануфактура (порт из NuclearCraft 2.19d)
+tile.manufactoryIdle.name=Мануфактура
+tile.manufactoryActive.name=Мануфактура
+nc.tooltip.uses_rf_to_grind_materials_into_dusts=Использует RF, чтобы перемалывать материалы в пыль
+
+# Дробилка камня (порт из NuclearCraft 2.19d)
+tile.rockCrusherIdle.name=Дробилка камня
+tile.rockCrusherActive.name=Дробилка камня
+nc.tooltip.uses_rf_to_crush_rock_and_ores_into_dusts=Использует RF, чтобы дробить камень и руду в пыль
+
 # Пресс (порт из NuclearCraft 2.19d)
 tile.pressurizerIdle.name=Пресс
 tile.pressurizerActive.name=Пресс

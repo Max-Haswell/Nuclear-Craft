@@ -315,6 +315,8 @@ public final class NCRecipeRegistry {
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.hastenerIdle, true, new Object[] {"ABA", "CDC", "ABA", 'A', "plateLead", 'B', "universalReactant", 'C', "ingotTough", 'D', NCBlocks.machineBlock}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.melterIdle, true, new Object[] {"ABA", "CDC", "ABA", 'A', "plateTin", 'B', "universalReactant", 'C', "ingotTough", 'D', NCBlocks.machineBlock}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.alloyFurnaceIdle, true, new Object[] {"ABA", "CDC", "ABA", 'A', "plateIron", 'B', "universalReactant", 'C', "ingotTough", 'D', NCBlocks.machineBlock}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.manufactoryIdle, true, new Object[] {"ABA", "CDC", "ABA", 'A', "plateBasic", 'B', "universalReactant", 'C', "ingotTough", 'D', NCBlocks.machineBlock}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.rockCrusherIdle, true, new Object[] {"ABA", "CDC", "ABA", 'A', "plateReinforced", 'B', new ItemStack(NCItems.parts, 1, 5), 'C', "ingotTough", 'D', NCBlocks.machineBlock}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.pressurizerIdle, true, new Object[] {"ABA", "CDC", "ABA", 'A', "plateIron", 'B', "universalReactant", 'C', "ingotTough", 'D', NCBlocks.machineBlock}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.crystallizerIdle, true, new Object[] {"ABA", "CDC", "ABA", 'A', "plateBasic", 'B', "universalReactant", 'C', "ingotTough", 'D', NCBlocks.machineBlock}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.infuserIdle, true, new Object[] {"ABA", "CDC", "ABA", 'A', "plateBasic", 'B', "plateLead", 'C', "ingotTough", 'D', NCBlocks.machineBlock}));

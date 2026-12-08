@@ -9,6 +9,8 @@ import nc.gui.generator.GuiFusionReactor;
 import nc.gui.generator.GuiFusionReactorSteam;
 import nc.gui.machine.GuiAlloyFurnace;
 import nc.gui.machine.GuiCollector;
+import nc.gui.machine.GuiManufactory;
+import nc.gui.machine.GuiRockCrusher;
 import nc.gui.machine.GuiCooler;
 import nc.gui.machine.GuiCrusher;
 import nc.gui.machine.GuiElectricCrusher;
@@ -62,6 +64,10 @@ public class NEINCConfig implements IConfigureNEI {
 		API.registerUsageHandler(new RecyclerRecipeHandler());
 		API.registerRecipeHandler(new HastenerRecipeHandler());
 		API.registerUsageHandler(new HastenerRecipeHandler());
+		API.registerRecipeHandler(new ManufactoryRecipeHandler());
+		API.registerUsageHandler(new ManufactoryRecipeHandler());
+		API.registerRecipeHandler(new RockCrusherRecipeHandler());
+		API.registerUsageHandler(new RockCrusherRecipeHandler());
 		API.registerRecipeHandler(new AlloyFurnaceRecipeHandler());
 		API.registerUsageHandler(new AlloyFurnaceRecipeHandler());
 		API.registerRecipeHandler(new MelterRecipeHandler());
@@ -127,6 +133,8 @@ public class NEINCConfig implements IConfigureNEI {
 		API.registerGuiOverlay(GuiElectricCrusher.class, "ecrushing");
 		API.registerGuiOverlay(GuiElectricFurnace.class, "esmelting");
 		API.registerGuiOverlay(GuiHastener.class, "hastening");
+		API.registerGuiOverlay(GuiManufactory.class, "manufacturing");
+		API.registerGuiOverlay(GuiRockCrusher.class, "rockCrushing");
 		API.registerGuiOverlay(GuiAlloyFurnace.class, "alloying");
 		API.registerGuiOverlay(GuiMelter.class, "melting");
 		API.registerGuiOverlay(GuiPressurizer.class, "pressing");

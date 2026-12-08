@@ -51,7 +51,9 @@ import nc.tile.machine.TileFactory;
 import nc.tile.machine.TileFurnace;
 import nc.tile.machine.TileHastener;
 import nc.tile.machine.TileAlloyFurnace;
+import nc.tile.machine.TileManufactory;
 import nc.tile.machine.TileMelter;
+import nc.tile.machine.TileRockCrusher;
 import nc.tile.machine.TileCrystallizer;
 import nc.tile.generator.TileDecayGenerator;
 import nc.tile.machine.TileDissolver;
@@ -159,6 +161,8 @@ public class NuclearCraft {
 	public static final int guiIdTurbine = 31;
 	public static final int guiIdHeatExchanger = 32;
 	public static final int guiIdAlloyFurnace = 33;
+	public static final int guiIdManufactory = 34;
+	public static final int guiIdRockCrusher = 35;
 	
 	// Config File
 	public static boolean workspace;
@@ -239,6 +243,11 @@ public class NuclearCraft {
 	// Alloy Furnace (плавильная печь)
 	public static int alloyFurnaceSpeed;
 	public static int alloyFurnaceEfficiency;
+	// Manufactory (мануфактура) и Rock Crusher (дробилка камня)
+	public static int manufactorySpeed;
+	public static int manufactoryEfficiency;
+	public static int rockCrusherSpeed;
+	public static int rockCrusherEfficiency;
 	public static int decayGeneratorRF;
 	public static int fluidExtractorSpeed;
 	public static int fluidExtractorEfficiency;
@@ -782,6 +791,8 @@ public class NuclearCraft {
 		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TileHastener.class.getCanonicalName());
 		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TileMelter.class.getCanonicalName());
 		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TileAlloyFurnace.class.getCanonicalName());
+		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TileManufactory.class.getCanonicalName());
+		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TileRockCrusher.class.getCanonicalName());
 		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TilePressurizer.class.getCanonicalName());
 		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TileCrystallizer.class.getCanonicalName());
 		FMLInterModComms.sendMessage("appliedenergistics2", "whitelist-spatial", TileInfuser.class.getCanonicalName());

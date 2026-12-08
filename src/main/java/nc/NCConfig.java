@@ -98,6 +98,12 @@ public final class NCConfig {
 	// Alloy Furnace (плавильная печь)
 	NuclearCraft.alloyFurnaceSpeed = config.getInt("Alloy Furnace Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.alloyFurnaceEfficiency = config.getInt("Alloy Furnace Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	// Manufactory (мануфактура)
+	NuclearCraft.manufactorySpeed = config.getInt("Manufactory Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.manufactoryEfficiency = config.getInt("Manufactory Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	// Rock Crusher (дробилка камня)
+	NuclearCraft.rockCrusherSpeed = config.getInt("Rock Crusher Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.rockCrusherEfficiency = config.getInt("Rock Crusher Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	// Decay Generator — мощность генератора распада
 	NuclearCraft.decayGeneratorRF = config.getInt("Decay Generator RF/t", "1.1: RF Generators", 20, 1, 1000, "");
 	// Fluid Extractor (жидкостный экстрактор)

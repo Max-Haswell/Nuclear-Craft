@@ -157,10 +157,12 @@ public abstract class NCRecipeHelper {
 		nc.crafting.machine.InfuserRecipes.instance();
 		nc.crafting.machine.IoniserRecipes.instance();
 		nc.crafting.machine.IrradiatorRecipes.instance();
+		nc.crafting.machine.ManufactoryRecipes.instance();
 		nc.crafting.machine.MelterRecipes.instance();
 		nc.crafting.machine.OxidiserRecipes.instance();
 		nc.crafting.machine.PressurizerRecipes.instance();
 		nc.crafting.machine.RecyclerRecipes.instance();
+		nc.crafting.machine.RockCrusherRecipes.instance();
 		nc.crafting.machine.SeparatorRecipes.instance();
 	}
 	
