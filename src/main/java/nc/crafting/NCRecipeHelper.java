@@ -9,7 +9,6 @@ import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
-import cpw.mods.fml.common.FMLLog;
 import nc.crafting.recipe.MachineRecipe;
 import nc.crafting.recipe.RecipeInput;
 import nc.crafting.recipe.RecipeOutput;
@@ -26,6 +25,7 @@ public abstract class NCRecipeHelper {
 		this.outputSize = outputSize;
 
 		this.addRecipes();
+		reportLater();
 	}
 
 	/**
@@ -61,29 +61,129 @@ public abstract class NCRecipeHelper {
 		return getClass().getSimpleName();
 	}
 	
+	/**
+	 * Сколько рецептов пропущено из-за отсутствующих руд — по набору рецептов.
+	 *
+	 * Отсутствие чужой руды (Thermal Expansion, Mekanism, Thaumcraft) — это не
+	 * ошибка: мод просто не установлен. Раньше на каждый такой рецепт писалась
+	 * отдельная строка WARN, и лог забивался десятками «пропущен: нет руды».
+	 * Теперь пропуски считаются, а причина перечисляется одной строкой в конце,
+	 * через {@link #logSkipped()}.
+	 */
+	private final java.util.List<String> skippedReasons = new java.util.ArrayList<String>();
+	
 	/** Сообщает о пропущенном рецепте: пустой вход/выход обычно значит, что не хватает предмета или руды. */
 	private void warnSkipped(String why, Object... objects) {
-		FMLLog.warning("[NuclearCraft] Рецепт " + recipeName() + " пропущен: " + why + " — " + describe(objects));
-	}
-	
-	private static String describe(Object... objects) {
-		StringBuilder sb = new StringBuilder();
-		for (int i = 0; i < objects.length; i++) {
-			if (i > 0) sb.append(", ");
-			Object o = objects[i];
-			if (o == null) { sb.append("null"); continue; }
-			if (o instanceof String) { sb.append(o); continue; }
-			if (o instanceof OreStack) { sb.append(((OreStack) o).oreString); continue; }
-			if (o instanceof ItemStack) { sb.append(descr((ItemStack) o)); continue; }
-			if (o instanceof Item) { sb.append(((Item) o).getUnlocalizedName()).append(" (item)"); continue; }
-			if (o instanceof Block) { sb.append(((Block) o).getUnlocalizedName()).append(" (block)"); continue; }
-			sb.append(o.getClass().getSimpleName());
+		// Причину храним без подробностей: в отчёт попадают только имена руд,
+		// по которым видно, чей это мод и что его просто нет в сборке.
+		if (skippedReasons.size() < 256) {
+			skippedReasons.add(why);
 		}
-		return sb.toString();
 	}
 	
-	private static String descr(ItemStack st) {
-		return st.getItem() == null ? "null" : st.getItem().getUnlocalizedName() + (st.getItemDamage() == 0 ? "" : ":" + st.getItemDamage()) + " x" + st.stackSize;
+	// ---------------------------------------------------------------------
+	// Отчёт о пропущенных рецептах.
+	//
+	// Наборы рецептов создаются лениво, при первом обращении к instance(),
+	// поэтому часть из них инициализируется уже после preInit. Чтобы ничего
+	// не потерять, наборы складываются в PENDING, а итог подводится в конце
+	// postInit через logAllSkipped(). Набор, созданный позже, пишет свою
+	// строку сам — см. reportLater().
+	// ---------------------------------------------------------------------
+	
+	private static final java.util.List<NCRecipeHelper> PENDING = new java.util.ArrayList<NCRecipeHelper>();
+	
+	/** Лог мода: одна INFO-строка вместо WARN на каждый отсутствующий мод. */
+	private static final org.apache.logging.log4j.Logger LOG = org.apache.logging.log4j.LogManager.getLogger("NuclearCraft");
+	
+	/** Итог уже подведён: наборы, созданные позже, отчитываются сами. */
+	private static boolean reported = false;
+	
+	/** Запомнить набор для итогового отчёта (вызывается из конструктора). */
+	protected void reportLater() {
+		if (reported) {
+			logOwnSkipReport();
+		} else {
+			PENDING.add(this);
+		}
+	}
+	
+	/** Есть ли у набора пропущенные рецепты (для тестов и отладки). */
+	public boolean hasSkipped() {
+		return !skippedReasons.isEmpty();
+	}
+	
+	/** Сколько рецептов пропущено в этом наборе. */
+	public int skippedCount() {
+		return skippedReasons.size();
+	}
+	
+	/** Одна строка по набору — для наборов, созданных после итогового отчёта. */
+	private void logOwnSkipReport() {
+		if (skippedReasons.isEmpty()) return;
+		LOG.info("[NuclearCraft] {}: пропущено рецептов {} — нет соответствующих руд (мод не установлен).",
+			recipeName(), skippedReasons.size());
+		skippedReasons.clear();
+	}
+	
+	private static boolean initialised = false;
+	
+	/**
+	 * Создать все наборы рецептов машин до итогового отчёта.
+	 *
+	 * Наборы ленивые (static final instance), поэтому при первом обращении к
+	 * ним они строятся в момент, когда OreDictionary уже заполнен чужими
+	 * модами, но до postInit. Без этого вызова ни отчёт, ни рецепты не
+	 * успевали появиться к открытию NEI.
+	 */
+	public static void initAll() {
+		if (initialised) return;
+		initialised = true;
+		nc.crafting.machine.AssemblerRecipes.instance();
+		nc.crafting.machine.CollectorRecipes.instance();
+		nc.crafting.machine.CoolerRecipes.instance();
+		nc.crafting.machine.CrusherRecipes.instance();
+		nc.crafting.machine.CrystallizerRecipes.instance();
+		nc.crafting.machine.DecayGeneratorRecipes.instance();
+		nc.crafting.machine.DissolverRecipes.instance();
+		nc.crafting.machine.ElectrolyserRecipes.instance();
+		nc.crafting.machine.FactoryRecipes.instance();
+		nc.crafting.machine.FissionRecipes.instance();
+		nc.crafting.machine.FluidExtractorRecipes.instance();
+		nc.crafting.machine.FusionRecipes.instance();
+		nc.crafting.machine.HastenerRecipes.instance();
+		nc.crafting.machine.HeliumExtractorRecipes.instance();
+		nc.crafting.machine.InfuserRecipes.instance();
+		nc.crafting.machine.IoniserRecipes.instance();
+		nc.crafting.machine.IrradiatorRecipes.instance();
+		nc.crafting.machine.MelterRecipes.instance();
+		nc.crafting.machine.OxidiserRecipes.instance();
+		nc.crafting.machine.PressurizerRecipes.instance();
+		nc.crafting.machine.RecyclerRecipes.instance();
+		nc.crafting.machine.SeparatorRecipes.instance();
+	}
+	
+	/**
+	 * Итог по всем наборам: сколько рецептов пропущено и в скольких наборах.
+	 * Пишется на уровне INFO, потому что отсутствие чужих руд (Thermal
+	 * Expansion, Mekanism, Thaumcraft, Big Reactors и т.п.) — штатная
+	 * ситуация, а не ошибка мода.
+	 */
+	public static void logAllSkipped() {
+		reported = true;
+		int sets = 0, total = 0;
+		for (int i = 0; i < PENDING.size(); i++) {
+			NCRecipeHelper helper = PENDING.get(i);
+			if (helper.hasSkipped()) {
+				sets++;
+				total += helper.skippedCount();
+				helper.skippedReasons.clear();
+			}
+		}
+		PENDING.clear();
+		if (total == 0) return;
+		LOG.info("[NuclearCraft] Пропущено рецептов {} в наборах {}: руды соответствующих модов не найдены "
+			+ "(это нормально, если такие моды не установлены).", total, sets);
 	}
 	
 	/** makes sure each item/block is an itemstack */

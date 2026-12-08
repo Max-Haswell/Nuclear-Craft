@@ -2,6 +2,7 @@ package nc;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 import nc.block.NCBlocks;
+import nc.crafting.NCRecipeHelper;
 import nc.block.accelerator.BlockSuperElectromagnet;
 import nc.block.accelerator.BlockSupercooler;
 import nc.block.accelerator.BlockSynchrotron;
@@ -559,6 +560,10 @@ public final class NCRegistry {
 	GameRegistry.registerTileEntity(TileDissolver.class, "dissolverNC");
 	GameRegistry.registerTileEntity(TileTurbine.class, "turbineNC");
 	GameRegistry.registerTileEntity(TileHeatExchanger.class, "heatExchangerNC");
+	// Инициализация наборов рецептов машин: без явного обращения наборы
+	// создаются лениво, уже после postInit, и отчёт о пропущенных рецептах
+	// (см. NCRecipeHelper.logAllSkipped) оставался пустым.
+	NCRecipeHelper.initAll();
 	GameRegistry.registerTileEntity(TileCollector.class, "collectorNC");
 	GameRegistry.registerTileEntity(TileElectrolyser.class, "electrolyserNC");
 	GameRegistry.registerTileEntity(TileFissionReactor.class, "fissionReactorGraphiteNC");

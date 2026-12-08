@@ -1312,5 +1312,9 @@ public class NuclearCraft {
 		
 		TEHook = new TERecipes();
 		TEHook.hook();
+		
+		// Рецепты наборов машин создаются лениво, поэтому итог по пропущенным
+		// рецептам подводим здесь: одной строкой INFO вместо WARN на каждый рецепт.
+		nc.crafting.NCRecipeHelper.logAllSkipped();
 	}
 }
