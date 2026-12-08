@@ -248,6 +248,15 @@ import nc.tile.other.TileTubing2;
 import nc.tile.quantum.TileSimpleQuantum;
 import nc.tile.storage.TileLithiumIonBattery;
 import nc.tile.storage.TileVoltaicPile;
+import nc.tile.generator.TileSolarPanelAdvanced;
+import nc.tile.generator.TileSolarPanelDU;
+import nc.tile.generator.TileSolarPanelElite;
+import nc.tile.storage.TileLithiumIonBatteryAdvanced;
+import nc.tile.storage.TileLithiumIonBatteryDU;
+import nc.tile.storage.TileLithiumIonBatteryElite;
+import nc.tile.storage.TileVoltaicPileAdvanced;
+import nc.tile.storage.TileVoltaicPileDU;
+import nc.tile.storage.TileVoltaicPileElite;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.item.Item.ToolMaterial;
@@ -455,11 +464,29 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.WRTG, ItemBlockWRTG.class, "WRTG");
 	NCBlocks.solarPanel = new BlockSolarPanel().setBlockName("solarPanel").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.solarPanel, ItemBlockSolarPanel.class, "solarPanel");
+	NCBlocks.solarPanelAdvanced = new BlockSolarPanel(8D).setBlockName("solarPanelAdvanced").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.solarPanelAdvanced, ItemBlockSolarPanel.class, "solarPanelAdvanced");
+	NCBlocks.solarPanelDU = new BlockSolarPanel(64D).setBlockName("solarPanelDU").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.solarPanelDU, ItemBlockSolarPanel.class, "solarPanelDU");
+	NCBlocks.solarPanelElite = new BlockSolarPanel(512D).setBlockName("solarPanelElite").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.solarPanelElite, ItemBlockSolarPanel.class, "solarPanelElite");
 	
-	NCBlocks.lithiumIonBatteryBlock = new BlockLithiumIonBattery().setBlockName("lithiumIonBatteryBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
+	NCBlocks.lithiumIonBatteryBlock = new BlockLithiumIonBattery("lithiumIonBattery", 1D).setBlockName("lithiumIonBatteryBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.lithiumIonBatteryBlock, ItemBlockLithiumIonBattery.class, "lithiumIonBatteryBlock");
-	NCBlocks.voltaicPile = new BlockVoltaicPile().setBlockName("voltaicPile").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
+	NCBlocks.lithiumIonBatteryBlockAdvanced = new BlockLithiumIonBattery("lithiumIonBatteryAdvanced", 8D).setBlockName("lithiumIonBatteryBlockAdvanced").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.lithiumIonBatteryBlockAdvanced, ItemBlockLithiumIonBattery.class, "lithiumIonBatteryBlockAdvanced");
+	NCBlocks.lithiumIonBatteryBlockDU = new BlockLithiumIonBattery("lithiumIonBatteryDU", 64D).setBlockName("lithiumIonBatteryBlockDU").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.lithiumIonBatteryBlockDU, ItemBlockLithiumIonBattery.class, "lithiumIonBatteryBlockDU");
+	NCBlocks.lithiumIonBatteryBlockElite = new BlockLithiumIonBattery("lithiumIonBatteryElite", 512D).setBlockName("lithiumIonBatteryBlockElite").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.lithiumIonBatteryBlockElite, ItemBlockLithiumIonBattery.class, "lithiumIonBatteryBlockElite");
+	NCBlocks.voltaicPile = new BlockVoltaicPile("voltaicPile", 1D).setBlockName("voltaicPile").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.voltaicPile, ItemBlockVoltaicPile.class, "voltaicPile");
+	NCBlocks.voltaicPileAdvanced = new BlockVoltaicPile("voltaicPileAdvanced", 8D).setBlockName("voltaicPileAdvanced").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.voltaicPileAdvanced, ItemBlockVoltaicPile.class, "voltaicPileAdvanced");
+	NCBlocks.voltaicPileDU = new BlockVoltaicPile("voltaicPileDU", 64D).setBlockName("voltaicPileDU").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.voltaicPileDU, ItemBlockVoltaicPile.class, "voltaicPileDU");
+	NCBlocks.voltaicPileElite = new BlockVoltaicPile("voltaicPileElite", 512D).setBlockName("voltaicPileElite").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.voltaicPileElite, ItemBlockVoltaicPile.class, "voltaicPileElite");
 	
 	NCBlocks.separatorIdle = new BlockSeparator(false).setBlockName("separatorIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.separatorIdle, ItemBlockSeparator.class, "separatorIdle");
@@ -677,6 +704,15 @@ public final class NCRegistry {
 	
 	GameRegistry.registerTileEntity(TileLithiumIonBattery.class, "lithiumIonBatteryBlockNC");
 	GameRegistry.registerTileEntity(TileVoltaicPile.class, "voltaicPileNC");
+	GameRegistry.registerTileEntity(TileSolarPanelAdvanced.class, "solarPanelAdvancedNC");
+	GameRegistry.registerTileEntity(TileSolarPanelDU.class, "solarPanelDUNC");
+	GameRegistry.registerTileEntity(TileSolarPanelElite.class, "solarPanelEliteNC");
+	GameRegistry.registerTileEntity(TileLithiumIonBatteryAdvanced.class, "lithiumIonBatteryAdvancedNC");
+	GameRegistry.registerTileEntity(TileLithiumIonBatteryDU.class, "lithiumIonBatteryDUNC");
+	GameRegistry.registerTileEntity(TileLithiumIonBatteryElite.class, "lithiumIonBatteryEliteNC");
+	GameRegistry.registerTileEntity(TileVoltaicPileAdvanced.class, "voltaicPileAdvancedNC");
+	GameRegistry.registerTileEntity(TileVoltaicPileDU.class, "voltaicPileDUNC");
+	GameRegistry.registerTileEntity(TileVoltaicPileElite.class, "voltaicPileEliteNC");
 	
 	GameRegistry.registerTileEntity(TileSimpleQuantum.class, "simpleQuantumNC");
 	

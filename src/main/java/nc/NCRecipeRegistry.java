@@ -403,6 +403,17 @@ public final class NCRecipeRegistry {
 			GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.antimatterBomb, true, new Object[] {"AAA", "ABA", "AAA", 'A', NCItems.antimatter, 'B', NCBlocks.superElectromagnetIdle}));
 		}
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.solarPanel, true, new Object[] {"DDD", "ECE", "ABA", 'A', new ItemStack(NCItems.parts, 1, 12), 'B', Blocks.iron_block, 'C', "dustCoal", 'D', new ItemStack(NCItems.parts, 1, 15), 'E', "universalReactant"}));
+		// Уровни солнечных панелей: базовая панель + материалы уровня
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.solarPanelAdvanced, true, new Object[] {"ABA", "ACA", "ADA", 'A', "plateAdvanced", 'B', NCBlocks.solarPanel, 'C', "ingotGraphite", 'D', "plateAdvanced"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.solarPanelDU, true, new Object[] {"ABA", "ACA", "ADA", 'A', "plateDU", 'B', NCBlocks.solarPanelAdvanced, 'C', "ingotBoron", 'D', "plateDU"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.solarPanelElite, true, new Object[] {"ABA", "ACA", "ADA", 'A', "plateReinforced", 'B', NCBlocks.solarPanelDU, 'C', "ingotHardCarbon", 'D', "plateReinforced"}));
+		// Уровни аккумуляторов и вольтовых столбов
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.lithiumIonBatteryBlockAdvanced, true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateAdvanced", 'B', NCBlocks.lithiumIonBatteryBlock, 'C', "blockGraphite"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.lithiumIonBatteryBlockDU, true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateDU", 'B', NCBlocks.lithiumIonBatteryBlockAdvanced, 'C', "blockBoron"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.lithiumIonBatteryBlockElite, true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateReinforced", 'B', NCBlocks.lithiumIonBatteryBlockDU, 'C', "ingotHardCarbon"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.voltaicPileAdvanced, true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateAdvanced", 'B', NCBlocks.voltaicPile, 'C', "blockGraphite"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.voltaicPileDU, true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateDU", 'B', NCBlocks.voltaicPileAdvanced, 'C', "blockBoron"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.voltaicPileElite, true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateReinforced", 'B', NCBlocks.voltaicPileDU, 'C', "ingotHardCarbon"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.portableEnderChest, true, new Object[] {"ABA", "CDC", "AAA", 'A', Blocks.wool, 'B', Items.string, 'C', "plateLead", 'D', Items.ender_eye}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.pistol, true, new Object[] {"AAA", "BBA", "CBA", 'A', "plateReinforced", 'B', "ingotTough", 'C', "plateAdvanced"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.parts, 2, 5), true, new Object[] {"ABA", "B B", "ABA", 'A', "universalReactant", 'B', "plateBasic"}));

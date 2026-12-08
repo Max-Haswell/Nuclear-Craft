@@ -22,6 +22,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockSolarPanel extends BlockContainer {
 	
+	/** Уровень панели: 1, 8, 64 или 512 от базовой мощности. */
+	public final double tier;
+	
 	@SideOnly(Side.CLIENT)
 	private IIcon iconSide;
 	@SideOnly(Side.CLIENT)
@@ -29,16 +32,25 @@ public class BlockSolarPanel extends BlockContainer {
 
 	public BlockSolarPanel()
 	{
-	super(Material.iron);
+		this(1D);
+	}
+	
+	public BlockSolarPanel(double tier)
+	{
+		super(Material.iron);
+		this.tier = tier;
 	}
 
 	@SideOnly(Side.CLIENT)
 	@Override
 	public void registerBlockIcons(IIconRegister iconRegister)
 	{
-		this.blockIcon = iconRegister.registerIcon("nc:generator/solar/" + "top");
-		this.iconSide = iconRegister.registerIcon("nc:generator/solar/" + "side");
-		this.iconBottom = iconRegister.registerIcon("nc:generator/solar/" + "bottom");
+		// Папка зависит от уровня: solar, solarAdvanced, solarDU, solarElite.
+		String dir = tier >= 512D ? "generator/solarElite" : (tier >= 64D ? "generator/solarDU"
+			: (tier >= 8D ? "generator/solarAdvanced" : "generator/solar"));
+		this.blockIcon = iconRegister.registerIcon("nc:" + dir + "/top");
+		this.iconSide = iconRegister.registerIcon("nc:" + dir + "/side");
+		this.iconBottom = iconRegister.registerIcon("nc:" + dir + "/bottom");
 	}
 
 	public Item getItemDropped(int par1, Random random, int par3)
@@ -63,6 +75,9 @@ public class BlockSolarPanel extends BlockContainer {
 	
 	public TileEntity createNewTileEntity(World world, int par1)
 	{
+		if (tier >= 512D) return new nc.tile.generator.TileSolarPanelElite();
+		if (tier >= 64D) return new nc.tile.generator.TileSolarPanelDU();
+		if (tier >= 8D) return new nc.tile.generator.TileSolarPanelAdvanced();
 		return new TileSolarPanel();
 	}
 	
@@ -88,7 +103,15 @@ public class BlockSolarPanel extends BlockContainer {
 	
 	public Block idPicked(World world, int x, int y, int z)
 	{
+		if (tier >= 512D) return NCBlocks.solarPanelElite;
+		if (tier >= 64D) return NCBlocks.solarPanelDU;
+		if (tier >= 8D) return NCBlocks.solarPanelAdvanced;
 		return NCBlocks.solarPanel;
+	}
+	
+	@SideOnly(Side.CLIENT)
+	public int getRenderBlockPass() {
+		return 0;
 	}
 	
 }

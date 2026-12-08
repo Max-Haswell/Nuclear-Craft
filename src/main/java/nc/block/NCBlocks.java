@@ -90,6 +90,9 @@ public class NCBlocks {
 	public static Block CfRTG;
 	public static Block WRTG;
 	public static Block solarPanel;
+	public static Block solarPanelAdvanced;
+	public static Block solarPanelDU;
+	public static Block solarPanelElite;
 	public static Block collectorIdle;
 	public static Block collectorActive;
 	public static Block nuke;
@@ -128,7 +131,13 @@ public class NCBlocks {
 	public static Block synchrotronActive;
 	
 	public static Block lithiumIonBatteryBlock;
+	public static Block lithiumIonBatteryBlockAdvanced;
+	public static Block lithiumIonBatteryBlockDU;
+	public static Block lithiumIonBatteryBlockElite;
 	public static Block voltaicPile;
+	public static Block voltaicPileAdvanced;
+	public static Block voltaicPileDU;
+	public static Block voltaicPileElite;
 	
 	public static Block simpleQuantumUp;
 	public static Block simpleQuantumDown;

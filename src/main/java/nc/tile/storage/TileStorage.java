@@ -25,8 +25,16 @@ public abstract class TileStorage extends TileEntity implements IEnergyHandler, 
 	public int[] sideMode = new int[6];
 	public int[] input, output, disabled;
 	
+	/** Множитель уровня хранилища (4 уровня в 2.19d: basic/advanced/du/elite). */
+	public final double tier;
+	
 	public TileStorage(int energyMax) {
-		storage = new EnergyStorage(energyMax, energyMax);
+		this(energyMax, 1D);
+	}
+	
+	public TileStorage(int energyMax, double tier) {
+		this.tier = tier;
+		storage = new EnergyStorage((int) Math.round(energyMax * tier), (int) Math.round(energyMax / 4D * tier));
 	}
 	
 	/** Состояние для сравнения: помечать блок изменённым только при изменениях. */
