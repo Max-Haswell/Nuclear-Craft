@@ -53,6 +53,10 @@ public class TurbineRecipeInfoHandler extends TemplateRecipeHandler {
 		return "Turbine";
 	}
 	
+	public String getGuiTexture() {
+		return "nc:textures/gui/reactionGenerator.png";
+	}
+	
 	public void loadCraftingRecipes(String outputId, Object... results) {
 		if (outputId.equals("turbine") && getClass() == TurbineRecipeInfoHandler.class) {
 			for (int blades = 1; blades <= TurbineShaft.MAX_LENGTH; blades++) {

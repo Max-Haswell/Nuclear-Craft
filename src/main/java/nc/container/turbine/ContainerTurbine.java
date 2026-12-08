@@ -49,7 +49,8 @@ public class ContainerTurbine extends Container {
 		if (slot == 3) { this.lastGeneration = value; }
 	}
 	
+	/** Турбина — не инвентарь, поэтому близость проверяем сами. */
 	public boolean canInteractWith(EntityPlayer player) {
-		return entity.isUseableByPlayer(player);
+		return player.getDistanceSq(entity.xCoord + 0.5D, entity.yCoord + 0.5D, entity.zCoord + 0.5D) <= 64D;
 	}
 }
