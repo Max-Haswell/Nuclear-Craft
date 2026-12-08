@@ -298,6 +298,23 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.tinCoolerBlock, 1), true, new Object[] {"TTT", "TCT", "TTT", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'T', "ingotTin"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.magnesiumCoolerBlock, 1), true, new Object[] {"MMM", "MCM", "MMM", 'C', new ItemStack(NCBlocks.emptyCoolerBlock, 1), 'M', "ingotMagnesium"}));
 
+	// Сверхпроводящий охладитель электромагнита: олово, лёд и электромагнит
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.electromagnetSupercoolerIdle, 1), true, new Object[] {"TIT", "IEI", "TIT", 'T', "ingotTin", 'I', new ItemStack(NCBlocks.blockIce, 1), 'E', new ItemStack(NCBlocks.electromagnetIdle, 1)}));
+
+	// Блоки обеднённого топлива: девять осколков сжимаются в блок (как в 2.19d)
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.blockDepletedThorium, 1), true, new Object[] {"AAA", "AAA", "AAA", 'A', new ItemStack(NCItems.material, 1, 40)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.blockDepletedUranium, 1), true, new Object[] {"AAA", "AAA", "AAA", 'A', new ItemStack(NCItems.material, 1, 24)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.blockDepletedNeptunium, 1), true, new Object[] {"AAA", "AAA", "AAA", 'A', new ItemStack(NCItems.material, 1, 88)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.blockDepletedPlutonium, 1), true, new Object[] {"AAA", "AAA", "AAA", 'A', new ItemStack(NCItems.material, 1, 34)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.blockDepletedAmericium, 1), true, new Object[] {"AAA", "AAA", "AAA", 'A', new ItemStack(NCItems.material, 1, 94)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.blockDepletedCurium, 1), true, new Object[] {"AAA", "AAA", "AAA", 'A', new ItemStack(NCItems.material, 1, 100)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.blockDepletedBerkelium, 1), true, new Object[] {"AAA", "AAA", "AAA", 'A', new ItemStack(NCItems.material, 1, 102)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.blockDepletedCalifornium, 1), true, new Object[] {"AAA", "AAA", "AAA", 'A', new ItemStack(NCItems.material, 1, 122)}));
+
+	// Дверь и люк реактора: шесть блоков обшивки
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.reactorDoor, 1), true, new Object[] {"CC", "CC", "CC", 'C', new ItemStack(NCBlocks.reactorBlock, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.reactorTrapdoor, 2), true, new Object[] {"CCC", "CCC", 'C', new ItemStack(NCBlocks.reactorBlock, 1)}));
+
 	// Одноблочные механизмы 2.19d
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.buffer, 1), true, new Object[] {"PSP", "BHB", "PSP", 'S', "plateTin", 'P', "plateBasic", 'H', Blocks.hopper, 'B', Items.bucket}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.activeCooler, 1), true, new Object[] {"PSP", "BCB", "PSP", 'S', "ingotTin", 'P', "plateBasic", 'C', Items.cauldron, 'B', "ingotCopper"}));

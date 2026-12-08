@@ -187,4 +187,20 @@ public class NCBlocks {
 	public static Block copperCoolerBlock;
 	public static Block tinCoolerBlock;
 	public static Block magnesiumCoolerBlock;
+	
+	public static Block blockIce;
+	public static Block reactorDoor;
+	public static Block reactorTrapdoor;
+	
+	public static Block blockDepletedThorium;
+	public static Block blockDepletedUranium;
+	public static Block blockDepletedNeptunium;
+	public static Block blockDepletedPlutonium;
+	public static Block blockDepletedAmericium;
+	public static Block blockDepletedCurium;
+	public static Block blockDepletedBerkelium;
+	public static Block blockDepletedCalifornium;
+	
+	public static Block electromagnetSupercoolerIdle;
+	public static Block electromagnetSupercoolerActive;
 }

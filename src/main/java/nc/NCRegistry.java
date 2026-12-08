@@ -15,9 +15,17 @@ import nc.block.decor.BlockTritiumLamp;
 import nc.block.NCBlocks;
 import nc.crafting.NCRecipeHelper;
 import nc.block.accelerator.BlockSuperElectromagnet;
+import nc.block.accelerator.BlockElectromagnetSupercooler;
+import nc.itemblock.accelerator.ItemBlockElectromagnetSupercooler;
+import nc.tile.accelerator.TileElectromagnetSupercooler;
 import nc.block.accelerator.BlockSupercooler;
 import nc.block.accelerator.BlockSynchrotron;
 import nc.block.basic.BlockBlock;
+import nc.block.basic.BlockDepletedFuel;
+import nc.block.reactor.BlockIce;
+import nc.block.reactor.BlockReactorDoor;
+import nc.block.reactor.BlockReactorTrapdoor;
+import nc.itemblock.reactor.ItemBlockReactorDoor;
 import nc.block.basic.BlockMachineBlock;
 import nc.block.basic.BlockOre;
 import nc.block.crafting.BlockNuclearWorkspace;
@@ -703,6 +711,38 @@ public final class NCRegistry {
 	NCBlocks.denseSteamDecompressor = new BlockDenseSteamDecompressor().setBlockName("denseSteamDecompressor").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.denseSteamDecompressor, ItemBlockDenseSteamDecompressor.class, "denseSteamDecompressor");
 	
+	NCBlocks.electromagnetSupercoolerIdle = new BlockElectromagnetSupercooler(false).setBlockName("electromagnetSupercoolerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(8.0F).setHardness(3.0F);
+	GameRegistry.registerBlock(NCBlocks.electromagnetSupercoolerIdle, ItemBlockElectromagnetSupercooler.class, "electromagnetSupercoolerIdle");
+	NCBlocks.electromagnetSupercoolerActive = new BlockElectromagnetSupercooler(true).setBlockName("electromagnetSupercoolerActive").setStepSound(Block.soundTypeMetal).setResistance(8.0F).setHardness(3.0F);
+	GameRegistry.registerBlock(NCBlocks.electromagnetSupercoolerActive, ItemBlockElectromagnetSupercooler.class, "electromagnetSupercoolerActive");
+
+	NCBlocks.blockIce = new BlockIce();
+	GameRegistry.registerBlock(NCBlocks.blockIce, "blockIce");
+	// Дверь реактора: блок ставит предмет (у дверей 1.7.10 нет своего item-а)
+	NCBlocks.reactorDoor = new BlockReactorDoor().setBlockName("reactorDoor");
+	new ItemBlockReactorDoor(NCBlocks.reactorDoor);
+	GameRegistry.registerItem(ItemBlockReactorDoor.instance, "reactorDoor");
+	NCBlocks.reactorTrapdoor = new BlockReactorTrapdoor().setBlockName("reactorTrapdoor");
+	GameRegistry.registerBlock(NCBlocks.reactorTrapdoor, "reactorTrapdoor");
+
+	// Блоки обеднённого топлива: сжатая форма отработавших изотопов
+	NCBlocks.blockDepletedThorium = new BlockDepletedFuel("blockDepletedThorium").setBlockName("blockDepletedThorium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedThorium, "blockDepletedThorium");
+	NCBlocks.blockDepletedUranium = new BlockDepletedFuel("blockDepletedUranium").setBlockName("blockDepletedUranium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedUranium, "blockDepletedUranium");
+	NCBlocks.blockDepletedNeptunium = new BlockDepletedFuel("blockDepletedNeptunium").setBlockName("blockDepletedNeptunium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedNeptunium, "blockDepletedNeptunium");
+	NCBlocks.blockDepletedPlutonium = new BlockDepletedFuel("blockDepletedPlutonium").setBlockName("blockDepletedPlutonium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedPlutonium, "blockDepletedPlutonium");
+	NCBlocks.blockDepletedAmericium = new BlockDepletedFuel("blockDepletedAmericium").setBlockName("blockDepletedAmericium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedAmericium, "blockDepletedAmericium");
+	NCBlocks.blockDepletedCurium = new BlockDepletedFuel("blockDepletedCurium").setBlockName("blockDepletedCurium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedCurium, "blockDepletedCurium");
+	NCBlocks.blockDepletedBerkelium = new BlockDepletedFuel("blockDepletedBerkelium").setBlockName("blockDepletedBerkelium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedBerkelium, "blockDepletedBerkelium");
+	NCBlocks.blockDepletedCalifornium = new BlockDepletedFuel("blockDepletedCalifornium").setBlockName("blockDepletedCalifornium");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedCalifornium, "blockDepletedCalifornium");
+
 	NCBlocks.nuke = new BlockNuke().setBlockName("nuke").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeCloth).setHardness(0.0F);
 	GameRegistry.registerBlock(NCBlocks.nuke, ItemBlockNuke.class, "nuke");
 	NCBlocks.nukeE = new BlockNukeExploding().setBlockName("nukeE").setStepSound(Block.soundTypeCloth).setHardness(0.0F);
@@ -802,6 +842,7 @@ public final class NCRegistry {
 	GameRegistry.registerTileEntity(TileVoltaicPileElite.class, "voltaicPileEliteNC");
 	
 	GameRegistry.registerTileEntity(TileSimpleQuantum.class, "simpleQuantumNC");
+	GameRegistry.registerTileEntity(TileElectromagnetSupercooler.class, "electromagnetSupercoolerNC");
 	
 	// Item Registry
 	GameRegistry.registerItem(NCItems.fuel = new ItemFuel(), "fuel");
