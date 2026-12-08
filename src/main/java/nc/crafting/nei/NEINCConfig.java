@@ -19,6 +19,7 @@ import nc.gui.machine.GuiHastener;
 import nc.gui.machine.GuiMelter;
 import nc.gui.machine.GuiCrystallizer;
 import nc.gui.generator.GuiDecayGenerator;
+import nc.gui.machine.GuiFluidExtractor;
 import nc.gui.machine.GuiInfuser;
 import nc.gui.machine.GuiPressurizer;
 import nc.gui.machine.GuiHeliumExtractor;
@@ -67,6 +68,8 @@ public class NEINCConfig implements IConfigureNEI {
 		API.registerUsageHandler(new InfuserRecipeHandler());
 		API.registerRecipeHandler(new DecayGeneratorRecipeHandler());
 		API.registerUsageHandler(new DecayGeneratorRecipeHandler());
+		API.registerRecipeHandler(new FluidExtractorRecipeHandler());
+		API.registerUsageHandler(new FluidExtractorRecipeHandler());
 		API.registerRecipeHandler(new SeparatorRecipeHandler());
 		API.registerUsageHandler(new SeparatorRecipeHandler());
 		API.registerRecipeHandler(new NuclearWorkspaceRecipeHandler());
@@ -117,6 +120,7 @@ public class NEINCConfig implements IConfigureNEI {
 		API.registerGuiOverlay(GuiCrystallizer.class, "crystallizing");
 		API.registerGuiOverlay(GuiInfuser.class, "infusing");
 		API.registerGuiOverlay(GuiDecayGenerator.class, "decay");
+		API.registerGuiOverlay(GuiFluidExtractor.class, "extracting");
 		API.registerGuiOverlay(GuiSeparator.class, "separating");
 		API.registerGuiOverlay(GuiNuclearWorkspace.class, "nwcrafting");
 		API.registerGuiOverlay(GuiFissionReactor.class, "fission");

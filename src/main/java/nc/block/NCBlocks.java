@@ -32,6 +32,8 @@ public class NCBlocks {
 	public static Block infuserActive;
 	public static Block decayGeneratorIdle;
 	public static Block decayGeneratorActive;
+	public static Block fluidExtractorIdle;
+	public static Block fluidExtractorActive;
 	public static Block graphiteBlock;
 	public static Block cellBlock;
 	public static Block reactorBlock;

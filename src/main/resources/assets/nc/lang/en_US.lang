@@ -930,3 +930,8 @@ nc.tooltip.uses_rf_and_water_to_infuse_items=Uses RF and water to infuse items
 tile.decayGeneratorIdle.name=Decay Generator
 tile.decayGeneratorActive.name=Decay Generator
 nc.tooltip.uses_decaying_fuel_blocks_to_generate_rf=Slowly decays the fuel block inside it and generates RF
+
+# Жидкостный экстрактор (порт из NuclearCraft 2.19d)
+tile.fluidExtractorIdle.name=Fluid Extractor
+tile.fluidExtractorActive.name=Fluid Extractor
+nc.tooltip.uses_rf_to_extract_fluid_from_items=Uses RF to extract fluid from items and to empty coolers
