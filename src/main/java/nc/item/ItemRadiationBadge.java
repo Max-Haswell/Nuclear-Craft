@@ -84,9 +84,8 @@ public class ItemRadiationBadge extends ItemMeta {
 		if (!world.isRemote) {
 			// «Расшифровка»: снятую значком дозу можно увидеть, обнулив шкалу.
 			double charge = getCharge(stack);
-			player.addChatMessage(new net.minecraft.util.ChatComponentText(
-				StatCollector.translateToLocalFormatted("nc.chat.badge_reading",
-					RadiationHelper.rads(charge), String.valueOf(Math.round(charge * 100D / CAPACITY)))));
+			player.addChatMessage(new net.minecraft.util.ChatComponentTranslation("nc.chat.badge_reading",
+				RadiationHelper.rads(charge), String.valueOf(Math.round(charge * 100D / CAPACITY))));
 			setCharge(stack, 0D);
 		}
 		return stack;
@@ -95,7 +94,8 @@ public class ItemRadiationBadge extends ItemMeta {
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advanced) {
 		double charge = getCharge(stack);
-		list.add(StatCollector.translateToLocalFormatted("nc.tooltip.badge_charge",
+		list.add(String.format(nc.util.NCChatSync.percent(
+			StatCollector.translateToLocal("nc.tooltip.badge_charge")),
 			RadiationHelper.rads(charge), String.valueOf(Math.round(charge * 100D / CAPACITY))));
 		if (charge >= CAPACITY) {
 			list.add(StatCollector.translateToLocal("nc.tooltip.badge_full"));

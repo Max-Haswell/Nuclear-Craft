@@ -8,7 +8,6 @@ import nc.radiation.RadiationPlayerData;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
@@ -60,13 +59,17 @@ public class ItemGeigerCounter extends ItemMeta {
 		double exposure = data.exposure;
 		
 		EnumChatFormatting color = RadiationHelper.color(dose);
-		// Порядок аргументов должен совпадать с шаблоном в .lang:
-		// доза, процент от смертельной, скорость набора.
-		String text = StatCollector.translateToLocalFormatted("nc.chat.geiger",
+		// Важно: компонент с ключом, а не готовая строка. Сервер обязан отдать
+		// переводимый текст, иначе у русского клиента будет английский.
+		player.addChatMessage(new net.minecraft.util.ChatComponentTranslation("nc.chat.geiger",
 			color + RadiationHelper.rads(dose) + EnumChatFormatting.RESET,
 			String.valueOf(RadiationHelper.percent(dose, NuclearCraft.radiationLethalThreshold)),
-			RadiationHelper.radsPerTick(exposure));
-		player.addChatMessage(new ChatComponentText(text));
+			RadiationHelper.radsPerTick(exposure)));
+	}
+	
+	/** Тултип показаний — формируется на клиенте, шаблон с экранированием %. */
+	private static String tooltip(String key, Object... args) {
+		return String.format(nc.util.NCChatSync.percent(StatCollector.translateToLocal(key)), args);
 	}
 	
 	@SuppressWarnings({ "rawtypes", "unchecked" })
@@ -74,8 +77,8 @@ public class ItemGeigerCounter extends ItemMeta {
 		if (!NuclearCraft.radiationEnabled) return;
 		RadiationPlayerData data = RadiationHelper.data(player);
 		if (data == null) return;
-		list.add(StatCollector.translateToLocalFormatted("nc.tooltip.geiger_dose",
+		list.add(tooltip("nc.tooltip.geiger_dose",
 			RadiationHelper.rads(data.dose), String.valueOf(RadiationHelper.percent(data.dose, NuclearCraft.radiationLethalThreshold))));
-		list.add(StatCollector.translateToLocalFormatted("nc.tooltip.geiger_rate", RadiationHelper.radsPerTick(data.exposure)));
+		list.add(tooltip("nc.tooltip.geiger_rate", RadiationHelper.radsPerTick(data.exposure)));
 	}
 }

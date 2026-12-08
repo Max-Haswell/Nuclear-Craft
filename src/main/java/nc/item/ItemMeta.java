@@ -34,8 +34,16 @@ public class ItemMeta extends Item {
 		return NuclearCraft.tabNC;
 	}
 	
+	/**
+	 * Ключ локализации предмета.
+	 *
+	 * В 1.7.10 игра сама дописывает «item.» к имени предмета, а файлы
+	 * локализации мода хранят ключи именно в виде item.<имя>.name. Если
+	 * вернуть здесь просто имя, получится «item.<имя>» — ключа нет, и в
+	 * инвентаре видно техническое имя. Поэтому дописываем префикс сами.
+	 */
 	public String getUnlocalizedName(ItemStack stack) {
-		return name;
+		return "item." + name;
 	}
 	
 	@SideOnly(Side.CLIENT)

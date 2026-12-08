@@ -235,7 +235,7 @@ public class ItemFuel extends ItemMeta {
 			case 138: return "dHEC247CellOxide";
 			case 139: return "AmRTGCell";
 			case 140: return "CfRTGCell";
-			default: return this.getUnlocalizedName();
+			default: return super.getUnlocalizedName(stack);
 		}
 	}
 	

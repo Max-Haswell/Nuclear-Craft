@@ -26,7 +26,7 @@ public class ItemRadAway extends ItemMeta {
 	
 	public ItemRadAway() {
 		super("radaway", "radaway", 1);
-		setUnlocalizedName("nc.radaway");
+		setUnlocalizedName("radaway");
 	}
 
 	@SideOnly(Side.CLIENT)

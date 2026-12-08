@@ -10,7 +10,6 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.IIcon;
-import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -53,16 +52,14 @@ public class BlockGeigerBlock extends Block {
 		// Пустая рука — показать уровень; с предметом — не мешать ставить блоки.
 		if (player.getCurrentEquippedItem() != null) return false;
 		if (!NuclearCraft.radiationEnabled) {
-			player.addChatMessage(new net.minecraft.util.ChatComponentText(
-				StatCollector.translateToLocal("nc.chat.radiation_disabled")));
+			player.addChatMessage(new net.minecraft.util.ChatComponentTranslation("nc.chat.radiation_disabled"));
 			return true;
 		}
 		RadiationWorldData data = RadiationWorldDataHolder.get(world);
 		double value = data.get(x >> 4, z >> 4);
-		player.addChatMessage(new net.minecraft.util.ChatComponentText(
-			StatCollector.translateToLocalFormatted("nc.chat.geiger_chunk",
-				RadiationHelper.color(value) + RadiationHelper.radsPerTick(value)
-					+ net.minecraft.util.EnumChatFormatting.RESET)));
+		player.addChatMessage(new net.minecraft.util.ChatComponentTranslation("nc.chat.geiger_chunk",
+			RadiationHelper.color(value) + RadiationHelper.radsPerTick(value)
+				+ net.minecraft.util.EnumChatFormatting.RESET));
 		return true;
 	}
 }

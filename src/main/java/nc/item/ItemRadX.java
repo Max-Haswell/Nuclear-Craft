@@ -46,9 +46,9 @@ public class ItemRadX extends ItemMeta {
 			if (data != null) {
 				data.radXTicks = NuclearCraft.radiationRadXDuration * 20;
 				if (!player.capabilities.isCreativeMode) stack.stackSize--;
-				player.addChatMessage(new net.minecraft.util.ChatComponentText(
-					StatCollector.translateToLocalFormatted("nc.chat.rad_x_applied",
-						String.valueOf(NuclearCraft.radiationRadXDuration))));
+				// Ключ вместо готовой строки: переведёт клиент игрока.
+				player.addChatMessage(new net.minecraft.util.ChatComponentTranslation(
+					"nc.chat.rad_x_applied", String.valueOf(NuclearCraft.radiationRadXDuration)));
 			}
 		}
 		return stack;
@@ -56,11 +56,13 @@ public class ItemRadX extends ItemMeta {
 	
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advanced) {
-		list.add(StatCollector.translateToLocalFormatted("nc.tooltip.rad_x_protection",
+		list.add(String.format(nc.util.NCChatSync.percent(
+			StatCollector.translateToLocal("nc.tooltip.rad_x_protection")),
 			String.valueOf(NuclearCraft.radiationRadXDuration)));
 		RadiationPlayerData data = RadiationHelper.data(player);
 		if (data != null && data.radXTicks > 0) {
-			list.add(StatCollector.translateToLocalFormatted("nc.tooltip.rad_x_remaining",
+			list.add(String.format(nc.util.NCChatSync.percent(
+				StatCollector.translateToLocal("nc.tooltip.rad_x_remaining")),
 				String.valueOf(data.radXTicks / 20)));
 		}
 	}

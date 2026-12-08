@@ -12,7 +12,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
-import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -86,19 +85,23 @@ public class BlockScrubber extends BlockContainer {
 			if (isDustCoal(held) && tile.addFuel(1)) {
 				if (!player.capabilities.isCreativeMode) held.stackSize--;
 				if (held.stackSize <= 0) player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
-				player.addChatMessage(new net.minecraft.util.ChatComponentText(
-					StatCollector.translateToLocalFormatted("nc.chat.scrubber_fuel", String.valueOf(tile.fuel))));
+				player.addChatMessage(new net.minecraft.util.ChatComponentTranslation("nc.chat.scrubber_fuel",
+					String.valueOf(tile.fuel)));
 				return true;
 			}
 			return false;
 		}
 		
-		// Пустая рука — отчёт о скорости очистки.
-		String rate = tile.lastRemoved > 0D
-			? RadiationHelper.color(tile.lastRemoved) + RadiationHelper.radsPerTick(tile.lastRemoved) + net.minecraft.util.EnumChatFormatting.RESET
-			: StatCollector.translateToLocal("nc.chat.scrubber_idle");
-		player.addChatMessage(new net.minecraft.util.ChatComponentText(
-			StatCollector.translateToLocalFormatted("nc.chat.scrubber_rate", rate, String.valueOf(tile.fuel))));
+		// Пустая рука — отчёт о скорости очистки. Две ветки — два ключа:
+		// иначе на сервере «простой» остался бы английским.
+		if (tile.lastRemoved > 0D) {
+			player.addChatMessage(new net.minecraft.util.ChatComponentTranslation("nc.chat.scrubber_rate",
+				RadiationHelper.color(tile.lastRemoved) + RadiationHelper.radsPerTick(tile.lastRemoved)
+					+ net.minecraft.util.EnumChatFormatting.RESET, String.valueOf(tile.fuel)));
+		} else {
+			player.addChatMessage(new net.minecraft.util.ChatComponentTranslation("nc.chat.scrubber_idle",
+				String.valueOf(tile.fuel)));
+		}
 		return true;
 	}
 	

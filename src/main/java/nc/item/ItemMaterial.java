@@ -163,7 +163,7 @@ public class ItemMaterial extends ItemMeta {
 		    case 125: return "tinyCf250Oxide";
 		    case 126: return "thoriumOxideIngot";
 		    case 127: return "crushedThoriumOxide";
-		    default: return this.getUnlocalizedName();
+		    default: return super.getUnlocalizedName(stack);
 	    }
 	}
 }

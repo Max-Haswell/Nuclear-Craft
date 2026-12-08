@@ -57,7 +57,7 @@ public class ItemPart extends ItemMeta {
 		    case 18: return "computerPlate";
 		    case 19: return "mechanicalPart";
 		    case 20: return "plastic";
-		    default: return this.getUnlocalizedName();
+		    default: return super.getUnlocalizedName(stack);
 	    }
 	}
 }
