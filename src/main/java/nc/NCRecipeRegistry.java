@@ -293,6 +293,8 @@ public final class NCRecipeRegistry {
 	// Турбина: контроллер на корпусе машины и лопатки из прочных пластин
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineIdle), true, new Object[] {"ABA", "BCB", "ADA", 'A', "plateIron", 'B', "plateReinforced", 'C', NCBlocks.machineBlock, 'D', "blockCopper"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineBlade, 4), true, new Object[] {" A ", "ABA", " A ", 'A', "plateBasic", 'B', "ingotCopper"}));
+	// Теплообменник: корпус реактора, трубки и медный блок в основании
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.heatExchangerIdle), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateIron", 'B', NCBlocks.reactorBlock, 'C', "blockCopper"}));
 	
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 2, 80), new Object[] {"ingotLithium", "ingotManganeseDioxide"}));
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 2, 81), new Object[] {"dustLithium", "dustManganeseDioxide"}));

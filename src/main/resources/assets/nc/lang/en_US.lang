@@ -954,3 +954,11 @@ tile.turbineActive.name=Turbine Controller
 tile.turbineBlade.name=Turbine Blade
 nc.tooltip.turbine_controller=Controller of a turbine. Place blades on top of it to spin the rotor.
 nc.tooltip.turbine_blades=Each blade adds speed and power; up to 8 blades in a shaft.
+
+# Теплообменник (порт из NuclearCraft 2.19d)
+
+tile.heatExchangerIdle.name=Heat Exchanger Controller
+tile.heatExchangerActive.name=Heat Exchanger Controller
+gui.heatExchanger=Heat Exchanger
+nc.tooltip.heat_exchanger_controller=Controller of a heat exchanger. Build a casing box around it from Reactor Casing blocks.
+nc.tooltip.heat_exchanger_steam=Pump Steam into it: condenser size sets how much steam it can turn into RF.

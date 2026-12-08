@@ -960,3 +960,11 @@ tile.turbineActive.name=Контроллер турбины
 tile.turbineBlade.name=Лопатка турбины
 nc.tooltip.turbine_controller=Контроллер турбины. Ставьте лопатки сверху, чтобы раскрутить ротор.
 nc.tooltip.turbine_blades=Каждая лопатка добавляет обороты и мощность; вал — до 8 лопаток.
+
+# Теплообменник (порт из NuclearCraft 2.19d)
+
+tile.heatExchangerIdle.name=Контроллер теплообменника
+tile.heatExchangerActive.name=Контроллер теплообменника
+gui.heatExchanger=Теплообменник
+nc.tooltip.heat_exchanger_controller=Контроллер теплообменника. Соберите корпус из блоков корпуса реактора вокруг него.
+nc.tooltip.heat_exchanger_steam=Подавайте пар: чем больше полость, тем больше пара он превращает в RF.
