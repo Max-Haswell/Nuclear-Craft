@@ -276,7 +276,7 @@ jobs:
           cp "build/libs/NuclearCraft-$VERSION--1.7.10.jar" "release/NuclearCraft-v$VERSION-server.jar"
           ls -lh release/
 
-          # Раздел «Что изменилось»: только новые коммиты с прошлого релиза
+          # Раздел «Внесённые изменения»: только новые коммиты с прошлого релиза
           PREV=$(git tag --sort=-v:refname -l 'v1.9.*' --merged HEAD^ 2>/dev/null | head -n 1 || true)
           if [ -n "$PREV" ]; then
             RANGE="$PREV..HEAD"
@@ -291,23 +291,41 @@ jobs:
             fi
             FROM="с начала работы над форком"
           fi
+          # Тип изменения определяется по тексту коммита
+          classify() {
+            case "$1" in
+              *ОПИСАНИЯ*|*АУДИТ*|*Документация*|*Инструкция*|*описания*|*справка*) echo "Документация" ;;
+              *еревод*|*локализац*|*усская*) echo "Локализация" ;;
+              *справл*|*ошибк*|*омпиляц*|*одмен*|*фикс*|*ропуск*) echo "Исправлено" ;;
+              *дален*|*бран*) echo "Удалено" ;;
+              *обавл*|*овы*|*иконк*|*екстур*|*уровн*|*машина*) echo "Добавлено" ;;
+              *) echo "Изменено" ;;
+            esac
+          }
           {
-            echo "## Что изменилось"
+            echo "## Внесённые изменения"
             echo
             echo "Изменения $FROM:"
             echo
-            echo "| # | Коммит | Описание изменения |"
-            echo "| :- | :- | :- |"
-            git log "$RANGE" --no-merges --pretty=format:'%h%x09%s' \
-              | head -n 40 \
-              | awk -F'\t' '{printf "| %d | %s | %s |\n", NR, $1, $2}'
+            echo "| # | Тип | Описание изменения | Коммит |"
+            echo "| :- | :- | :- | :- |"
+            INSTALL_LINK="https://github.com/Max-Haswell/EventHelper"
+            # echo в конце: последняя строка git log идёт без перевода строки
+            { git log "$RANGE" --no-merges --pretty=format:'%h%x09%s' | head -n 40; echo; } > /tmp/nc_commits.txt
+            NUM=0
+            while IFS="$(printf '\t')" read -r SHA SUBJECT; do
+              [ -z "$SHA" ] && continue
+              NUM=$((NUM + 1))
+              printf '| %d | %s | %s | [%s](%s/commit/%s) |\n' \
+                "$NUM" "$(classify "$SUBJECT")" "$SUBJECT" "$SHA" "$GITHUB_SERVER_URL" "$SHA"
+            done < /tmp/nc_commits.txt
             echo
-            echo "## Установка"
+            echo "## Инструкция установки"
             echo
             echo "1. Установите Minecraft 1.7.10 и совместимый Forge (сборка использует Forge 10.13.4.1614)."
             echo "2. На клиенте поместите \`NuclearCraft-v$VERSION-client.jar\` в папку \`mods\`."
             echo "3. На сервере поместите \`NuclearCraft-v$VERSION-server.jar\` в папку \`mods\` вместо клиентского JAR."
-            echo "4. Установите на сервер [EventHelper](https://github.com/Max-Haswell/EventHelper). Клиентская сборка не требует EventHelper."
+            echo "4. Установите на сервер [EventHelper]($INSTALL_LINK). Клиентская сборка не требует EventHelper."
             echo "5. Удалите предыдущие версии NuclearCraft из соответствующих папок \`mods\` и перезапустите клиент и сервер."
             echo
           } > release/NOTES.md
