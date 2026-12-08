@@ -222,7 +222,7 @@ public abstract class NCRecipeHelper {
 		return key;
 	}
 	
-	private RecipeInput toInput(Object obj) {
+	protected RecipeInput toInput(Object obj) {
 		if (obj == null) return RecipeInput.empty();
 		if (obj instanceof ItemStack[]) {
 			ItemStack[] arr = (ItemStack[]) obj;
@@ -237,7 +237,7 @@ public abstract class NCRecipeHelper {
 		return RecipeInput.empty();
 	}
 	
-	private RecipeOutput toOutput(Object obj) {
+	protected RecipeOutput toOutput(Object obj) {
 		if (obj == null) return null;
 		if (obj instanceof ItemStack) return RecipeOutput.of((ItemStack) obj);
 		if (obj instanceof OreStack) {

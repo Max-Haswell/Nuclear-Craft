@@ -931,3 +931,8 @@ nc.tooltip.uses_rf_to_grow_crystals_from_small_parts=Использует RF, ч
 tile.infuserIdle.name=Инфузер
 tile.infuserActive.name=Инфузер
 nc.tooltip.uses_rf_and_water_to_infuse_items=Использует RF и воду, чтобы пропитывать предметы
+
+# Генератор распада (порт из NuclearCraft 2.19d)
+tile.decayGeneratorIdle.name=Генератор распада
+tile.decayGeneratorActive.name=Генератор распада
+nc.tooltip.uses_decaying_fuel_blocks_to_generate_rf=Медленно превращает топливный блок внутри себя в продукт распада и выдаёт RF

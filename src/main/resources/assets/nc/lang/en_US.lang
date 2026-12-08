@@ -925,3 +925,8 @@ nc.tooltip.uses_rf_to_grow_crystals_from_small_parts=Uses RF to grow a whole mat
 tile.infuserIdle.name=Infuser
 tile.infuserActive.name=Infuser
 nc.tooltip.uses_rf_and_water_to_infuse_items=Uses RF and water to infuse items
+
+# Генератор распада (порт из NuclearCraft 2.19d)
+tile.decayGeneratorIdle.name=Decay Generator
+tile.decayGeneratorActive.name=Decay Generator
+nc.tooltip.uses_decaying_fuel_blocks_to_generate_rf=Slowly decays the fuel block inside it and generates RF

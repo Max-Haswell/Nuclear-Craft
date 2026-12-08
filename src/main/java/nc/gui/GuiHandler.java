@@ -20,6 +20,7 @@ import nc.container.machine.ContainerFurnace;
 import nc.container.machine.ContainerHastener;
 import nc.container.machine.ContainerMelter;
 import nc.container.machine.ContainerCrystallizer;
+import nc.container.generator.ContainerDecayGenerator;
 import nc.container.machine.ContainerInfuser;
 import nc.container.machine.ContainerPressurizer;
 import nc.container.machine.ContainerHeliumExtractor;
@@ -48,6 +49,7 @@ import nc.gui.machine.GuiFurnace;
 import nc.gui.machine.GuiHastener;
 import nc.gui.machine.GuiMelter;
 import nc.gui.machine.GuiCrystallizer;
+import nc.gui.generator.GuiDecayGenerator;
 import nc.gui.machine.GuiInfuser;
 import nc.gui.machine.GuiPressurizer;
 import nc.gui.machine.GuiHeliumExtractor;
@@ -76,6 +78,7 @@ import nc.tile.machine.TileFurnace;
 import nc.tile.machine.TileHastener;
 import nc.tile.machine.TileMelter;
 import nc.tile.machine.TileCrystallizer;
+import nc.tile.generator.TileDecayGenerator;
 import nc.tile.machine.TileInfuser;
 import nc.tile.machine.TilePressurizer;
 import nc.tile.machine.TileHeliumExtractor;
@@ -137,6 +140,9 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 27:
 					if(entity instanceof TileInfuser) return new ContainerInfuser(player.inventory, (TileInfuser) entity);
+					return null;
+				case 28:
+					if(entity instanceof TileDecayGenerator) return new ContainerDecayGenerator(player.inventory, (TileDecayGenerator) entity);
 					return null;
 				case 8:
 					if(entity instanceof TileFissionReactor) return new ContainerFissionReactor(player.inventory, (TileFissionReactor) entity);
@@ -230,6 +236,9 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 27:
 					if(entity instanceof TileInfuser) return new GuiInfuser(player.inventory, (TileInfuser) entity);
+					return null;
+				case 28:
+					if(entity instanceof TileDecayGenerator) return new GuiDecayGenerator(player.inventory, (TileDecayGenerator) entity);
 					return null;
 				case 8:
 					if(entity instanceof TileFissionReactor) return new GuiFissionReactor(player.inventory, (TileFissionReactor) entity);

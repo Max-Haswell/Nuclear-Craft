@@ -30,6 +30,8 @@ public class NCBlocks {
 	public static Block crystallizerActive;
 	public static Block infuserIdle;
 	public static Block infuserActive;
+	public static Block decayGeneratorIdle;
+	public static Block decayGeneratorActive;
 	public static Block graphiteBlock;
 	public static Block cellBlock;
 	public static Block reactorBlock;

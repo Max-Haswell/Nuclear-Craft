@@ -95,6 +95,8 @@ public final class NCConfig {
 	// Infuser (инфузер)
 	NuclearCraft.infuserSpeed = config.getInt("Infuser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.infuserEfficiency = config.getInt("Infuser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	// Decay Generator — мощность генератора распада
+	NuclearCraft.decayGeneratorRF = config.getInt("Decay Generator RF/t", "1.1: RF Generators", 20, 1, 1000, "");
 	NuclearCraft.electrolyserSpeed = config.getInt("Electrolyser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserEfficiency = config.getInt("Electrolyser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.oxidiserSpeed = config.getInt("Oxidiser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
