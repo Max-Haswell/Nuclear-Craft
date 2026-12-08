@@ -305,8 +305,6 @@ jobs:
           {
             echo "## Внесённые изменения"
             echo
-            echo "Изменения $FROM:"
-            echo
             echo "| # | Тип | Описание изменения | Коммит |"
             echo "| :- | :- | :- | :- |"
             INSTALL_LINK="https://github.com/Max-Haswell/EventHelper"
