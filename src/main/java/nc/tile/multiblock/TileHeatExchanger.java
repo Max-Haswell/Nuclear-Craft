@@ -30,6 +30,9 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	public static final int CAPACITY = 5000000;
 	public static final int TANK_CAPACITY = 32000;
 	
+	/** Второй бак — конденсат: пар входит, вода выходит. */
+	public net.minecraftforge.fluids.FluidTank waterTank;
+	
 	/** Сколько пара сконденсировано в прошлом тике, mB. */
 	public int steamUsage;
 	/** Сколько RF выдаётся в тик. */
@@ -40,6 +43,7 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	
 	public TileHeatExchanger() {
 		super(CAPACITY, 20000, TANK_CAPACITY);
+		waterTank = new net.minecraftforge.fluids.FluidTank(TANK_CAPACITY);
 	}
 	
 	/** Период проверки структуры: как у реактора, чтобы не сканировать каждый тик. */
@@ -51,6 +55,9 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 			}
 		}
 		super.updateEntity();
+		if (!worldObj.isRemote) {
+			pushWater();
+		}
 		if (!worldObj.isRemote && active != isWorking()) {
 			active = isWorking();
 			nc.block.multiblock.BlockHeatExchanger.updateBlockState(active, worldObj, xCoord, yCoord, zCoord);
@@ -94,6 +101,26 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 		// но требует собранного корпуса и потому дороже на старте.
 		generation = drained.amount * 4;
 		storage.receiveEnergy(generation, false);
+		// Сконденсированный пар становится водой: та же тысяча милливедер,
+		// что вошла паром, выходит конденсатом.
+		waterTank.fill(new net.minecraftforge.fluids.FluidStack(
+			net.minecraftforge.fluids.FluidRegistry.WATER, drained.amount), true);
+	}
+	
+	/** Отдать конденсат соседним трубам и бакам. */
+	private void pushWater() {
+		if (waterTank.getFluidAmount() <= 0) return;
+		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
+			if (waterTank.getFluidAmount() <= 0) return;
+			net.minecraft.tileentity.TileEntity tile = worldObj.getTileEntity(
+				xCoord + side.offsetX, yCoord + side.offsetY, zCoord + side.offsetZ);
+			if (!(tile instanceof net.minecraftforge.fluids.IFluidHandler)) continue;
+			net.minecraftforge.fluids.IFluidHandler handler = (net.minecraftforge.fluids.IFluidHandler) tile;
+			net.minecraftforge.fluids.FluidStack offer = waterTank.drain(waterTank.getFluidAmount(), false);
+			if (offer == null) return;
+			int accepted = handler.fill(side.getOpposite(), offer, true);
+			if (accepted > 0) waterTank.drain(accepted, true);
+		}
 	}
 	
 	/** Расход пара в тик: 50 mB на каждый блок объёма полости, но не больше бака. */
@@ -109,6 +136,22 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	public int fill(ForgeDirection from, net.minecraftforge.fluids.FluidStack resource, boolean doFill) {
 		if (resource == null || !canFill(from, resource.getFluid())) return 0;
 		return tank.fill(resource, doFill);
+	}
+	
+	public net.minecraftforge.fluids.FluidTankInfo[] getTankInfo(ForgeDirection from) {
+		return new net.minecraftforge.fluids.FluidTankInfo[] { tank.getInfo(), waterTank.getInfo() };
+	}
+	
+	public void readFromNBT(net.minecraft.nbt.NBTTagCompound nbt) {
+		super.readFromNBT(nbt);
+		waterTank.readFromNBT(nbt.getCompoundTag("waterTank"));
+	}
+	
+	public void writeToNBT(net.minecraft.nbt.NBTTagCompound nbt) {
+		super.writeToNBT(nbt);
+		net.minecraft.nbt.NBTTagCompound water = new net.minecraft.nbt.NBTTagCompound();
+		waterTank.writeToNBT(water);
+		nbt.setTag("waterTank", water);
 	}
 	
 	public boolean canFill(ForgeDirection from, Fluid fluid) {

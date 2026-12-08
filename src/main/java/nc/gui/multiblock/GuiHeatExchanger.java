@@ -42,6 +42,8 @@ public class GuiHeatExchanger extends GuiContainer {
 		this.fontRendererObj.drawString(steam, 8, 32, built ? -1 : 15597568);
 		String energy = this.entity.storage.getEnergyStored() + " RF";
 		this.fontRendererObj.drawString(energy, 8, 44, built ? -1 : 15597568);
+		String water = StatCollector.translateToLocal("gui.condensate") + ": " + this.entity.waterTank.getFluidAmount() + " mB";
+		this.fontRendererObj.drawString(water, 8, 56, built ? -1 : 15597568);
 	}
 	
 	protected void drawGuiContainerBackgroundLayer(float var1, int var2, int var3) {

@@ -968,3 +968,5 @@ tile.heatExchangerActive.name=Контроллер теплообменника
 gui.heatExchanger=Теплообменник
 nc.tooltip.heat_exchanger_controller=Контроллер теплообменника. Соберите корпус из блоков корпуса реактора вокруг него.
 nc.tooltip.heat_exchanger_steam=Подавайте пар: чем больше полость, тем больше пара он превращает в RF.
+
+gui.condensate=Конденсат

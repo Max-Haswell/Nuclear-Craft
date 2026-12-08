@@ -962,3 +962,5 @@ tile.heatExchangerActive.name=Heat Exchanger Controller
 gui.heatExchanger=Heat Exchanger
 nc.tooltip.heat_exchanger_controller=Controller of a heat exchanger. Build a casing box around it from Reactor Casing blocks.
 nc.tooltip.heat_exchanger_steam=Pump Steam into it: condenser size sets how much steam it can turn into RF.
+
+gui.condensate=Condensate
