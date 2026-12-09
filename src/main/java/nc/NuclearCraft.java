@@ -107,7 +107,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 
 public class NuclearCraft {
 	public static final String modid = "NuclearCraft";
-	public static final String version = "1.9.12";
+	public static final String version = "1.9.118";
 	
 	public static final CreativeTabs tabNC = new CreativeTabs("tabNC") {
 		// Creative Tab Shown Item
@@ -283,6 +283,13 @@ public class NuclearCraft {
 	public static int radiationRadXDuration;
 	/** Строки «порог_эффект@уровень» для последствий облучения. */
 	public static String[] radiationEffects;
+
+	/** Проверять обновления на GitHub при запуске. */
+	public static boolean updateCheckEnabled;
+	/** Необязательный токен GitHub: API разрешает 60 запросов в час без него. */
+	public static String updateToken;
+	/** Уровень логирования: 0 — только важное, 1 — рецепты и загрузка, 2 — отладка. */
+	public static int logLevel;
 	public static int collectorSpeed;
 	public static int electrolyserSpeed;
 	public static int electrolyserEfficiency;
@@ -1483,5 +1490,9 @@ public class NuclearCraft {
 		// Рецепты наборов машин создаются лениво, поэтому итог по пропущенным
 		// рецептам подводим здесь: одной строкой INFO вместо WARN на каждый рецепт.
 		nc.crafting.NCRecipeHelper.logAllSkipped();
+		
+		// Проверка обновлений: один фоновый запрос к GitHub, результат — строкой в чат.
+		nc.update.UpdateChecker.registerHandler();
+		nc.update.UpdateChecker.start(version, updateCheckEnabled);
 	}
 }

@@ -49,7 +49,7 @@ public class ItemConfigurationBlueprint extends Item {
 	@SideOnly(Side.CLIENT)
 	@Override
 	public void registerIcons(IIconRegister iconRegister) {
-		itemIcon = iconRegister.registerIcon("nc:items/configuration_blueprint");
+		itemIcon = iconRegister.registerIcon("nc:item/configuration_blueprint");
 	}
 
 	@SideOnly(Side.CLIENT)

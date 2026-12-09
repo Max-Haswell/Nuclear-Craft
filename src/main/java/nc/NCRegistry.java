@@ -1370,5 +1370,10 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.saltFissionVent, ItemBlockMultiblockPart.class, "saltFissionVent", "nc.tooltip.salt_fission_vent");
 	NCBlocks.saltFissionVessel = new BlockMultiblockPart("saltFission", false, "salt_fission_vessel").setBlockName("saltFissionVessel").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionVessel, ItemBlockMultiblockPart.class, "saltFissionVessel", "nc.tooltip.salt_fission_vessel");
+	
+	// Рецепты блоков, созданных выше: их нельзя добавлять в addRecipes(),
+	// потому что на тот момент блоки турбины, конденсатора, солевого реактора
+	// и сферы ещё null — Forge считал такие рецепты мёртвыми и выбрасывал.
+	NCRecipeRegistry.addLateRecipes();
 	}
 }

@@ -373,39 +373,55 @@ public final class NCRecipeRegistry {
 	// --- чертёж конфигурации 2.19d ---
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.configurationBlueprint, 1), true, new Object[] {"PPP", "PBP", "PPP", 'P', "plateBasic", 'B', new ItemStack(NCItems.parts, 1, 21)}));
 	
-	// Прозрачный электромагнит сферы: стекло и стальной корпус вокруг магнита.
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionElectromagnetTransparentIdle, 2), true, new Object[] {" G ", "GEG", " G ", 'G', new ItemStack(Blocks.glass, 1), 'E', new ItemStack(NCBlocks.electromagnetIdle, 1)}));
+
+	}
 	
-	// --- порт реактора и сфера термоядерного реактора 2.19d ---
-	// Порт ставится в стенку корпуса: обшивка реактора плюс рама и труба.
-	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.fissionPort, 2), new Object[] {new ItemStack(NCBlocks.reactorBlock, 1), "plateAdvanced"}));
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionCore, 1), true, new Object[] {"PEP", "EHE", "PEP", 'P', "plateElite", 'E', "ingotExtreme", 'H', "ingotHardCarbon"}));
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionDummySide, 4), true, new Object[] {"EE", "EE", 'E', "ingotExtreme"}));
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionDummyTop, 4), true, new Object[] {"EPE", "PEP", "EPE", 'E', "ingotExtreme", 'P', "plateElite"}));
+	/**
+	 * Рецепты блоков, которые создаются ПОСЛЕ {@link #addRecipes()}.
+	 *
+	 * Турбина, солевой реактор, конденсатор, порт реактора, сфера реактора и
+	 * электромагниты ускорителя регистрируются в конце {@code NCRegistry.register},
+	 * потому что зависят от блоков теплообменника. Рецепты для них нельзя
+	 * добавлять в {@link #addRecipes()}: на тот момент это ещё {@code null}, и
+	 * Forge пишет «Dead crafting recipe with a missing output item», а после
+	 * post-init такие рецепты выкидываются — крафт просто не работает.
+	 *
+	 * Вызывается из {@code NCRegistry.register} уже после регистрации блоков.
+	 */
+	public static void addLateRecipes() {
+		// Прозрачный электромагнит сферы: стекло и стальной корпус вокруг магнита.
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionElectromagnetTransparentIdle, 2), true, new Object[] {" G ", "GEG", " G ", 'G', new ItemStack(Blocks.glass, 1), 'E', new ItemStack(NCBlocks.electromagnetIdle, 1)}));
 	
-	// --- электромагниты ускорителя 2.19d ---
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.acceleratorElectromagnetIdle, 4), true, new Object[] {"YCY", "CMC", "YCY", 'Y', "ingotYttrium", 'C', "ingotCopper", 'M', "ingotMagnesiumDiboride"}));
+		// --- порт реактора и сфера термоядерного реактора 2.19d ---
+		// Порт ставится в стенку корпуса: обшивка реактора плюс рама и труба.
+		GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.fissionPort, 2), new Object[] {new ItemStack(NCBlocks.reactorBlock, 1), "plateAdvanced"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionCore, 1), true, new Object[] {"PEP", "EHE", "PEP", 'P', "plateElite", 'E', "ingotExtreme", 'H', "ingotHardCarbon"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionDummySide, 4), true, new Object[] {"EE", "EE", 'E', "ingotExtreme"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionDummyTop, 4), true, new Object[] {"EPE", "PEP", "EPE", 'E', "ingotExtreme", 'P', "plateElite"}));
 	
-	// --- турбина 2.19d ---
-	// Контроллер: рама, шасси и мотор — сердце турбины.
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineIdle, 1), true, new Object[] {"PAP", "ACA", "PAP", 'P', "plateAdvanced", 'A', "ingotSteel", 'C', new ItemStack(NCItems.parts, 1, 24)}));
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineFrame, 4), true, new Object[] {"SS", "SS", 'S', "ingotSteel"}));
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineWall, 8), true, new Object[] {"PPP", "PIP", "PPP", 'P', "plateBasic", 'I', "ingotSteel"}));
-	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.turbineGlass, 4), new Object[] {new ItemStack(Blocks.glass, 4), "ingotHardCarbon"}));
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineInlet, 2), true, new Object[] {"I I", " F ", "I I", 'I', "ingotSteel", 'F', new ItemStack(NCBlocks.turbineFrame, 1)}));
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineOutlet, 2), true, new Object[] {"IFI", "F F", "IFI", 'I', "ingotSteel", 'F', new ItemStack(NCBlocks.turbineFrame, 1)}));
-	// Вал ротора, подшипник и статор — из стали и деталей машин.
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorShaft, 4), true, new Object[] {"S", "S", "S", 'S', "ingotSteel"}));
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorBearing, 2), true, new Object[] {"SAS", "A A", "SAS", 'S', "ingotSteel", 'A', new ItemStack(NCItems.parts, 1, 21)}));
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorStator, 2), true, new Object[] {"SSS", " A ", "SSS", 'S', "ingotSteel", 'A', new ItemStack(NCItems.parts, 1, 23)}));
-	// Лопасти: сталь, экстремальный сплав и SiC-SiC.
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorBlades, 1, 0), true, new Object[] {"SPS", "P P", "SPS", 'S', "ingotSteel", 'P', "plateAdvanced"}));
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorBlades, 1, 1), true, new Object[] {"SPS", "P P", "SPS", 'S', "ingotExtreme", 'P', "plateElite"}));
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorBlades, 1, 2), true, new Object[] {"SPS", "P P", "SPS", 'S', "ingotSiCSiCCMC", 'P', "plateElite"}));
-	// Катушки динамо: шесть металлов.
-	String[] coilMetals = {"Magnesium", "Beryllium", "Aluminum", "Gold", "Copper", "Silver"};
-	for (int i = 0; i < coilMetals.length; i++) {
-		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineDynamoCoil, 2, i), true, new Object[] {"WWW", "W W", "WWW", 'W', "ingot" + coilMetals[i]}));
+		// --- электромагниты ускорителя 2.19d ---
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.acceleratorElectromagnetIdle, 4), true, new Object[] {"YCY", "CMC", "YCY", 'Y', "ingotYttrium", 'C', "ingotCopper", 'M', "ingotMagnesiumDiboride"}));
+	
+		// --- турбина 2.19d ---
+		// Контроллер: рама, шасси и мотор — сердце турбины.
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineIdle, 1), true, new Object[] {"PAP", "ACA", "PAP", 'P', "plateAdvanced", 'A', "ingotSteel", 'C', new ItemStack(NCItems.parts, 1, 24)}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineFrame, 4), true, new Object[] {"SS", "SS", 'S', "ingotSteel"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineWall, 8), true, new Object[] {"PPP", "PIP", "PPP", 'P', "plateBasic", 'I', "ingotSteel"}));
+		GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.turbineGlass, 4), new Object[] {new ItemStack(Blocks.glass, 4), "ingotHardCarbon"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineInlet, 2), true, new Object[] {"I I", " F ", "I I", 'I', "ingotSteel", 'F', new ItemStack(NCBlocks.turbineFrame, 1)}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineOutlet, 2), true, new Object[] {"IFI", "F F", "IFI", 'I', "ingotSteel", 'F', new ItemStack(NCBlocks.turbineFrame, 1)}));
+		// Вал ротора, подшипник и статор — из стали и деталей машин.
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorShaft, 4), true, new Object[] {"S", "S", "S", 'S', "ingotSteel"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorBearing, 2), true, new Object[] {"SAS", "A A", "SAS", 'S', "ingotSteel", 'A', new ItemStack(NCItems.parts, 1, 21)}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorStator, 2), true, new Object[] {"SSS", " A ", "SSS", 'S', "ingotSteel", 'A', new ItemStack(NCItems.parts, 1, 23)}));
+		// Лопасти: сталь, экстремальный сплав и SiC-SiC.
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorBlades, 1, 0), true, new Object[] {"SPS", "P P", "SPS", 'S', "ingotSteel", 'P', "plateAdvanced"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorBlades, 1, 1), true, new Object[] {"SPS", "P P", "SPS", 'S', "ingotExtreme", 'P', "plateElite"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorBlades, 1, 2), true, new Object[] {"SPS", "P P", "SPS", 'S', "ingotSiCSiCCMC", 'P', "plateElite"}));
+		// Катушки динамо: шесть металлов.
+		String[] coilMetals = {"Magnesium", "Beryllium", "Aluminum", "Gold", "Copper", "Silver"};
+		for (int i = 0; i < coilMetals.length; i++) {
+			GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineDynamoCoil, 2, i), true, new Object[] {"WWW", "W W", "WWW", 'W', "ingot" + coilMetals[i]}));
 	}
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineCoilConnector, 4), true, new Object[] {"CCC", "C C", "CCC", 'C', "ingotCopper"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineComputerPort, 1), true, new Object[] {"PCP", "CMC", "PCP", 'P', "plateAdvanced", 'C', new ItemStack(NCItems.parts, 1, 18), 'M', "motor"}));

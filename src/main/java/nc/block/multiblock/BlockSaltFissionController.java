@@ -28,7 +28,7 @@ public class BlockSaltFissionController extends BlockMachine {
 	}
 
 	protected String texturePath() {
-		return "multiblock/saltFission/";
+		return "salt_fission/";
 	}
 
 	public static void updateBlockState(boolean active, World world, int x, int y, int z) {
