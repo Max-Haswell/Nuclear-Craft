@@ -57,6 +57,13 @@ public class NCBlocks {
 	public static Block turbineBlade;
 	public static Block heatExchangerIdle;
 	public static Block heatExchangerActive;
+	// Корпус теплообменника 2.19d
+	public static Block heatExchangerFrame;
+	public static Block heatExchangerGlass;
+	public static Block heatExchangerWall;
+	public static Block heatExchangerVent;
+	public static Block heatExchangerTube;
+	public static Block heatExchangerCondenserTube;
 	public static Block graphiteBlock;
 	public static Block cellBlock;
 	public static Block reactorBlock;

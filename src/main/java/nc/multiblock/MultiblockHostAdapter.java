@@ -21,12 +21,18 @@ public final class MultiblockHostAdapter implements IMultiblockHost {
 	private final int x, y, z;
 	private final int meta;
 	private final Block casing;
+	private final Block[] casings;
 	private final Block[] controllers;
 	
 	/** Последний итог проверки: границы, ошибка, признак сборки. */
 	public MultiblockResult result = MultiblockResult.broken(MultiblockResult.CASING_INCOMPLETE);
 	
 	public MultiblockHostAdapter(World world, int x, int y, int z, int meta, Block casing, Block[] controllers) {
+		this(world, x, y, z, meta, casing, null, controllers);
+	}
+
+	public MultiblockHostAdapter(World world, int x, int y, int z, int meta, Block casing, Block[] casings, Block[] controllers) {
+		this.casings = casings;
 		this.world = world;
 		this.x = x;
 		this.y = y;
@@ -48,6 +54,10 @@ public final class MultiblockHostAdapter implements IMultiblockHost {
 	
 	public Block multiblockCasing() {
 		return casing;
+	}
+
+	public Block[] multiblockCasings() {
+		return casings;
 	}
 	
 	public Block[] multiblockControllers() {

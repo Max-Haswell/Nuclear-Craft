@@ -66,7 +66,10 @@ public class InfoNC {
 		if (line.contains(keyPrefix)) return translateKeys(line);
 		String key = keyPrefix + joinedKey(line);
 		String translated = StatCollector.translateToLocal(key);
-		if (!translated.equals(key)) return translated;
+		// У шаблонов с аргументами (%.2f и подобными) возвращаем key: подстановку
+		// делает вызывающий код через params(), иначе в подсказке остался бы
+		// неразобранный формат.
+		if (!translated.equals(key) && translated.indexOf('%') < 0) return translated;
 		// Строки с числами (мощность, время, тепло) переводятся по шаблону с %s
 		String numKey = paramsKey(line);
 		if (numKey != null) {

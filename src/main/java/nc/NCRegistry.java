@@ -81,6 +81,8 @@ import nc.block.machine.BlockDissolver;
 import nc.block.turbine.BlockTurbine;
 import nc.block.turbine.BlockTurbineBlade;
 import nc.block.multiblock.BlockHeatExchanger;
+import nc.block.multiblock.BlockHeatExchangerPart;
+import nc.block.multiblock.BlockHeatExchangerTube;
 import nc.block.machine.BlockFluidExtractor;
 import nc.block.machine.BlockFuelReprocessor;
 import nc.block.machine.BlockExtractor;
@@ -122,6 +124,7 @@ import nc.item.ItemDominos;
 import nc.item.ItemEnderChest;
 import nc.item.ItemFoodNC;
 import nc.item.ItemFuel;
+import nc.item.ItemAlloy;
 import nc.item.ItemMaterial;
 import nc.item.ItemGeigerCounter;
 import nc.item.ItemRadiationBadge;
@@ -186,6 +189,9 @@ import nc.itemblock.generator.ItemBlockDecayGenerator;
 import nc.itemblock.machine.ItemBlockDissolver;
 import nc.itemblock.turbine.ItemBlockTurbine;
 import nc.itemblock.multiblock.ItemBlockHeatExchanger;
+import nc.itemblock.multiblock.ItemBlockHeatExchangerPart;
+import nc.itemblock.multiblock.ItemBlockHeatExchangerCondenserTube;
+import nc.itemblock.multiblock.ItemBlockHeatExchangerTube;
 import nc.itemblock.machine.ItemBlockFluidExtractor;
 import nc.itemblock.machine.ItemBlockFuelReprocessor;
 import nc.itemblock.machine.ItemBlockExtractor;
@@ -624,6 +630,19 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.heatExchangerIdle, ItemBlockHeatExchanger.class, "heatExchangerIdle");
 	NCBlocks.heatExchangerActive = new BlockHeatExchanger(true).setBlockName("heatExchangerActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.heatExchangerActive, ItemBlockHeatExchanger.class, "heatExchangerActive");
+	// Корпус и трубы теплообменника: рама, стекло, стена, вентиляция, две трубы
+	NCBlocks.heatExchangerFrame = new BlockHeatExchangerPart("heatExchangerFrame", false).setBlockName("heatExchangerFrame").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.heatExchangerFrame, ItemBlockHeatExchangerPart.class, "heatExchangerFrame");
+	NCBlocks.heatExchangerWall = new BlockHeatExchangerPart("heatExchangerWall", false).setBlockName("heatExchangerWall").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.heatExchangerWall, ItemBlockHeatExchangerPart.class, "heatExchangerWall");
+	NCBlocks.heatExchangerGlass = new BlockHeatExchangerPart("heatExchangerGlass", true).setBlockName("heatExchangerGlass").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeGlass).setResistance(20.0F).setHardness(3.0F).setLightOpacity(0);
+	GameRegistry.registerBlock(NCBlocks.heatExchangerGlass, ItemBlockHeatExchangerPart.class, "heatExchangerGlass");
+	NCBlocks.heatExchangerVent = new BlockHeatExchangerPart("heatExchangerVent", false).setBlockName("heatExchangerVent").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.heatExchangerVent, ItemBlockHeatExchangerPart.class, "heatExchangerVent");
+	NCBlocks.heatExchangerTube = new BlockHeatExchangerTube(false).setBlockName("heatExchangerTube").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.heatExchangerTube, ItemBlockHeatExchangerTube.class, "heatExchangerTube");
+	NCBlocks.heatExchangerCondenserTube = new BlockHeatExchangerTube(true).setBlockName("heatExchangerCondenserTube").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.heatExchangerCondenserTube, ItemBlockHeatExchangerCondenserTube.class, "heatExchangerCondenserTube");
 	NCBlocks.electrolyserIdle = new BlockElectrolyser(false).setBlockName("electrolyserIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.electrolyserIdle, ItemBlockElectrolyser.class, "electrolyserIdle");
 	NCBlocks.electrolyserActive = new BlockElectrolyser(true).setBlockName("electrolyserActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
@@ -804,10 +823,9 @@ public final class NCRegistry {
 	GameRegistry.registerTileEntity(TileDissolver.class, "dissolverNC");
 	GameRegistry.registerTileEntity(TileTurbine.class, "turbineNC");
 	GameRegistry.registerTileEntity(TileHeatExchanger.class, "heatExchangerNC");
-	// Инициализация наборов рецептов машин: без явного обращения наборы
-	// создаются лениво, уже после postInit, и отчёт о пропущенных рецептах
-	// (см. NCRecipeHelper.logAllSkipped) оставался пустым.
-	NCRecipeHelper.initAll();
+	// Наборы рецептов машин строятся в NuclearCraft.init(), после того как
+	// OreDictionary заполнен своими слитками и пылью: в preInit рецепты на
+	// собственные материалы молча пропускались как «нет руды».
 	GameRegistry.registerTileEntity(TileCollector.class, "collectorNC");
 	GameRegistry.registerTileEntity(TileElectrolyser.class, "electrolyserNC");
 	GameRegistry.registerTileEntity(TileFissionReactor.class, "fissionReactorGraphiteNC");
@@ -867,6 +885,7 @@ public final class NCRegistry {
 	// Item Registry
 	GameRegistry.registerItem(NCItems.fuel = new ItemFuel(), "fuel");
 	GameRegistry.registerItem(NCItems.material = new ItemMaterial(), "material");
+	GameRegistry.registerItem(NCItems.alloy = new ItemAlloy(), "alloy");
 	GameRegistry.registerItem(NCItems.radaway = new ItemRadAway(), "radaway");
 	GameRegistry.registerItem(NCItems.geiger = new ItemGeigerCounter(), "geiger");
 	GameRegistry.registerItem(NCItems.radX = new ItemRadX(), "radX");

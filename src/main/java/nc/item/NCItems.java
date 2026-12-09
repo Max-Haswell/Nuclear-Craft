@@ -55,6 +55,8 @@ public class NCItems {
 
 	public static Item fuel;
 	public static Item material;
+	/** Сплавы корпуса и труб теплообменника: термопроводящий, карбид кремния, SiC-SiC. */
+	public static Item alloy;
 	public static Item radaway;
 	public static Item geiger;
 	public static Item hazmatHelm;

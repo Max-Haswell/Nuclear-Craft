@@ -24,7 +24,15 @@ public final class MultiblockValidator {
 	/** Сторона оболочки стоит на месте. */
 	private static boolean casing(IMultiblockHost host, int x, int y, int z) {
 		Block block = host.blockAt(x, y, z);
-		return block != null && block == host.multiblockCasing();
+		if (block == null) return false;
+		Block[] casings = host.multiblockCasings();
+		if (casings != null && casings.length > 0) {
+			for (int i = 0; i < casings.length; i++) {
+				if (block == casings[i]) return true;
+			}
+			return false;
+		}
+		return block == host.multiblockCasing();
 	}
 	
 	/** В координатах стоит один из блоков-контроллеров. */

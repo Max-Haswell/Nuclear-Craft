@@ -1305,6 +1305,17 @@ public class NuclearCraft {
 		OreDictionary.registerOre("record", new ItemStack(NCItems.recordPractice, 1));
 		OreDictionary.registerOre("record", new ItemStack(NCItems.recordArea51, 1));
 		OreDictionary.registerOre("record", new ItemStack(NCItems.recordNeighborhood, 1));
+
+		// Сплавы теплообменника: регистрируются до initAll(), иначе рецепты плавильной печи
+		// и корпуса их не видят (наборы рецептов строятся в preInit)
+		OreDictionary.registerOre("ingotThermoconducting", new ItemStack(NCItems.alloy, 1, 0));
+		OreDictionary.registerOre("ingotSiliconCarbide", new ItemStack(NCItems.alloy, 1, 1));
+		OreDictionary.registerOre("ingotSiCSiCCMC", new ItemStack(NCItems.alloy, 1, 2));
+
+		// Наборы рецептов машин строятся здесь, а не в preInit: к этому моменту
+		// OreDictionary уже знает свои слитки, пластины и пыль, поэтому рецепты
+		// на собственные материалы не пропускаются как «нет руды».
+		nc.crafting.NCRecipeHelper.initAll();
 		
 		// Seeds
 		MinecraftForge.addGrassSeed(extraDrops ? new ItemStack(Items.pumpkin_seeds) : new ItemStack(Items.wheat_seeds), 1);

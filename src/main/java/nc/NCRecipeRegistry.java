@@ -314,6 +314,21 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.darkChocolate, 1), new Object[] {new ItemStack(NCItems.unsweetenedChocolate, 1), new ItemStack(Items.sugar, 1)}));
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.milkChocolate, 1), new Object[] {new ItemStack(NCItems.darkChocolate, 1), new ItemStack(Items.milk_bucket, 1)}));
 
+	// Термопроводящая керамика и корпус теплообменника 2.19d
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.alloy, 2, 0), new Object[] {"ingotTough", "ingotHardCarbon"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.alloy, 1, 1), new Object[] {new ItemStack(Blocks.sand, 4), "ingotGraphite"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.alloy, 2, 2), new Object[] {new ItemStack(NCItems.alloy, 2, 1), "ingotThermoconducting"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.heatExchangerFrame, 4), true, new Object[] {"PP", "PP", 'P', "plateAdvanced"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.heatExchangerWall, 8), true, new Object[] {"PPP", "PIP", "PPP", 'P', "plateBasic", 'I', "ingotIron"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.heatExchangerGlass, 4), new Object[] {new ItemStack(Blocks.glass, 4), "ingotSiliconCarbide"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.heatExchangerVent, 2), true, new Object[] {"I I", " F ", "I I", 'I', "ingotIron", 'F', new ItemStack(NCBlocks.heatExchangerFrame, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.heatExchangerTube, 3, 0), new Object[] {"ingotCopper", "ingotCopper"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.heatExchangerTube, 3, 1), new Object[] {"ingotHardCarbon", "ingotHardCarbon"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.heatExchangerTube, 3, 2), new Object[] {"ingotThermoconducting", "ingotThermoconducting"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.heatExchangerCondenserTube, 1, 0), new Object[] {new ItemStack(NCBlocks.heatExchangerTube, 1, 0), new ItemStack(Blocks.glass, 2)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.heatExchangerCondenserTube, 1, 1), new Object[] {new ItemStack(NCBlocks.heatExchangerTube, 1, 1), new ItemStack(Blocks.glass, 2)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.heatExchangerCondenserTube, 1, 2), new Object[] {new ItemStack(NCBlocks.heatExchangerTube, 1, 2), new ItemStack(Blocks.glass, 2)}));
+
 	// Репроцессор отработавшего топлива и экстрактор 2.19d
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fuelReprocessorIdle, 1), true, new Object[] {"PMP", "MCM", "PSP", 'P', "plateAdvanced", 'M', "motor", 'C', "chassis", 'S', "servo"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.extractorIdle, 1), true, new Object[] {"PMP", "BCB", "PSP", 'P', "plateBasic", 'M', "ingotMagnesium", 'B', Items.bucket, 'C', "chassis", 'S', "servo"}));

@@ -45,6 +45,14 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 		// Графит с алмазом дают твёрдый углерод — в 2.19d это «gem»-рецепт
 		ingot("ingotGraphite", 2, "gemDiamond", 1, "ingotHardCarbon", 2);
 		
+		// Термопроводящая керамика теплообменника: твёрдый углерод + бор
+		ingot("ingotHardCarbon", 1, "ingotBoron", 1, "ingotThermoconducting", 1);
+		// Кремний в 1.7.10 дают разные моды под разными именами, поэтому
+		// перебираем все известные варианты, а без кремния карбид просто
+		// выплавляется из песка и графита (рецепт в NCRecipeRegistry).
+		ingotAny(new String[] { "itemSilicon", "ingotSilicon", "dustSilicon" }, 1,
+			new String[] { "ingotGraphite" }, 1, "ingotSiliconCarbide", 1);
+
 		// --- сплавы с чужими металлами: только если металл есть в сборке ---
 		ingot("ingotGold", 1, "ingotSilver", 1, "ingotElectrum", 2);
 		ingot("ingotIron", 2, "ingotNickel", 1, "ingotInvar", 3);

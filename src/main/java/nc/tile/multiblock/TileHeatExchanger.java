@@ -64,6 +64,20 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 		}
 	}
 	
+	/**
+	 * Блоки, из которых можно собрать корпус.
+	 *
+	 * Список собирается на месте, а не лежит в статическом поле: статический
+	 * массив захватил бы ссылки на блоки в момент загрузки класса тайла, а
+	 * это может случиться до их регистрации.
+	 */
+	private static net.minecraft.block.Block[] casings() {
+		return new net.minecraft.block.Block[] {
+			NCBlocks.heatExchangerFrame, NCBlocks.heatExchangerWall,
+			NCBlocks.heatExchangerGlass, NCBlocks.heatExchangerVent
+		};
+	}
+
 	/** Работает, если структура собрана и в баке есть пар. */
 	public boolean isWorking() {
 		return isComplete() && tank.getFluidAmount() > 0;
@@ -72,8 +86,11 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	/** Полная проверка структуры мультиблока. */
 	public void scanStructure() {
 		if (host == null) {
+			// Корпус теплообменника собирается из рамы, стены, стекла и
+			// вентиляции — любой из этих блоков годится в любую точку корпуса.
 			host = new MultiblockHostAdapter(worldObj, xCoord, yCoord, zCoord, getBlockMetadata(),
-				NCBlocks.reactorBlock, new net.minecraft.block.Block[] {NCBlocks.heatExchangerIdle, NCBlocks.heatExchangerActive});
+				NCBlocks.heatExchangerFrame, casings(),
+				new net.minecraft.block.Block[] {NCBlocks.heatExchangerIdle, NCBlocks.heatExchangerActive});
 		}
 		boolean built = host.validate();
 		complete = built ? 1 : 0;
@@ -99,7 +116,7 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 		steamUsage = drained.amount;
 		// 4 RF с милливедра: теплообменник выгоднее паровой турбины по топливу,
 		// но требует собранного корпуса и потому дороже на старте.
-		generation = drained.amount * 4;
+		generation = drained.amount * 4 * tubeMultiplier() / 100;
 		storage.receiveEnergy(generation, false);
 		// Сконденсированный пар становится водой: та же тысяча милливедер,
 		// что вошла паром, выходит конденсатом.
@@ -129,7 +146,64 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	}
 	
 	public int maxGeneration() {
-		return TANK_CAPACITY * 4;
+		return TANK_CAPACITY * 4 * tubeMultiplier() / 100;
+	}
+
+	/**
+	 * Во сколько процентов от базовой теплоотдачи работает корпус: считается
+	 * по самой «слабой» трубе внутри полости. Пустой корпус — меди на 100%.
+	 *
+	 * Это упрощение апстрима: там проводимость трубы считается по каждой
+	 * ячейке теплообменника отдельно, а у нас трубы — обычные блоки полости,
+	 * и общий множитель даёт ту же разницу между медью, твёрдым углеродом и
+	 * термопроводящим сплавом.
+	 */
+	public int tubeMultiplier() {
+		if (complete != 1) return 100;
+		int best = 100;
+		int found = 0;
+		for (int y = y0 + 1; y <= y1 - 1; y++) {
+			for (int z = z0 + 1; z <= z1 - 1; z++) {
+				for (int x = x0 + 1; x <= x1 - 1; x++) {
+					int wx = worldX(x, z);
+					int wz = worldZ(x, z);
+					net.minecraft.block.Block block = worldObj.getBlock(wx, yCoord + y, wz);
+					if (block == NCBlocks.heatExchangerTube) {
+						found++;
+						int meta = worldObj.getBlockMetadata(wx, yCoord + y, wz);
+						best = Math.max(best, (int) Math.round(nc.block.multiblock.BlockHeatExchangerTube.conductivity(meta) * 100D));
+					}
+				}
+			}
+		}
+		return found > 0 ? best : 100;
+	}
+
+	/**
+	 * Перевод локальной координаты мультиблока в мировую по X.
+	 *
+	 * Границы структуры (x0..z1) — локальные, как их вернул обходчик: ось X
+	 * мультиблока всегда смотрит от контроллера наружу, а поворот задаётся
+	 * метаданными блока-контроллера. Формулы те же, что в
+	 * {@link nc.multiblock.MultiblockHostAdapter#blockAt}.
+	 */
+	private int worldX(int x, int z) {
+		int meta = getBlockMetadata();
+		if (meta == 4) return xCoord + x;
+		if (meta == 2) return xCoord - z;
+		if (meta == 5) return xCoord - x;
+		if (meta == 3) return xCoord + z;
+		return xCoord;
+	}
+
+	/** То же для мировой Z. */
+	private int worldZ(int x, int z) {
+		int meta = getBlockMetadata();
+		if (meta == 4) return zCoord + z;
+		if (meta == 2) return zCoord + x;
+		if (meta == 5) return zCoord - z;
+		if (meta == 3) return zCoord - x;
+		return zCoord;
 	}
 	
 	/** Теплообменник принимает пар — обычный и плотный. */
