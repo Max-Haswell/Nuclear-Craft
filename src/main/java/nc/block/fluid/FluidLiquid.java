@@ -63,7 +63,14 @@ public class FluidLiquid extends Fluid {
 		}
 	}
 
-	public void setIcons(IIcon still, IIcon flowing) {
+	/**
+	 * Иконки, которые блок жидкости отдаёт при регистрации текстур.
+	 *
+	 * У {@link Fluid} в 1.7.10 уже есть метод {@code setIcons(IIcon, IIcon)} —
+	 * он финальный по смыслу (задаёт поля самого Fluid), поэтому здесь другое
+	 * имя, чтобы не переопределять его и не ломать рендер ведра.
+	 */
+	public void applyIcons(IIcon still, IIcon flowing) {
 		this.stillIcon = still;
 		this.flowingIcon = flowing;
 	}

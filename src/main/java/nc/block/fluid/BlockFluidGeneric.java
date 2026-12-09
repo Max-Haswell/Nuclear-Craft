@@ -43,7 +43,7 @@ public class BlockFluidGeneric extends BlockFluidClassic {
 		// Иконки складываем обратно в жидкость: по ним рисуются ведра и баки,
 		// и Fluid получает их только через свой блок.
 		Fluid fluid = getFluid();
-		if (fluid instanceof FluidLiquid) ((FluidLiquid) fluid).setIcons(stillIcon, flowingIcon);
+		if (fluid instanceof FluidLiquid) ((FluidLiquid) fluid).applyIcons(stillIcon, flowingIcon);
 	}
 
 	@SideOnly(Side.CLIENT)
