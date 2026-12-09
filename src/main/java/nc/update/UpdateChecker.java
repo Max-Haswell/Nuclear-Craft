@@ -168,6 +168,9 @@ public class UpdateChecker {
 				connection.setRequestProperty("Authorization", "token " + nc.NuclearCraft.updateToken.trim());
 			}
 			connection.setRequestProperty("Accept", "application/vnd.github+json");
+			// Без этого прокси и CDN могут отдать закэшированный список релизов,
+			// и проверка покажет версию, которой уже нет в актуальном списке.
+			connection.setRequestProperty("Cache-Control", "no-cache");
 			if (connection.getResponseCode() != 200) return "";
 			BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), "UTF-8"));
 			StringBuilder body = new StringBuilder();
