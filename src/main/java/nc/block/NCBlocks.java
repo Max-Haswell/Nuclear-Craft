@@ -177,6 +177,8 @@ public class NCBlocks {
 	public static Block fusionConnector;
 	public static Block electromagnetIdle;
 	public static Block electromagnetActive;
+	public static Block fusionElectromagnetTransparentIdle;
+	public static Block fusionElectromagnetTransparentActive;
 	public static Block superElectromagnetIdle;
 	public static Block superElectromagnetActive;
 	public static Block supercoolerIdle;

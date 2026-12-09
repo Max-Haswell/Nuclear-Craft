@@ -46,6 +46,7 @@ import nc.block.generator.BlockAmRTG;
 import nc.block.generator.BlockCfRTG;
 import nc.block.generator.BlockDenseSteamDecompressor;
 import nc.block.generator.BlockElectromagnet;
+import nc.block.generator.BlockFusionElectromagnetTransparent;
 import nc.block.generator.BlockFissionReactor;
 import nc.block.generator.BlockFissionReactorSteam;
 import nc.block.generator.BlockFusionReactor;
@@ -478,6 +479,10 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.electromagnetIdle, ItemBlockElectromagnet.class, "electromagnetIdle");
 	NCBlocks.electromagnetActive = new BlockElectromagnet(true).setBlockName("electromagnetActive").setStepSound(Block.soundTypeMetal).setResistance(8.0F).setHardness(3.0F);
 	GameRegistry.registerBlock(NCBlocks.electromagnetActive, ItemBlockElectromagnet.class, "electromagnetActive");
+	NCBlocks.fusionElectromagnetTransparentIdle = new BlockFusionElectromagnetTransparent(false).setBlockName("fusionElectromagnetTransparentIdle");
+	GameRegistry.registerBlock(NCBlocks.fusionElectromagnetTransparentIdle, ItemBlockMultiblockPart.class, "fusionElectromagnetTransparentIdle", "nc.tooltip.fusion_electromagnet_transparent");
+	NCBlocks.fusionElectromagnetTransparentActive = new BlockFusionElectromagnetTransparent(true).setBlockName("fusionElectromagnetTransparentActive");
+	GameRegistry.registerBlock(NCBlocks.fusionElectromagnetTransparentActive, ItemBlockMultiblockPart.class, "fusionElectromagnetTransparentActive", "nc.tooltip.fusion_electromagnet_transparent");
 	NCBlocks.superElectromagnetIdle = new BlockSuperElectromagnet(false).setBlockName("superElectromagnetIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(8.0F).setHardness(3.0F);
 	GameRegistry.registerBlock(NCBlocks.superElectromagnetIdle, ItemBlockSuperElectromagnet.class, "superElectromagnetIdle");
 	NCBlocks.superElectromagnetActive = new BlockSuperElectromagnet(true).setBlockName("superElectromagnetActive").setStepSound(Block.soundTypeMetal).setResistance(8.0F).setHardness(3.0F);

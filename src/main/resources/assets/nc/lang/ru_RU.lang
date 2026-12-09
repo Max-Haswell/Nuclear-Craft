@@ -1366,3 +1366,7 @@ tile.condenserWall.name=Стена конденсатора
 tile.condenserGlass.name=Стекло конденсатора
 tile.condenserFrame.name=Рама конденсатора
 tile.condenserComputerPort.name=Компьютерный порт конденсатора
+
+tile.fusionElectromagnetTransparentIdle.name=Термоядерный электромагнит (прозрачный)
+tile.fusionElectromagnetTransparentActive.name=Термоядерный электромагнит (прозрачный)
+nc.tooltip.fusion_electromagnet_transparent=Прозрачный магнит сферы термоядерного реактора: через него видно плазму внутри

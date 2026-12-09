@@ -373,6 +373,9 @@ public final class NCRecipeRegistry {
 	// --- чертёж конфигурации 2.19d ---
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.configurationBlueprint, 1), true, new Object[] {"PPP", "PBP", "PPP", 'P', "plateBasic", 'B', new ItemStack(NCItems.parts, 1, 21)}));
 	
+	// Прозрачный электромагнит сферы: стекло и стальной корпус вокруг магнита.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionElectromagnetTransparentIdle, 2), true, new Object[] {" G ", "GEG", " G ", 'G', new ItemStack(Blocks.glass, 1), 'E', new ItemStack(NCBlocks.electromagnetIdle, 1)}));
+	
 	// --- порт реактора и сфера термоядерного реактора 2.19d ---
 	// Порт ставится в стенку корпуса: обшивка реактора плюс рама и труба.
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.fissionPort, 2), new Object[] {new ItemStack(NCBlocks.reactorBlock, 1), "plateAdvanced"}));
