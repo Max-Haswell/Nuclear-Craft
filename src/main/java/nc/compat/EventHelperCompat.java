@@ -20,8 +20,20 @@ import net.minecraftforge.common.config.Configuration;
  * Всё поведение настраивается в конфиге config/Events/NuclearCraftEventHelper.cfg
  */
 public class EventHelperCompat {
-	/** Имя класса API EventHelper (по нему проверяем наличие мода) */
-	public static final String API_CLASS = "gamerforEA.eventhelper.util.EventHelper";
+	/**
+	 * Классы API EventHelper (по ним проверяем наличие мода).
+	 *
+	 * В EventHelper 1.13.x нет класса {@code gamerforEA.eventhelper.util.EventHelper} —
+	 * это была ошибка ранней версии моста, из-за неё живой мод не находился и в
+	 * лог писалась строка «EventHelper не найден». Настоящие классы лежат в
+	 * пакете {@code com.gamerforea.eventhelper} (всё строчными): главный класс
+	 * мода и утилита событий, где живут {@code cantBreak} и {@code isPrivateMember}.
+	 * Достаточно любого из них — мод может быть собран с другим набором утилит.
+	 */
+	public static final String[] API_CLASSES = {
+		"com.gamerforea.eventhelper.util.EventUtils",
+		"com.gamerforea.eventhelper.EventHelper"
+	};
 	
 	/** Путь к конфигу: та же папка, что использует EventHelper */
 	public static final String CONFIG_PATH = "config/Events/NuclearCraftEventHelper.cfg";
@@ -30,8 +42,6 @@ public class EventHelperCompat {
 	private static Boolean enabled = null;
 	
 	private static Method cantBreak = null;
-	private static Method setFakePlayer = null;
-	private static Method clearFakePlayer = null;
 	
 	/** Установлен ли EventHelper на сервере */
 	public static boolean isAvailable() {
@@ -64,21 +74,41 @@ public class EventHelperCompat {
 		return readBoolean(key, def, comment);
 	}
 	
-	private static boolean detect() {
-		try {
-			Class.forName(API_CLASS, false, EventHelperCompat.class.getClassLoader());
-			return true;
-		} catch (Throwable ignored) {
-			return false;
+	/** Первый найденный класс API или {@code null}, если мода нет. */
+	private static Class<?> apiClass() {
+		ClassLoader loader = EventHelperCompat.class.getClassLoader();
+		for (int i = 0; i < API_CLASSES.length; i++) {
+			try {
+				return Class.forName(API_CLASSES[i], false, loader);
+			} catch (Throwable ignored) { /* пробуем следующий */ }
 		}
+		return null;
 	}
 	
-	private static Method findMethod(String name) {
+	private static boolean detect() {
+		return apiClass() != null;
+	}
+	
+	/**
+	 * Метод API по имени и сигнатуре.
+	 *
+	 * Сигнатура важна: у {@code cantBreak} в EventHelper несколько перегрузок,
+	 * и первая найденная по имени может оказаться не той (с {@code double}
+	 * координатами вместо {@code int}). Поэтому ищем точное совпадение типов,
+	 * а если его нет — любую подходящую по числу аргументов.
+	 */
+	private static Method findMethod(String name, Class<?>... types) {
+		Class<?> api = apiClass();
+		if (api == null) return null;
 		try {
-			Class<?> api = Class.forName(API_CLASS, true, EventHelperCompat.class.getClassLoader());
+			return api.getMethod(name, types);
+		} catch (Throwable ignored) { /* точной сигнатуры нет */ }
+		try {
 			Method[] methods = api.getMethods();
 			for (int i = 0; i < methods.length; i++) {
-				if (methods[i].getName().equals(name)) return methods[i];
+				if (methods[i].getName().equals(name) && methods[i].getParameterTypes().length == types.length) {
+					return methods[i];
+				}
 			}
 		} catch (Throwable ignored) { /* EventHelper может отсутствовать — это нормально */ }
 		return null;
@@ -98,7 +128,9 @@ public class EventHelperCompat {
 		if (!read("protectExplosions", true,
 			"Уважать приваты при взрывах: блоки в чужом привате не разрушаются.")) return true;
 		try {
-			if (cantBreak == null) cantBreak = findMethod("cantBreak");
+			if (cantBreak == null) {
+				cantBreak = findMethod("cantBreak", EntityPlayer.class, World.class, Integer.TYPE, Integer.TYPE, Integer.TYPE);
+			}
 			if (cantBreak == null) return true;
 			Object result = cantBreak.invoke(null, player, world, Integer.valueOf(x), Integer.valueOf(y), Integer.valueOf(z));
 			return !(result instanceof Boolean) || !((Boolean) result).booleanValue();
@@ -107,32 +139,17 @@ public class EventHelperCompat {
 		}
 	}
 	
-	/** Сообщает EventHelper, что дальше действует игрок-владелец взрыва */
-	public static void pushFakePlayer(EntityPlayer player) {
-		if (player == null || !isEnabled()) return;
-		if (!read("useFakePlayer", true,
-			"Сообщать EventHelper игрока-владельца взрыва (подставной игрок), чтобы плагины приватов видели автора.")) return;
-		try {
-			if (setFakePlayer == null) setFakePlayer = findMethod("setFakePlayer");
-			if (setFakePlayer == null) return;
-			setFakePlayer.invoke(null, player);
-		} catch (Throwable ignored) { /* EventHelper может отсутствовать — это нормально */ }
-	}
-	
-	/** Снимает «подставного» игрока */
-	public static void popFakePlayer() {
-		if (!isEnabled()) return;
-		try {
-			if (clearFakePlayer == null) clearFakePlayer = findMethod("clearFakePlayer");
-			if (clearFakePlayer == null) return;
-			clearFakePlayer.invoke(null);
-		} catch (Throwable ignored) { /* EventHelper может отсутствовать — это нормально */ }
-	}
-	
 	/** Итоговая строка для лога при запуске сервера */
 	public static String statusLine() {
-		if (!isAvailable()) return "NuclearCraft: EventHelper не найден — работаем в обычном режиме.";
-		return "NuclearCraft: EventHelper найден, совместимость " + (isEnabled() ? "включена" : "выключена")
-			+ " (настройки: " + CONFIG_PATH + ")";
+		if (!isAvailable()) {
+			return "NuclearCraft: EventHelper не найден (искали " + API_CLASSES[0] + ") — работаем в обычном режиме.";
+		}
+		if (!isEnabled()) {
+			return "NuclearCraft: EventHelper найден, совместимость выключена (настройки: " + CONFIG_PATH + ")";
+		}
+		if (findMethod("cantBreak", EntityPlayer.class, World.class, Integer.TYPE, Integer.TYPE, Integer.TYPE) == null) {
+			return "NuclearCraft: EventHelper найден, но в нём нет cantBreak — проверка приватов недоступна.";
+		}
+		return "NuclearCraft: EventHelper найден, совместимость включена (настройки: " + CONFIG_PATH + ")";
 	}
 	}
