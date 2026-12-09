@@ -57,6 +57,40 @@ public class NCBlocks {
 	public static Block turbineBlade;
 	public static Block heatExchangerIdle;
 	public static Block heatExchangerActive;
+	// Турбина 2.19d
+	public static Block turbineIdle;
+	public static Block turbineActive;
+	public static Block turbineWall;
+	public static Block turbineGlass;
+	public static Block turbineFrame;
+	public static Block turbineInlet;
+	public static Block turbineOutlet;
+	public static Block turbineRotorShaft;
+	public static Block turbineRotorBearing;
+	public static Block turbineRotorStator;
+	public static Block turbineRotorBlades;
+	public static Block turbineCoilConnector;
+	public static Block turbineComputerPort;
+	public static Block turbineDynamoCoil;
+	// Солевой реактор 2.19d
+	public static Block saltFissionWall;
+	public static Block saltFissionGlass;
+	public static Block saltFissionFrame;
+	public static Block saltFissionBeam;
+	public static Block saltFissionComputerPort;
+	public static Block saltFissionDistributor;
+	public static Block saltFissionHeater;
+	public static Block saltFissionModerator;
+	public static Block saltFissionRedstonePort;
+	public static Block saltFissionRetriever;
+	public static Block saltFissionVent;
+	public static Block saltFissionVessel;
+	public static Block saltFissionControllerIdle;
+	public static Block saltFissionControllerActive;
+	// Конденсатор: в 2.19d это отдельные блоки-трубы, по одному на материал.
+	public static Block condenserTubeCopper;
+	public static Block condenserTubeHardCarbon;
+	public static Block condenserTubeThermoconducting;
 	// Корпус теплообменника 2.19d
 	public static Block heatExchangerFrame;
 	public static Block heatExchangerGlass;

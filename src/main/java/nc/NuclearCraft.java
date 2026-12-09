@@ -940,6 +940,35 @@ public class NuclearCraft {
 		OreDictionary.registerOre("dustSulfur", new ItemStack(NCItems.material, 1, 147));
 		OreDictionary.registerOre("dustEndStone", new ItemStack(NCItems.material, 1, 148));
 		OreDictionary.registerOre("dustRhodochrosite", new ItemStack(NCItems.material, 1, 149));
+		// Сплавы 2.19d
+		OreDictionary.registerOre("ingotSteel", new ItemStack(NCItems.alloy, 1, 3));
+		OreDictionary.registerOre("ingotFerroboron", new ItemStack(NCItems.alloy, 1, 4));
+		OreDictionary.registerOre("ingotShibuichi", new ItemStack(NCItems.alloy, 1, 5));
+		OreDictionary.registerOre("ingotTinSilver", new ItemStack(NCItems.alloy, 1, 6));
+		OreDictionary.registerOre("ingotLeadPlatinum", new ItemStack(NCItems.alloy, 1, 7));
+		OreDictionary.registerOre("ingotExtreme", new ItemStack(NCItems.alloy, 1, 8));
+		OreDictionary.registerOre("ingotZircaloy", new ItemStack(NCItems.alloy, 1, 9));
+		OreDictionary.registerOre("ingotHSLASteel", new ItemStack(NCItems.alloy, 1, 10));
+		// Соединения 2.19d
+		OreDictionary.registerOre("dustCalciumSulfate", new ItemStack(NCItems.compound, 1, 0));
+		OreDictionary.registerOre("dustCrystalBinder", new ItemStack(NCItems.compound, 1, 1));
+		OreDictionary.registerOre("dustEnergeticBlend", new ItemStack(NCItems.compound, 1, 2));
+		OreDictionary.registerOre("dustSodiumFluoride", new ItemStack(NCItems.compound, 1, 3));
+		OreDictionary.registerOre("dustPotassiumFluoride", new ItemStack(NCItems.compound, 1, 4));
+		OreDictionary.registerOre("dustSodiumHydroxide", new ItemStack(NCItems.compound, 1, 5));
+		OreDictionary.registerOre("dustPotassiumHydroxide", new ItemStack(NCItems.compound, 1, 6));
+		OreDictionary.registerOre("dustBorax", new ItemStack(NCItems.compound, 1, 7));
+		OreDictionary.registerOre("dustDimensionalBlend", new ItemStack(NCItems.compound, 1, 8));
+		OreDictionary.registerOre("dustCMnBlend", new ItemStack(NCItems.compound, 1, 9));
+		OreDictionary.registerOre("dustAlugentum", new ItemStack(NCItems.compound, 1, 10));
+		// Детали машин 2.19d
+		OreDictionary.registerOre("servo", new ItemStack(NCItems.parts, 1, 21));
+		OreDictionary.registerOre("motor", new ItemStack(NCItems.parts, 1, 22));
+		OreDictionary.registerOre("actuator", new ItemStack(NCItems.parts, 1, 23));
+		OreDictionary.registerOre("chassis", new ItemStack(NCItems.parts, 1, 24));
+		OreDictionary.registerOre("frameSteel", new ItemStack(NCItems.parts, 1, 25));
+		OreDictionary.registerOre("fiberSiliconCarbide", new ItemStack(NCItems.parts, 1, 26));
+		OreDictionary.registerOre("plateElite", new ItemStack(NCItems.parts, 1, 27));
 
 		// Слитки, перенесённые из 2.19d: бериллий, цирконий, марганец, алюминий
 		OreDictionary.registerOre("ingotBeryllium", new ItemStack(NCItems.material, 1, 128));

@@ -68,6 +68,19 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 		ingot("ingotIron", 1, "ingotGraphite", 1, "ingotSteel", 1);
 		ingot("ingotSteel", 1, "ingotBoron", 1, "ingotFerroboron", 2);
 		ingot("ingotFerroboron", 1, "ingotLithium", 1, "ingotTough", 2);
+
+		// --- сплавы 2.19d, которых в порте не было ---
+		// Сибуити, олово-серебро и свинец-платина — классические сплавы 3:1.
+		ingot("ingotCopper", 3, "ingotSilver", 1, "ingotShibuichi", 4);
+		ingot("ingotTin", 3, "ingotSilver", 1, "ingotTinSilver", 4);
+		ingot("ingotLead", 3, "ingotPlatinum", 1, "ingotLeadPlatinum", 4);
+		// Экстремальный сплав и циркалой — из уже перенесённых металлов.
+		ingot("ingotTough", 1, "ingotHardCarbon", 1, "ingotExtreme", 1);
+		ingot("ingotZirconium", 7, "ingotTin", 1, "ingotZircaloy", 8);
+		// HSLA-сталь: железо и углерод-марганцевая смесь.
+		ingot("ingotIron", 15, "dustCMnBlend", 1, "ingotHSLASteel", 16);
+		// Ферробор и сталь нужны турбине: если в сборке нет готовой стали,
+		// её получают из железа и графита (рецепт выше уже это делает).
 	}
 	
 	/**

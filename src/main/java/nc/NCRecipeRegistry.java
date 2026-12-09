@@ -339,6 +339,81 @@ public final class NCRecipeRegistry {
 	// Пыль камня Края — помол эндерняка
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 2, 148), new Object[] {new ItemStack(Blocks.end_stone, 1), "dustCoal"}));
 	
+	// --- соединения 2.19d ---
+	// Кальций-сульфат: пыль родохрозита (карбонат) и сера.
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.compound, 2, 0), new Object[] {new ItemStack(NCItems.material, 1, 149), "dustSulfur", "dustSulfur"}));
+	// Кристаллическое связующее: кальций-сульфат, кремний и сера.
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.compound, 1, 1), new Object[] {new ItemStack(NCItems.compound, 2, 0), "dustSilicon", "dustSulfur"}));
+	// Энергетическая смесь: красная пыль, светокамень и сера.
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.compound, 1, 2), new Object[] {"dustRedstone", "dustGlowstone", "dustSulfur"}));
+	// Гидроксиды натрия и калия — кальций-сульфат с углём и водой.
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.compound, 2, 5), new Object[] {new ItemStack(NCItems.compound, 2, 0), "dustCoal", new ItemStack(NCItems.parts, 1, 7)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.compound, 2, 6), new Object[] {new ItemStack(NCItems.compound, 2, 0), "dustCharcoal", new ItemStack(NCItems.parts, 1, 7)}));
+	// Фториды натрия и калия — флюорит и соответствующий гидроксид.
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.compound, 2, 3), new Object[] {"gemFluorite", new ItemStack(NCItems.compound, 2, 5)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.compound, 2, 4), new Object[] {"gemFluorite", new ItemStack(NCItems.compound, 2, 6)}));
+	// Бура — флюорит и пыль бора.
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.compound, 2, 7), new Object[] {"gemFluorite", "dustBoron"}));
+	// Пространственная смесь — эндер-жемчуг и энергетическая смесь.
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.compound, 1, 8), new Object[] {Items.ender_pearl, new ItemStack(NCItems.compound, 1, 2)}));
+	// Углерод-марганцевая смесь — уголь и марганцевая пыль.
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.compound, 2, 9), new Object[] {"dustCoal", "dustManganese"}));
+	// Алугентум — алюминий с марганцем.
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.compound, 2, 10), new Object[] {"dustAluminum", "dustManganese"}));
+	
+	// --- детали машин 2.19d ---
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.parts, 1, 21), true, new Object[] {"PSP", "CBC", "PSP", 'P', "plateBasic", 'S', "ingotSteel", 'C', "dustCoal", 'B', new ItemStack(NCItems.parts, 1, 16)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.parts, 1, 22), true, new Object[] {"PSP", "CBC", "PSP", 'P', "plateAdvanced", 'S', "ingotSteel", 'C', "dustCoal", 'B', new ItemStack(NCItems.parts, 1, 16)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.parts, 1, 23), true, new Object[] {"PSP", "CBC", "PSP", 'P', "plateAdvanced", 'S', "ingotFerroboron", 'C', "dustCoal", 'B', new ItemStack(NCItems.parts, 1, 16)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.parts, 1, 24), true, new Object[] {"PAP", "ABA", "PAP", 'P', "plateAdvanced", 'A', "ingotSteel", 'B', new ItemStack(NCItems.parts, 1, 22)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.parts, 1, 25), true, new Object[] {"S S", " S ", "S S", 'S', "ingotSteel"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.parts, 1, 26), new Object[] {"ingotSiliconCarbide", "ingotSiliconCarbide", "dustSilicon"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.parts, 1, 27), true, new Object[] {"PAP", "ABA", "PAP", 'P', "plateReinforced", 'A', "ingotHSLASteel", 'B', "ingotZircaloy"}));
+	
+	// --- турбина 2.19d ---
+	// Контроллер: рама, шасси и мотор — сердце турбины.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineIdle, 1), true, new Object[] {"PAP", "ACA", "PAP", 'P', "plateAdvanced", 'A', "ingotSteel", 'C', new ItemStack(NCItems.parts, 1, 24)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineFrame, 4), true, new Object[] {"SS", "SS", 'S', "ingotSteel"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineWall, 8), true, new Object[] {"PPP", "PIP", "PPP", 'P', "plateBasic", 'I', "ingotSteel"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.turbineGlass, 4), new Object[] {new ItemStack(Blocks.glass, 4), "ingotHardCarbon"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineInlet, 2), true, new Object[] {"I I", " F ", "I I", 'I', "ingotSteel", 'F', new ItemStack(NCBlocks.turbineFrame, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineOutlet, 2), true, new Object[] {"IFI", "F F", "IFI", 'I', "ingotSteel", 'F', new ItemStack(NCBlocks.turbineFrame, 1)}));
+	// Вал ротора, подшипник и статор — из стали и деталей машин.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorShaft, 4), true, new Object[] {"S", "S", "S", 'S', "ingotSteel"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorBearing, 2), true, new Object[] {"SAS", "A A", "SAS", 'S', "ingotSteel", 'A', new ItemStack(NCItems.parts, 1, 21)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorStator, 2), true, new Object[] {"SSS", " A ", "SSS", 'S', "ingotSteel", 'A', new ItemStack(NCItems.parts, 1, 23)}));
+	// Лопасти: сталь, экстремальный сплав и SiC-SiC.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorBlades, 1, 0), true, new Object[] {"SPS", "P P", "SPS", 'S', "ingotSteel", 'P', "plateAdvanced"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorBlades, 1, 1), true, new Object[] {"SPS", "P P", "SPS", 'S', "ingotExtreme", 'P', "plateElite"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineRotorBlades, 1, 2), true, new Object[] {"SPS", "P P", "SPS", 'S', "ingotSiCSiCCMC", 'P', "plateElite"}));
+	// Катушки динамо: шесть металлов.
+	String[] coilMetals = {"Magnesium", "Beryllium", "Aluminum", "Gold", "Copper", "Silver"};
+	for (int i = 0; i < coilMetals.length; i++) {
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineDynamoCoil, 2, i), true, new Object[] {"WWW", "W W", "WWW", 'W', "ingot" + coilMetals[i]}));
+	}
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineCoilConnector, 4), true, new Object[] {"CCC", "C C", "CCC", 'C', "ingotCopper"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineComputerPort, 1), true, new Object[] {"PCP", "CMC", "PCP", 'P', "plateAdvanced", 'C', new ItemStack(NCItems.parts, 1, 18), 'M', "motor"}));
+	
+	// --- солевой реактор 2.19d ---
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionControllerIdle, 1), true, new Object[] {"PAP", "ACA", "PAP", 'P', "plateAdvanced", 'A', "ingotZircaloy", 'C', new ItemStack(NCItems.parts, 1, 24)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionFrame, 4), true, new Object[] {"ZZ", "ZZ", 'Z', "ingotZircaloy"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionWall, 8), true, new Object[] {"PPP", "PZP", "PPP", 'P', "plateBasic", 'Z', "ingotZircaloy"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.saltFissionGlass, 4), new Object[] {new ItemStack(Blocks.glass, 4), "ingotZircaloy"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionBeam, 4), true, new Object[] {"Z", "Z", "Z", 'Z', "ingotZircaloy"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionVessel, 1), true, new Object[] {"ZPZ", "P P", "ZPZ", 'Z', "ingotZircaloy", 'P', "plateElite"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionModerator, 4), true, new Object[] {"ZGZ", "GGG", "ZGZ", 'Z', "ingotZircaloy", 'G', "ingotGraphite"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionHeater, 2), true, new Object[] {"PZP", "ZHZ", "PZP", 'P', "plateAdvanced", 'Z', "ingotZircaloy", 'H', "ingotHSLASteel"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionDistributor, 1), true, new Object[] {"ZPZ", "PMP", "ZPZ", 'Z', "ingotZircaloy", 'P', "plateAdvanced", 'M', "motor"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionRetriever, 1), true, new Object[] {"ZPZ", "PMP", "ZPZ", 'Z', "ingotZircaloy", 'P', "plateAdvanced", 'M', "servo"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionVent, 2), true, new Object[] {"Z Z", "Z Z", 'Z', "ingotZircaloy"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionRedstonePort, 1), true, new Object[] {"ZRZ", "R R", "ZRZ", 'Z', "ingotZircaloy", 'R', "dustRedstone"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionComputerPort, 1), true, new Object[] {"PCP", "CMC", "PCP", 'P', "plateAdvanced", 'C', new ItemStack(NCItems.parts, 1, 18), 'M', "actuator"}));
+	
+	// --- конденсатор 2.19d ---
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.condenserTubeCopper, 1), new Object[] {new ItemStack(NCBlocks.heatExchangerTube, 1, 0), new ItemStack(Blocks.glass, 2)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.condenserTubeHardCarbon, 1), new Object[] {new ItemStack(NCBlocks.heatExchangerTube, 1, 1), new ItemStack(Blocks.glass, 2)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.condenserTubeThermoconducting, 1), new Object[] {new ItemStack(NCBlocks.heatExchangerTube, 1, 2), new ItemStack(Blocks.glass, 2)}));
+	
 	// Термопроводящая керамика и корпус теплообменника 2.19d
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.alloy, 2, 0), new Object[] {"ingotTough", "ingotHardCarbon"}));
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.alloy, 1, 1), new Object[] {new ItemStack(Blocks.sand, 4), "ingotGraphite"}));

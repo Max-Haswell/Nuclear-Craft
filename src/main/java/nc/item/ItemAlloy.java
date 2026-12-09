@@ -22,11 +22,14 @@ import cpw.mods.fml.relauncher.SideOnly;
  * углерод, диборид магния, сплав Tough), поэтому здесь только то, что нужно
  * корпусу и трубам теплообменника и чего до сих пор не было.
  *
- * Метаданные: 0 — термопроводящий сплав, 1 — карбид кремния, 2 — SiC-SiC.
+ * Метаданные: 0 — термопроводящий сплав, 1 — карбид кремния, 2 — SiC-SiC,
+ * 3 — сталь, 4 — ферробор, 5 — сибуити, 6 — олово-серебро, 7 — свинец-платина,
+ * 8 — экстремальный сплав, 9 — циркалой, 10 — HSLA-сталь.
  */
 public class ItemAlloy extends Item {
 
-	public static final String[] NAMES = {"thermoconducting", "siliconCarbide", "sicSicCmc"};
+	public static final String[] NAMES = {"thermoconducting", "siliconCarbide", "sicSicCmc",
+			"steel", "ferroboron", "shibuichi", "tinSilver", "leadPlatinum", "extreme", "zircaloy", "hslaSteel"};
 
 	@SideOnly(Side.CLIENT)
 	private IIcon[] icons;

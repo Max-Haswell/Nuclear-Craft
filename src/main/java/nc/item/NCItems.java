@@ -81,6 +81,8 @@ public class NCItems {
 	public static Item material;
 	/** Сплавы корпуса и труб теплообменника: термопроводящий, карбид кремния, SiC-SiC. */
 	public static Item alloy;
+	/** Соединения 2.19d: фториды, гидроксиды, смеси. */
+	public static Item compound;
 	public static Item radaway;
 	/** Радвей замедленного действия 2.19d. */
 	public static Item radawaySlow;

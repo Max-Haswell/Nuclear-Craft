@@ -11,7 +11,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ItemPart extends ItemMeta {
 
 	public ItemPart() {
-		super("parts", "parts", 21);
+		super("parts", "parts", 28);
 	}
 	
 	@SuppressWarnings({ "rawtypes" })
@@ -57,6 +57,14 @@ public class ItemPart extends ItemMeta {
 		    case 18: return "computerPlate";
 		    case 19: return "mechanicalPart";
 		    case 20: return "plastic";
+		    // Детали машин 2.19d
+		    case 21: return "servo";
+		    case 22: return "motor";
+		    case 23: return "actuator";
+		    case 24: return "chassis";
+		    case 25: return "steelFrame";
+		    case 26: return "sicFiber";
+		    case 27: return "plateElite";
 		    default: return super.getUnlocalizedName(stack);
 	    }
 	}

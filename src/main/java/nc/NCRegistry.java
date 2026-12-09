@@ -83,6 +83,9 @@ import nc.block.turbine.BlockTurbineBlade;
 import nc.block.multiblock.BlockHeatExchanger;
 import nc.block.multiblock.BlockHeatExchangerPart;
 import nc.block.multiblock.BlockHeatExchangerTube;
+import nc.block.multiblock.BlockMultiblockPart;
+import nc.block.multiblock.BlockSaltFissionController;
+import nc.block.multiblock.BlockTurbineMulti;
 import nc.block.machine.BlockFluidExtractor;
 import nc.block.machine.BlockFuelReprocessor;
 import nc.block.machine.BlockExtractor;
@@ -120,6 +123,7 @@ import nc.block.storage.BlockLithiumIonBattery;
 import nc.block.storage.BlockVoltaicPile;
 import nc.item.ItemAntimatter;
 import nc.item.ItemBattery;
+import nc.item.ItemCompound;
 import nc.item.ItemDominos;
 import nc.item.ItemEnderChest;
 import nc.item.ItemFoodNC;
@@ -196,6 +200,9 @@ import nc.itemblock.multiblock.ItemBlockHeatExchanger;
 import nc.itemblock.multiblock.ItemBlockHeatExchangerPart;
 import nc.itemblock.multiblock.ItemBlockHeatExchangerCondenserTube;
 import nc.itemblock.multiblock.ItemBlockHeatExchangerTube;
+import nc.itemblock.multiblock.ItemBlockMultiblockPart;
+import nc.itemblock.multiblock.ItemBlockSaltFission;
+import nc.itemblock.multiblock.ItemBlockTurbineMulti;
 import nc.itemblock.machine.ItemBlockFluidExtractor;
 import nc.itemblock.machine.ItemBlockFuelReprocessor;
 import nc.itemblock.machine.ItemBlockExtractor;
@@ -632,10 +639,10 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.dissolverIdle, ItemBlockDissolver.class, "dissolverIdle");
 	NCBlocks.dissolverActive = new BlockDissolver(true).setBlockName("dissolverActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.dissolverActive, ItemBlockDissolver.class, "dissolverActive");
-	NCBlocks.turbineIdle = new BlockTurbine(false).setBlockName("turbineIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
-	GameRegistry.registerBlock(NCBlocks.turbineIdle, ItemBlockTurbine.class, "turbineIdle");
-	NCBlocks.turbineActive = new BlockTurbine(true).setBlockName("turbineActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
-	GameRegistry.registerBlock(NCBlocks.turbineActive, ItemBlockTurbine.class, "turbineActive");
+	NCBlocks.turbineIdle = new BlockTurbineMulti(false).setBlockName("turbineIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.turbineIdle, ItemBlockTurbineMulti.class, "turbineIdle");
+	NCBlocks.turbineActive = new BlockTurbineMulti(true).setBlockName("turbineActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.turbineActive, ItemBlockTurbineMulti.class, "turbineActive");
 	NCBlocks.turbineBlade = new BlockTurbineBlade().setBlockName("turbineBlade").setCreativeTab(NuclearCraft.tabNC);
 	GameRegistry.registerBlock(NCBlocks.turbineBlade, "turbineBlade");
 	NCBlocks.heatExchangerIdle = new BlockHeatExchanger(false).setBlockName("heatExchangerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
@@ -833,8 +840,9 @@ public final class NCRegistry {
 	GameRegistry.registerTileEntity(TileDecayGenerator.class, "decayGeneratorNC");
 	GameRegistry.registerTileEntity(TileFluidExtractor.class, "fluidExtractorNC");
 	GameRegistry.registerTileEntity(TileDissolver.class, "dissolverNC");
-	GameRegistry.registerTileEntity(TileTurbine.class, "turbineNC");
 	GameRegistry.registerTileEntity(TileHeatExchanger.class, "heatExchangerNC");
+	GameRegistry.registerTileEntity(nc.tile.multiblock.TileTurbine.class, "turbineMultiblockNC");
+	GameRegistry.registerTileEntity(nc.tile.multiblock.TileSaltFission.class, "saltFissionNC");
 	// Наборы рецептов машин строятся в NuclearCraft.init(), после того как
 	// OreDictionary заполнен своими слитками и пылью: в preInit рецепты на
 	// собственные материалы молча пропускались как «нет руды».
@@ -898,6 +906,7 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.fuel = new ItemFuel(), "fuel");
 	GameRegistry.registerItem(NCItems.material = new ItemMaterial(), "material");
 	GameRegistry.registerItem(NCItems.alloy = new ItemAlloy(), "alloy");
+	GameRegistry.registerItem(NCItems.compound = new ItemCompound(), "compound");
 	GameRegistry.registerItem(NCItems.radaway = new ItemRadAway(), "radaway");
 	GameRegistry.registerItem(NCItems.radawaySlow = new ItemRadAwaySlow(), "radawaySlow");
 	GameRegistry.registerItem(NCItems.lithiumIonCell = new ItemLithiumIonCell(), "lithiumIonCell");
@@ -1145,4 +1154,74 @@ public final class NCRegistry {
 	NCRecipeRegistry.s(NCItems.material, 125, 123);
 	
 	}
+	
+	// --- Конденсатор 2.19d: три трубы, по одной на материал ---
+	NCBlocks.condenserTubeCopper = new BlockMultiblockPart("multiblock", false, "heatExchangerCondenserTubeCopper").setBlockName("condenserTubeCopper").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.condenserTubeCopper, ItemBlockMultiblockPart.class, "condenserTubeCopper", "nc.tooltip.condenser_tube");
+	NCBlocks.condenserTubeHardCarbon = new BlockMultiblockPart("multiblock", false, "heatExchangerCondenserTubeHardCarbon").setBlockName("condenserTubeHardCarbon").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.condenserTubeHardCarbon, ItemBlockMultiblockPart.class, "condenserTubeHardCarbon", "nc.tooltip.condenser_tube");
+	NCBlocks.condenserTubeThermoconducting = new BlockMultiblockPart("multiblock", false, "heatExchangerCondenserTubeThermoconducting").setBlockName("condenserTubeThermoconducting").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.condenserTubeThermoconducting, ItemBlockMultiblockPart.class, "condenserTubeThermoconducting", "nc.tooltip.condenser_tube");
+	
+	// --- Турбина 2.19d: контроллер, корпус, ротор и динамо ---
+	NCBlocks.turbineWall = new BlockMultiblockPart("turbine", false, "turbine_wall").setBlockName("turbineWall").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.turbineWall, ItemBlockMultiblockPart.class, "turbineWall", "nc.tooltip.turbine_wall");
+	NCBlocks.turbineGlass = new BlockMultiblockPart("turbine", true, "turbine_glass").setBlockName("turbineGlass").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeGlass);
+	GameRegistry.registerBlock(NCBlocks.turbineGlass, ItemBlockMultiblockPart.class, "turbineGlass", "nc.tooltip.turbine_glass");
+	NCBlocks.turbineFrame = new BlockMultiblockPart("turbine", false, "turbine_frame").setBlockName("turbineFrame").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.turbineFrame, ItemBlockMultiblockPart.class, "turbineFrame", "nc.tooltip.turbine_frame");
+	NCBlocks.turbineInlet = new BlockMultiblockPart("turbine", false, "turbine_inlet").setBlockName("turbineInlet").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.turbineInlet, ItemBlockMultiblockPart.class, "turbineInlet", "nc.tooltip.turbine_inlet");
+	NCBlocks.turbineOutlet = new BlockMultiblockPart("turbine", false, "turbine_outlet").setBlockName("turbineOutlet").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.turbineOutlet, ItemBlockMultiblockPart.class, "turbineOutlet", "nc.tooltip.turbine_outlet");
+	NCBlocks.turbineRotorShaft = new BlockMultiblockPart("turbine", false, "turbine_rotor_shaft").setBlockName("turbineRotorShaft").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.turbineRotorShaft, ItemBlockMultiblockPart.class, "turbineRotorShaft", "nc.tooltip.turbine_rotor_shaft");
+	NCBlocks.turbineRotorBearing = new BlockMultiblockPart("turbine", false, "turbine_rotor_bearing").setBlockName("turbineRotorBearing").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.turbineRotorBearing, ItemBlockMultiblockPart.class, "turbineRotorBearing", "nc.tooltip.turbine_rotor_bearing");
+	NCBlocks.turbineRotorStator = new BlockMultiblockPart("turbine", false, "turbine_rotor_stator").setBlockName("turbineRotorStator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.turbineRotorStator, ItemBlockMultiblockPart.class, "turbineRotorStator", "nc.tooltip.turbine_rotor_stator");
+	// Лопасти: три материала в одном блоке, метаданные 0..2.
+	NCBlocks.turbineRotorBlades = new BlockMultiblockPart("turbine", false, "turbine_rotor_blade_steel", "turbine_rotor_blade_extreme", "turbine_rotor_blade_sic_sic_cmc").setBlockName("turbineRotorBlades").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.turbineRotorBlades, ItemBlockMultiblockPart.class, "turbineRotorBlades", "nc.tooltip.turbine_rotor_blades");
+	NCBlocks.turbineCoilConnector = new BlockMultiblockPart("turbine", false, "turbine_coil_connector").setBlockName("turbineCoilConnector").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.turbineCoilConnector, ItemBlockMultiblockPart.class, "turbineCoilConnector", "nc.tooltip.turbine_coil_connector");
+	NCBlocks.turbineComputerPort = new BlockMultiblockPart("turbine", false, "turbine_computer_port").setBlockName("turbineComputerPort").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.turbineComputerPort, ItemBlockMultiblockPart.class, "turbineComputerPort", "nc.tooltip.turbine_computer_port");
+	// Катушки динамо: магний, бериллий, алюминий, золото, медь, серебро — метаданные 0..5.
+	NCBlocks.turbineDynamoCoil = new BlockMultiblockPart("turbine", false, "turbine_dynamo_coil_magnesium", "turbine_dynamo_coil_beryllium",
+		"turbine_dynamo_coil_aluminum", "turbine_dynamo_coil_gold", "turbine_dynamo_coil_copper", "turbine_dynamo_coil_silver")
+		.setBlockName("turbineDynamoCoil").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.turbineDynamoCoil, ItemBlockMultiblockPart.class, "turbineDynamoCoil", "nc.tooltip.turbine_dynamo_coil");
+	
+	// --- Солевой реактор 2.19d ---
+	NCBlocks.saltFissionControllerIdle = new BlockSaltFissionController(false).setBlockName("saltFissionControllerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.saltFissionControllerIdle, ItemBlockSaltFission.class, "saltFissionControllerIdle");
+	NCBlocks.saltFissionControllerActive = new BlockSaltFissionController(true).setBlockName("saltFissionControllerActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.saltFissionControllerActive, ItemBlockSaltFission.class, "saltFissionControllerActive");
+	NCBlocks.saltFissionWall = new BlockMultiblockPart("saltFission", false, "salt_fission_wall").setBlockName("saltFissionWall").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.saltFissionWall, ItemBlockMultiblockPart.class, "saltFissionWall", "nc.tooltip.salt_fission_wall");
+	NCBlocks.saltFissionGlass = new BlockMultiblockPart("saltFission", true, "salt_fission_glass").setBlockName("saltFissionGlass").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeGlass);
+	GameRegistry.registerBlock(NCBlocks.saltFissionGlass, ItemBlockMultiblockPart.class, "saltFissionGlass", "nc.tooltip.salt_fission_glass");
+	NCBlocks.saltFissionFrame = new BlockMultiblockPart("saltFission", false, "salt_fission_frame").setBlockName("saltFissionFrame").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.saltFissionFrame, ItemBlockMultiblockPart.class, "saltFissionFrame", "nc.tooltip.salt_fission_frame");
+	NCBlocks.saltFissionBeam = new BlockMultiblockPart("saltFission", false, "salt_fission_beam").setBlockName("saltFissionBeam").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.saltFissionBeam, ItemBlockMultiblockPart.class, "saltFissionBeam", "nc.tooltip.salt_fission_beam");
+	NCBlocks.saltFissionComputerPort = new BlockMultiblockPart("saltFission", false, "salt_fission_computer_port").setBlockName("saltFissionComputerPort").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.saltFissionComputerPort, ItemBlockMultiblockPart.class, "saltFissionComputerPort", "nc.tooltip.salt_fission_computer_port");
+	NCBlocks.saltFissionDistributor = new BlockMultiblockPart("saltFission", false, "salt_fission_distributor").setBlockName("saltFissionDistributor").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.saltFissionDistributor, ItemBlockMultiblockPart.class, "saltFissionDistributor", "nc.tooltip.salt_fission_distributor");
+	NCBlocks.saltFissionHeater = new BlockMultiblockPart("saltFission", false, "salt_fission_heater").setBlockName("saltFissionHeater").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.saltFissionHeater, ItemBlockMultiblockPart.class, "saltFissionHeater", "nc.tooltip.salt_fission_heater");
+	NCBlocks.saltFissionModerator = new BlockMultiblockPart("saltFission", false, "salt_fission_moderator").setBlockName("saltFissionModerator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.saltFissionModerator, ItemBlockMultiblockPart.class, "saltFissionModerator", "nc.tooltip.salt_fission_moderator");
+	// Красный порт: два состояния в одном блоке (0 — выключен, 1 — включён).
+	NCBlocks.saltFissionRedstonePort = new BlockMultiblockPart("saltFission", false, "salt_fission_redstone_port_off", "salt_fission_redstone_port_on").setBlockName("saltFissionRedstonePort").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.saltFissionRedstonePort, ItemBlockMultiblockPart.class, "saltFissionRedstonePort", "nc.tooltip.salt_fission_redstone_port");
+	NCBlocks.saltFissionRetriever = new BlockMultiblockPart("saltFission", false, "salt_fission_retriever").setBlockName("saltFissionRetriever").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.saltFissionRetriever, ItemBlockMultiblockPart.class, "saltFissionRetriever", "nc.tooltip.salt_fission_retriever");
+	NCBlocks.saltFissionVent = new BlockMultiblockPart("saltFission", false, "salt_fission_vent").setBlockName("saltFissionVent").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.saltFissionVent, ItemBlockMultiblockPart.class, "saltFissionVent", "nc.tooltip.salt_fission_vent");
+	NCBlocks.saltFissionVessel = new BlockMultiblockPart("saltFission", false, "salt_fission_vessel").setBlockName("saltFissionVessel").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.saltFissionVessel, ItemBlockMultiblockPart.class, "saltFissionVessel", "nc.tooltip.salt_fission_vessel");
+	
 }
