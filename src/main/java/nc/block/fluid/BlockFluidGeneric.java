@@ -41,6 +41,11 @@ public class BlockFluidGeneric extends BlockFluidClassic {
 		setQuantaPerBlock(8);
 	}
 
+	/** Имя спрайта «стоячей» жидкости: его же просят вёдра. */
+	public String stillTextureName() {
+		return stillTexture;
+	}
+
 	@SideOnly(Side.CLIENT)
 	@Override
 	public void registerBlockIcons(IIconRegister registry) {
