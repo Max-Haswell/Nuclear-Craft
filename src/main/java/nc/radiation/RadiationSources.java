@@ -57,6 +57,65 @@ public final class RadiationSources {
 		register("Cm246", 16.0D);
 		register("Cm247", 14.0D);
 		register("Cf250", 40.0D);
+		
+		// Радиоизотопы из 2.19d: те же элементы, что в топливных семействах
+		register("Bk247", 25.0D);
+		register("Bk248", 22.0D);
+		register("Cf249", 35.0D);
+		register("Cf251", 38.0D);
+		register("Cm244", 19.0D);
+		register("Cm248", 15.0D);
+		register("Am241", 14.0D);
+		register("Np236", 6.0D);
+		register("Th228", 2.0D);
+		register("U232", 1.8D);
+		register("Ra226", 10.0D);
+		register("Po210", 30.0D);
+		register("H3", 8.0D);
+		register("Sr90", 9.0D);
+		register("Cs137", 11.0D);
+		register("Ce144", 7.0D);
+		register("Ru106", 6.5D);
+		
+		// Топливо: свежее опаснее сырья, обеднённое — заметно активнее
+		register("LEU235", 2.5D);
+		register("HEU235", 4.5D);
+		register("LEU233", 3.0D);
+		register("HEU233", 5.0D);
+		register("LEP239", 3.5D);
+		register("HEP239", 6.0D);
+		register("MOX239", 7.0D);
+		register("LEP241", 4.0D);
+		register("HEP241", 7.0D);
+		register("MOX241", 8.0D);
+		register("TBU", 2.0D);
+		register("LEU235Oxide", 2.7D);
+		register("HEU235Oxide", 4.7D);
+		register("LEP239Oxide", 3.7D);
+		register("HEP239Oxide", 6.2D);
+		register("TBUOxide", 2.2D);
+		
+		// Термоядерные материалы и отходы
+		register("dustTritium", 6.0D);
+		register("cellTritium", 5.0D);
+		register("fuelTritium", 6.5D);
+		register("dustAmericium", 14.0D);
+		register("dustCurium", 18.0D);
+		register("dustBerkelium", 22.0D);
+		register("dustCalifornium", 35.0D);
+		register("ingotPlutonium", 7.0D);
+		register("blockPlutonium", 63.0D);
+		register("ingotNeptunium", 6.0D);
+		register("ingotAmericium", 13.0D);
+		register("ingotCurium", 17.0D);
+		register("ingotBerkelium", 21.0D);
+		register("ingotCalifornium", 33.0D);
+		
+		// Готовая продукция, которая «фонит» в 2.19d
+		register("RTGCell", 20.0D);
+		register("AmRTGCell", 25.0D);
+		register("CfRTGCell", 40.0D);
+		register("antiMatter", 0.0D);
 	}
 	
 	private static void register(String oreName, double radiation) {

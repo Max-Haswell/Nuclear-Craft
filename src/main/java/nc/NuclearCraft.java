@@ -281,6 +281,8 @@ public class NuclearCraft {
 	public static int radiationLethalThreshold;
 	public static int radiationMeltdownContamination;
 	public static int radiationRadXDuration;
+	/** Строки «порог_эффект@уровень» для последствий облучения. */
+	public static String[] radiationEffects;
 	public static int collectorSpeed;
 	public static int electrolyserSpeed;
 	public static int electrolyserEfficiency;
@@ -1420,6 +1422,8 @@ public class NuclearCraft {
 		// Radiation: данные игрока и ежесекундный расчёт дозы
 		if (radiationEnabled) {
 			MinecraftForge.EVENT_BUS.register(new nc.radiation.RadiationPlayerData.Handler());
+			// Пороги эффектов разбираем после чтения конфига и до первого тика.
+			nc.radiation.RadPotionEffects.init(radiationEffects, 200);
 			FMLCommonHandler.instance().bus().register(new nc.radiation.RadiationHandler());
 		}
 		

@@ -7,6 +7,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import nc.NuclearCraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import nc.radiation.RadPotionEffects;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.AxisAlignedBB;
@@ -169,14 +170,13 @@ public class RadiationHandler {
 		if (dose < NuclearCraft.radiationHurtThreshold) return;
 		
 		int duration = PERIOD * 4;
+		// Эффекты по порогам из конфига: тот же список, что в 2.19d, только
+		// зелья адресуются по id 1.7.10 (см. RadPotionEffects).
+		List<PotionEffect> effects = RadPotionEffects.effectsFor(dose);
+		for (int i = 0; i < effects.size(); i++) player.addPotionEffect(new PotionEffect(effects.get(i)));
 		if (dose > NuclearCraft.radiationLethalThreshold) {
-			player.addPotionEffect(new PotionEffect(Potion.weakness.id, duration, 2));
-			player.addPotionEffect(new PotionEffect(Potion.hunger.id, duration, 2));
 			player.attackEntityFrom(nc.handler.RadiationDamageSource.get(), 
 				(float) (2D * (dose / NuclearCraft.radiationLethalThreshold)));
-		} else {
-			player.addPotionEffect(new PotionEffect(Potion.confusion.id, duration, 0));
-			player.addPotionEffect(new PotionEffect(Potion.hunger.id, duration, 0));
 		}
 	}
 }

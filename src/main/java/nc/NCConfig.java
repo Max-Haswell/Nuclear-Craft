@@ -132,6 +132,9 @@ public final class NCConfig {
 	NuclearCraft.radiationLethalThreshold = config.getInt("Radiation Lethal Threshold", "2.0: Radiation", 100000, 1, 100000000, "Доза в мкрад, после которой начинается урон");
 	NuclearCraft.radiationMeltdownContamination = config.getInt("Meltdown Contamination", "2.0: Radiation", 400, 0, 100000, "Фон чанка в мкрад/тик после аварии реактора");
 	NuclearCraft.radiationRadXDuration = config.getInt("Rad-X Protection", "2.0: Radiation", 180, 0, 100000, "Сколько секунд Rad-X защищает от новой дозы");
+	NuclearCraft.radiationEffects = config.getStringList("Radiation Effects", "2.0: Radiation",
+		new String[] {"1000_confusion@1,hunger@1", "10000_weakness@2,hunger@2", "100000_weakness@3,wither@1"},
+		"Эффекты по уровням дозы (мкрад): порог_эффект@уровень, несколько через запятую.\nИмена: weakness, hunger, confusion, poison, wither, regeneration, slowness, mining_fatigue, blindness — или числовой id зелья.");
 	NuclearCraft.electrolyserSpeed = config.getInt("Electrolyser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserEfficiency = config.getInt("Electrolyser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.oxidiserSpeed = config.getInt("Oxidiser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
