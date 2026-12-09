@@ -1345,30 +1345,30 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.saltFissionControllerIdle, ItemBlockSaltFission.class, "saltFissionControllerIdle");
 	NCBlocks.saltFissionControllerActive = new BlockSaltFissionController(true).setBlockName("saltFissionControllerActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.saltFissionControllerActive, ItemBlockSaltFission.class, "saltFissionControllerActive");
-	NCBlocks.saltFissionWall = new BlockMultiblockPart("saltFission", false, "salt_fission_wall").setBlockName("saltFissionWall").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	NCBlocks.saltFissionWall = new BlockMultiblockPart("salt_fission", false, "salt_fission_wall").setBlockName("saltFissionWall").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionWall, ItemBlockMultiblockPart.class, "saltFissionWall", "nc.tooltip.salt_fission_wall");
-	NCBlocks.saltFissionGlass = new BlockMultiblockPart("saltFission", true, "salt_fission_glass").setBlockName("saltFissionGlass").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeGlass);
+	NCBlocks.saltFissionGlass = new BlockMultiblockPart("salt_fission", true, "salt_fission_glass").setBlockName("saltFissionGlass").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeGlass);
 	GameRegistry.registerBlock(NCBlocks.saltFissionGlass, ItemBlockMultiblockPart.class, "saltFissionGlass", "nc.tooltip.salt_fission_glass");
-	NCBlocks.saltFissionFrame = new BlockMultiblockPart("saltFission", false, "salt_fission_frame").setBlockName("saltFissionFrame").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	NCBlocks.saltFissionFrame = new BlockMultiblockPart("salt_fission", false, "salt_fission_frame").setBlockName("saltFissionFrame").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionFrame, ItemBlockMultiblockPart.class, "saltFissionFrame", "nc.tooltip.salt_fission_frame");
-	NCBlocks.saltFissionBeam = new BlockMultiblockPart("saltFission", false, "salt_fission_beam").setBlockName("saltFissionBeam").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	NCBlocks.saltFissionBeam = new BlockMultiblockPart("salt_fission", false, "salt_fission_beam").setBlockName("saltFissionBeam").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionBeam, ItemBlockMultiblockPart.class, "saltFissionBeam", "nc.tooltip.salt_fission_beam");
-	NCBlocks.saltFissionComputerPort = new BlockMultiblockPart("saltFission", false, "salt_fission_computer_port").setBlockName("saltFissionComputerPort").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	NCBlocks.saltFissionComputerPort = new BlockMultiblockPart("salt_fission", false, "salt_fission_computer_port").setBlockName("saltFissionComputerPort").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionComputerPort, ItemBlockMultiblockPart.class, "saltFissionComputerPort", "nc.tooltip.salt_fission_computer_port");
-	NCBlocks.saltFissionDistributor = new BlockMultiblockPart("saltFission", false, "salt_fission_distributor").setBlockName("saltFissionDistributor").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	NCBlocks.saltFissionDistributor = new BlockMultiblockPart("salt_fission", false, "salt_fission_distributor").setBlockName("saltFissionDistributor").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionDistributor, ItemBlockMultiblockPart.class, "saltFissionDistributor", "nc.tooltip.salt_fission_distributor");
-	NCBlocks.saltFissionHeater = new BlockMultiblockPart("saltFission", false, "salt_fission_heater").setBlockName("saltFissionHeater").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	NCBlocks.saltFissionHeater = new BlockMultiblockPart("salt_fission", false, "salt_fission_heater").setBlockName("saltFissionHeater").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionHeater, ItemBlockMultiblockPart.class, "saltFissionHeater", "nc.tooltip.salt_fission_heater");
-	NCBlocks.saltFissionModerator = new BlockMultiblockPart("saltFission", false, "salt_fission_moderator").setBlockName("saltFissionModerator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	NCBlocks.saltFissionModerator = new BlockMultiblockPart("salt_fission", false, "salt_fission_moderator").setBlockName("saltFissionModerator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionModerator, ItemBlockMultiblockPart.class, "saltFissionModerator", "nc.tooltip.salt_fission_moderator");
 	// Красный порт: два состояния в одном блоке (0 — выключен, 1 — включён).
-	NCBlocks.saltFissionRedstonePort = new BlockMultiblockPart("saltFission", false, "salt_fission_redstone_port_off", "salt_fission_redstone_port_on").setBlockName("saltFissionRedstonePort").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	NCBlocks.saltFissionRedstonePort = new BlockMultiblockPart("salt_fission", false, "salt_fission_redstone_port_off", "salt_fission_redstone_port_on").setBlockName("saltFissionRedstonePort").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionRedstonePort, ItemBlockMultiblockPart.class, "saltFissionRedstonePort", "nc.tooltip.salt_fission_redstone_port");
-	NCBlocks.saltFissionRetriever = new BlockMultiblockPart("saltFission", false, "salt_fission_retriever").setBlockName("saltFissionRetriever").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	NCBlocks.saltFissionRetriever = new BlockMultiblockPart("salt_fission", false, "salt_fission_retriever").setBlockName("saltFissionRetriever").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionRetriever, ItemBlockMultiblockPart.class, "saltFissionRetriever", "nc.tooltip.salt_fission_retriever");
-	NCBlocks.saltFissionVent = new BlockMultiblockPart("saltFission", false, "salt_fission_vent").setBlockName("saltFissionVent").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	NCBlocks.saltFissionVent = new BlockMultiblockPart("salt_fission", false, "salt_fission_vent").setBlockName("saltFissionVent").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionVent, ItemBlockMultiblockPart.class, "saltFissionVent", "nc.tooltip.salt_fission_vent");
-	NCBlocks.saltFissionVessel = new BlockMultiblockPart("saltFission", false, "salt_fission_vessel").setBlockName("saltFissionVessel").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	NCBlocks.saltFissionVessel = new BlockMultiblockPart("salt_fission", false, "salt_fission_vessel").setBlockName("saltFissionVessel").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionVessel, ItemBlockMultiblockPart.class, "saltFissionVessel", "nc.tooltip.salt_fission_vessel");
 	
 	// Рецепты блоков, созданных выше: их нельзя добавлять в addRecipes(),

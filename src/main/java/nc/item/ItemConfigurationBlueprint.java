@@ -49,7 +49,8 @@ public class ItemConfigurationBlueprint extends Item {
 	@SideOnly(Side.CLIENT)
 	@Override
 	public void registerIcons(IIconRegister iconRegister) {
-		itemIcon = iconRegister.registerIcon("nc:item/configuration_blueprint");
+		// Текстуры предметов лежат прямо в textures/items/: отдельной папки item/ нет.
+		itemIcon = iconRegister.registerIcon("nc:" + (empty ? "configuration_blueprint_empty" : "configuration_blueprint"));
 	}
 
 	@SideOnly(Side.CLIENT)

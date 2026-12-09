@@ -29,7 +29,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class BlockMultiblockPart extends Block {
 
-	/** Папка в {@code textures/blocks/}: turbine или saltFission. */
+	/** Папка в {@code textures/blocks/}: turbine или salt_fission. */
 	private final String folder;
 	/** Имена файлов-вариантов без расширения. */
 	private final String[] names;

@@ -10,7 +10,10 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.event.ClickEvent;
+import net.minecraft.event.HoverEvent;
 import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 
 /**
@@ -92,21 +95,58 @@ public class UpdateChecker {
 		return newerVersion;
 	}
 
-	/** Строка для чата: пустая, если обновлений нет. */
+	/**
+	 * Строка для лога; пустая, если обновлений нет.
+	 */
 	public static String message() {
 		String version = newerVersion;
 		if (version == null || version.isEmpty()) return "";
-		return EnumChatFormatting.GOLD + "[NuclearCraft] " + EnumChatFormatting.YELLOW
-			+ "Доступна новая версия: " + EnumChatFormatting.WHITE + version
-			+ EnumChatFormatting.YELLOW + " (у вас " + nc.NuclearCraft.version + "). Скачать: "
-			+ EnumChatFormatting.AQUA + RELEASES_PAGE;
+		return "[NuclearCraft] Доступна новая версия: " + version
+			+ " (у вас " + installedVersion() + "). Скачать: " + RELEASES_PAGE;
+	}
+
+	/**
+	 * Сообщение для чата: ссылка на страницу релизов кликабельна.
+	 *
+	 * В 1.7.10 текст чата сам по себе не кликабелен и даже не выделяется
+	 * мышью, поэтому адрес выносится в отдельную часть с {@link ClickEvent}:
+	 * нажатие открывает браузер, а подсказка при наведении дублирует, что
+	 * произойдёт. Адрес в тексте всё равно виден целиком — его можно прочитать
+	 * или переписать руками.
+	 */
+	public static ChatComponentText chatMessage() {
+		String version = newerVersion;
+		ChatComponentText root = new ChatComponentText("");
+		root.getChatStyle().setColor(EnumChatFormatting.GOLD);
+		root.appendSibling(colored("[NuclearCraft] ", EnumChatFormatting.GOLD));
+		root.appendSibling(colored("Доступна новая версия: ", EnumChatFormatting.YELLOW));
+		root.appendSibling(colored(version, EnumChatFormatting.WHITE));
+		root.appendSibling(colored(" (у вас " + installedVersion() + "). Скачать: ", EnumChatFormatting.YELLOW));
+
+		ChatStyle style = new ChatStyle();
+		style.setColor(EnumChatFormatting.AQUA);
+		style.setUnderlined(Boolean.TRUE);
+		style.setChatClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, RELEASES_PAGE));
+		style.setChatHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
+			new ChatComponentText(EnumChatFormatting.GRAY + "Открыть страницу релизов в браузере")));
+		ChatComponentText link = new ChatComponentText(RELEASES_PAGE);
+		link.setChatStyle(style);
+		root.appendSibling(link);
+		return root;
+	}
+
+	private static ChatComponentText colored(String text, EnumChatFormatting color) {
+		ChatComponentText part = new ChatComponentText(text);
+		part.getChatStyle().setColor(color);
+		return part;
 	}
 
 	/** Отправляет сообщение игроку, если есть новая версия. */
 	public static void notifyPlayer(EntityPlayer player) {
 		if (player == null) return;
-		String text = message();
-		if (!text.isEmpty()) player.addChatMessage(new ChatComponentText(text));
+		String version = newerVersion;
+		if (version == null || version.isEmpty()) return;
+		player.addChatMessage(chatMessage());
 	}
 
 	/**
