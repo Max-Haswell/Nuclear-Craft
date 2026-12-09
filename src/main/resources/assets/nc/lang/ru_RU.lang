@@ -1342,3 +1342,11 @@ nc.tooltip.salt_fission_mb_controller=Контроллер солевого ре
 tile.acceleratorElectromagnetIdle.name=Электромагнит ускорителя
 tile.acceleratorElectromagnetActive.name=Электромагнит ускорителя
 nc.tooltip.accelerator_electromagnet=Блок кольца синхротрона: удерживает пучок на орбите
+
+tile.fissionPort.name=Порт реактора деления
+nc.tooltip.fission_port=Ставится в стенку реактора вместо обшивки: даёт автоматизации доступ к содержимому контроллера
+tile.fusionCore.name=Ядро термоядерного реактора
+nc.tooltip.fusion_core=Сердце установки: в 2.19d вокруг него выкладывают сферу из электромагнитов
+tile.fusionDummySide.name=Обшивка сферы реактора
+tile.fusionDummyTop.name=Верх сферы реактора
+nc.tooltip.fusion_dummy=Элемент сферы термоядерного реактора

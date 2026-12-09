@@ -84,6 +84,9 @@ import nc.block.multiblock.BlockHeatExchanger;
 import nc.block.multiblock.BlockHeatExchangerPart;
 import nc.block.multiblock.BlockHeatExchangerTube;
 import nc.block.accelerator.BlockAcceleratorElectromagnet;
+import nc.block.generator.BlockFusionCore;
+import nc.block.generator.BlockFusionDummy;
+import nc.block.reactor.BlockFissionPort;
 import nc.block.multiblock.BlockMultiblockPart;
 import nc.block.multiblock.BlockSaltFissionController;
 import nc.block.multiblock.BlockTurbineMulti;
@@ -1153,6 +1156,16 @@ public final class NCRegistry {
 	
 	NCRecipeRegistry.s(NCItems.material, 124, 122);
 	NCRecipeRegistry.s(NCItems.material, 125, 123);
+	
+	// --- Порт реактора и сфера термоядерного реактора 2.19d ---
+	NCBlocks.fissionPort = new BlockFissionPort().setup().setBlockName("fissionPort");
+	GameRegistry.registerBlock(NCBlocks.fissionPort, ItemBlockMultiblockPart.class, "fissionPort", "nc.tooltip.fission_port");
+	NCBlocks.fusionCore = new BlockFusionCore().setBlockName("fusionCore");
+	GameRegistry.registerBlock(NCBlocks.fusionCore, ItemBlockMultiblockPart.class, "fusionCore", "nc.tooltip.fusion_core");
+	NCBlocks.fusionDummySide = new BlockFusionDummy(false).setBlockName("fusionDummySide");
+	GameRegistry.registerBlock(NCBlocks.fusionDummySide, ItemBlockMultiblockPart.class, "fusionDummySide", "nc.tooltip.fusion_dummy");
+	NCBlocks.fusionDummyTop = new BlockFusionDummy(true).setBlockName("fusionDummyTop");
+	GameRegistry.registerBlock(NCBlocks.fusionDummyTop, ItemBlockMultiblockPart.class, "fusionDummyTop", "nc.tooltip.fusion_dummy");
 	
 	// --- Электромагниты ускорителя 2.19d ---
 	NCBlocks.acceleratorElectromagnetIdle = new BlockAcceleratorElectromagnet(false).setBlockName("acceleratorElectromagnetIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);

@@ -370,6 +370,13 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.parts, 1, 26), new Object[] {"ingotSiliconCarbide", "ingotSiliconCarbide", "dustSilicon"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.parts, 1, 27), true, new Object[] {"PAP", "ABA", "PAP", 'P', "plateReinforced", 'A', "ingotHSLASteel", 'B', "ingotZircaloy"}));
 	
+	// --- порт реактора и сфера термоядерного реактора 2.19d ---
+	// Порт ставится в стенку корпуса: обшивка реактора плюс рама и труба.
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.fissionPort, 2), new Object[] {new ItemStack(NCBlocks.reactorBlock, 1), new ItemStack(NCBlocks.reactorCasingTransparent, 1), "plateAdvanced"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionCore, 1), true, new Object[] {"PEP", "EHE", "PEP", 'P', "plateElite", 'E', "ingotExtreme", 'H', "ingotHardCarbon"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionDummySide, 4), true, new Object[] {"EE", "EE", 'E', "ingotExtreme"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionDummyTop, 4), true, new Object[] {"EPE", "PEP", "EPE", 'E', "ingotExtreme", 'P', "plateElite"}));
+	
 	// --- электромагниты ускорителя 2.19d ---
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.acceleratorElectromagnetIdle, 4), true, new Object[] {"YCY", "CMC", "YCY", 'Y', "ingotYttrium", 'C', "ingotCopper", 'M', "ingotMagnesiumDiboride"}));
 	

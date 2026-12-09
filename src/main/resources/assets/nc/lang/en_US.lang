@@ -1337,3 +1337,11 @@ nc.tooltip.salt_fission_mb_controller=Controller of a molten salt reactor. Build
 tile.acceleratorElectromagnetIdle.name=Accelerator Electromagnet
 tile.acceleratorElectromagnetActive.name=Accelerator Electromagnet
 nc.tooltip.accelerator_electromagnet=A block of the synchrotron ring that keeps the beam on its orbit
+
+tile.fissionPort.name=Fission Reactor Port
+nc.tooltip.fission_port=Place this block in the shell of a fission reactor in place of some reactor casing to give automation access to the controller
+tile.fusionCore.name=Fusion Reactor Core
+nc.tooltip.fusion_core=The heart of the fusion reactor: in 2.19d a sphere of electromagnets is built around it
+tile.fusionDummySide.name=Fusion Reactor Casing
+tile.fusionDummyTop.name=Fusion Reactor Top
+nc.tooltip.fusion_dummy=A block of the fusion reactor sphere

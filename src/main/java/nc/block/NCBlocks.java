@@ -57,6 +57,11 @@ public class NCBlocks {
 	public static Block turbineBlade;
 	public static Block heatExchangerIdle;
 	public static Block heatExchangerActive;
+	// Порт реактора и ядро термоядерного реактора 2.19d
+	public static Block fissionPort;
+	public static Block fusionCore;
+	public static Block fusionDummySide;
+	public static Block fusionDummyTop;
 	// Электромагниты ускорителя 2.19d
 	public static Block acceleratorElectromagnetIdle;
 	public static Block acceleratorElectromagnetActive;
