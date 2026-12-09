@@ -68,6 +68,8 @@ public final class NCConfig {
 	NuclearCraft.oreSizeMagnesium = config.getInt("Chunk Size", "0.8: Magnesium Ore", 7, 1, 100, "");
 	NuclearCraft.oreRarityMagnesium = config.getInt("Gen Rate", "0.8: Magnesium Ore", 7, 1, 100, "");
 	NuclearCraft.oreMaxHeightMagnesium = config.getInt("Max Height", "0.8: Magnesium Ore", 24, 1, 255, "");
+	// Нижние границы генерации руд 2.19d (ore_min_height)
+	nc.worldgen.OreHeightConfig.load(config);
 	NuclearCraft.oreGenPlutonium = config.getBoolean("Generation", "0.9: Plutonium Ore", true, "");
 	NuclearCraft.oreSizePlutonium = config.getInt("Chunk Size", "0.9: Plutonium Ore", 17, 1, 100, "");
 	NuclearCraft.oreRarityPlutonium = config.getInt("Gen Rate", "0.9: Plutonium Ore", 1, 1, 100, "");

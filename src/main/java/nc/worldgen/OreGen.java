@@ -50,39 +50,39 @@ public class OreGen implements IWorldGenerator {
 	void generateSurface(Random random, int xChunk, int zChunk, World world) {
 		int xPos, yPos, zPos;
         if (NuclearCraft.oreGenCopper)
-        { for (int i = 0; i < NuclearCraft.oreRarityCopper; i++) { xPos = xChunk + random.nextInt(16); yPos = random.nextInt(NuclearCraft.oreMaxHeightCopper); zPos = zChunk + random.nextInt(16);
+        { for (int i = 0; i < NuclearCraft.oreRarityCopper; i++) { xPos = xChunk + random.nextInt(16); yPos = nc.worldgen.OreHeightConfig.of(0) + random.nextInt(Math.max(1, NuclearCraft.oreMaxHeightCopper - nc.worldgen.OreHeightConfig.of(0))); zPos = zChunk + random.nextInt(16);
                 copper.generate(world, random, xPos, yPos, zPos); } }
 
         if (NuclearCraft.oreGenTin)
-        { for (int i = 0; i < NuclearCraft.oreRarityTin; i++) { xPos = xChunk + random.nextInt(16); yPos = random.nextInt(NuclearCraft.oreMaxHeightTin); zPos = zChunk + random.nextInt(16);
+        { for (int i = 0; i < NuclearCraft.oreRarityTin; i++) { xPos = xChunk + random.nextInt(16); yPos = nc.worldgen.OreHeightConfig.of(1) + random.nextInt(Math.max(1, NuclearCraft.oreMaxHeightTin - nc.worldgen.OreHeightConfig.of(1))); zPos = zChunk + random.nextInt(16);
                 tin.generate(world, random, xPos, yPos, zPos); } }
 
         if (NuclearCraft.oreGenLead)
-        { for (int i = 0; i < NuclearCraft.oreRarityLead; i++) { xPos = xChunk + random.nextInt(16); yPos = random.nextInt(NuclearCraft.oreMaxHeightLead); zPos = zChunk + random.nextInt(16);
+        { for (int i = 0; i < NuclearCraft.oreRarityLead; i++) { xPos = xChunk + random.nextInt(16); yPos = nc.worldgen.OreHeightConfig.of(2) + random.nextInt(Math.max(1, NuclearCraft.oreMaxHeightLead - nc.worldgen.OreHeightConfig.of(2))); zPos = zChunk + random.nextInt(16);
                 lead.generate(world, random, xPos, yPos, zPos); } }
 
         if (NuclearCraft.oreGenSilver)
-        { for (int i = 0; i < NuclearCraft.oreRaritySilver; i++) { xPos = xChunk + random.nextInt(16); yPos = random.nextInt(NuclearCraft.oreMaxHeightSilver); zPos = zChunk + random.nextInt(16);
+        { for (int i = 0; i < NuclearCraft.oreRaritySilver; i++) { xPos = xChunk + random.nextInt(16); yPos = nc.worldgen.OreHeightConfig.of(3) + random.nextInt(Math.max(1, NuclearCraft.oreMaxHeightSilver - nc.worldgen.OreHeightConfig.of(3))); zPos = zChunk + random.nextInt(16);
                 silver.generate(world, random, xPos, yPos, zPos); } }
 
         if (NuclearCraft.oreGenUranium)
-        { for (int i = 0; i < NuclearCraft.oreRarityUranium; i++) { xPos = xChunk + random.nextInt(16); yPos = random.nextInt(NuclearCraft.oreMaxHeightUranium); zPos = zChunk + random.nextInt(16);
+        { for (int i = 0; i < NuclearCraft.oreRarityUranium; i++) { xPos = xChunk + random.nextInt(16); yPos = nc.worldgen.OreHeightConfig.of(4) + random.nextInt(Math.max(1, NuclearCraft.oreMaxHeightUranium - nc.worldgen.OreHeightConfig.of(4))); zPos = zChunk + random.nextInt(16);
                 uranium.generate(world, random, xPos, yPos, zPos); } }
 
         if (NuclearCraft.oreGenThorium)
-        { for (int i = 0; i < NuclearCraft.oreRarityThorium; i++) { xPos = xChunk + random.nextInt(16); yPos = random.nextInt(NuclearCraft.oreMaxHeightThorium); zPos = zChunk + random.nextInt(16);
+        { for (int i = 0; i < NuclearCraft.oreRarityThorium; i++) { xPos = xChunk + random.nextInt(16); yPos = nc.worldgen.OreHeightConfig.of(5) + random.nextInt(Math.max(1, NuclearCraft.oreMaxHeightThorium - nc.worldgen.OreHeightConfig.of(5))); zPos = zChunk + random.nextInt(16);
                 thorium.generate(world, random, xPos, yPos, zPos); } }
         
         if (NuclearCraft.oreGenLithium)
-        { for (int i = 0; i < NuclearCraft.oreRarityLithium; i++) { xPos = xChunk + random.nextInt(16); yPos = random.nextInt(NuclearCraft.oreMaxHeightLithium); zPos = zChunk + random.nextInt(16);
+        { for (int i = 0; i < NuclearCraft.oreRarityLithium; i++) { xPos = xChunk + random.nextInt(16); yPos = nc.worldgen.OreHeightConfig.of(6) + random.nextInt(Math.max(1, NuclearCraft.oreMaxHeightLithium - nc.worldgen.OreHeightConfig.of(6))); zPos = zChunk + random.nextInt(16);
                 lithium.generate(world, random, xPos, yPos, zPos); } }
         
         if (NuclearCraft.oreGenBoron)
-        { for (int i = 0; i < NuclearCraft.oreRarityBoron; i++) { xPos = xChunk + random.nextInt(16); yPos = random.nextInt(NuclearCraft.oreMaxHeightBoron); zPos = zChunk + random.nextInt(16);
+        { for (int i = 0; i < NuclearCraft.oreRarityBoron; i++) { xPos = xChunk + random.nextInt(16); yPos = nc.worldgen.OreHeightConfig.of(7) + random.nextInt(Math.max(1, NuclearCraft.oreMaxHeightBoron - nc.worldgen.OreHeightConfig.of(7))); zPos = zChunk + random.nextInt(16);
                 boron.generate(world, random, xPos, yPos, zPos); } }
         
         if (NuclearCraft.oreGenMagnesium)
-        { for (int i = 0; i < NuclearCraft.oreRarityMagnesium; i++) { xPos = xChunk + random.nextInt(16); yPos = random.nextInt(NuclearCraft.oreMaxHeightMagnesium); zPos = zChunk + random.nextInt(16);
+        { for (int i = 0; i < NuclearCraft.oreRarityMagnesium; i++) { xPos = xChunk + random.nextInt(16); yPos = nc.worldgen.OreHeightConfig.of(8) + random.nextInt(Math.max(1, NuclearCraft.oreMaxHeightMagnesium - nc.worldgen.OreHeightConfig.of(8))); zPos = zChunk + random.nextInt(16);
                 magnesium.generate(world, random, xPos, yPos, zPos); } }
 	}
     
