@@ -80,7 +80,7 @@ jobs:
           # Версии, закреплённые в build.gradle (ext.libVersions)
           CCC_VER="1.5.2"
           NEI_VER="2.9.28-GTNH"
-          IC2_VER="2.2.884-experimental"
+          IC2_VER="2.2.884"
           echo "CCC_VER=$CCC_VER" >> "$GITHUB_ENV"
           echo "NEI_VER=$NEI_VER" >> "$GITHUB_ENV"
           echo "IC2_VER=$IC2_VER" >> "$GITHUB_ENV"
@@ -150,11 +150,11 @@ jobs:
             "https://github.com/GTNewHorizons/CodeChickenCore/releases/download/$CCC_VER/CodeChickenCore-$CCC_VER-dev.jar" || rc=1
           get NotEnoughItems-dev.jar \
             "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/$NEI_VER/NotEnoughItems-$NEI_VER-dev.jar" || rc=1
-          # Имя файла API в релизе форка не содержит суффикса «-experimental»
-          # (тег v2.2.884-experimental, файл Industrial.Craft.2-v2.2.884-api.jar),
-          # поэтому скачиваем под постоянным именем.
+          # Тег релиза форка — ровно версия (v2.2.884): суффикса «-experimental»
+          # в теге нет, файл API называется Industrial.Craft.2-v2.2.884-api.jar.
+          # Скачиваем под постоянным именем lib/Industrial.Craft.2-api.jar.
           IC2_REL="v$IC2_VER"
-          IC2_FILE="Industrial.Craft.2-v${IC2_VER%-experimental}-api.jar"
+          IC2_FILE="Industrial.Craft.2-v$IC2_VER-api.jar"
           get "Industrial.Craft.2-api.jar" \
             "https://github.com/Max-Haswell/Industrial-Craft-2/releases/download/$IC2_REL/$IC2_FILE" || rc=1
 

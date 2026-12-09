@@ -47,7 +47,7 @@ repositories {
 ext.libVersions = [
     codeChickenCore: "1.5.2",
     notEnoughItems : "2.9.28-GTNH",
-    ic2Api         : "2.2.884-experimental",
+    ic2Api         : "2.2.884",
 ]
 
 dependencies {
