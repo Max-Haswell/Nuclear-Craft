@@ -1365,3 +1365,7 @@ tile.condenserComputerPort.name=Condenser Computer Port
 tile.fusionElectromagnetTransparentIdle.name=Fusion Electromagnet (Transparent)
 tile.fusionElectromagnetTransparentActive.name=Fusion Electromagnet (Transparent)
 nc.tooltip.fusion_electromagnet_transparent=Transparent magnet of the fusion reactor sphere: lets you see the plasma inside
+
+tile.fuelReprocessorActive.name=Fuel Reprocessor
+tile.extractorActive.name=Extractor
+tile.electromagnetSupercoolerActive.name=Electromagnet Supercooler

@@ -1100,7 +1100,7 @@ tile.blockDepletedCurium.name=Блок обеднённого кюрия
 tile.blockDepletedBerkelium.name=Блок обеднённого берклия
 tile.blockDepletedCalifornium.name=Блок обеднённого калифорния
 item.reactorDoor.name=Дверь реактора
-tile.electromagnetSupercoolerIdle.name=Сверхпроводящий охладитель электромагнита
+tile.electromagnetSupercoolerIdle.name=Охладитель электромагнитов
 nc.tooltip.electromagnet_supercooler=Держит электромагниты холодными; заполняется хладагентом по трубам
 tile.reactorCasingTransparent.name=Прозрачная обшивка реактора
 tile.fuelReprocessorIdle.name=Репроцессор отработавшего топлива
@@ -1370,3 +1370,7 @@ tile.condenserComputerPort.name=Компьютерный порт конденс
 tile.fusionElectromagnetTransparentIdle.name=Термоядерный электромагнит (прозрачный)
 tile.fusionElectromagnetTransparentActive.name=Термоядерный электромагнит (прозрачный)
 nc.tooltip.fusion_electromagnet_transparent=Прозрачный магнит сферы термоядерного реактора: через него видно плазму внутри
+
+tile.fuelReprocessorActive.name=Переработчик топлива
+tile.extractorActive.name=Экстрактор
+tile.electromagnetSupercoolerActive.name=Охладитель электромагнитов
