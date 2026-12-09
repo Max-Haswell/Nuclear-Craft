@@ -202,6 +202,22 @@ public class NCBlocks {
 	public static Block blockHelium;
 	public static Block blockFusionPlasma;
 	public static Block blockSteam;
+	// Жидкости 2.19d
+	public static Block blockAcid;
+	public static Block blockCorrosiveAcid;
+	public static Block blockChocolate;
+	public static Block blockUnsweetenedChocolate;
+	public static Block blockCoolant;
+	public static Block blockHotCoolant;
+	public static Block blockCorium;
+	public static Block blockCryotheum;
+	public static Block blockFissionFuel;
+	public static Block blockFlammable;
+	public static Block blockGlowstone;
+	public static Block blockHotGas;
+	public static Block blockMolten;
+	public static Block blockSaltSolution;
+	public static Block blockSugar;
 	public static Block blockDenseSteam;
 	public static Block blockSuperdenseSteam;
 	public static Block blockNitrogen;

@@ -603,6 +603,23 @@ public class NuclearCraft {
 	public static Fluid superdenseSteam;
 	public static Fluid nitrogen;
 	
+	// Жидкости 2.19d: кислоты, расплавы, хладагенты и газы
+	public static Fluid acid;
+	public static Fluid corrosiveAcid;
+	public static Fluid chocolate;
+	public static Fluid unsweetenedChocolate;
+	public static Fluid coolant;
+	public static Fluid hotCoolant;
+	public static Fluid corium;
+	public static Fluid cryotheum;
+	public static Fluid fissionFuel;
+	public static Fluid flammable;
+	public static Fluid glowstone;
+	public static Fluid hotGas;
+	public static Fluid molten;
+	public static Fluid saltSolution;
+	public static Fluid sugar;
+	
 	@SidedProxy(clientSide = "nc.proxy.ClientProxy", serverSide = "nc.proxy.CommonProxy")
 	public static CommonProxy NCProxy;
 	

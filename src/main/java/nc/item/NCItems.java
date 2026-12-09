@@ -87,6 +87,22 @@ public class NCItems {
 	public static Item radaway;
 	/** Радвей замедленного действия 2.19d. */
 	public static Item radawaySlow;
+	// Вёдра жидкостей 2.19d
+	public static Item bucketAcid;
+	public static Item bucketCorrosiveAcid;
+	public static Item bucketChocolate;
+	public static Item bucketUnsweetenedChocolate;
+	public static Item bucketCoolant;
+	public static Item bucketHotCoolant;
+	public static Item bucketCorium;
+	public static Item bucketCryotheum;
+	public static Item bucketFissionFuel;
+	public static Item bucketFlammable;
+	public static Item bucketGlowstone;
+	public static Item bucketHotGas;
+	public static Item bucketMolten;
+	public static Item bucketSaltSolution;
+	public static Item bucketSugar;
 	/** Литий-ионный элемент 2.19d. */
 	public static Item lithiumIonCell;
 	public static Item geiger;
