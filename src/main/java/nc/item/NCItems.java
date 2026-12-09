@@ -79,6 +79,7 @@ public class NCItems {
 
 	public static Item fuel;
 	public static Item material;
+	public static Item configurationBlueprint;
 	/** Сплавы корпуса и труб теплообменника: термопроводящий, карбид кремния, SiC-SiC. */
 	public static Item alloy;
 	/** Соединения 2.19d: фториды, гидроксиды, смеси. */

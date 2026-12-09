@@ -128,6 +128,7 @@ import nc.block.storage.BlockVoltaicPile;
 import nc.item.ItemAntimatter;
 import nc.item.ItemBattery;
 import nc.item.ItemCompound;
+import nc.item.ItemConfigurationBlueprint;
 import nc.item.ItemDominos;
 import nc.item.ItemEnderChest;
 import nc.item.ItemFoodNC;
@@ -909,6 +910,7 @@ public final class NCRegistry {
 	// Item Registry
 	GameRegistry.registerItem(NCItems.fuel = new ItemFuel(), "fuel");
 	GameRegistry.registerItem(NCItems.material = new ItemMaterial(), "material");
+	GameRegistry.registerItem(NCItems.configurationBlueprint = new ItemConfigurationBlueprint(false), "configuration_blueprint");
 	GameRegistry.registerItem(NCItems.alloy = new ItemAlloy(), "alloy");
 	GameRegistry.registerItem(NCItems.compound = new ItemCompound(), "compound");
 	GameRegistry.registerItem(NCItems.radaway = new ItemRadAway(), "radaway");

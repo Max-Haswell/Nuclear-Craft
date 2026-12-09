@@ -1345,3 +1345,6 @@ nc.tooltip.fusion_core=The heart of the fusion reactor: in 2.19d a sphere of ele
 tile.fusionDummySide.name=Fusion Reactor Casing
 tile.fusionDummyTop.name=Fusion Reactor Top
 nc.tooltip.fusion_dummy=A block of the fusion reactor sphere
+
+item.configuration_blueprint.name=Configuration Blueprint
+item.configuration_blueprint_empty.name=Configuration Blueprint (Empty)

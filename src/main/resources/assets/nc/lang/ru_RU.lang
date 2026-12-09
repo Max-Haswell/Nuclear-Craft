@@ -1350,3 +1350,6 @@ nc.tooltip.fusion_core=Сердце установки: в 2.19d вокруг н
 tile.fusionDummySide.name=Обшивка сферы реактора
 tile.fusionDummyTop.name=Верх сферы реактора
 nc.tooltip.fusion_dummy=Элемент сферы термоядерного реактора
+
+item.configuration_blueprint.name=Чертёж конфигурации
+item.configuration_blueprint_empty.name=Чертёж конфигурации (пустой)
