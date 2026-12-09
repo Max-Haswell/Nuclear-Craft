@@ -911,6 +911,7 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.fuel = new ItemFuel(), "fuel");
 	GameRegistry.registerItem(NCItems.material = new ItemMaterial(), "material");
 	GameRegistry.registerItem(NCItems.configurationBlueprint = new ItemConfigurationBlueprint(false), "configuration_blueprint");
+	GameRegistry.registerItem(new ItemConfigurationBlueprint(true), "configuration_blueprint_empty");
 	GameRegistry.registerItem(NCItems.alloy = new ItemAlloy(), "alloy");
 	GameRegistry.registerItem(NCItems.compound = new ItemCompound(), "compound");
 	GameRegistry.registerItem(NCItems.radaway = new ItemRadAway(), "radaway");
