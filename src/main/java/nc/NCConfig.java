@@ -76,8 +76,6 @@ public final class NCConfig {
 		"Проверять обновления мода на GitHub при запуске. Новее версия сообщается игроку в чат.");
 	NuclearCraft.updateToken = config.getString("GitHub Token", "0.9: General", "",
 		"Необязательный токен GitHub для проверки обновлений. Без него API GitHub тоже работает, но лимит 60 запросов в час на IP.");
-	NuclearCraft.logLevel = config.getInt("Log Level", "0.9: General", 1, 0, 2,
-		"0 — только важное, 1 — рецепты и загрузка (по умолчанию), 2 — отладочные сообщения.");
 	NuclearCraft.oreGenPlutonium = config.getBoolean("Generation", "0.9: Plutonium Ore", true, "");
 	NuclearCraft.oreSizePlutonium = config.getInt("Chunk Size", "0.9: Plutonium Ore", 17, 1, 100, "");
 	NuclearCraft.oreRarityPlutonium = config.getInt("Gen Rate", "0.9: Plutonium Ore", 1, 1, 100, "");

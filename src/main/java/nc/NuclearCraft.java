@@ -288,8 +288,6 @@ public class NuclearCraft {
 	public static boolean updateCheckEnabled;
 	/** Необязательный токен GitHub: API разрешает 60 запросов в час без него. */
 	public static String updateToken;
-	/** Уровень логирования: 0 — только важное, 1 — рецепты и загрузка, 2 — отладка. */
-	public static int logLevel;
 	public static int collectorSpeed;
 	public static int electrolyserSpeed;
 	public static int electrolyserEfficiency;
