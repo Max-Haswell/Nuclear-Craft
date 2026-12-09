@@ -1153,8 +1153,6 @@ public final class NCRegistry {
 	NCRecipeRegistry.s(NCItems.material, 124, 122);
 	NCRecipeRegistry.s(NCItems.material, 125, 123);
 	
-	}
-	
 	// --- Конденсатор 2.19d: три трубы, по одной на материал ---
 	NCBlocks.condenserTubeCopper = new BlockMultiblockPart("multiblock", false, "heatExchangerCondenserTubeCopper").setBlockName("condenserTubeCopper").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.condenserTubeCopper, ItemBlockMultiblockPart.class, "condenserTubeCopper", "nc.tooltip.condenser_tube");
@@ -1223,5 +1221,5 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.saltFissionVent, ItemBlockMultiblockPart.class, "saltFissionVent", "nc.tooltip.salt_fission_vent");
 	NCBlocks.saltFissionVessel = new BlockMultiblockPart("saltFission", false, "salt_fission_vessel").setBlockName("saltFissionVessel").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionVessel, ItemBlockMultiblockPart.class, "saltFissionVessel", "nc.tooltip.salt_fission_vessel");
-	
+	}
 }
