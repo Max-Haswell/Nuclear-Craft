@@ -263,6 +263,13 @@ jobs:
           # Файлы дублируем как замечания — так имя видно без скачивания журнала
           for f in build/libs/*.jar; do echo "Файл: $f"; done
           test -f "build/libs/NuclearCraft-$MOD_VERSION--1.7.10.jar"
+          # Версия внутри jar: по ней мод сравнивает себя с последним релизом
+          # в автопроверке обновлений. Если файла нет — проверка «у вас …»
+          # покажет константу из кода, поэтому падаем сразу.
+          JAR="build/libs/NuclearCraft-$MOD_VERSION--1.7.10.jar"
+          INNER=$(unzip -p "$JAR" nc_version.txt | tr -d '[:space:]')
+          echo "Версия в jar: $INNER (ожидается $MOD_VERSION)"
+          test "$INNER" = "$MOD_VERSION"
 
       - name: Подготовка релизного файла и списка изменений
         run: |
