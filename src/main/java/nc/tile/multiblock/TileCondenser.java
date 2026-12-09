@@ -29,6 +29,14 @@ public class TileCondenser extends TileMultiblockMachine {
 
 	public static final int CAPACITY = 1000000;
 	public static final int TANK_CAPACITY = 32000;
+	/**
+	 * Ёмкость теплового буфера конденсатора.
+	 *
+	 * Конденсатор в цепочке — холодильник: он забирает тепло у турбины и
+	 * рассеивает его, поэтому буфер маленький и почти всегда пустой. Он нужен
+	 * лишь для того, чтобы показать в интерфейсе, сколько тепла пришло за тик.
+	 */
+	public static final long HEAT_CAPACITY = 32000L;
 
 	/** Бак конденсата: вода, которую забирают трубы. */
 	public FluidTank waterTank;
@@ -45,7 +53,7 @@ public class TileCondenser extends TileMultiblockMachine {
 	private boolean active;
 
 	public TileCondenser() {
-		super(CAPACITY, 5000, TANK_CAPACITY);
+		super(CAPACITY, 5000, TANK_CAPACITY, HEAT_CAPACITY);
 		waterTank = new FluidTank(TANK_CAPACITY);
 	}
 
@@ -59,7 +67,13 @@ public class TileCondenser extends TileMultiblockMachine {
 			active = isWorking();
 			nc.block.multiblock.BlockCondenserController.updateBlockState(active, worldObj, xCoord, yCoord, zCoord);
 		}
-		if (!worldObj.isRemote) pushWater();
+		if (!worldObj.isRemote) {
+			pushWater();
+			// Буфер — счётчик «сколько тепла прошло за тик», к следующему
+			// тику его нужно обнулить, иначе турбина будет снимать больше,
+			// чем конденсатор рассеял.
+			acceptHeat(0);
+		}
 	}
 
 	private int worldTicks() {
@@ -150,6 +164,37 @@ public class TileCondenser extends TileMultiblockMachine {
 		// Конденсатор отдаёт немного энергии за перекачку воды.
 		storage.receiveEnergy(steamUsage * 2 * tubeMultiplier() / 100, false);
 	}
+
+	/**
+	 * Принять тепло от соседней турбины.
+	 *
+	 * Конденсатор рассеивает тепло с водой: на каждый милливедр конденсата
+	 * уходит {@link #HEAT_DISSIPATION} единиц тепла. Возвращает, сколько
+	 * тепла удалось принять — турбина снимает ровно это количество.
+	 */
+	public long acceptHeat(long available) {
+		if (worldObj == null) return 0;
+		// Ноль — это обнуление счётчика за тик, а не попытка принять тепло.
+		if (available <= 0) {
+			heatBuffer.setHeatStored(0);
+			return 0;
+		}
+		// Столько тепла корпус рассеивает за тик: 40 единиц плюс по 4 за
+		// каждый блок конденсационной трубы внутри.
+		long limit = 40L + (long) tubes * 4L;
+		long wanted = Math.min(available, limit);
+		// Тепло уносит конденсат: один милливедр на HEAT_DISSIPATION единиц.
+		int water = (int) Math.ceil((double) wanted / (double) HEAT_DISSIPATION);
+		int accepted = water > 0 ? waterTank.fill(new FluidStack(FluidRegistry.WATER, water), true) : 0;
+		// Если конденсат не помещается, остаток уходит в воздух — вдвое хуже.
+		long dissipated = accepted > 0 ? Math.min(wanted, (long) accepted * HEAT_DISSIPATION) : wanted / 2L;
+		// Буфер только для интерфейса: сколько тепла прошло за последний тик.
+		heatBuffer.setHeatStored(Math.min(dissipated, heatBuffer.getHeatCapacity()));
+		return dissipated;
+	}
+
+	/** Сколько тепла уносит милливедр конденсата. */
+	public static final long HEAT_DISSIPATION = 20L;
 
 	/** Отдать конденсат соседям. */
 	private void pushWater() {

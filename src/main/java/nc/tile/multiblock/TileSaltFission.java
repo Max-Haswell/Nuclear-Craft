@@ -27,6 +27,10 @@ public class TileSaltFission extends TileMultiblockMachine {
 
 	public static final int CAPACITY = 2000000;
 	public static final int TANK_CAPACITY = 32000;
+	/** Ёмкость теплового контура реактора. */
+	public static final long HEAT_CAPACITY = 4800000L;
+	/** Сколько тепла даёт один сосуд за тик. */
+	public static final long HEAT_PER_VESSEL = 400L;
 
 	/** Сколько пара выдаётся в тик, mB. */
 	public int steamOutput;
@@ -38,7 +42,7 @@ public class TileSaltFission extends TileMultiblockMachine {
 	private boolean active;
 
 	public TileSaltFission() {
-		super(CAPACITY, 10000, TANK_CAPACITY);
+		super(CAPACITY, 10000, TANK_CAPACITY, HEAT_CAPACITY);
 	}
 
 	public void updateEntity() {
@@ -51,7 +55,10 @@ public class TileSaltFission extends TileMultiblockMachine {
 			active = isWorking();
 			nc.block.multiblock.BlockSaltFissionController.updateBlockState(active, worldObj, xCoord, yCoord, zCoord);
 		}
-		if (!worldObj.isRemote) pushSteam();
+		if (!worldObj.isRemote) {
+			pushSteam();
+			coolDown();
+		}
 	}
 
 	private int worldTicks() {
@@ -145,8 +152,13 @@ public class TileSaltFission extends TileMultiblockMachine {
 		steamOutput = 0;
 		if (!isComplete() || vessels <= 0) return;
 		double bonus = moderators > 0 ? 1D + Math.min(1D, (double) moderators / (double) vessels) : 1D;
-		// 20 mB пара в тик с сосуда, с поправкой на модератор.
-		steamOutput = (int) Math.round(vessels * 20D * bonus);
+		// Сосуды греют контур. Расплавленная соль держит тепло, поэтому
+		// мощность пара зависит от температуры: пока контур не остыл за счёт
+		// теплообменника, реактор почти не парит.
+		heatBuffer.addHeat((long) Math.round(vessels * HEAT_PER_VESSEL * bonus), false);
+		double efficiency = 0.25D + 0.75D * heatBuffer.getTemperature();
+		// 20 mB пара в тик с сосуда, с поправкой на модератор и нагрев.
+		steamOutput = (int) Math.round(vessels * 20D * bonus * efficiency);
 		if (steamOutput <= 0) return;
 		if (tank.getFluidAmount() + steamOutput > tank.getCapacity()) {
 			steamOutput = Math.max(0, tank.getCapacity() - tank.getFluidAmount());
@@ -155,8 +167,42 @@ public class TileSaltFission extends TileMultiblockMachine {
 			tank.fill(new FluidStack(NuclearCraft.steam, steamOutput), true);
 		}
 		// Тепло — это и есть энергия: часть уходит прямо в буфер, остальное
-		// можно забрать с паром через трубы.
-		storage.receiveEnergy(vessels * 10, false);
+		// забирает пар и теплообменник. Чем горячее контур, тем больше снимается.
+		storage.receiveEnergy((int) Math.round(vessels * 10 * efficiency), false);
+	}
+
+	/** Тепло контура в процентах от ёмкости — для интерфейса. */
+	public int heatPercent() {
+		return (int) Math.round(heatBuffer.getTemperature() * 100D);
+	}
+
+	/**
+	 * Остывание контура.
+	 *
+	 * Тепло снимает теплообменник — именно в него реактор гонит пар через
+	 * трубы. Поэтому остывание считается только при соседнем
+	 * теплообменнике; без него контур остаётся горячим, и мощность падает
+	 * до четверти — как в апстриме, где реактору нужен замкнутый контур.
+	 */
+	protected void coolDown() {
+		long stored = heatBuffer.getHeatStored();
+		if (stored <= 0) return;
+		long taken = 0;
+		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
+			net.minecraft.tileentity.TileEntity tile = worldObj.getTileEntity(
+				xCoord + side.offsetX, yCoord + side.offsetY, zCoord + side.offsetZ);
+			if (tile instanceof nc.tile.multiblock.TileHeatExchanger) {
+				// Теплообменник забирает тепло в обмен на свой пар — берём
+				// столько, сколько он реально может обработать.
+				taken += ((nc.tile.multiblock.TileHeatExchanger) tile).removeHeat(stored - taken);
+			} else if (tile instanceof nc.tile.other.TileActiveCooler) {
+				taken += ((nc.tile.other.TileActiveCooler) tile).coolHeat(stored - taken);
+			}
+			if (taken >= stored) break;
+		}
+		heatBuffer.removeHeat(taken, false);
+		// Соль держит тепло: без контура оно уходит очень медленно.
+		heatBuffer.removeHeat(Math.max(1L, heatBuffer.getHeatStored() / 8000L), false);
 	}
 
 	/** Отдать пар соседним трубам и бакам. */

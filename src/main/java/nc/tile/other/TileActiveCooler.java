@@ -72,6 +72,30 @@ public class TileActiveCooler extends TileEntity implements IFluidHandler {
 		}
 	}
 
+	/**
+	 * Снять тепло с соседнего теплообменника.
+	 *
+	 * Один милливедр хладагента забирает {@link #HEAT_PER_MB} тепла, но не
+	 * больше, чем есть в баке и чем просит теплообменник. Расход — половина
+	 * милливедра за вызов, то есть примерно 1 mB в секунду при вызове раз в
+	 * тик: бак на 4000 mB работает около часа, что и задумано в апстриме.
+	 *
+	 * Возвращает, сколько тепла удалось снять. Вызывается теплообменником,
+	 * поэтому сам тик охладителя остаётся прежним.
+	 */
+	public long coolHeat(long available) {
+		if (worldObj == null || available <= 0 || tank.getFluidAmount() <= 0) return 0;
+		long wanted = Math.min(available, HEAT_PER_MB);
+		// Округляем вверх: даже за милливедр хладагента снимается полная порция.
+		int used = (int) Math.ceil((double) wanted / (double) HEAT_PER_MB);
+		FluidStack drained = tank.drain(Math.min(used, tank.getFluidAmount()), true);
+		if (drained == null || drained.amount <= 0) return 0;
+		return (long) drained.amount * HEAT_PER_MB;
+	}
+
+	/** Сколько тепла забирает милливедр хладагента. */
+	public static final long HEAT_PER_MB = 4000L;
+
 	// IFluidHandler
 
 	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {

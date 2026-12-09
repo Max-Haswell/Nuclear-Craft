@@ -3,6 +3,7 @@ package nc.tile.multiblock;
 import cofh.api.energy.EnergyStorage;
 import cofh.api.energy.IEnergyHandler;
 import nc.NuclearCraft;
+import nc.tile.internal.heat.HeatBuffer;
 import nc.util.NCDirty;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
@@ -23,6 +24,11 @@ import net.minecraftforge.fluids.IFluidHandler;
  * бак, приём жидкости и отправка энергии в соседние машины. Здесь она
  * вынесена, чтобы контроллер писал только свою механику.
  *
+ * Здесь же лежит тепловой буфер. Тепло — отдельная величина: реактор и
+ * теплообменник греют контур, турбина и конденсатор его охлаждают, а энергия
+ * получается уже из разницы температур. Один буфер на всех наследуется от
+ * апстримного {@code HeatBuffer}.
+ *
  * Класс не знает, как проверяется структура — это дело контроллера и
  * {@link nc.multiblock.MultiblockValidator}.
  */
@@ -30,6 +36,8 @@ public abstract class TileMultiblockMachine extends TileEntity implements IEnerg
 	
 	public EnergyStorage storage;
 	public FluidTank tank;
+	/** Тепловой буфер: накопленное тепло и ёмкость контура. */
+	public HeatBuffer heatBuffer;
 	
 	/** Признак сборки структуры: 1 — собрана. */
 	public int complete;
@@ -42,8 +50,13 @@ public abstract class TileMultiblockMachine extends TileEntity implements IEnerg
 	protected long[] dirtyState;
 	
 	public TileMultiblockMachine(int energyCapacity, int energyTransfer, int tankCapacity) {
+		this(energyCapacity, energyTransfer, tankCapacity, 0L);
+	}
+
+	public TileMultiblockMachine(int energyCapacity, int energyTransfer, int tankCapacity, long heatCapacity) {
 		storage = new EnergyStorage(energyCapacity, energyTransfer);
 		tank = new FluidTank(tankCapacity);
+		heatBuffer = new HeatBuffer(heatCapacity);
 	}
 	
 	public void updateEntity() {
@@ -52,7 +65,8 @@ public abstract class TileMultiblockMachine extends TileEntity implements IEnerg
 			tickMachine();
 			pushEnergy();
 		}
-		dirtyState = NCDirty.update(this, dirtyState, storage.getEnergyStored(), tank.getFluidAmount(), complete);
+		dirtyState = NCDirty.update(this, dirtyState, storage.getEnergyStored(), tank.getFluidAmount(), complete,
+			heatBuffer.getHeatStored(), heatBuffer.getHeatCapacity());
 	}
 	
 	/** Механика конкретного мультиблока: расход жидкости, выработка. */
@@ -140,6 +154,7 @@ public abstract class TileMultiblockMachine extends TileEntity implements IEnerg
 		super.readFromNBT(nbt);
 		storage.readFromNBT(nbt.getCompoundTag("storage"));
 		tank.readFromNBT(nbt.getCompoundTag("tank"));
+		heatBuffer.readAll(nbt);
 		complete = nbt.getInteger("complete");
 		problem = nbt.getString("problem");
 		x0 = nbt.getInteger("x0"); y0 = nbt.getInteger("y0"); z0 = nbt.getInteger("z0");
@@ -154,6 +169,7 @@ public abstract class TileMultiblockMachine extends TileEntity implements IEnerg
 		NBTTagCompound fluid = new NBTTagCompound();
 		tank.writeToNBT(fluid);
 		nbt.setTag("tank", fluid);
+		heatBuffer.writeAll(nbt);
 		nbt.setInteger("complete", complete);
 		nbt.setString("problem", problem == null ? "" : problem);
 		nbt.setInteger("x0", x0); nbt.setInteger("y0", y0); nbt.setInteger("z0", z0);

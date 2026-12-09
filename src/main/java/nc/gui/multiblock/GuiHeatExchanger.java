@@ -44,6 +44,10 @@ public class GuiHeatExchanger extends GuiContainer {
 		this.fontRendererObj.drawString(energy, 8, 44, built ? -1 : 15597568);
 		String water = StatCollector.translateToLocal("gui.condensate") + ": " + this.entity.waterTank.getFluidAmount() + " mB";
 		this.fontRendererObj.drawString(water, 8, 56, built ? -1 : 15597568);
+		// Нагрев контура: с ним связан КПД, поэтому строка важнее запаса пара.
+		String heat = StatCollector.translateToLocal("gui.heat") + ": " + this.entity.heatPercent() + "%"
+			+ " (" + StatCollector.translateToLocal("gui.efficiency") + " " + this.entity.efficiencyPercent() + "%)";
+		this.fontRendererObj.drawString(heat, 8, 68, built ? 0xFFAA00 : 15597568);
 	}
 	
 	protected void drawGuiContainerBackgroundLayer(float var1, int var2, int var3) {

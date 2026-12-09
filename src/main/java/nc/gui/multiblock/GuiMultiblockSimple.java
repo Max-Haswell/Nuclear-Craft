@@ -1,17 +1,26 @@
 package nc.gui.multiblock;
 
 import nc.container.multiblock.ContainerMultiblockSimple;
+import nc.tile.multiblock.TileCondenser;
+import nc.tile.multiblock.TileMultiblockMachine;
+import nc.tile.multiblock.TileSaltFission;
+import nc.tile.multiblock.TileTurbine;
 import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
 
 /**
- * Простой интерфейс мультиблока: состояние, объём полости и энергия.
+ * Простой интерфейс мультиблока: состояние, объём полости, энергия и нагрев.
  *
- * Текстура — та же, что у теплообменника: у турбины и солевого реактора
- * раскладка такая же (инвентарь снизу, показатели сверху), отличаются только
- * подписи.
+ * Текстура — та же, что у теплообменника: у турбины, солевого реактора и
+ * конденсатора раскладка такая же (инвентарь снизу, показатели сверху),
+ * отличаются только подписи и набор строк.
+ *
+ * Нагрев контура показывается у всех трёх: у реактора он задаёт выработку
+ * пара, у турбины — мощность ротора, у конденсатора — сколько тепла он
+ * рассеял за последний тик.
  */
 public class GuiMultiblockSimple extends GuiContainer {
 
@@ -19,25 +28,68 @@ public class GuiMultiblockSimple extends GuiContainer {
 
 	private final TileEntity tile;
 
-	public GuiMultiblockSimple(ContainerMultiblockSimple container) {
-		this(container, null);
-	}
-
-	public GuiMultiblockSimple(ContainerMultiblockSimple container, TileEntity tile) {
-		super(container);
+	public GuiMultiblockSimple(InventoryPlayer inventory, TileEntity tile) {
+		super(new ContainerMultiblockSimple(inventory));
 		this.tile = tile;
+		this.xSize = 176;
+		this.ySize = 166;
 	}
 
 	protected void drawGuiContainerBackgroundLayer(float partial, int mouseX, int mouseY) {
 		mc.getTextureManager().bindTexture(TEXTURE);
-		int x = guiLeft;
-		int y = guiTop;
-		drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
+		drawTexturedModalRect(guiLeft, guiTop, 0, 0, xSize, ySize);
 	}
 
 	protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-		String title = tile == null ? "" : tile.getBlockType().getLocalizedName();
-		fontRendererObj.drawString(title, 8, 6, 0x404040);
+		boolean built = isBuilt();
+		int color = built ? -1 : 15597568;
+		String title = tile == null ? ""
+			: (built ? sizeString() + " " : "") + tile.getBlockType().getLocalizedName();
+		fontRendererObj.drawString(title, 8, 6, color);
+
+		if (tile instanceof TileSaltFission) {
+			TileSaltFission reactor = (TileSaltFission) tile;
+			line(StatCollector.translateToLocal("gui.vessels") + ": " + reactor.vessels
+				+ " / " + StatCollector.translateToLocal("gui.moderators") + " " + reactor.moderators, 20, color);
+			line(StatCollector.translateToLocal("gui.steamOutput") + ": " + reactor.steamOutput + " mB/t", 32, color);
+			line(StatCollector.translateToLocal("gui.steam") + ": " + reactor.tank.getFluidAmount() + " mB", 44, color);
+			heatLine(reactor, 56);
+			line(reactor.storage.getEnergyStored() + " RF", 68, color);
+		} else if (tile instanceof TileTurbine) {
+			TileTurbine turbine = (TileTurbine) tile;
+			line(turbine.generation + " RF/t, " + turbine.rpm + " " + StatCollector.translateToLocal("gui.rpm"), 20, color);
+			line(StatCollector.translateToLocal("gui.rotor") + ": " + turbine.rotorParts(), 32, color);
+			line(StatCollector.translateToLocal("gui.steam") + ": " + turbine.tank.getFluidAmount() + " mB", 44, color);
+			heatLine(turbine, 56);
+		} else if (tile instanceof TileCondenser) {
+			TileCondenser condenser = (TileCondenser) tile;
+			line(StatCollector.translateToLocal("gui.steam") + ": " + condenser.tank.getFluidAmount() + " mB", 20, color);
+			line(StatCollector.translateToLocal("gui.tubes") + ": " + condenser.tubes, 32, color);
+			heatLine(condenser, 44);
+			line(StatCollector.translateToLocal("gui.condensate") + ": " + condenser.waterTank.getFluidAmount() + " mB", 56, color);
+		} else if (tile instanceof TileMultiblockMachine) {
+			line(((TileMultiblockMachine) tile).storage.getEnergyStored() + " RF", 20, color);
+		}
+
 		fontRendererObj.drawString(StatCollector.translateToLocal("container.inventory"), 8, ySize - 96 + 2, 0x404040);
+	}
+
+	private void line(String text, int y, int color) {
+		fontRendererObj.drawString(text, 8, y, color);
+	}
+
+	private void heatLine(TileMultiblockMachine machine, int y) {
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.heat") + ": "
+			+ Math.round(machine.heatBuffer.getTemperature() * 100D) + "%", 8, y, 0xFFAA00);
+	}
+
+	private boolean isBuilt() {
+		return tile instanceof TileMultiblockMachine && ((TileMultiblockMachine) tile).completeBoolean();
+	}
+
+	private String sizeString() {
+		if (!(tile instanceof TileMultiblockMachine)) return "";
+		TileMultiblockMachine machine = (TileMultiblockMachine) tile;
+		return (machine.x1 - machine.x0 - 1) + "x" + (machine.y1 - machine.y0 - 1) + "x" + (machine.z1 - machine.z0 - 1);
 	}
 }

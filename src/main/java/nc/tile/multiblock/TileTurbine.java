@@ -40,7 +40,7 @@ public class TileTurbine extends TileMultiblockMachine {
 	private boolean active;
 
 	public TileTurbine() {
-		super(CAPACITY, 20000, TANK_CAPACITY);
+		super(CAPACITY, 20000, TANK_CAPACITY, HEAT_CAPACITY);
 	}
 
 	public void updateEntity() {
@@ -49,6 +49,7 @@ public class TileTurbine extends TileMultiblockMachine {
 			scanStructure();
 		}
 		super.updateEntity();
+		if (!worldObj.isRemote) coolDown();
 		if (!worldObj.isRemote && active != isWorking()) {
 			active = isWorking();
 			nc.block.multiblock.BlockTurbineMulti.updateBlockState(active, worldObj, xCoord, yCoord, zCoord);
@@ -172,14 +173,49 @@ public class TileTurbine extends TileMultiblockMachine {
 		net.minecraftforge.fluids.FluidStack drained = tank.drain(limit, true);
 		if (drained == null || drained.amount <= 0) return;
 		steamUsage = drained.amount;
+		// Пар сначала греет контур. Пока контур холодный, вся разница
+		// температур уходит в ротор; по мере нагрева мощность падает до нуля,
+		// поэтому турбине нужен конденсатор или охладитель рядом.
+		heatBuffer.addHeat((long) drained.amount * HEAT_PER_MB, false);
+		double efficiency = 1D - heatBuffer.getTemperature();
 		// 6 RF с милливедра на блок ротора, множитель материала лопастей —
 		// 100, 125 и 150 процентов.
 		int tierMultiplier = 100 + bladeTier() * 25;
-		generation = drained.amount * parts * tierMultiplier / 100;
-		rpm = 60 + parts * 5;
-		storage.receiveEnergy(generation, false);
+		generation = (int) Math.round(drained.amount * parts * tierMultiplier / 100D * efficiency);
+		rpm = (int) Math.round((60 + parts * 5) * efficiency);
+		if (generation > 0) storage.receiveEnergy(generation, false);
 		// Мятый пар выходит из турбины: отдаём его в собственный бак, чтобы
 		// трубы могли забрать его на конденсацию.
+	}
+
+	/** Тепло контура в процентах от ёмкости — для интерфейса. */
+	public int heatPercent() {
+		return (int) Math.round(heatBuffer.getTemperature() * 100D);
+	}
+
+	/**
+	 * Остывание контура.
+	 *
+	 * Турбина отдаёт остаточное тепло конденсатору, если тот стоит вплотную:
+	 * иначе контур нагрелся бы до предела и ротор встал. Без конденсатора
+	 * тепло уходит в воздух, но в двадцать раз медленнее.
+	 */
+	protected void coolDown() {
+		long stored = heatBuffer.getHeatStored();
+		if (stored <= 0) return;
+		long taken = 0;
+		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
+			net.minecraft.tileentity.TileEntity tile = worldObj.getTileEntity(
+				xCoord + side.offsetX, yCoord + side.offsetY, zCoord + side.offsetZ);
+			if (tile instanceof nc.tile.multiblock.TileCondenser) {
+				taken += ((nc.tile.multiblock.TileCondenser) tile).acceptHeat(stored - taken);
+			} else if (tile instanceof nc.tile.other.TileActiveCooler) {
+				taken += ((nc.tile.other.TileActiveCooler) tile).coolHeat(stored - taken);
+			}
+			if (taken >= stored) break;
+		}
+		heatBuffer.removeHeat(taken, false);
+		heatBuffer.removeHeat(Math.max(1L, heatBuffer.getHeatStored() / 4000L), false);
 	}
 
 	/** Турбина принимает пар — обычный и плотный. */

@@ -11,8 +11,9 @@ import net.minecraft.inventory.Slot;
  * Контейнер теплообменника.
  *
  * Слотов у мультиблока нет — внутри корпуса работают жидкости, а не игрок,
- * поэтому в интерфейсе только инвентарь и три числа: выработка, пар и
- * энергия. Полные значения собираются из двух коротких половин.
+ * поэтому в интерфейсе только инвентарь и числа: выработка, пар, энергия и
+ * нагрев теплового контура. Полные значения собираются из двух коротких
+ * половин, а нагрев — это одно число от 0 до 100.
  */
 public class ContainerHeatExchanger extends Container {
 	
@@ -20,6 +21,8 @@ public class ContainerHeatExchanger extends Container {
 	public int lastGeneration;
 	public int lastSteam;
 	public int lastEnergy;
+	/** Нагрев теплового контура, проценты. */
+	public int lastHeat;
 	
 	public ContainerHeatExchanger(InventoryPlayer inventory, TileHeatExchanger entity) {
 		this.entity = entity;
@@ -42,6 +45,7 @@ public class ContainerHeatExchanger extends Container {
 			crafting.sendProgressBarUpdate(this, 3, this.entity.storage.getEnergyStored());
 			crafting.sendProgressBarUpdate(this, 4, this.entity.tank.getFluidAmount() >> 16);
 			crafting.sendProgressBarUpdate(this, 5, this.entity.storage.getEnergyStored() >> 16);
+			crafting.sendProgressBarUpdate(this, 6, this.entity.heatPercent());
 		}
 	}
 	
@@ -51,6 +55,7 @@ public class ContainerHeatExchanger extends Container {
 		if (slot == 3) this.lastEnergy = upcast(value);
 		if (slot == 4) this.lastSteam |= value << 16;
 		if (slot == 5) this.lastEnergy |= value << 16;
+		if (slot == 6) this.lastHeat = value;
 	}
 	
 	private int upcast(int input) {

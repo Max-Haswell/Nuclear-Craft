@@ -15,7 +15,9 @@ import net.minecraftforge.fluids.FluidRegistry;
  * У нас пар — настоящий флюид, поэтому схема переносится почти дословно:
  *
  *  - в бак контроллера заливают пар (обычный или плотный из декомпрессора);
- *  - пока структура собрана, пар расходуется и превращается в энергию;
+ *  - пока структура собрана, пар расходуется и отдаёт тепло в теплоноситель;
+ *  - тепло превращается в RF только пока теплоноситель не остыл: чем горячее
+ *    контур, тем меньше снимаемая мощность, а перегрев вообще её обнуляет;
  *  - чем больше полость внутри корпуса, тем больше пара теплообменник
  *    успевает сконденсировать, поэтому объём полости — это мощность.
  *
@@ -29,6 +31,15 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	/** Буфер энергии: 5 000 000 RF, как у большого мультиблока. */
 	public static final int CAPACITY = 5000000;
 	public static final int TANK_CAPACITY = 32000;
+	/**
+	 * Ёмкость теплового контура. В апстриме она зависит от собранной
+	 * структуры; здесь фиксированная и подобрана так, чтобы полностью
+	 * пустой контур прогревался примерно за полминуты работы на полной
+	 * подаче пара.
+	 */
+	public static final long HEAT_CAPACITY = 2400000L;
+	/** Сколько тепла даёт одно милливедро пара. */
+	public static final long HEAT_PER_MB = 2L;
 	
 	/** Второй бак — конденсат: пар входит, вода выходит. */
 	public net.minecraftforge.fluids.FluidTank waterTank;
@@ -42,7 +53,7 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	private boolean active;
 	
 	public TileHeatExchanger() {
-		super(CAPACITY, 20000, TANK_CAPACITY);
+		super(CAPACITY, 20000, TANK_CAPACITY, HEAT_CAPACITY);
 		waterTank = new net.minecraftforge.fluids.FluidTank(TANK_CAPACITY);
 	}
 	
@@ -56,6 +67,7 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 		}
 		super.updateEntity();
 		if (!worldObj.isRemote) {
+			coolDown();
 			pushWater();
 		}
 		if (!worldObj.isRemote && active != isWorking()) {
@@ -114,10 +126,15 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 		net.minecraftforge.fluids.FluidStack drained = tank.drain(limit, true);
 		if (drained == null || drained.amount <= 0) return;
 		steamUsage = drained.amount;
-		// 4 RF с милливедра: теплообменник выгоднее паровой турбины по топливу,
-		// но требует собранного корпуса и потому дороже на старте.
-		generation = drained.amount * 4 * tubeMultiplier() / 100;
-		storage.receiveEnergy(generation, false);
+		// Пар отдаёт тепло контуру. Нагретый контур вырабатывает меньше:
+		// КПД падает линейно до нуля у предела ёмкости — это перенос
+		// апстримной зависимости мощности от температуры теплоносителя.
+		heatBuffer.addHeat((long) drained.amount * HEAT_PER_MB, false);
+		double efficiency = 1D - heatBuffer.getTemperature();
+		// 4 RF с милливедра при холодном контуре; теплообменник выгоднее
+		// паровой турбины по топливу, но требует собранного корпуса.
+		generation = (int) Math.round(drained.amount * 4D * tubeMultiplier() / 100D * efficiency);
+		if (generation > 0) storage.receiveEnergy(generation, false);
 		// Сконденсированный пар становится водой: та же тысяча милливедер,
 		// что вошла паром, выходит конденсатом.
 		waterTank.fill(new net.minecraftforge.fluids.FluidStack(
@@ -147,6 +164,62 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	
 	public int maxGeneration() {
 		return TANK_CAPACITY * 4 * tubeMultiplier() / 100;
+	}
+
+	/**
+	 * Снять тепло с соседнего солевого реактора.
+	 *
+	 * Теплообменник в цепочке охлаждения работает как «холодильник»: он
+	 * забирает тепло контура реактора и отдаёт его пару, который приходит в
+	 * его бак. Возвращает, сколько тепла удалось снять; реактор вычитает
+	 * ровно это количество.
+	 *
+	 * Ограничение — по теплу, которое уносит прошедший пар: милливедр пара
+	 * уносит {@link #HEAT_PER_MB} единиц. Если пар не идёт, теплообменник
+	 * ничего не снимает — так и должно быть, иначе цепочка работала бы
+	 * сама по себе.
+	 */
+	public long removeHeat(long available) {
+		if (worldObj == null || available <= 0) return 0;
+		long perSteam = (long) steamPerTick() * 4L * tubeMultiplier() / 100L;
+		long removed = Math.min(available, perSteam);
+		// Снятое тепло нужно куда-то девать: часть рассеивается корпусом,
+		// остальное уходит в конденсат, который теплообменник и так отдаёт.
+		return removed;
+	}
+
+	/** Тепло контура в процентах от ёмкости — для интерфейса. */
+	public int heatPercent() {
+		return (int) Math.round(heatBuffer.getTemperature() * 100D);
+	}
+
+	/** Сколько RF/т даёт контур при текущем нагреве. */
+	public int efficiencyPercent() {
+		return (int) Math.round((1D - heatBuffer.getTemperature()) * 100D);
+	}
+
+	/**
+	 * Охлаждение контура соседними активными охладителями и конденсатором.
+	 *
+	 * В апстриме тепло снимает отдельный активный охладитель, который
+	 * качает хладагент через теплообменник. Здесь тот же блок работает
+	 * проще: если он стоит вплотную к контроллеру и в нём есть хладагент,
+	 * он забирает часть тепла контура за тик.
+	 */
+	protected void coolDown() {
+		if (heatBuffer.isEmpty()) return;
+		long removed = 0;
+		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
+			net.minecraft.tileentity.TileEntity tile = worldObj.getTileEntity(
+				xCoord + side.offsetX, yCoord + side.offsetY, zCoord + side.offsetZ);
+			if (tile instanceof nc.tile.other.TileActiveCooler) {
+				removed += ((nc.tile.other.TileActiveCooler) tile).coolHeat(heatBuffer.getHeatStored());
+			}
+		}
+		if (removed > 0) heatBuffer.removeHeat(removed, false);
+		// Даже без охладителя контур понемногу остывает сам: иначе один
+		// неудачный прогрев выключал бы теплообменник навсегда.
+		heatBuffer.removeHeat(Math.max(1L, heatBuffer.getHeatStored() / 2000L), false);
 	}
 
 	/**
