@@ -487,7 +487,9 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 131), new Object[] {new ItemStack(NCBlocks.blockBlock, 1, 14)}));
 
 	// Дверь и люк реактора: шесть блоков обшивки
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.reactorDoor, 1), true, new Object[] {"CC", "CC", "CC", 'C', new ItemStack(NCBlocks.reactorBlock, 1)}));
+	// Дверь — это не блок, а предмет-установщик: у него нет getItemFromBlock,
+	// поэтому в рецепт кладётся сам предмет (см. ItemBlockReactorDoor).
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(nc.itemblock.reactor.ItemBlockReactorDoor.instance, 1), true, new Object[] {"CC", "CC", "CC", 'C', new ItemStack(NCBlocks.reactorBlock, 1)}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.reactorTrapdoor, 2), true, new Object[] {"CCC", "CCC", 'C', new ItemStack(NCBlocks.reactorBlock, 1)}));
 
 	// Одноблочные механизмы 2.19d

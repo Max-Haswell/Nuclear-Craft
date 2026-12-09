@@ -1173,6 +1173,14 @@ public final class NCRegistry {
 	// --- Порт реактора и сфера термоядерного реактора 2.19d ---
 	NCBlocks.fissionPort = new BlockFissionPort().setup().setBlockName("fissionPort");
 	GameRegistry.registerBlock(NCBlocks.fissionPort, ItemBlockMultiblockPart.class, "fissionPort", "nc.tooltip.fission_port");
+	// Активный вариант контроллера конденсатора не должен попадать в игру как
+	// отдельный предмет: иначе в Creative появляется второй «контроллер» и
+	// рецепт с ним даёт подозрительный стак. Регистрация отложена до конца,
+	// чтобы idle успел создать предмет.
+	NCBlocks.condenserControllerActive = new BlockCondenserController(true).setBlockName("condenserControllerActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	// Активный блок регистрируем без собственного предмета: предмет у него один —
+	// контроллер конденсатора из idle-состояния.
+	GameRegistry.registerBlock(NCBlocks.condenserControllerActive, "condenserControllerActive");
 	NCBlocks.fusionCore = new BlockFusionCore().setBlockName("fusionCore");
 	GameRegistry.registerBlock(NCBlocks.fusionCore, ItemBlockMultiblockPart.class, "fusionCore", "nc.tooltip.fusion_core");
 	NCBlocks.fusionDummySide = new BlockFusionDummy(false).setBlockName("fusionDummySide");
@@ -1189,8 +1197,6 @@ public final class NCRegistry {
 	// --- Конденсатор 2.19d: контроллер и корпус ---
 	NCBlocks.condenserControllerIdle = new BlockCondenserController(false).setBlockName("condenserControllerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.condenserControllerIdle, ItemBlockCondenser.class, "condenserControllerIdle");
-	NCBlocks.condenserControllerActive = new BlockCondenserController(true).setBlockName("condenserControllerActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
-	GameRegistry.registerBlock(NCBlocks.condenserControllerActive, ItemBlockCondenser.class, "condenserControllerActive");
 	NCBlocks.condenserWall = new BlockMultiblockPart("multiblock", false, "condenserWall").setBlockName("condenserWall").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.condenserWall, ItemBlockMultiblockPart.class, "condenserWall", "nc.tooltip.condenser_wall");
 	NCBlocks.condenserGlass = new BlockMultiblockPart("multiblock", true, "condenserGlass").setBlockName("condenserGlass").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeGlass);
