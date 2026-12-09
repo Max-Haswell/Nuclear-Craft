@@ -424,6 +424,16 @@ public final class NCConfig {
 	NuclearCraft.boronDurability = toolConfig.getInt("Boron Durability", "5: Boron", 1000, 1, 32767, "");
 	NuclearCraft.boronSpeed = toolConfig.getInt("Boron Speed", "5: Boron", 8, 1, 50, "");
 	NuclearCraft.boronDamage = toolConfig.getInt("Boron Damage", "5: Boron", 3, 0, 25, "");
+
+	NuclearCraft.hardCarbonHarvestLevel = toolConfig.getInt("Hard Carbon Harvest Level", "6: Hard Carbon", 4, 0, 10, "");
+	NuclearCraft.hardCarbonDurability = toolConfig.getInt("Hard Carbon Durability", "6: Hard Carbon", 5000, 1, 32767, "");
+	NuclearCraft.hardCarbonSpeed = toolConfig.getInt("Hard Carbon Speed", "6: Hard Carbon", 18, 1, 50, "");
+	NuclearCraft.hardCarbonDamage = toolConfig.getInt("Hard Carbon Damage", "6: Hard Carbon", 10, 0, 25, "");
+
+	NuclearCraft.boronNitrideHarvestLevel = toolConfig.getInt("Boron Nitride Harvest Level", "7: Boron Nitride", 5, 0, 10, "");
+	NuclearCraft.boronNitrideDurability = toolConfig.getInt("Boron Nitride Durability", "7: Boron Nitride", 8000, 1, 32767, "");
+	NuclearCraft.boronNitrideSpeed = toolConfig.getInt("Boron Nitride Speed", "7: Boron Nitride", 22, 1, 50, "");
+	NuclearCraft.boronNitrideDamage = toolConfig.getInt("Boron Nitride Damage", "7: Boron Nitride", 14, 0, 25, "");
 	
 	config.save();
 	fissionConfig.save();

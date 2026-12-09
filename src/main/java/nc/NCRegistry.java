@@ -129,7 +129,9 @@ import nc.item.ItemMaterial;
 import nc.item.ItemGeigerCounter;
 import nc.item.ItemRadiationBadge;
 import nc.item.ItemRadShielding;
+import nc.item.ItemLithiumIonCell;
 import nc.item.ItemRadAway;
+import nc.item.ItemRadAwaySlow;
 import nc.item.ItemRadX;
 import nc.item.ItemNC;
 import nc.item.ItemNuclearGrenade;
@@ -146,6 +148,8 @@ import nc.item.NCRecord;
 import nc.item.NCShovel;
 import nc.item.NCSword;
 import nc.item.armour.BoronArmour;
+import nc.item.armour.BoronNitrideArmour;
+import nc.item.armour.HardCarbonArmour;
 import nc.item.armour.HazmatArmour;
 import nc.item.armour.BronzeArmour;
 import nc.item.armour.DUArmour;
@@ -322,6 +326,8 @@ public final class NCRegistry {
 		public int dUHarvestLevel, dUDurability, dUSpeed, dUDamage;
 		public int dUPHarvestLevel, dUPDurability, dUPSpeed, dUPDamage;
 		public int boronHarvestLevel, boronDurability, boronSpeed, boronDamage;
+		public int hardCarbonHarvestLevel, hardCarbonDurability, hardCarbonSpeed, hardCarbonDamage;
+		public int boronNitrideHarvestLevel, boronNitrideDurability, boronNitrideSpeed, boronNitrideDamage;
 	}
 	
 	/** Всё содержимое мода. Вызывается из {@link NuclearCraft#preInit}. */
@@ -333,6 +339,10 @@ public final class NCRegistry {
 	ToolMaterial dU = EnumHelper.addToolMaterial("dU", mat.dUHarvestLevel, mat.dUDurability, mat.dUSpeed, mat.dUDamage, 50).setRepairItem(new ItemStack(NCItems.parts, 1, 8));
 	ToolMaterial dUPaxel = EnumHelper.addToolMaterial("dUPaxel", mat.dUPHarvestLevel, mat.dUPDurability, mat.dUPSpeed, mat.dUPDamage, 50).setRepairItem(new ItemStack(NCItems.parts, 1, 8));
 	ToolMaterial Boron = EnumHelper.addToolMaterial("Boron", mat.boronHarvestLevel, mat.boronDurability, mat.boronSpeed, mat.boronDamage, 5).setRepairItem(new ItemStack(NCItems.material, 1, 43));
+	ToolMaterial HardCarbon = EnumHelper.addToolMaterial("HardCarbon", mat.hardCarbonHarvestLevel, mat.hardCarbonDurability, mat.hardCarbonSpeed, mat.hardCarbonDamage, 15).setRepairItem(new ItemStack(NCItems.material, 1, 78));
+	ToolMaterial HardCarbonPaxel = EnumHelper.addToolMaterial("HardCarbonPaxel", mat.hardCarbonHarvestLevel, Math.min(32767, mat.hardCarbonDurability * 2), mat.hardCarbonSpeed, mat.hardCarbonDamage, 15).setRepairItem(new ItemStack(NCItems.material, 1, 78));
+	ToolMaterial BoronNitridePaxel = EnumHelper.addToolMaterial("BoronNitridePaxel", mat.boronNitrideHarvestLevel, Math.min(32767, mat.boronNitrideDurability * 2), mat.boronNitrideSpeed, mat.boronNitrideDamage, 12).setRepairItem(new ItemStack(NCItems.material, 1, 139));
+	ToolMaterial BoronNitride = EnumHelper.addToolMaterial("BoronNitride", mat.boronNitrideHarvestLevel, mat.boronNitrideDurability, mat.boronNitrideSpeed, mat.boronNitrideDamage, 12).setRepairItem(new ItemStack(NCItems.material, 1, 139));
 	
 	// Armour Materials - 12, 17, 12, 8 - 5, 8, 7, 4
 	ArmorMaterial ToughArmorMaterial = EnumHelper.addArmorMaterial("ToughArmorMaterial", 40, (NuclearCraft.workspace ? new int [] {4, 8, 5, 3} : new int [] {3, 8, 6, 3}), 10);
@@ -341,6 +351,8 @@ public final class NCRegistry {
 	ArmorMaterial dUArmorMaterial = EnumHelper.addArmorMaterial("dUArmorMaterial", 80, (NuclearCraft.workspace ? new int [] {5, 8, 5, 3} : new int [] {4, 8, 6, 3}), 50);
 	// Химзащита: прочность небольшая, весь смысл в защите от дозы.
 	ArmorMaterial HazmatArmorMaterial = EnumHelper.addArmorMaterial("HazmatArmorMaterial", 15, new int [] {1, 3, 2, 1}, 5);
+	ArmorMaterial HardCarbonArmorMaterial = EnumHelper.addArmorMaterial("HardCarbonArmorMaterial", 50, new int [] {4, 9, 6, 4}, 15);
+	ArmorMaterial BoronNitrideArmorMaterial = EnumHelper.addArmorMaterial("BoronNitrideArmorMaterial", 35, new int [] {3, 8, 6, 3}, 12);
 	
 	// Fluid Registry
 	NuclearCraft.liquidHelium = new FluidHelium("NuclearCraft.liquidHelium");
@@ -887,6 +899,8 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.material = new ItemMaterial(), "material");
 	GameRegistry.registerItem(NCItems.alloy = new ItemAlloy(), "alloy");
 	GameRegistry.registerItem(NCItems.radaway = new ItemRadAway(), "radaway");
+	GameRegistry.registerItem(NCItems.radawaySlow = new ItemRadAwaySlow(), "radawaySlow");
+	GameRegistry.registerItem(NCItems.lithiumIonCell = new ItemLithiumIonCell(), "lithiumIonCell");
 	GameRegistry.registerItem(NCItems.geiger = new ItemGeigerCounter(), "geiger");
 	GameRegistry.registerItem(NCItems.radX = new ItemRadX(), "radX");
 	GameRegistry.registerItem(NCItems.parts = new ItemPart(), "parts");
@@ -1000,6 +1014,52 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.dUBullet, "dUBullet");
 	
 	//Armor Registry
+	// Твёрдый углерод 2.19d: инструменты
+	NCItems.hardCarbonPickaxe = new NCPickaxe(HardCarbon, "hardCarbonPickaxe", "Can be repaired in an Anvil using Hard Carbon.");
+	GameRegistry.registerItem(NCItems.hardCarbonPickaxe, "hardCarbonPickaxe");
+	NCItems.hardCarbonShovel = new NCShovel(HardCarbon, "hardCarbonShovel", "Can be repaired in an Anvil using Hard Carbon.");
+	GameRegistry.registerItem(NCItems.hardCarbonShovel, "hardCarbonShovel");
+	NCItems.hardCarbonAxe = new NCAxe(HardCarbon, "hardCarbonAxe", "Can be repaired in an Anvil using Hard Carbon.");
+	GameRegistry.registerItem(NCItems.hardCarbonAxe, "hardCarbonAxe");
+	NCItems.hardCarbonHoe = new NCHoe(HardCarbon, "hardCarbonHoe", "Can be repaired in an Anvil using Hard Carbon.");
+	GameRegistry.registerItem(NCItems.hardCarbonHoe, "hardCarbonHoe");
+	NCItems.hardCarbonSword = new NCSword(HardCarbon, "hardCarbonSword", "Can be repaired in an Anvil using Hard Carbon.");
+	GameRegistry.registerItem(NCItems.hardCarbonSword, "hardCarbonSword");
+	// Нитрид бора 2.19d: инструменты
+	NCItems.boronNitridePickaxe = new NCPickaxe(BoronNitride, "boronNitridePickaxe", "Can be repaired in an Anvil using Boron Nitride.");
+	GameRegistry.registerItem(NCItems.boronNitridePickaxe, "boronNitridePickaxe");
+	NCItems.boronNitrideShovel = new NCShovel(BoronNitride, "boronNitrideShovel", "Can be repaired in an Anvil using Boron Nitride.");
+	GameRegistry.registerItem(NCItems.boronNitrideShovel, "boronNitrideShovel");
+	NCItems.boronNitrideAxe = new NCAxe(BoronNitride, "boronNitrideAxe", "Can be repaired in an Anvil using Boron Nitride.");
+	GameRegistry.registerItem(NCItems.boronNitrideAxe, "boronNitrideAxe");
+	NCItems.boronNitrideHoe = new NCHoe(BoronNitride, "boronNitrideHoe", "Can be repaired in an Anvil using Boron Nitride.");
+	GameRegistry.registerItem(NCItems.boronNitrideHoe, "boronNitrideHoe");
+	NCItems.boronNitrideSword = new NCSword(BoronNitride, "boronNitrideSword", "Can be repaired in an Anvil using Boron Nitride.");
+	GameRegistry.registerItem(NCItems.boronNitrideSword, "boronNitrideSword");
+	NCItems.hardCarbonSpaxelhoe = new NCPaxel(HardCarbonPaxel, "hardCarbonSpaxelhoe", "A multitool that can be repaired", "in an Anvil using Hard Carbon.");
+	GameRegistry.registerItem(NCItems.hardCarbonSpaxelhoe, "hardCarbonSpaxelhoe");
+	NCItems.boronNitrideSpaxelhoe = new NCPaxel(BoronNitridePaxel, "boronNitrideSpaxelhoe", "A multitool that can be repaired", "in an Anvil using Boron Nitride.");
+	GameRegistry.registerItem(NCItems.boronNitrideSpaxelhoe, "boronNitrideSpaxelhoe");
+	// Нитрид бора 2.19d: броня
+	NCItems.boronNitrideHelm = new BoronNitrideArmour(BoronNitrideArmorMaterial, 0, 0, "boronNitrideHelm");
+	GameRegistry.registerItem(NCItems.boronNitrideHelm, "boronNitrideHelm");
+	NCItems.boronNitrideChest = new BoronNitrideArmour(BoronNitrideArmorMaterial, 0, 1, "boronNitrideChest");
+	GameRegistry.registerItem(NCItems.boronNitrideChest, "boronNitrideChest");
+	NCItems.boronNitrideLegs = new BoronNitrideArmour(BoronNitrideArmorMaterial, 0, 2, "boronNitrideLegs");
+	GameRegistry.registerItem(NCItems.boronNitrideLegs, "boronNitrideLegs");
+	NCItems.boronNitrideBoots = new BoronNitrideArmour(BoronNitrideArmorMaterial, 0, 3, "boronNitrideBoots");
+	GameRegistry.registerItem(NCItems.boronNitrideBoots, "boronNitrideBoots");
+	
+	// Твёрдый углерод 2.19d: броня
+	NCItems.hardCarbonHelm = new HardCarbonArmour(HardCarbonArmorMaterial, 0, 0, "hardCarbonHelm");
+	GameRegistry.registerItem(NCItems.hardCarbonHelm, "hardCarbonHelm");
+	NCItems.hardCarbonChest = new HardCarbonArmour(HardCarbonArmorMaterial, 0, 1, "hardCarbonChest");
+	GameRegistry.registerItem(NCItems.hardCarbonChest, "hardCarbonChest");
+	NCItems.hardCarbonLegs = new HardCarbonArmour(HardCarbonArmorMaterial, 0, 2, "hardCarbonLegs");
+	GameRegistry.registerItem(NCItems.hardCarbonLegs, "hardCarbonLegs");
+	NCItems.hardCarbonBoots = new HardCarbonArmour(HardCarbonArmorMaterial, 0, 3, "hardCarbonBoots");
+	GameRegistry.registerItem(NCItems.hardCarbonBoots, "hardCarbonBoots");
+	
 	NCItems.toughHelm = new ToughArmour(ToughArmorMaterial, NuclearCraft.toughHelmID, 0, "toughHelm");
 	GameRegistry.registerItem(NCItems.toughHelm, "toughHelm");
 	NCItems.toughChest = new ToughArmour(ToughArmorMaterial, NuclearCraft.toughChestID, 1, "toughChest");

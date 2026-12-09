@@ -11,7 +11,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ItemMaterial extends ItemMeta {
 	
 	public ItemMaterial() {
-		super("materials", "materials", 132);
+		super("materials", "materials", 150);
 	}
 	
 	@SuppressWarnings({ "rawtypes" })
@@ -168,6 +168,27 @@ public class ItemMaterial extends ItemMeta {
 		    case 129: return "zirconiumIngot";
 		    case 130: return "manganeseIngot";
 		    case 131: return "aluminiumIngot";
+		    // Пыль новых металлов
+		    case 132: return "berylliumDust";
+		    case 133: return "zirconiumDust";
+		    case 134: return "manganeseDust";
+		    case 135: return "aluminiumDust";
+		    // Самоцветы 2.19d: флюорит, виллиомит, кароббиит, нитрид и арсенид бора, кремний
+		    case 136: return "fluoriteGem";
+		    case 137: return "villiaumiteGem";
+		    case 138: return "carobbiiteGem";
+		    case 139: return "boronNitrideGem";
+		    case 140: return "boronArsenideGem";
+		    case 141: return "siliconGem";
+		    // Пыль самоцветов и прочих неметаллов
+		    case 142: return "fluoriteDust";
+		    case 143: return "villiaumiteDust";
+		    case 144: return "carobbiiteDust";
+		    case 145: return "boronNitrideDust";
+		    case 146: return "arsenicDust";
+		    case 147: return "sulfurDust";
+		    case 148: return "endStoneDust";
+		    case 149: return "rhodochrositeDust";
 		    default: return super.getUnlocalizedName(stack);
 	    }
 	}

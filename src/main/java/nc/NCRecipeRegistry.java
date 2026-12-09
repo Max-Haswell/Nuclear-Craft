@@ -318,6 +318,27 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.darkChocolate, 1), new Object[] {new ItemStack(NCItems.unsweetenedChocolate, 1), new ItemStack(Items.sugar, 1)}));
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.milkChocolate, 1), new Object[] {new ItemStack(NCItems.darkChocolate, 1), new ItemStack(Items.milk_bucket, 1)}));
 
+	// --- пыль и самоцветы 2.19d ---
+	// Новые металлы плавятся в слитки, как и остальная пыль мода.
+	GameRegistry.addSmelting(new ItemStack(NCItems.material, 1, 132), new ItemStack(NCItems.material, 1, 128), 0.7F);
+	GameRegistry.addSmelting(new ItemStack(NCItems.material, 1, 133), new ItemStack(NCItems.material, 1, 129), 0.7F);
+	GameRegistry.addSmelting(new ItemStack(NCItems.material, 1, 134), new ItemStack(NCItems.material, 1, 130), 0.7F);
+	GameRegistry.addSmelting(new ItemStack(NCItems.material, 1, 135), new ItemStack(NCItems.material, 1, 131), 0.7F);
+	// Пыль самоцветов: девять пылинок в порошок, порошок обратно в самоцвет.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.material, 1, 136), true, new Object[] {"DDD", "DDD", "DDD", 'D', new ItemStack(NCItems.material, 1, 142)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.material, 1, 137), true, new Object[] {"DDD", "DDD", "DDD", 'D', new ItemStack(NCItems.material, 1, 143)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.material, 1, 138), true, new Object[] {"DDD", "DDD", "DDD", 'D', new ItemStack(NCItems.material, 1, 144)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.material, 1, 139), true, new Object[] {"DDD", "DDD", "DDD", 'D', new ItemStack(NCItems.material, 1, 145)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 142), new Object[] {new ItemStack(NCItems.material, 1, 136)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 143), new Object[] {new ItemStack(NCItems.material, 1, 137)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 144), new Object[] {new ItemStack(NCItems.material, 1, 138)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 145), new Object[] {new ItemStack(NCItems.material, 1, 139)}));
+	// Кремний получают из песка, нитрид и арсенид бора — из бора и его пыли.
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 1, 141), new Object[] {new ItemStack(Blocks.sand, 2), "dustCoal"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 1, 139), new Object[] {"dustBoron", new ItemStack(NCItems.material, 1, 141)}));
+	// Пыль камня Края — помол эндерняка
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 2, 148), new Object[] {new ItemStack(Blocks.end_stone, 1), "dustCoal"}));
+	
 	// Термопроводящая керамика и корпус теплообменника 2.19d
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.alloy, 2, 0), new Object[] {"ingotTough", "ingotHardCarbon"}));
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.alloy, 1, 1), new Object[] {new ItemStack(Blocks.sand, 4), "ingotGraphite"}));
@@ -383,6 +404,10 @@ public final class NCRecipeRegistry {
 	// Радвей: лекарство от облучения
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.radaway, 2), true, new Object[] {"ABA", "BCB", "ABA", 'A', "dustCoal", 'B', "dustTinyLead", 'C', new ItemStack(NCItems.fuel, 1, 34)}));
 	// Счётчик Гейгера: корпус из олова, сердце — красная пыль, экран — стекло
+	// Радвей замедленного действия 2.19d: обычный радвей плюс сахар
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.radawaySlow, 2), new Object[] {NCItems.radaway, Items.sugar, Items.sugar}));
+	// Литий-ионный элемент 2.19d — из лития и оксида литий-марганца
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.lithiumIonCell, 1), new Object[] {"ingotLithium", "ingotLithiumManganeseDioxide", "dustGraphite"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.geiger, 1), true, new Object[] {"AAA", "BCB", "AAA", 'A', "plateTin", 'B', "dustRedstone", 'C', "blockGlass"}));
 	// Рад-X: таблетки на основе угольной пыли и олова
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.radX, 2), new Object[] {"dustCoal", "dustTin", new ItemStack(NCItems.fuel, 1, 34)}));
@@ -477,6 +502,30 @@ public final class NCRecipeRegistry {
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.toughAlloyHoe, true, new Object[] {"XX", " S", " S", 'X', "ingotTough", 'S', "ingotIron"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.toughAlloySword, true, new Object[] {"X", "X", "S", 'X', "ingotTough", 'S', "ingotIron"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.toughAlloyPaxel, true, new Object[] {"ASP", "HIW", " I ", 'I', "ingotIron", 'A', NCItems.toughAlloyAxe, 'S', NCItems.toughAlloyShovel, 'P', NCItems.toughAlloyPickaxe, 'H', NCItems.toughAlloyHoe, 'W', NCItems.toughAlloySword}));
+		// Твёрдый углерод 2.19d: инструменты и броня
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.hardCarbonPickaxe, true, new Object[] {"XXX", " S ", " S ", 'X', "ingotHardCarbon", 'S', "ingotIron"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.hardCarbonShovel, true, new Object[] {"X", "S", "S", 'X', "ingotHardCarbon", 'S', "ingotIron"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.hardCarbonAxe, true, new Object[] {"XX", "XS", " S", 'X', "ingotHardCarbon", 'S', "ingotIron"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.hardCarbonAxe, true, new Object[] {"XX", "SX", "S ", 'X', "ingotHardCarbon", 'S', "ingotIron"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.hardCarbonHoe, true, new Object[] {"XX", "S ", "S ", 'X', "ingotHardCarbon", 'S', "ingotIron"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.hardCarbonHoe, true, new Object[] {"XX", " S", " S", 'X', "ingotHardCarbon", 'S', "ingotIron"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.hardCarbonSword, true, new Object[] {"X", "X", "S", 'X', "ingotHardCarbon", 'S', "ingotIron"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.hardCarbonHelm, true, new Object[] {"XXX", "X X", 'X', "ingotHardCarbon"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.hardCarbonChest, true, new Object[] {"X X", "XXX", "XXX", 'X', "ingotHardCarbon"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.hardCarbonLegs, true, new Object[] {"XXX", "X X", "X X", 'X', "ingotHardCarbon"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.hardCarbonBoots, true, new Object[] {"X X", "X X", 'X', "ingotHardCarbon"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.hardCarbonSpaxelhoe, true, new Object[] {"ASP", "HIW", " I ", 'I', "ingotIron", 'A', NCItems.hardCarbonAxe, 'S', NCItems.hardCarbonShovel, 'P', NCItems.hardCarbonPickaxe, 'H', NCItems.hardCarbonHoe, 'W', NCItems.hardCarbonSword}));
+		// Нитрид бора 2.19d: инструменты и броня
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.boronNitridePickaxe, true, new Object[] {"XXX", " S ", " S ", 'X', "gemBoronNitride", 'S', "ingotIron"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.boronNitrideShovel, true, new Object[] {"X", "S", "S", 'X', "gemBoronNitride", 'S', "ingotIron"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.boronNitrideAxe, true, new Object[] {"XX", "XS", " S", 'X', "gemBoronNitride", 'S', "ingotIron"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.boronNitrideHoe, true, new Object[] {"XX", "S ", "S ", 'X', "gemBoronNitride", 'S', "ingotIron"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.boronNitrideSword, true, new Object[] {"X", "X", "S", 'X', "gemBoronNitride", 'S', "ingotIron"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.boronNitrideHelm, true, new Object[] {"XXX", "X X", 'X', "gemBoronNitride"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.boronNitrideChest, true, new Object[] {"X X", "XXX", "XXX", 'X', "gemBoronNitride"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.boronNitrideLegs, true, new Object[] {"XXX", "X X", "X X", 'X', "gemBoronNitride"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.boronNitrideBoots, true, new Object[] {"X X", "X X", 'X', "gemBoronNitride"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.boronNitrideSpaxelhoe, true, new Object[] {"ASP", "HIW", " I ", 'I', "ingotIron", 'A', NCItems.boronNitrideAxe, 'S', NCItems.boronNitrideShovel, 'P', NCItems.boronNitridePickaxe, 'H', NCItems.boronNitrideHoe, 'W', NCItems.boronNitrideSword}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.dUPickaxe, true, new Object[] {"XXX", " S ", " S ", 'X', "plateDU", 'S', "ingotIron"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.dUShovel, true, new Object[] {"X", "S", "S", 'X', "plateDU", 'S', "ingotIron"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.dUAxe, true, new Object[] {"XX", "XS", " S", 'X', "plateDU", 'S', "ingotIron"}));
@@ -534,7 +583,7 @@ public final class NCRecipeRegistry {
 		GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.fuel, 1, 139), new Object[] {new ItemStack(NCItems.fuel, 1, 48), "Am241"}));
 		GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.fuel, 1, 140), new Object[] {new ItemStack(NCItems.fuel, 1, 48), "Cf250"}));
 		
-		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.lithiumIonBattery, true, new Object[] {"AAA", "BCB", "DDD", 'A', "ingotLithiumManganeseDioxide", 'B', "plateAdvanced", 'C', "dustLithium", 'D', "ingotHardCarbon"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.lithiumIonBattery, true, new Object[] {"AAA", "BCB", "DED", 'A', "ingotLithiumManganeseDioxide", 'B', "plateAdvanced", 'C', "dustLithium", 'D', "ingotHardCarbon", 'E', new ItemStack(NCItems.lithiumIonCell, 1)}));
 	}
 	
 	// Smelting Recipes

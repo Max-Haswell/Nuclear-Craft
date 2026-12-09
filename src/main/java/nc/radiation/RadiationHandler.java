@@ -62,6 +62,15 @@ public class RadiationHandler {
 		}
 		if (data == null) return;
 		
+		// Радвей замедленного действия снимает дозу понемногу каждый период,
+		// пока идёт его таймер. Обычный радвей снимает дозу сразу при приёме.
+		if (data.slowCleanTicks > 0) {
+			int step = Math.min(data.slowCleanTicks, PERIOD);
+			data.remove(nc.item.ItemRadAwaySlow.RATE * step);
+			data.slowCleanTicks -= step;
+			if (data.slowCleanTicks < 0) data.slowCleanTicks = 0;
+		}
+		
 		// Rad-X действует, пока идёт его таймер: доза не набирается, но и
 		// защита не бессрочна — она тикает и здесь.
 		if (data.radXTicks > 0) {

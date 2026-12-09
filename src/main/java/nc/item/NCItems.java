@@ -48,6 +48,30 @@ public class NCItems {
 	public static Item boronLegs;
 	public static Item boronBoots;
 	
+	// Нитрид бора: инструменты и броня 2.19d
+	public static Item boronNitridePickaxe;
+	public static Item boronNitrideShovel;
+	public static Item boronNitrideAxe;
+	public static Item boronNitrideHoe;
+	public static Item boronNitrideSword;
+	public static Item boronNitrideSpaxelhoe;
+	public static Item boronNitrideHelm;
+	public static Item boronNitrideChest;
+	public static Item boronNitrideLegs;
+	public static Item boronNitrideBoots;
+	
+	// Твёрдый углерод: инструменты и броня 2.19d
+	public static Item hardCarbonPickaxe;
+	public static Item hardCarbonShovel;
+	public static Item hardCarbonAxe;
+	public static Item hardCarbonHoe;
+	public static Item hardCarbonSword;
+	public static Item hardCarbonSpaxelhoe;
+	public static Item hardCarbonHelm;
+	public static Item hardCarbonChest;
+	public static Item hardCarbonLegs;
+	public static Item hardCarbonBoots;
+
 	public static Item bronzeHelm;
 	public static Item bronzeChest;
 	public static Item bronzeLegs;
@@ -58,6 +82,10 @@ public class NCItems {
 	/** Сплавы корпуса и труб теплообменника: термопроводящий, карбид кремния, SiC-SiC. */
 	public static Item alloy;
 	public static Item radaway;
+	/** Радвей замедленного действия 2.19d. */
+	public static Item radawaySlow;
+	/** Литий-ионный элемент 2.19d. */
+	public static Item lithiumIonCell;
 	public static Item geiger;
 	public static Item hazmatHelm;
 	public static Item hazmatChest;

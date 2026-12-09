@@ -558,6 +558,18 @@ public class NuclearCraft {
 	public static int boronSpeed;
 	public static int boronDamage;
 	
+	// Твёрдый углерод: инструменты и броня 2.19d
+	public static int hardCarbonHarvestLevel;
+	public static int hardCarbonDurability;
+	public static int hardCarbonSpeed;
+	public static int hardCarbonDamage;
+	
+	// Нитрид бора: инструменты и броня 2.19d
+	public static int boronNitrideHarvestLevel;
+	public static int boronNitrideDurability;
+	public static int boronNitrideSpeed;
+	public static int boronNitrideDamage;
+	
 	//Armor
 	public static int toughHelmID;
 	public static int toughChestID;
@@ -652,6 +664,10 @@ public class NuclearCraft {
 		materials.dUPSpeed = dUPSpeed; materials.dUPDamage = dUPDamage;
 		materials.boronHarvestLevel = boronHarvestLevel; materials.boronDurability = boronDurability;
 		materials.boronSpeed = boronSpeed; materials.boronDamage = boronDamage;
+		materials.hardCarbonHarvestLevel = hardCarbonHarvestLevel; materials.hardCarbonDurability = hardCarbonDurability;
+		materials.hardCarbonSpeed = hardCarbonSpeed; materials.hardCarbonDamage = hardCarbonDamage;
+		materials.boronNitrideHarvestLevel = boronNitrideHarvestLevel; materials.boronNitrideDurability = boronNitrideDurability;
+		materials.boronNitrideSpeed = boronNitrideSpeed; materials.boronNitrideDamage = boronNitrideDamage;
 		
 		NCRegistry.register(materials);
 		
@@ -903,6 +919,28 @@ public class NuclearCraft {
 		OreDictionary.registerOre("ingotLithium", new ItemStack(NCItems.material, 1, 42));
 		OreDictionary.registerOre("ingotBoron", new ItemStack(NCItems.material, 1, 43));
 		OreDictionary.registerOre("ingotTough", new ItemStack(NCItems.material, 1, 7));
+		// Пыль и самоцветы, перенесённые из 2.19d
+		OreDictionary.registerOre("dustBeryllium", new ItemStack(NCItems.material, 1, 132));
+		OreDictionary.registerOre("dustZirconium", new ItemStack(NCItems.material, 1, 133));
+		OreDictionary.registerOre("dustManganese", new ItemStack(NCItems.material, 1, 134));
+		OreDictionary.registerOre("dustAluminum", new ItemStack(NCItems.material, 1, 135));
+		OreDictionary.registerOre("dustAluminium", new ItemStack(NCItems.material, 1, 135));
+		OreDictionary.registerOre("gemFluorite", new ItemStack(NCItems.material, 1, 136));
+		OreDictionary.registerOre("gemVilliaumite", new ItemStack(NCItems.material, 1, 137));
+		OreDictionary.registerOre("gemCarobbiite", new ItemStack(NCItems.material, 1, 138));
+		OreDictionary.registerOre("gemBoronNitride", new ItemStack(NCItems.material, 1, 139));
+		OreDictionary.registerOre("gemBoronArsenide", new ItemStack(NCItems.material, 1, 140));
+		OreDictionary.registerOre("itemSilicon", new ItemStack(NCItems.material, 1, 141));
+		OreDictionary.registerOre("gemSilicon", new ItemStack(NCItems.material, 1, 141));
+		OreDictionary.registerOre("dustFluorite", new ItemStack(NCItems.material, 1, 142));
+		OreDictionary.registerOre("dustVilliaumite", new ItemStack(NCItems.material, 1, 143));
+		OreDictionary.registerOre("dustCarobbiite", new ItemStack(NCItems.material, 1, 144));
+		OreDictionary.registerOre("dustBoronNitride", new ItemStack(NCItems.material, 1, 145));
+		OreDictionary.registerOre("dustArsenic", new ItemStack(NCItems.material, 1, 146));
+		OreDictionary.registerOre("dustSulfur", new ItemStack(NCItems.material, 1, 147));
+		OreDictionary.registerOre("dustEndStone", new ItemStack(NCItems.material, 1, 148));
+		OreDictionary.registerOre("dustRhodochrosite", new ItemStack(NCItems.material, 1, 149));
+
 		// Слитки, перенесённые из 2.19d: бериллий, цирконий, марганец, алюминий
 		OreDictionary.registerOre("ingotBeryllium", new ItemStack(NCItems.material, 1, 128));
 		OreDictionary.registerOre("ingotZirconium", new ItemStack(NCItems.material, 1, 129));
