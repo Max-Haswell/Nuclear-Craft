@@ -371,7 +371,7 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.parts, 1, 27), true, new Object[] {"PAP", "ABA", "PAP", 'P', "plateReinforced", 'A', "ingotHSLASteel", 'B', "ingotZircaloy"}));
 	
 	// --- чертёж конфигурации 2.19d ---
-	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.configurationBlueprint, 1), true, new Object[] {"PPP", "PBP", "PPP", 'P', "plateBasic", 'B', new ItemStack(NCItems.part, 1, 21)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.configurationBlueprint, 1), true, new Object[] {"PPP", "PBP", "PPP", 'P', "plateBasic", 'B', new ItemStack(NCItems.parts, 1, 21)}));
 	
 	// --- порт реактора и сфера термоядерного реактора 2.19d ---
 	// Порт ставится в стенку корпуса: обшивка реактора плюс рама и труба.

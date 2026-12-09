@@ -2,6 +2,7 @@ package nc.item;
 
 import java.util.List;
 
+import nc.NCItems;
 import nc.NuclearCraft;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
@@ -75,7 +76,7 @@ public class ItemConfigurationBlueprint extends Item {
 		String machine = world.getBlock(x, y, z).getUnlocalizedName();
 		if (empty) {
 			// Пустой чертёж превращается в заполненный: подменяем стак в руке.
-			ItemStack filled = new ItemStack(nc.NCItems.configurationBlueprint);
+			ItemStack filled = new ItemStack(NCItems.configurationBlueprint);
 			NBTTagCompound tag = new NBTTagCompound();
 			tag.setString("machine", machine);
 			filled.setTagCompound(tag);
