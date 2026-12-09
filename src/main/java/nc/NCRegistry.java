@@ -81,6 +81,7 @@ import nc.block.machine.BlockDissolver;
 import nc.block.turbine.BlockTurbine;
 import nc.block.turbine.BlockTurbineBlade;
 import nc.block.multiblock.BlockHeatExchanger;
+import nc.block.multiblock.BlockCondenserController;
 import nc.block.multiblock.BlockHeatExchangerPart;
 import nc.block.multiblock.BlockHeatExchangerTube;
 import nc.block.accelerator.BlockAcceleratorElectromagnet;
@@ -201,6 +202,7 @@ import nc.itemblock.machine.ItemBlockCrystallizer;
 import nc.itemblock.generator.ItemBlockDecayGenerator;
 import nc.itemblock.machine.ItemBlockDissolver;
 import nc.itemblock.turbine.ItemBlockTurbine;
+import nc.itemblock.multiblock.ItemBlockCondenser;
 import nc.itemblock.multiblock.ItemBlockHeatExchanger;
 import nc.itemblock.multiblock.ItemBlockHeatExchangerPart;
 import nc.itemblock.multiblock.ItemBlockHeatExchangerCondenserTube;
@@ -848,6 +850,7 @@ public final class NCRegistry {
 	GameRegistry.registerTileEntity(TileHeatExchanger.class, "heatExchangerNC");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileTurbine.class, "turbineMultiblockNC");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileSaltFission.class, "saltFissionNC");
+	GameRegistry.registerTileEntity(nc.tile.multiblock.TileCondenser.class, "condenserNC");
 	// Наборы рецептов машин строятся в NuclearCraft.init(), после того как
 	// OreDictionary заполнен своими слитками и пылью: в preInit рецепты на
 	// собственные материалы молча пропускались как «нет руды».
@@ -1175,6 +1178,20 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.acceleratorElectromagnetIdle, ItemBlockMultiblockPart.class, "acceleratorElectromagnetIdle", "nc.tooltip.accelerator_electromagnet");
 	NCBlocks.acceleratorElectromagnetActive = new BlockAcceleratorElectromagnet(true).setBlockName("acceleratorElectromagnetActive").setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.acceleratorElectromagnetActive, ItemBlockMultiblockPart.class, "acceleratorElectromagnetActive", "nc.tooltip.accelerator_electromagnet");
+	
+	// --- Конденсатор 2.19d: контроллер и корпус ---
+	NCBlocks.condenserControllerIdle = new BlockCondenserController(false).setBlockName("condenserControllerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.condenserControllerIdle, ItemBlockCondenser.class, "condenserControllerIdle");
+	NCBlocks.condenserControllerActive = new BlockCondenserController(true).setBlockName("condenserControllerActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.condenserControllerActive, ItemBlockCondenser.class, "condenserControllerActive");
+	NCBlocks.condenserWall = new BlockMultiblockPart("multiblock", false, "condenserWall").setBlockName("condenserWall").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.condenserWall, ItemBlockMultiblockPart.class, "condenserWall", "nc.tooltip.condenser_wall");
+	NCBlocks.condenserGlass = new BlockMultiblockPart("multiblock", true, "condenserGlass").setBlockName("condenserGlass").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeGlass);
+	GameRegistry.registerBlock(NCBlocks.condenserGlass, ItemBlockMultiblockPart.class, "condenserGlass", "nc.tooltip.condenser_glass");
+	NCBlocks.condenserFrame = new BlockMultiblockPart("multiblock", false, "condenserFrame").setBlockName("condenserFrame").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.condenserFrame, ItemBlockMultiblockPart.class, "condenserFrame", "nc.tooltip.condenser_frame");
+	NCBlocks.condenserComputerPort = new BlockMultiblockPart("multiblock", false, "condenserComputerPort").setBlockName("condenserComputerPort").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.condenserComputerPort, ItemBlockMultiblockPart.class, "condenserComputerPort", "nc.tooltip.condenser_computer_port");
 	
 	// --- Конденсатор 2.19d: три трубы, по одной на материал ---
 	NCBlocks.condenserTubeCopper = new BlockMultiblockPart("multiblock", false, "heatExchangerCondenserTubeCopper").setBlockName("condenserTubeCopper").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);

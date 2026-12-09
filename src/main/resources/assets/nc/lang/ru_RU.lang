@@ -1353,3 +1353,16 @@ nc.tooltip.fusion_dummy=Элемент сферы термоядерного р�
 
 item.configuration_blueprint.name=Чертёж конфигурации
 item.configuration_blueprint_empty.name=Чертёж конфигурации (пустой)
+
+tile.condenserControllerIdle.name=Контроллер конденсатора
+tile.condenserControllerActive.name=Контроллер конденсатора
+nc.tooltip.condenser_controller=Собирает отработанный пар и возвращает его в цикл водой; корпус собирается из рамы, стены, стекла и компьютерного порта
+nc.tooltip.condenser_pipes=Конденсационные трубы внутри корпуса задают скорость конденсации: медь 100%, твёрдый углерод 150%, термопроводящий сплав 200%
+nc.tooltip.condenser_wall=Корпус конденсатора: закрывает полость
+nc.tooltip.condenser_glass=Корпус конденсатора: через него видны конденсационные трубы
+nc.tooltip.condenser_frame=Корпус конденсатора: держит каркас структуры
+nc.tooltip.condenser_computer_port=Корпус конденсатора: порт для подключения компьютера
+tile.condenserWall.name=Стена конденсатора
+tile.condenserGlass.name=Стекло конденсатора
+tile.condenserFrame.name=Рама конденсатора
+tile.condenserComputerPort.name=Компьютерный порт конденсатора

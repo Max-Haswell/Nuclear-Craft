@@ -1348,3 +1348,16 @@ nc.tooltip.fusion_dummy=A block of the fusion reactor sphere
 
 item.configuration_blueprint.name=Configuration Blueprint
 item.configuration_blueprint_empty.name=Configuration Blueprint (Empty)
+
+tile.condenserControllerIdle.name=Condenser Controller
+tile.condenserControllerActive.name=Condenser Controller
+nc.tooltip.condenser_controller=Collects exhaust steam and condenses it back into water; assemble the shell from the frame, wall, glass and computer port
+nc.tooltip.condenser_pipes=Condensation tubes inside the shell set the condensation rate: copper 100%, hard carbon 150%, thermoconducting alloy 200%
+nc.tooltip.condenser_wall=Condenser shell: closes the cavity
+nc.tooltip.condenser_glass=Condenser shell: lets you see the condensation tubes inside
+nc.tooltip.condenser_frame=Condenser shell: holds the frame of the structure
+nc.tooltip.condenser_computer_port=Condenser shell: port for connecting a computer
+tile.condenserWall.name=Condenser Wall
+tile.condenserGlass.name=Condenser Glass
+tile.condenserFrame.name=Condenser Frame
+tile.condenserComputerPort.name=Condenser Computer Port

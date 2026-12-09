@@ -94,6 +94,12 @@ public class NCBlocks {
 	public static Block saltFissionControllerIdle;
 	public static Block saltFissionControllerActive;
 	// Конденсатор: в 2.19d это отдельные блоки-трубы, по одному на материал.
+	public static Block condenserControllerIdle;
+	public static Block condenserControllerActive;
+	public static Block condenserWall;
+	public static Block condenserGlass;
+	public static Block condenserFrame;
+	public static Block condenserComputerPort;
 	public static Block condenserTubeCopper;
 	public static Block condenserTubeHardCarbon;
 	public static Block condenserTubeThermoconducting;

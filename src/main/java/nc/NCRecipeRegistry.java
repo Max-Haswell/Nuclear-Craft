@@ -423,6 +423,13 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionComputerPort, 1), true, new Object[] {"PCP", "CMC", "PCP", 'P', "plateAdvanced", 'C', new ItemStack(NCItems.parts, 1, 18), 'M', "actuator"}));
 	
 	// --- конденсатор 2.19d ---
+	// Корпус конденсатора: рама, стена, стекло и компьютерный порт.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.condenserControllerIdle, 1), true, new Object[] {"PFP", "FCF", "PFP", 'P', "plateAdvanced", 'F', new ItemStack(NCBlocks.heatExchangerFrame, 1), 'C', "circuitAdvanced"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.condenserFrame, 4), true, new Object[] {"ISI", "SIS", "ISI", 'I', "ingotSteel", 'S', "ingotHardCarbon"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.condenserWall, 4), true, new Object[] {"II", "II", 'I', "ingotSteel"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.condenserGlass, 4), true, new Object[] {"IW", "WI", 'I', "ingotSteel", 'W', new ItemStack(Blocks.glass, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.condenserComputerPort, 1), true, new Object[] {"III", "ICI", "III", 'I', "ingotSteel", 'C', "circuitBasic"}));
+	
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.condenserTubeCopper, 1), new Object[] {new ItemStack(NCBlocks.heatExchangerTube, 1, 0), new ItemStack(Blocks.glass, 2)}));
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.condenserTubeHardCarbon, 1), new Object[] {new ItemStack(NCBlocks.heatExchangerTube, 1, 1), new ItemStack(Blocks.glass, 2)}));
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.condenserTubeThermoconducting, 1), new Object[] {new ItemStack(NCBlocks.heatExchangerTube, 1, 2), new ItemStack(Blocks.glass, 2)}));
