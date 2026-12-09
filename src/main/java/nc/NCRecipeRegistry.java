@@ -426,6 +426,7 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionComputerPort, 1), true, new Object[] {"PCP", "CMC", "PCP", 'P', "plateAdvanced", 'C', new ItemStack(NCItems.parts, 1, 18), 'M', "actuator"}));
 	
 	// --- конденсатор 2.19d ---
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.heatExchangerComputerPort, 1), true, new Object[] {"III", "ICI", "III", 'I', "ingotSteel", 'C', "circuitBasic"}));
 	// Корпус конденсатора: рама, стена, стекло и компьютерный порт.
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.condenserControllerIdle, 1), true, new Object[] {"PFP", "FCF", "PFP", 'P', "plateAdvanced", 'F', new ItemStack(NCBlocks.heatExchangerFrame, 1), 'C', "circuitAdvanced"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.condenserFrame, 4), true, new Object[] {"ISI", "SIS", "ISI", 'I', "ingotSteel", 'S', "ingotHardCarbon"}));

@@ -670,6 +670,8 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.heatExchangerGlass, ItemBlockHeatExchangerPart.class, "heatExchangerGlass");
 	NCBlocks.heatExchangerVent = new BlockHeatExchangerPart("heatExchangerVent", false).setBlockName("heatExchangerVent").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.heatExchangerVent, ItemBlockHeatExchangerPart.class, "heatExchangerVent");
+	NCBlocks.heatExchangerComputerPort = new BlockHeatExchangerPart("heatExchangerComputerPort", false).setBlockName("heatExchangerComputerPort").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.heatExchangerComputerPort, ItemBlockHeatExchangerPart.class, "heatExchangerComputerPort");
 	NCBlocks.heatExchangerTube = new BlockHeatExchangerTube(false).setBlockName("heatExchangerTube").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.heatExchangerTube, ItemBlockHeatExchangerTube.class, "heatExchangerTube");
 	NCBlocks.heatExchangerCondenserTube = new BlockHeatExchangerTube(true).setBlockName("heatExchangerCondenserTube").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);

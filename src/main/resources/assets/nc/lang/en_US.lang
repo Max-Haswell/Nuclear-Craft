@@ -1369,3 +1369,7 @@ nc.tooltip.fusion_electromagnet_transparent=Transparent magnet of the fusion rea
 tile.fuelReprocessorActive.name=Fuel Reprocessor
 tile.extractorActive.name=Extractor
 tile.electromagnetSupercoolerActive.name=Electromagnet Supercooler
+
+item.nuclearGrenadeThrown.name=Nuclear Grenade
+
+tile.heatExchangerComputerPort.name=Heat Exchanger Computer Port

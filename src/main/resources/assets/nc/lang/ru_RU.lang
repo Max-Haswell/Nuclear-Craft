@@ -1374,3 +1374,7 @@ nc.tooltip.fusion_electromagnet_transparent=Прозрачный магнит с
 tile.fuelReprocessorActive.name=Переработчик топлива
 tile.extractorActive.name=Экстрактор
 tile.electromagnetSupercoolerActive.name=Охладитель электромагнитов
+
+item.nuclearGrenadeThrown.name=Ядерная граната
+
+tile.heatExchangerComputerPort.name=Компьютерный порт теплообменника

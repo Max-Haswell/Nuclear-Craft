@@ -108,6 +108,7 @@ public class NCBlocks {
 	public static Block heatExchangerGlass;
 	public static Block heatExchangerWall;
 	public static Block heatExchangerVent;
+	public static Block heatExchangerComputerPort;
 	public static Block heatExchangerTube;
 	public static Block heatExchangerCondenserTube;
 	public static Block graphiteBlock;
