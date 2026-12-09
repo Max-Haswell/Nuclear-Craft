@@ -1373,3 +1373,13 @@ tile.electromagnetSupercoolerActive.name=Electromagnet Supercooler
 item.nuclearGrenadeThrown.name=Nuclear Grenade
 
 tile.heatExchangerComputerPort.name=Heat Exchanger Computer Port
+
+nc.tooltip.fusion_electromagnet_transparent_idle=Transparent magnet of the fusion reactor sphere: lets you see the plasma inside
+nc.tooltip.fusion_electromagnet_transparent_active=Transparent magnet of the fusion reactor sphere: lets you see the plasma inside
+nc.tooltip.fusion_dummy_side=A block of the fusion reactor sphere
+nc.tooltip.fusion_dummy_top=A block of the fusion reactor sphere
+nc.tooltip.accelerator_electromagnet_idle=A block of the synchrotron ring that keeps the beam on its orbit
+nc.tooltip.accelerator_electromagnet_active=A block of the synchrotron ring that keeps the beam on its orbit
+nc.tooltip.condenser_tube_copper=Increases the speed of condensation inside the casing
+nc.tooltip.condenser_tube_hard_carbon=Increases the speed of condensation inside the casing
+nc.tooltip.condenser_tube_thermoconducting=Increases the speed of condensation inside the casing

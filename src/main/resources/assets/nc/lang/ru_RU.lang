@@ -1378,3 +1378,13 @@ tile.electromagnetSupercoolerActive.name=Охладитель электрома
 item.nuclearGrenadeThrown.name=Ядерная граната
 
 tile.heatExchangerComputerPort.name=Компьютерный порт теплообменника
+
+nc.tooltip.fusion_electromagnet_transparent_idle=Прозрачный магнит сферы термоядерного реактора: через него видно плазму внутри
+nc.tooltip.fusion_electromagnet_transparent_active=Прозрачный магнит сферы термоядерного реактора: через него видно плазму внутри
+nc.tooltip.fusion_dummy_side=Элемент сферы термоядерного реактора
+nc.tooltip.fusion_dummy_top=Элемент сферы термоядерного реактора
+nc.tooltip.accelerator_electromagnet_idle=Блок кольца синхротрона: удерживает пучок на орбите
+nc.tooltip.accelerator_electromagnet_active=Блок кольца синхротрона: удерживает пучок на орбите
+nc.tooltip.condenser_tube_copper=Повышает проводимость конденсации внутри корпуса
+nc.tooltip.condenser_tube_hard_carbon=Повышает проводимость конденсации внутри корпуса
+nc.tooltip.condenser_tube_thermoconducting=Повышает проводимость конденсации внутри корпуса
