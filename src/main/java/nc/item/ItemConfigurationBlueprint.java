@@ -2,7 +2,6 @@ package nc.item;
 
 import java.util.List;
 
-import nc.NCItems;
 import nc.NuclearCraft;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
