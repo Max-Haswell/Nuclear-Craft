@@ -58,8 +58,6 @@ public class NCBlocks {
 	public static Block heatExchangerIdle;
 	public static Block heatExchangerActive;
 	// Турбина 2.19d
-	public static Block turbineIdle;
-	public static Block turbineActive;
 	public static Block turbineWall;
 	public static Block turbineGlass;
 	public static Block turbineFrame;
