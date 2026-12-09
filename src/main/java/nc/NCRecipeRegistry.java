@@ -375,7 +375,7 @@ public final class NCRecipeRegistry {
 	
 	// --- порт реактора и сфера термоядерного реактора 2.19d ---
 	// Порт ставится в стенку корпуса: обшивка реактора плюс рама и труба.
-	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.fissionPort, 2), new Object[] {new ItemStack(NCBlocks.reactorBlock, 1), new ItemStack(NCBlocks.reactorCasingTransparent, 1), "plateAdvanced"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.fissionPort, 2), new Object[] {new ItemStack(NCBlocks.reactorBlock, 1), "plateAdvanced"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionCore, 1), true, new Object[] {"PEP", "EHE", "PEP", 'P', "plateElite", 'E', "ingotExtreme", 'H', "ingotHardCarbon"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionDummySide, 4), true, new Object[] {"EE", "EE", 'E', "ingotExtreme"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionDummyTop, 4), true, new Object[] {"EPE", "PEP", "EPE", 'E', "ingotExtreme", 'P', "plateElite"}));
