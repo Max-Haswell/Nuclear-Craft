@@ -28,6 +28,10 @@ public class TileTurbine extends TileMultiblockMachine {
 	/** Буфер энергии турбины. */
 	public static final int CAPACITY = 5000000;
 	public static final int TANK_CAPACITY = 64000;
+	/** Ёмкость теплового контура турбины. */
+	public static final long HEAT_CAPACITY = 1200000L;
+	/** Сколько тепла даёт милливедр пара. */
+	public static final long HEAT_PER_MB = 3L;
 
 	/** Сколько пара проходит в тик, mB. */
 	public int steamUsage;
