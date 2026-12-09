@@ -83,6 +83,7 @@ import nc.block.turbine.BlockTurbineBlade;
 import nc.block.multiblock.BlockHeatExchanger;
 import nc.block.multiblock.BlockHeatExchangerPart;
 import nc.block.multiblock.BlockHeatExchangerTube;
+import nc.block.accelerator.BlockAcceleratorElectromagnet;
 import nc.block.multiblock.BlockMultiblockPart;
 import nc.block.multiblock.BlockSaltFissionController;
 import nc.block.multiblock.BlockTurbineMulti;
@@ -1152,6 +1153,12 @@ public final class NCRegistry {
 	
 	NCRecipeRegistry.s(NCItems.material, 124, 122);
 	NCRecipeRegistry.s(NCItems.material, 125, 123);
+	
+	// --- Электромагниты ускорителя 2.19d ---
+	NCBlocks.acceleratorElectromagnetIdle = new BlockAcceleratorElectromagnet(false).setBlockName("acceleratorElectromagnetIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.acceleratorElectromagnetIdle, ItemBlockMultiblockPart.class, "acceleratorElectromagnetIdle", "nc.tooltip.accelerator_electromagnet");
+	NCBlocks.acceleratorElectromagnetActive = new BlockAcceleratorElectromagnet(true).setBlockName("acceleratorElectromagnetActive").setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.acceleratorElectromagnetActive, ItemBlockMultiblockPart.class, "acceleratorElectromagnetActive", "nc.tooltip.accelerator_electromagnet");
 	
 	// --- Конденсатор 2.19d: три трубы, по одной на материал ---
 	NCBlocks.condenserTubeCopper = new BlockMultiblockPart("multiblock", false, "heatExchangerCondenserTubeCopper").setBlockName("condenserTubeCopper").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);

@@ -1338,3 +1338,7 @@ nc.multiblock.problem.invalid=Неверная форма или размер к
 
 nc.tooltip.turbine_mb_controller=Контроллер турбины. Соберите вокруг него корпус из рам, стен и стекла, поставьте внутрь вал с лопастями и катушки динамо
 nc.tooltip.salt_fission_mb_controller=Контроллер солевого реактора. Соберите корпус из рам, стен и стекла и поставьте внутрь сосуды и модераторы
+
+tile.acceleratorElectromagnetIdle.name=Электромагнит ускорителя
+tile.acceleratorElectromagnetActive.name=Электромагнит ускорителя
+nc.tooltip.accelerator_electromagnet=Блок кольца синхротрона: удерживает пучок на орбите

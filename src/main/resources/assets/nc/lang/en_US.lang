@@ -1333,3 +1333,7 @@ nc.multiblock.problem.invalid=Invalid shape or size of the structure
 
 nc.tooltip.turbine_mb_controller=Controller of a turbine. Build a casing around it from frames, walls and glass, then put a shaft with blades and dynamo coils inside
 nc.tooltip.salt_fission_mb_controller=Controller of a molten salt reactor. Build a casing from frames, walls and glass, then put vessels and moderators inside
+
+tile.acceleratorElectromagnetIdle.name=Accelerator Electromagnet
+tile.acceleratorElectromagnetActive.name=Accelerator Electromagnet
+nc.tooltip.accelerator_electromagnet=A block of the synchrotron ring that keeps the beam on its orbit

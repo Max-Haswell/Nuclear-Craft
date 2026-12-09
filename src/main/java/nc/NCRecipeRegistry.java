@@ -370,6 +370,9 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.parts, 1, 26), new Object[] {"ingotSiliconCarbide", "ingotSiliconCarbide", "dustSilicon"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.parts, 1, 27), true, new Object[] {"PAP", "ABA", "PAP", 'P', "plateReinforced", 'A', "ingotHSLASteel", 'B', "ingotZircaloy"}));
 	
+	// --- электромагниты ускорителя 2.19d ---
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.acceleratorElectromagnetIdle, 4), true, new Object[] {"YCY", "CMC", "YCY", 'Y', "ingotYttrium", 'C', "ingotCopper", 'M', "ingotMagnesiumDiboride"}));
+	
 	// --- турбина 2.19d ---
 	// Контроллер: рама, шасси и мотор — сердце турбины.
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineIdle, 1), true, new Object[] {"PAP", "ACA", "PAP", 'P', "plateAdvanced", 'A', "ingotSteel", 'C', new ItemStack(NCItems.parts, 1, 24)}));

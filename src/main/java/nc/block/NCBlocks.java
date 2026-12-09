@@ -57,6 +57,9 @@ public class NCBlocks {
 	public static Block turbineBlade;
 	public static Block heatExchangerIdle;
 	public static Block heatExchangerActive;
+	// Электромагниты ускорителя 2.19d
+	public static Block acceleratorElectromagnetIdle;
+	public static Block acceleratorElectromagnetActive;
 	// Турбина 2.19d
 	public static Block turbineWall;
 	public static Block turbineGlass;
