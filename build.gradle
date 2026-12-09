@@ -91,10 +91,11 @@ minecraft {
 processResources
 {
 exclude '**/Thumbs.db'
-// В mcmod.info подставляем текущую версию мода
+// В mcmod.info и nc_version.txt подставляем текущую версию мода
 inputs.property "version", ncVersion
 from('src/main/resources') {
     include 'mcmod.info'
+    include 'nc_version.txt'
     expand 'version': ncVersion
 }
 }

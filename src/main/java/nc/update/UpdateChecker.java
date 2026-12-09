@@ -1,6 +1,7 @@
 package nc.update;
 
 import java.io.BufferedReader;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -32,15 +33,17 @@ public class UpdateChecker {
 	/** Версия новее установленной; пусто, если обновлений нет или проверка не удалась. */
 	private static volatile String newerVersion = "";
 	private static volatile boolean checked = false;
+	/** Версия из build.gradle; null — ещё не читали. */
+	private static String installedVersion = null;
 
 	/**
 	 * Запускает проверку в фоне. Вызывается один раз при старте.
 	 * Если проверка выключена в конфиге, поток не создаётся вовсе.
 	 */
-	public static void start(final String currentVersion, boolean enabled) {
+	public static void start(boolean enabled) {
 		if (!enabled || checked) return;
 		checked = true;
-		final String current = normalise(currentVersion);
+		final String current = normalise(installedVersion());
 		Thread thread = new Thread(new Runnable() {
 			public void run() {
 				String latest = fetchLatestTag();
@@ -50,6 +53,38 @@ public class UpdateChecker {
 		}, "NuclearCraft-UpdateChecker");
 		thread.setDaemon(true);
 		thread.start();
+	}
+
+	/**
+	 * Версия установленного мода.
+	 *
+	 * Берём её из {@code nc_version.txt}: автоматическая сборка подставляет туда
+	 * номер из тега, поэтому сообщение «у вас …» никогда не расходится с тем,
+	 * что игрок реально скачал. Константа в коде — только резерв на случай
+	 * запуска из среды разработки, где файла нет.
+	 */
+	public static String installedVersion() {
+		if (installedVersion != null) return installedVersion;
+		String read = "";
+		InputStream stream = null;
+		try {
+			stream = UpdateChecker.class.getResourceAsStream("/nc_version.txt");
+			if (stream != null) {
+				BufferedReader reader = new BufferedReader(new InputStreamReader(stream, "UTF-8"));
+				String line = reader.readLine();
+				reader.close();
+				if (line != null) read = line.trim();
+			}
+		} catch (Throwable ignored) {
+			// Файла нет или он битый — остаётся версия из кода.
+		} finally {
+			if (stream != null) {
+				try { stream.close(); } catch (Throwable ignored) {}
+			}
+		}
+		if (read.isEmpty()) read = nc.NuclearCraft.version;
+		installedVersion = read;
+		return installedVersion;
 	}
 
 	/** Версия новее установленной или пустая строка. */

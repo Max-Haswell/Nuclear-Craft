@@ -17,10 +17,16 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class BlockFluidGeneric extends BlockFluidClassic {
 
-	/** Текстуры этого блока — по одному экземпляру на домен, а не на блок. */
-	@SideOnly(Side.CLIENT)
+	/**
+	 * Имена текстур этого блока.
+	 *
+	 * Поля НЕ помечены {@code @SideOnly(Side.CLIENT)}, хотя используются только
+	 * на клиенте: FML на выделенном сервере вырезает клиентские поля из класса,
+	 * и присваивание в конструкторе падало бы с {@code NoSuchFieldError:
+	 * stillTexture} при регистрации первого же блока жидкости. Тут просто
+	 * строки, они ничего не тянут за собой на сервере.
+	 */
 	private final String stillTexture;
-	@SideOnly(Side.CLIENT)
 	private final String flowingTexture;
 
 	@SideOnly(Side.CLIENT)

@@ -70,6 +70,7 @@ public class FluidLiquid extends Fluid {
 	 * он финальный по смыслу (задаёт поля самого Fluid), поэтому здесь другое
 	 * имя, чтобы не переопределять его и не ломать рендер ведра.
 	 */
+	@SideOnly(Side.CLIENT)
 	public void applyIcons(IIcon still, IIcon flowing) {
 		this.stillIcon = still;
 		this.flowingIcon = flowing;

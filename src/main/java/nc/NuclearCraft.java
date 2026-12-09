@@ -1491,6 +1491,6 @@ public class NuclearCraft {
 		
 		// Проверка обновлений: один фоновый запрос к GitHub, результат — строкой в чат.
 		nc.update.UpdateChecker.registerHandler();
-		nc.update.UpdateChecker.start(version, updateCheckEnabled);
+		nc.update.UpdateChecker.start(updateCheckEnabled);
 	}
 }
