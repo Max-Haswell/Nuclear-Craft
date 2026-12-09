@@ -103,6 +103,15 @@ public class NCItems {
 	public static Item bucketMolten;
 	public static Item bucketSaltSolution;
 	public static Item bucketSugar;
+	public static Item bucketSulfuricAcid;
+	public static Item bucketSulfurDioxide;
+	public static Item bucketSulfurTrioxide;
+	public static Item bucketOleum;
+	public static Item bucketHydrofluoricAcid;
+	public static Item bucketIronSulfate;
+	public static Item bucketCopperSulfate;
+	public static Item bucketSodiumSulfate;
+	public static Item bucketPotassiumSulfate;
 	/** Литий-ионный элемент 2.19d. */
 	public static Item lithiumIonCell;
 	public static Item geiger;

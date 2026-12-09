@@ -464,6 +464,47 @@ public final class NCRegistry {
 	NCBlocks.blockSugar = new BlockFluidGeneric(NuclearCraft.sugar, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("sugarBlock");
 	GameRegistry.registerBlock(NCBlocks.blockSugar, "sugarBlock");
 	
+	// --- Серная кислота и её соединения ---
+	// Жидкости, которые в апстриме есть, а в порте отсутствовали: серная
+	// кислота, диоксид и триоксид серы, олеум, плавиковая кислота и растворы
+	// сульфатов. Цвета взяты как у кислоты и олеума в 2.19d (бледно-жёлтый).
+	NuclearCraft.sulfuricAcid = new FluidLiquid("sulfuricAcid", 0, 0xFFE14A, 1300, 300, 1000);
+	FluidRegistry.registerFluid(NuclearCraft.sulfuricAcid);
+	NCBlocks.blockSulfuricAcid = new BlockFluidGeneric(NuclearCraft.sulfuricAcid, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("sulfuricAcidBlock");
+	GameRegistry.registerBlock(NCBlocks.blockSulfuricAcid, "sulfuricAcidBlock");
+	NuclearCraft.sulfurDioxide = new FluidLiquid("sulfurDioxide", 2, 0xE8E87A, 100, 260, 200);
+	FluidRegistry.registerFluid(NuclearCraft.sulfurDioxide);
+	NCBlocks.blockSulfurDioxide = new BlockFluidGeneric(NuclearCraft.sulfurDioxide, NuclearCraft.steamMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("sulfurDioxideBlock");
+	GameRegistry.registerBlock(NCBlocks.blockSulfurDioxide, "sulfurDioxideBlock");
+	NuclearCraft.sulfurTrioxide = new FluidLiquid("sulfurTrioxide", 2, 0xF2F2C0, 100, 320, 200);
+	FluidRegistry.registerFluid(NuclearCraft.sulfurTrioxide);
+	NCBlocks.blockSulfurTrioxide = new BlockFluidGeneric(NuclearCraft.sulfurTrioxide, NuclearCraft.steamMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("sulfurTrioxideBlock");
+	GameRegistry.registerBlock(NCBlocks.blockSulfurTrioxide, "sulfurTrioxideBlock");
+	NuclearCraft.oleum = new FluidLiquid("oleum", 1, 0xF5C542, 1800, 330, 2500);
+	FluidRegistry.registerFluid(NuclearCraft.oleum);
+	NCBlocks.blockOleum = new BlockFluidGeneric(NuclearCraft.oleum, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("oleumBlock");
+	GameRegistry.registerBlock(NCBlocks.blockOleum, "oleumBlock");
+	NuclearCraft.hydrofluoricAcid = new FluidLiquid("hydrofluoricAcid", 0, 0xCCF0FF, 1100, 290, 900);
+	FluidRegistry.registerFluid(NuclearCraft.hydrofluoricAcid);
+	NCBlocks.blockHydrofluoricAcid = new BlockFluidGeneric(NuclearCraft.hydrofluoricAcid, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("hydrofluoricAcidBlock");
+	GameRegistry.registerBlock(NCBlocks.blockHydrofluoricAcid, "hydrofluoricAcidBlock");
+	NuclearCraft.ironSulfate = new FluidLiquid("ironSulfate", 0, 0x9DBB7A, 1200, 310, 1200);
+	FluidRegistry.registerFluid(NuclearCraft.ironSulfate);
+	NCBlocks.blockIronSulfate = new BlockFluidGeneric(NuclearCraft.ironSulfate, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("ironSulfateBlock");
+	GameRegistry.registerBlock(NCBlocks.blockIronSulfate, "ironSulfateBlock");
+	NuclearCraft.copperSulfate = new FluidLiquid("copperSulfate", 0, 0x2E7BD6, 1300, 310, 1200);
+	FluidRegistry.registerFluid(NuclearCraft.copperSulfate);
+	NCBlocks.blockCopperSulfate = new BlockFluidGeneric(NuclearCraft.copperSulfate, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("copperSulfateBlock");
+	GameRegistry.registerBlock(NCBlocks.blockCopperSulfate, "copperSulfateBlock");
+	NuclearCraft.sodiumSulfate = new FluidLiquid("sodiumSulfate", 0, 0xE6E6E6, 1200, 310, 1200);
+	FluidRegistry.registerFluid(NuclearCraft.sodiumSulfate);
+	NCBlocks.blockSodiumSulfate = new BlockFluidGeneric(NuclearCraft.sodiumSulfate, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("sodiumSulfateBlock");
+	GameRegistry.registerBlock(NCBlocks.blockSodiumSulfate, "sodiumSulfateBlock");
+	NuclearCraft.potassiumSulfate = new FluidLiquid("potassiumSulfate", 0, 0xD8D8F0, 1200, 310, 1200);
+	FluidRegistry.registerFluid(NuclearCraft.potassiumSulfate);
+	NCBlocks.blockPotassiumSulfate = new BlockFluidGeneric(NuclearCraft.potassiumSulfate, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("potassiumSulfateBlock");
+	GameRegistry.registerBlock(NCBlocks.blockPotassiumSulfate, "potassiumSulfateBlock");
+	
 	// Ore Registry
 	GameRegistry.registerBlock(NCBlocks.blockOre = new BlockOre("blockOre", Material.rock), ItemBlockOre.class, "blockOre");
 	
@@ -1022,6 +1063,24 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.bucketSaltSolution, "bucket_saltSolution");
 	NCItems.bucketSugar = new ItemBucketNC(NCBlocks.blockSugar).setUnlocalizedName("bucket_sugar").setCreativeTab(NuclearCraft.tabNC);
 	GameRegistry.registerItem(NCItems.bucketSugar, "bucket_sugar");
+	NCItems.bucketSulfuricAcid = new ItemBucketNC(NCBlocks.blockSulfuricAcid).setUnlocalizedName("bucket_sulfuricAcid").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketSulfuricAcid, "bucket_sulfuricAcid");
+	NCItems.bucketSulfurDioxide = new ItemBucketNC(NCBlocks.blockSulfurDioxide).setUnlocalizedName("bucket_sulfurDioxide").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketSulfurDioxide, "bucket_sulfurDioxide");
+	NCItems.bucketSulfurTrioxide = new ItemBucketNC(NCBlocks.blockSulfurTrioxide).setUnlocalizedName("bucket_sulfurTrioxide").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketSulfurTrioxide, "bucket_sulfurTrioxide");
+	NCItems.bucketOleum = new ItemBucketNC(NCBlocks.blockOleum).setUnlocalizedName("bucket_oleum").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketOleum, "bucket_oleum");
+	NCItems.bucketHydrofluoricAcid = new ItemBucketNC(NCBlocks.blockHydrofluoricAcid).setUnlocalizedName("bucket_hydrofluoricAcid").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketHydrofluoricAcid, "bucket_hydrofluoricAcid");
+	NCItems.bucketIronSulfate = new ItemBucketNC(NCBlocks.blockIronSulfate).setUnlocalizedName("bucket_ironSulfate").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketIronSulfate, "bucket_ironSulfate");
+	NCItems.bucketCopperSulfate = new ItemBucketNC(NCBlocks.blockCopperSulfate).setUnlocalizedName("bucket_copperSulfate").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketCopperSulfate, "bucket_copperSulfate");
+	NCItems.bucketSodiumSulfate = new ItemBucketNC(NCBlocks.blockSodiumSulfate).setUnlocalizedName("bucket_sodiumSulfate").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketSodiumSulfate, "bucket_sodiumSulfate");
+	NCItems.bucketPotassiumSulfate = new ItemBucketNC(NCBlocks.blockPotassiumSulfate).setUnlocalizedName("bucket_potassiumSulfate").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketPotassiumSulfate, "bucket_potassiumSulfate");
 	GameRegistry.registerItem(NCItems.lithiumIonCell = new ItemLithiumIonCell(), "lithiumIonCell");
 	GameRegistry.registerItem(NCItems.geiger = new ItemGeigerCounter(), "geiger");
 	GameRegistry.registerItem(NCItems.radX = new ItemRadX(), "radX");

@@ -370,6 +370,23 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.parts, 1, 26), new Object[] {"ingotSiliconCarbide", "ingotSiliconCarbide", "dustSilicon"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.parts, 1, 27), true, new Object[] {"PAP", "ABA", "PAP", 'P', "plateReinforced", 'A', "ingotHSLASteel", 'B', "ingotZircaloy"}));
 	
+	// --- Серная кислота и сульфаты ---
+	// Сера есть у нас пылью (dustSulphur/sulfurDust), поэтому цепочка
+	// повторяет апстримную: сера + кислород -> диоксид, диоксид + кислород ->
+	// триоксид, триоксид + вода -> серная кислота, кислота + оксид металла ->
+	// раствор сульфата. Рецепты идут через вёдра: в 1.7.10 это обычная практика
+	// для жидкостей без собственных машин-смесителей.
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.bucketSulfurDioxide, 1), new Object[] {"dustSulphur", new ItemStack(Items.gunpowder, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.bucketSulfurTrioxide, 1), new Object[] {new ItemStack(NCItems.bucketSulfurDioxide, 1), new ItemStack(Items.gunpowder, 2)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.bucketSulfuricAcid, 1), new Object[] {new ItemStack(NCItems.bucketSulfurTrioxide, 1), new ItemStack(Items.water_bucket, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.bucketOleum, 1), new Object[] {new ItemStack(NCItems.bucketSulfuricAcid, 1), new ItemStack(NCItems.bucketSulfurTrioxide, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.bucketSulfuricAcid, 2), new Object[] {new ItemStack(NCItems.bucketOleum, 1), new ItemStack(Items.water_bucket, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.bucketHydrofluoricAcid, 1), new Object[] {"dustFluorite", new ItemStack(NCItems.bucketSulfuricAcid, 1)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.bucketIronSulfate, 1), new Object[] {new ItemStack(NCItems.bucketSulfuricAcid, 1), "dustIron"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.bucketCopperSulfate, 1), new Object[] {new ItemStack(NCItems.bucketSulfuricAcid, 1), "dustCopper"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.bucketSodiumSulfate, 1), new Object[] {new ItemStack(NCItems.bucketSulfuricAcid, 1), "dustSalt"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.bucketPotassiumSulfate, 1), new Object[] {new ItemStack(NCItems.bucketSulfuricAcid, 1), "dustSaltpeter"}));
+	
 	// --- чертёж конфигурации 2.19d ---
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.configurationBlueprint, 1), true, new Object[] {"PPP", "PBP", "PPP", 'P', "plateBasic", 'B', new ItemStack(NCItems.parts, 1, 21)}));
 	

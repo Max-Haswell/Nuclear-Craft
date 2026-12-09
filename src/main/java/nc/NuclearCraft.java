@@ -626,6 +626,17 @@ public class NuclearCraft {
 	public static Fluid molten;
 	public static Fluid saltSolution;
 	public static Fluid sugar;
+	/** Серная кислота и её соединения: перенос жидкостей 2.19d, которых не было. */
+	public static Fluid sulfuricAcid;
+	public static Fluid sulfurDioxide;
+	public static Fluid sulfurTrioxide;
+	public static Fluid oleum;
+	public static Fluid hydrofluoricAcid;
+	/** Сульфаты и бисульфаты в виде растворов. */
+	public static Fluid ironSulfate;
+	public static Fluid copperSulfate;
+	public static Fluid sodiumSulfate;
+	public static Fluid potassiumSulfate;
 	
 	@SidedProxy(clientSide = "nc.proxy.ClientProxy", serverSide = "nc.proxy.CommonProxy")
 	public static CommonProxy NCProxy;

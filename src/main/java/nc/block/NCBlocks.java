@@ -218,6 +218,15 @@ public class NCBlocks {
 	public static Block blockMolten;
 	public static Block blockSaltSolution;
 	public static Block blockSugar;
+	public static Block blockSulfuricAcid;
+	public static Block blockSulfurDioxide;
+	public static Block blockSulfurTrioxide;
+	public static Block blockOleum;
+	public static Block blockHydrofluoricAcid;
+	public static Block blockIronSulfate;
+	public static Block blockCopperSulfate;
+	public static Block blockSodiumSulfate;
+	public static Block blockPotassiumSulfate;
 	public static Block blockDenseSteam;
 	public static Block blockSuperdenseSteam;
 	public static Block blockNitrogen;
