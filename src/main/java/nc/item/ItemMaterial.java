@@ -11,7 +11,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ItemMaterial extends ItemMeta {
 	
 	public ItemMaterial() {
-		super("materials", "materials", 128);
+		super("materials", "materials", 132);
 	}
 	
 	@SuppressWarnings({ "rawtypes" })
@@ -163,6 +163,11 @@ public class ItemMaterial extends ItemMeta {
 		    case 125: return "tinyCf250Oxide";
 		    case 126: return "thoriumOxideIngot";
 		    case 127: return "crushedThoriumOxide";
+		    // Слитки металлов 2.19d, которых не было в порте
+		    case 128: return "berylliumIngot";
+		    case 129: return "zirconiumIngot";
+		    case 130: return "manganeseIngot";
+		    case 131: return "aluminiumIngot";
 		    default: return super.getUnlocalizedName(stack);
 	    }
 	}

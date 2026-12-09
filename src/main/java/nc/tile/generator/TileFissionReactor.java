@@ -212,12 +212,12 @@ public class TileFissionReactor extends TileGeneratorInventory {
 						for (int y = y0 + 1; y <= y1 - 1; y++) {
 							if (find(NCBlocks.cellBlock, x, y, z)) {
 								extraCells = 0;
-								if (find(NCBlocks.cellBlock, x + 1, y, z) || (find(NCBlocks.graphiteBlock, x + 1, y, z) && find(NCBlocks.cellBlock, x + 2, y, z))) extraCells += 1;
-								if (find(NCBlocks.cellBlock, x - 1, y, z) || (find(NCBlocks.graphiteBlock, x - 1, y, z) && find(NCBlocks.cellBlock, x - 2, y, z))) extraCells += 1;
-								if (find(NCBlocks.cellBlock, x, y + 1, z) || (find(NCBlocks.graphiteBlock, x, y + 1, z) && find(NCBlocks.cellBlock, x, y + 2, z))) extraCells += 1;
-								if (find(NCBlocks.cellBlock, x, y - 1, z) || (find(NCBlocks.graphiteBlock, x, y - 1, z) && find(NCBlocks.cellBlock, x, y - 2, z))) extraCells += 1;
-								if (find(NCBlocks.cellBlock, x, y, z + 1) || (find(NCBlocks.graphiteBlock, x, y, z + 1) && find(NCBlocks.cellBlock, x, y, z + 2))) extraCells += 1;
-								if (find(NCBlocks.cellBlock, x, y, z - 1) || (find(NCBlocks.graphiteBlock, x, y, z - 1) && find(NCBlocks.cellBlock, x, y, z - 2))) extraCells += 1;
+								if (find(NCBlocks.cellBlock, x + 1, y, z) || (isModerator(x + 1, y, z) && find(NCBlocks.cellBlock, x + 2, y, z))) extraCells += 1;
+								if (find(NCBlocks.cellBlock, x - 1, y, z) || (isModerator(x - 1, y, z) && find(NCBlocks.cellBlock, x - 2, y, z))) extraCells += 1;
+								if (find(NCBlocks.cellBlock, x, y + 1, z) || (isModerator(x, y + 1, z) && find(NCBlocks.cellBlock, x, y + 2, z))) extraCells += 1;
+								if (find(NCBlocks.cellBlock, x, y - 1, z) || (isModerator(x, y - 1, z) && find(NCBlocks.cellBlock, x, y - 2, z))) extraCells += 1;
+								if (find(NCBlocks.cellBlock, x, y, z + 1) || (isModerator(x, y, z + 1) && find(NCBlocks.cellBlock, x, y, z + 2))) extraCells += 1;
+								if (find(NCBlocks.cellBlock, x, y, z - 1) || (isModerator(x, y, z - 1) && find(NCBlocks.cellBlock, x, y, z - 2))) extraCells += 1;
 								
 								if (extraCells == 0) numberOfCells += 1;
 								else if (extraCells == 1) adj1 += 1;
@@ -248,7 +248,7 @@ public class TileFissionReactor extends TileGeneratorInventory {
 				for (int z = z0 + 1; z <= z1 - 1; z++) {
 					for (int x = x0 + 1; x <= x1 - 1; x++) {
 						for (int y = y0 + 1; y <= y1 - 1; y++) {
-							if (find(NCBlocks.graphiteBlock, x, y, z)) {
+							if (isModerator(x, y, z)) {
 								fakeHeatThisTick += (NuclearCraft.fissionHeat/100)*baseRF*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/5;
 								if (surroundOr(NCBlocks.cellBlock, x, y, z)) fakeEnergyThisTick += (10000*NuclearCraft.fissionRF + heat)*baseRF*(numberOfCells + adj1 + adj2 + adj3 + adj4 + adj5 + adj6)/10000000;
 							}
@@ -283,11 +283,11 @@ public class TileFissionReactor extends TileGeneratorInventory {
 							}
 							if(find(NCBlocks.enderiumCoolerBlock, x, y, z)) {
 								coolerHeatThisTick -= NuclearCraft.enderiumCool;
-								if (surroundOr(NCBlocks.graphiteBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.enderiumCool;
+								if (surroundOrModerator(x, y, z)) coolerHeatThisTick -= NuclearCraft.enderiumCool;
 							}
 							if(find(NCBlocks.glowstoneCoolerBlock, x, y, z)) {
 								coolerHeatThisTick -= NuclearCraft.glowstoneCool;
-								if (surroundAnd(NCBlocks.graphiteBlock, x, y, z)) coolerHeatThisTick -= 3*NuclearCraft.glowstoneCool;
+								if (surroundAndModerator(x, y, z)) coolerHeatThisTick -= 3*NuclearCraft.glowstoneCool;
 							}
 							if(find(NCBlocks.heliumCoolerBlock, x, y, z)) {
 								coolerHeatThisTick -= NuclearCraft.heliumCool;
@@ -298,7 +298,7 @@ public class TileFissionReactor extends TileGeneratorInventory {
 							}
 							if(find(NCBlocks.quartzCoolerBlock, x, y, z)) {
 								coolerHeatThisTick -= NuclearCraft.quartzCool;
-								if (surroundOr(NCBlocks.graphiteBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.quartzCool;
+								if (surroundOrModerator(x, y, z)) coolerHeatThisTick -= NuclearCraft.quartzCool;
 							}
 							if(find(NCBlocks.goldCoolerBlock, x, y, z)) {
 								coolerHeatThisTick -= NuclearCraft.goldCool;
@@ -318,7 +318,7 @@ public class TileFissionReactor extends TileGeneratorInventory {
 							}
 							if(find(NCBlocks.emeraldCoolerBlock, x, y, z)) {
 								coolerHeatThisTick -= NuclearCraft.emeraldCool;
-								if (surroundOr(NCBlocks.graphiteBlock, x, y, z) && surroundOr(NCBlocks.cellBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.emeraldCool;
+								if (surroundOrModerator(x, y, z) && surroundOr(NCBlocks.cellBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.emeraldCool;
 							}
 							if(find(NCBlocks.copperCoolerBlock, x, y, z)) {
 								coolerHeatThisTick -= NuclearCraft.copperCool;
@@ -330,7 +330,7 @@ public class TileFissionReactor extends TileGeneratorInventory {
 							}
 							if(find(NCBlocks.magnesiumCoolerBlock, x, y, z)) {
 								coolerHeatThisTick -= NuclearCraft.magnesiumCool;
-								if (surroundOr(NCBlocks.reactorBlock, x, y, z) && surroundOr(NCBlocks.graphiteBlock, x, y, z)) coolerHeatThisTick -= NuclearCraft.magnesiumCool;
+								if (surroundOr(NCBlocks.reactorBlock, x, y, z) && surroundOrModerator(x, y, z)) coolerHeatThisTick -= NuclearCraft.magnesiumCool;
 							}
 							if(find(Blocks.water, x, y, z)) coolerHeatThisTick -= 1;
 						}
@@ -387,6 +387,43 @@ public class TileFissionReactor extends TileGeneratorInventory {
 		return ((findBasic(block, x + 1, y, z) && findBasic(block, x - 1, y, z)) || (findBasic(block, x, y + 1, z) && findBasic(block, x, y - 1, z)) || (findBasic(block, x, y, z + 1) && findBasic(block, x, y, z - 1)));
 	}
 	
+
+	// --- модераторы реактора ---
+	//
+	// В 2.19d модератор — не отдельный блок, а свойство материала: подходит
+	// любой блок, который в таблице значится модератором. У нас пока два
+	// таких материала — графит и бериллий: в конструкции реактора они
+	// взаимозаменяемы, разница только в подсказке блока.
+
+	/** Блок с нужными метаданными в координатах конструкции (с учётом поворота). */
+	private boolean findMeta(Block block, int meta, int x, int y, int z) {
+		int yc = yCoord + y;
+		int wx, wz;
+		if (getBlockMetadata() == 4) { wx = xCoord + x; wz = zCoord + z; }
+		else if (getBlockMetadata() == 2) { wx = xCoord - z; wz = zCoord + x; }
+		else if (getBlockMetadata() == 5) { wx = xCoord - x; wz = zCoord - z; }
+		else if (getBlockMetadata() == 3) { wx = xCoord + z; wz = zCoord - x; }
+		else return false;
+		return worldObj.getBlock(wx, yc, wz) == block && worldObj.getBlockMetadata(wx, yc, wz) == meta;
+	}
+
+	/** Блок-модератор по координатам конструкции. */
+	private boolean isModerator(int x, int y, int z) {
+		return find(NCBlocks.graphiteBlock, x, y, z) || findMeta(NCBlocks.blockBlock, 11, x, y, z);
+	}
+
+	/** Рядом есть хотя бы один модератор. */
+	public boolean surroundOrModerator(int x, int y, int z) {
+		return (isModerator(x + 1, y, z) || isModerator(x - 1, y, z) || isModerator(x, y + 1, z)
+			|| isModerator(x, y - 1, z) || isModerator(x, y, z + 1) || isModerator(x, y, z - 1));
+	}
+
+	/** Модераторы со всех шести сторон. */
+	public boolean surroundAndModerator(int x, int y, int z) {
+		return (isModerator(x + 1, y, z) && isModerator(x - 1, y, z) && isModerator(x, y + 1, z)
+			&& isModerator(x, y - 1, z) && isModerator(x, y, z + 1) && isModerator(x, y, z - 1));
+	}
+
 	public boolean surroundOr(Block block, int x, int y, int z) {
 		return (findBasic(block, x + 1, y, z) || findBasic(block, x - 1, y, z) || findBasic(block, x, y + 1, z) || findBasic(block, x, y - 1, z) || findBasic(block, x, y, z + 1) || findBasic(block, x, y, z - 1));
 	}

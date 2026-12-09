@@ -36,6 +36,10 @@ public final class NCRecipeRegistry {
 	b(9, "ingotBoron");
 	b(10, "ingotMagnesium");
 	b(NCBlocks.graphiteBlock, "ingotGraphite");
+	b(11, "ingotBeryllium");
+	b(12, "ingotZirconium");
+	b(13, "ingotManganese");
+	b(14, "ingotAluminum");
 	
 	// Tiny Dust to Full Dust
 	m(17, "dustTinyLead");
@@ -356,6 +360,11 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 100), new Object[] {new ItemStack(NCBlocks.blockDepletedCurium, 1)}));
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 102), new Object[] {new ItemStack(NCBlocks.blockDepletedBerkelium, 1)}));
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 122), new Object[] {new ItemStack(NCBlocks.blockDepletedCalifornium, 1)}));
+	// Разборка блоков новых металлов: блок -> девять слитков
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 128), new Object[] {new ItemStack(NCBlocks.blockBlock, 1, 11)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 129), new Object[] {new ItemStack(NCBlocks.blockBlock, 1, 12)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 130), new Object[] {new ItemStack(NCBlocks.blockBlock, 1, 13)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 131), new Object[] {new ItemStack(NCBlocks.blockBlock, 1, 14)}));
 
 	// Дверь и люк реактора: шесть блоков обшивки
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.reactorDoor, 1), true, new Object[] {"CC", "CC", "CC", 'C', new ItemStack(NCBlocks.reactorBlock, 1)}));

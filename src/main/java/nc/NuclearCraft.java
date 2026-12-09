@@ -903,6 +903,19 @@ public class NuclearCraft {
 		OreDictionary.registerOre("ingotLithium", new ItemStack(NCItems.material, 1, 42));
 		OreDictionary.registerOre("ingotBoron", new ItemStack(NCItems.material, 1, 43));
 		OreDictionary.registerOre("ingotTough", new ItemStack(NCItems.material, 1, 7));
+		// Слитки, перенесённые из 2.19d: бериллий, цирконий, марганец, алюминий
+		OreDictionary.registerOre("ingotBeryllium", new ItemStack(NCItems.material, 1, 128));
+		OreDictionary.registerOre("ingotZirconium", new ItemStack(NCItems.material, 1, 129));
+		OreDictionary.registerOre("ingotManganese", new ItemStack(NCItems.material, 1, 130));
+		// Алюминий в сборках 1.7.10 пишут и как Aluminium, и как Aluminum
+		OreDictionary.registerOre("ingotAluminum", new ItemStack(NCItems.material, 1, 131));
+		OreDictionary.registerOre("ingotAluminium", new ItemStack(NCItems.material, 1, 131));
+		// Блоки металлов: тот же словарь, что у ванильных «blockXxx»
+		OreDictionary.registerOre("blockBeryllium", new ItemStack(NCBlocks.blockBlock, 1, 11));
+		OreDictionary.registerOre("blockZirconium", new ItemStack(NCBlocks.blockBlock, 1, 12));
+		OreDictionary.registerOre("blockManganese", new ItemStack(NCBlocks.blockBlock, 1, 13));
+		OreDictionary.registerOre("blockAluminum", new ItemStack(NCBlocks.blockBlock, 1, 14));
+		OreDictionary.registerOre("blockAluminium", new ItemStack(NCBlocks.blockBlock, 1, 14));
 		OreDictionary.registerOre("ingotMagnesium", new ItemStack(NCItems.material, 1, 50));
 		OreDictionary.registerOre("ingotUraniumOxide", new ItemStack(NCItems.material, 1, 53));
 		OreDictionary.registerOre("ingotThoriumOxide", new ItemStack(NCItems.material, 1, 126));

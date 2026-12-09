@@ -27,7 +27,7 @@ public class BlockBlock extends Block {
 	}
 
 	public IIcon[] icons = new IIcon[6];
-	public IIcon[] icons2 = new IIcon[5];
+	public IIcon[] icons2 = new IIcon[9];
 	
 	@SideOnly(Side.CLIENT)
 	@Override
@@ -35,7 +35,7 @@ public class BlockBlock extends Block {
 		for (int i = 0; i < 6; i ++) {
 			this.icons[i] = reg.registerIcon(this.textureName + i);
 		}
-		for (int i = 0; i < 5; i ++) {
+		for (int i = 0; i < 9; i ++) {
 			this.icons2[i] = reg.registerIcon(this.textureName + (i+6));
 		}
 	}
@@ -44,20 +44,20 @@ public class BlockBlock extends Block {
 	@Override
 	public IIcon getIcon(int side, int meta) {
 		if (meta < 6) return this.icons[meta];
-		else if (meta >= 6 && meta < 11) return this.icons2[meta-6];
+		else if (meta >= 6 && meta < 15) return this.icons2[meta-6];
 		else return null;
 	}
 
 	@Override
 	public int damageDropped(int meta) {
-		if (meta < 11) return meta;
+		if (meta < 15) return meta;
 		else return 0;
 	}
 	
 	@SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public void getSubBlocks(Item item, CreativeTabs tab, List list) {
-		for (int i = 0; i < 11; i ++) {
+		for (int i = 0; i < 15; i ++) {
 			list.add(new ItemStack(item, 1, i));
 		}
 	}
