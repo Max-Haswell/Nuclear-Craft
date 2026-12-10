@@ -24,12 +24,18 @@ public class RadBiomes {
 	/** Измерения, в которых биомы не учитываются. */
 	public static final Set<Integer> DIM_BLACKLIST = new HashSet<Integer>();
 
-	public static void init(String[] biomes, String[] limits, int[] blacklist) {
+	public static void init(String[] biomes, String[] limits, String[] blacklist) {
 		RAD_MAP.clear();
 		LIMIT_MAP.clear();
 		DIM_BLACKLIST.clear();
 		if (blacklist != null) {
-			for (int i = 0; i < blacklist.length; i++) DIM_BLACKLIST.add(Integer.valueOf(blacklist[i]));
+			for (int i = 0; i < blacklist.length; i++) {
+				try {
+					DIM_BLACKLIST.add(Integer.valueOf(Integer.parseInt(blacklist[i].trim())));
+				} catch (NumberFormatException ignored) {
+					// В конфиге может оказаться пустая строка — пропускаем.
+				}
+			}
 		}
 		read(biomes, RAD_MAP);
 		read(limits, LIMIT_MAP);

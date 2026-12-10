@@ -150,8 +150,10 @@ public final class NCConfig {
 	NuclearCraft.radiationBiomes = config.getStringList("Radiation Biomes", "2.0: Radiation",
 		new String[0],
 		"Радиация биома: имя_доза, например minecraft:desert_0.1. Имя берётся из реестра биомов.");
-	NuclearCraft.radiationBiomeDimsBlacklist = config.getIntList("Radiation Biomes Dimension Blacklist", "2.0: Radiation",
-		new int[0], 0, 1000, "Измерения, в которых радиация биомов не учитывается.");
+	// getIntList в Configuration 1.7.10 нет: чёрный список задаём строками
+	// и разбираем в RadBiomes — кривая строка просто пропускается.
+	NuclearCraft.radiationBiomeDimsBlacklist = config.getStringList("Radiation Biomes Dimension Blacklist", "2.0: Radiation",
+		new String[0], "Измерения, в которых радиация биомов не учитывается: по одному id в строке.");
 	NuclearCraft.electrolyserSpeed = config.getInt("Electrolyser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserEfficiency = config.getInt("Electrolyser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.oxidiserSpeed = config.getInt("Oxidiser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");

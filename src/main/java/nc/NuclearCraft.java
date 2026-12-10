@@ -290,7 +290,7 @@ public class NuclearCraft {
 	public static String[] radiationWorlds;
 	public static String[] radiationBiomes;
 	/** Измерения, в которых радиация биомов не учитывается. */
-	public static int[] radiationBiomeDimsBlacklist;
+	public static String[] radiationBiomeDimsBlacklist;
 
 	/** Необязательный токен GitHub: API разрешает 60 запросов в час без него. */
 	public static String updateToken;
