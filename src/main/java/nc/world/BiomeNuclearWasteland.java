@@ -29,10 +29,8 @@ public class BiomeNuclearWasteland extends BiomeGenBase {
 		this.EnableSnow = false;
 		this.fillerBlock = Blocks.gravel;
 		this.topBlock = Blocks.gravel;
-		this.minHeight = 0.05F;
-		this.maxHeight = 0.35F;
-		this.rootHeight = 0.05F;
-		this.heightVariation = 0.25F;
+		this.minHeight = 0.0F;
+		this.maxHeight = 0.4F;
 		this.theBiomeDecorator = new WastelandDecorator();
 		// Спавн мобов: только гули, обычных животных и монстров нет.
 		this.spawnableCreatureList.clear();
