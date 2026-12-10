@@ -1571,3 +1571,18 @@ gui.battery.signal=Comparator signal
 item.multitoolToughAlloy.name=Multitool (Tough Alloy)
 item.multitool.desc=Mines, chops, tills and fights. Repaired in an anvil.
 item.multitoolDU.name=Multitool (Depleted Uranium)
+
+# --- Decay pool multiblock ---
+tile.decayPoolMultiblockControllerIdle.name=Decay Pool Controller
+tile.decayPoolMultiblockControllerActive.name=Decay Pool Controller
+tile.decayPoolMultiblockFrame.name=Decay Pool Frame
+tile.decayPoolMultiblockWall.name=Decay Pool Wall
+tile.decayPoolMultiblockGlass.name=Decay Pool Glass
+tile.decayPoolMultiblockCell.name=Decay Cell
+nc.tooltip.decay_pool_frame=Decay pool casing frame.
+nc.tooltip.decay_pool_wall=Decay pool casing wall.
+nc.tooltip.decay_pool_glass=Decay pool viewport glass.
+nc.tooltip.decay_pool_cell=Cell inside the chamber: 120 RF/t generation each.
+container.decayPoolMultiblock=Decay Pool
+gui.decayPool.cells=Cells
+gui.decayPool.generation=Generation

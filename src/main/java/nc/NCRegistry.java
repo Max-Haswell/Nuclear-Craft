@@ -1513,6 +1513,20 @@ public final class NCRegistry {
 	NCBlocks.batteryMultiblockCell = new BlockMultiblockPart("multiblock/battery", false, "cell").setBlockName("batteryMultiblockCell").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.batteryMultiblockCell, ItemBlockMultiblockPart.class, "batteryMultiblockCell", "nc.tooltip.battery_cell");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileBatteryMultiblock.class, "batteryMultiblockNC");
+	// --- Мультиблок-пул распада ---
+	NCBlocks.decayPoolMultiblockControllerIdle = new nc.block.multiblock.BlockDecayPoolMultiblockController(false).setBlockName("decayPoolMultiblockControllerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.decayPoolMultiblockControllerIdle, nc.itemblock.multiblock.ItemBlockMultiblockPart.class, "decayPoolMultiblockControllerIdle");
+	NCBlocks.decayPoolMultiblockControllerActive = new nc.block.multiblock.BlockDecayPoolMultiblockController(true).setBlockName("decayPoolMultiblockControllerActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.decayPoolMultiblockControllerActive, nc.itemblock.multiblock.ItemBlockMultiblockPart.class, "decayPoolMultiblockControllerActive");
+	NCBlocks.decayPoolMultiblockFrame = new BlockMultiblockPart("multiblock/decay_pool", false, "frame").setBlockName("decayPoolMultiblockFrame").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.decayPoolMultiblockFrame, ItemBlockMultiblockPart.class, "decayPoolMultiblockFrame", "nc.tooltip.decay_pool_frame");
+	NCBlocks.decayPoolMultiblockWall = new BlockMultiblockPart("multiblock/decay_pool", false, "wall").setBlockName("decayPoolMultiblockWall").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.decayPoolMultiblockWall, ItemBlockMultiblockPart.class, "decayPoolMultiblockWall", "nc.tooltip.decay_pool_wall");
+	NCBlocks.decayPoolMultiblockGlass = new BlockMultiblockPart("multiblock/decay_pool", true, "glass").setBlockName("decayPoolMultiblockGlass").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeGlass);
+	GameRegistry.registerBlock(NCBlocks.decayPoolMultiblockGlass, ItemBlockMultiblockPart.class, "decayPoolMultiblockGlass", "nc.tooltip.decay_pool_glass");
+	NCBlocks.decayPoolMultiblockCell = new BlockMultiblockPart("multiblock/decay_pool", false, "cell").setBlockName("decayPoolMultiblockCell").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.decayPoolMultiblockCell, ItemBlockMultiblockPart.class, "decayPoolMultiblockCell", "nc.tooltip.decay_pool_cell");
+	GameRegistry.registerTileEntity(nc.tile.multiblock.TileDecayPoolMultiblock.class, "decayPoolMultiblockNC");
 	NCBlocks.turbineRotorBearing = new BlockMultiblockPart("turbine", false, "turbine_rotor_bearing").setBlockName("turbineRotorBearing").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.turbineRotorBearing, ItemBlockMultiblockPart.class, "turbineRotorBearing", "nc.tooltip.turbine_rotor_bearing");
 	NCBlocks.turbineRotorStator = new BlockMultiblockPart("turbine", false, "turbine_rotor_stator").setBlockName("turbineRotorStator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);

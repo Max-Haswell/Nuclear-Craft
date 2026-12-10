@@ -144,6 +144,13 @@ public class NCBlocks {
 	public static Block batteryMultiblockWall;
 	public static Block batteryMultiblockGlass;
 	public static Block batteryMultiblockCell;
+	/** Мультиблок-пул распада: контроллер, корпус и ячейки. */
+	public static Block decayPoolMultiblockControllerIdle;
+	public static Block decayPoolMultiblockControllerActive;
+	public static Block decayPoolMultiblockFrame;
+	public static Block decayPoolMultiblockWall;
+	public static Block decayPoolMultiblockGlass;
+	public static Block decayPoolMultiblockCell;
 	public static Block condenserComputerPort;
 	public static Block condenserTubeCopper;
 	public static Block condenserTubeHardCarbon;

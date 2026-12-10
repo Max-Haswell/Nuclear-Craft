@@ -1576,3 +1576,18 @@ gui.battery.signal=Сигнал компаратора
 item.multitoolToughAlloy.name=Мультиинструмент (прочный сплав)
 item.multitool.desc=Копает, рубит, вспахивает и бьёт. Ремонт — в наковальне.
 item.multitoolDU.name=Мультиинструмент (обеднённый уран)
+
+# --- Мультиблок-пул распада ---
+tile.decayPoolMultiblockControllerIdle.name=Контроллер пула распада
+tile.decayPoolMultiblockControllerActive.name=Контроллер пула распада
+tile.decayPoolMultiblockFrame.name=Рама пула распада
+tile.decayPoolMultiblockWall.name=Стена пула распада
+tile.decayPoolMultiblockGlass.name=Стекло пула распада
+tile.decayPoolMultiblockCell.name=Ячейка распада
+nc.tooltip.decay_pool_frame=Каркас мультиблока-пула распада.
+nc.tooltip.decay_pool_wall=Стенка корпуса пула распада.
+nc.tooltip.decay_pool_glass=Смотровое стекло пула распада.
+nc.tooltip.decay_pool_cell=Ячейка в полости: 120 RF/т выработки на каждую.
+container.decayPoolMultiblock=Пул распада
+gui.decayPool.cells=Ячейки
+gui.decayPool.generation=Выработка

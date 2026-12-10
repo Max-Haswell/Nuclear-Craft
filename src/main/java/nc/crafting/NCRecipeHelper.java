@@ -163,6 +163,7 @@ public abstract class NCRecipeHelper {
 		nc.crafting.multiblock.DistillerRecipes.instance();
 		nc.crafting.multiblock.ElectrolyserMultiblockRecipes.instance();
 		nc.crafting.multiblock.AssemblerMultiblockRecipes.instance();
+		nc.crafting.multiblock.DecayPoolRecipes.instance();
 		nc.crafting.machine.MelterRecipes.instance();
 		nc.crafting.machine.OxidiserRecipes.instance();
 		nc.crafting.machine.PressurizerRecipes.instance();
