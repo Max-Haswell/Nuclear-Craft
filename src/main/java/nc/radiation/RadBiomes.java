@@ -1,0 +1,90 @@
+package nc.radiation;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+import net.minecraft.world.biome.Biome;
+
+/**
+ * Радиация биомов — перенос {@code nc.radiation.RadBiomes} из 2.19d.
+ *
+ * В апстриме биомы задаются строками {@code имя_доза}, где имя — регистровое
+ * имя биома ({@code minecraft:desert}). Здесь та же запись, но имя ищется по
+ * реестру 1.7.10 через {@link Biome#biomeList}, поэтому подходят и биомы
+ * других мод.
+ */
+public class RadBiomes {
+
+	/** Добавка к фону по биому, мкрад/тик. */
+	public static final Map<Biome, Double> RAD_MAP = new HashMap<Biome, Double>();
+	/** Предел облучённости по биому. */
+	public static final Map<Biome, Double> LIMIT_MAP = new HashMap<Biome, Double>();
+	/** Измерения, в которых биомы не учитываются. */
+	public static final Set<Integer> DIM_BLACKLIST = new HashSet<Integer>();
+
+	public static void init(String[] biomes, String[] limits, int[] blacklist) {
+		RAD_MAP.clear();
+		LIMIT_MAP.clear();
+		DIM_BLACKLIST.clear();
+		if (blacklist != null) {
+			for (int i = 0; i < blacklist.length; i++) DIM_BLACKLIST.add(Integer.valueOf(blacklist[i]));
+		}
+		read(biomes, RAD_MAP);
+		read(limits, LIMIT_MAP);
+	}
+
+	private static void read(String[] entries, Map<Biome, Double> target) {
+		if (entries == null) return;
+		for (int i = 0; i < entries.length; i++) {
+			String entry = entries[i];
+			if (entry == null) continue;
+			// Разделитель — последнее подчёркивание: в имени биома их бывает много.
+			int split = entry.lastIndexOf('_');
+			if (split <= 0) continue;
+			Biome biome = biomeByName(entry.substring(0, split).trim());
+			if (biome == null) continue;
+			try {
+				target.put(biome, Double.valueOf(Double.parseDouble(entry.substring(split + 1).trim())));
+			} catch (NumberFormatException ignored) {
+			}
+		}
+	}
+
+	/**
+	 * Поиск биома по имени. Подходят записи с доменом ({@code minecraft:plains})
+	 * и без него ({@code plains}); регистр не важен.
+	 */
+	public static Biome biomeByName(String name) {
+		if (name == null || name.isEmpty()) return null;
+		String wanted = name.toLowerCase();
+		int colon = wanted.indexOf(':');
+		if (colon >= 0) wanted = wanted.substring(colon + 1);
+		@SuppressWarnings("unchecked")
+		java.util.List<Biome> list = Biome.biomeList;
+		for (int i = 0; i < list.size(); i++) {
+			Biome biome = list.get(i);
+			if (biome == null) continue;
+			String key = biome.biomeName;
+			if (key == null) continue;
+			String normalized = key.toLowerCase();
+			int biomeColon = normalized.indexOf(':');
+			if (biomeColon >= 0) normalized = normalized.substring(biomeColon + 1);
+			if (normalized.equals(wanted)) return biome;
+		}
+		return null;
+	}
+
+	/** Добавка к фону для биома; 0, если биома нет в таблице. */
+	public static double radiation(Biome biome) {
+		Double value = biome == null ? null : RAD_MAP.get(biome);
+		return value == null ? 0D : value.doubleValue();
+	}
+
+	/** Предел фона для биома; -1, если предела нет. */
+	public static double limit(Biome biome) {
+		Double value = biome == null ? null : LIMIT_MAP.get(biome);
+		return value == null ? -1D : value.doubleValue();
+	}
+}

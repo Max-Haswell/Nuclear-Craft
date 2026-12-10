@@ -34,6 +34,8 @@ public class RadiationHandler {
 	public static final double DECAY_FACTOR = 0.99D;
 	
 	private int tick;
+	/** Генератор для мутаций блоков: свой, чтобы не мешать мировому. */
+	private final java.util.Random mutationRand = new java.util.Random();
 	
 	@SubscribeEvent
 	public void onWorldTick(TickEvent.WorldTickEvent event) {
@@ -85,12 +87,28 @@ public class RadiationHandler {
 		data.add(exposure);
 		chargeBadges(player, exposure);
 		applyEffects(player, data);
+		// Сильное облучение портит растительность вокруг игрока: в апстриме
+		// это отдельная таблица мутаций блоков, здесь — её перенос.
+		if (exposure > NuclearCraft.radiationHurtThreshold) mutateAround(world, player, exposure);
 	}
 	
-	/** Фон: загрязнение чанка плюс радиоактивные блоки поблизости. */
+	/**
+	 * Фон: загрязнение чанка, добавка измерения и биома плюс радиоактивные
+	 * блоки поблизости.
+	 *
+	 * Добавки измерения и биома — перенос {@link RadWorlds} и
+	 * {@link RadBiomes} из 2.19d: там радиация задаётся не только аварией, но
+	 * и самим местом. Обе таблицы необязательные: если в конфиге пусто, фон
+	 * считается как раньше.
+	 */
 	private double background(World world, EntityPlayer player) {
 		RadiationWorldData saved = RadiationWorldDataHolder.get(world);
 		double value = saved.get(player.chunkCoordX, player.chunkCoordZ);
+		value += RadWorlds.radiation(world.provider.dimensionId);
+		if (!RadBiomes.DIM_BLACKLIST.contains(Integer.valueOf(world.provider.dimensionId))) {
+			value += RadBiomes.radiation(world.getBiomeGenForCoords(
+				(int) Math.floor(player.posX), (int) Math.floor(player.posZ)));
+		}
 		
 		// Радиоактивные блоки в радиусе пяти блоков вокруг игрока.
 		AxisAlignedBB box = AxisAlignedBB.getBoundingBox(
@@ -164,6 +182,26 @@ public class RadiationHandler {
 		return value;
 	}
 	
+	/**
+	 * Мутации блоков вокруг игрока.
+	 *
+	 * Проверяются несколько случайных блоков в радиусе трёх, а не весь куб:
+	 * таблица мутаций задумана как постепенное увядание, а полный обход
+	 * каждой секунды съедал бы тик. Чем выше облучение, тем больше попыток.
+	 */
+	private void mutateAround(World world, EntityPlayer player, double exposure) {
+		int attempts = 1 + (int) Math.min(4D, exposure / 1000D);
+		int px = (int) Math.floor(player.posX);
+		int py = (int) Math.floor(player.posY);
+		int pz = (int) Math.floor(player.posZ);
+		for (int i = 0; i < attempts; i++) {
+			int x = px + mutationRand.nextInt(7) - 3;
+			int y = py + mutationRand.nextInt(5) - 2;
+			int z = pz + mutationRand.nextInt(7) - 3;
+			RadBlockEffects.tryMutate(world, x, y, z, mutationRand);
+		}
+	}
+
 	/** Доза -> эффекты: чем дольше облучение, тем тяжелее последствия. */
 	private void applyEffects(EntityPlayer player, RadiationPlayerData data) {
 		double dose = data.dose / 1000D; // мкрад -> «единицы дозы» для порогов

@@ -286,6 +286,12 @@ public class NuclearCraft {
 
 	/** Проверять обновления на GitHub при запуске. */
 	public static boolean updateCheckEnabled;
+	/** Радиация измерений и биомов: строки вида id_доза и имя_доза. */
+	public static String[] radiationWorlds;
+	public static String[] radiationBiomes;
+	/** Измерения, в которых радиация биомов не учитывается. */
+	public static int[] radiationBiomeDimsBlacklist;
+
 	/** Необязательный токен GitHub: API разрешает 60 запросов в час без него. */
 	public static String updateToken;
 	public static int collectorSpeed;
@@ -1440,6 +1446,10 @@ public class NuclearCraft {
 			MinecraftForge.EVENT_BUS.register(new nc.radiation.RadiationPlayerData.Handler());
 			// Пороги эффектов разбираем после чтения конфига и до первого тика.
 			nc.radiation.RadPotionEffects.init(radiationEffects, 200);
+			// Фоновые источники: измерение и биом. Таблицы пустые, если в
+			// конфиге ничего не задано, — тогда фон считается как раньше.
+			nc.radiation.RadWorlds.init(radiationWorlds, new String[0]);
+			nc.radiation.RadBiomes.init(radiationBiomes, new String[0], radiationBiomeDimsBlacklist);
 			FMLCommonHandler.instance().bus().register(new nc.radiation.RadiationHandler());
 		}
 		

@@ -143,6 +143,15 @@ public final class NCConfig {
 	NuclearCraft.radiationEffects = config.getStringList("Radiation Effects", "2.0: Radiation",
 		new String[] {"1000_confusion@1,hunger@1", "10000_weakness@2,hunger@2", "100000_weakness@3,wither@1"},
 		"Эффекты по уровням дозы (мкрад): порог_эффект@уровень, несколько через запятую.\nИмена: weakness, hunger, confusion, poison, wither, regeneration, slowness, mining_fatigue, blindness — или числовой id зелья.");
+	// Фоновые источники радиации: измерение, биом и структура (как в 2.19d)
+	NuclearCraft.radiationWorlds = config.getStringList("Radiation Dimensions", "2.0: Radiation",
+		new String[0],
+		"Радиация измерения: id_доза, несколько через запятую. Пример: -1_0.5 для Нижнего мира.");
+	NuclearCraft.radiationBiomes = config.getStringList("Radiation Biomes", "2.0: Radiation",
+		new String[0],
+		"Радиация биома: имя_доза, например minecraft:desert_0.1. Имя берётся из реестра биомов.");
+	NuclearCraft.radiationBiomeDimsBlacklist = config.getIntList("Radiation Biomes Dimension Blacklist", "2.0: Radiation",
+		new int[0], 0, 1000, "Измерения, в которых радиация биомов не учитывается.");
 	NuclearCraft.electrolyserSpeed = config.getInt("Electrolyser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserEfficiency = config.getInt("Electrolyser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.oxidiserSpeed = config.getInt("Oxidiser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
