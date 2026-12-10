@@ -6,9 +6,7 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-import cpw.mods.fml.common.FMLCommonHandler;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.PlayerEvent;
+import cpw.mods.fml.common.FMLLog;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.event.ClickEvent;
 import net.minecraft.event.HoverEvent;
@@ -47,11 +45,22 @@ public class UpdateChecker {
 		if (!enabled || checked) return;
 		checked = true;
 		final String current = normalise(installedVersion());
+		FMLLog.getLogger().info("[NuclearCraft] Проверка обновлений: установлена версия " + current
+			+ ", запрашиваю " + RELEASES_API);
 		Thread thread = new Thread(new Runnable() {
 			public void run() {
 				String latest = fetchLatestTag();
-				if (latest == null || latest.isEmpty()) return;
-				if (compare(normalise(latest), current) > 0) newerVersion = latest;
+				if (latest == null || latest.isEmpty()) {
+					// Причину пишем в лог: иначе «проверка молчит» не отличить
+					// от «проверка не запускалась».
+					FMLLog.getLogger().warn("[NuclearCraft] Проверка обновлений: не удалось получить список релизов "
+						+ "(нет сети, прокси или GitHub недоступен). Это не ошибка мода.");
+					return;
+				}
+				int cmp = compare(normalise(latest), current);
+				FMLLog.getLogger().info("[NuclearCraft] Проверка обновлений: последний релиз " + latest
+					+ (cmp > 0 ? ", есть обновление" : ", обновлений нет"));
+				if (cmp > 0) newerVersion = latest;
 			}
 		}, "NuclearCraft-UpdateChecker");
 		thread.setDaemon(true);
@@ -88,6 +97,16 @@ public class UpdateChecker {
 		if (read.isEmpty()) read = nc.NuclearCraft.version;
 		installedVersion = read;
 		return installedVersion;
+	}
+
+	/**
+	 * Регистрирует показ сообщения при входе игрока.
+	 *
+	 * Вызывается из {@code NuclearCraft.postInit}: список релизов к этому
+	 * моменту уже запрошен, и первый вошедший игрок сразу увидит результат.
+	 */
+	public static void registerHandler() {
+		cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new UpdateNotifier());
 	}
 
 	/** Версия новее установленной или пустая строка. */
@@ -235,18 +254,5 @@ public class UpdateChecker {
 		} catch (NumberFormatException e) {
 			return 0;
 		}
-	}
-
-	/** Сообщение игроку при входе. */
-	public static class Handler {
-		@SubscribeEvent
-		public void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
-			notifyPlayer(event.player);
-		}
-	}
-
-	/** Регистрация обработчика: вызывается из главного класса мода. */
-	public static void registerHandler() {
-		FMLCommonHandler.instance().bus().register(new Handler());
 	}
 }
