@@ -99,6 +99,13 @@ public class NCBlocks {
 	public static Block condenserWall;
 	public static Block condenserGlass;
 	public static Block condenserFrame;
+	/** Дистиллер: контроллер и части корпуса. */
+	public static Block distillerControllerIdle;
+	public static Block distillerControllerActive;
+	public static Block distillerFrame;
+	public static Block distillerWall;
+	public static Block distillerGlass;
+	public static Block distillerTray;
 	public static Block condenserComputerPort;
 	public static Block condenserTubeCopper;
 	public static Block condenserTubeHardCarbon;

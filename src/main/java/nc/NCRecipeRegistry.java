@@ -568,6 +568,12 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.radShielding, 1, 0), true, new Object[] {"AA", "AA", 'A', "plateLead"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.radShielding, 1, 1), true, new Object[] {"AA", "AA", 'A', "ingotBoron"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.radShielding, 1, 2), true, new Object[] {"AB", "BA", 'A', "ingotBoron", 'B', "plateLead"}));
+	// Дистиллер: контроллер, корпус и тарелки — как остальные мультиблоки мода.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.distillerControllerIdle), true, new Object[] {"ABA", "BCB", "ADA", 'A', "plateIron", 'B', "plateReinforced", 'C', new ItemStack(NCBlocks.machineBlock), 'D', "blockCopper"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.distillerFrame, 8), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', new ItemStack(NCItems.parts, 1, 3)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.distillerWall, 8), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', "plateIron"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.distillerGlass, 4), true, new Object[] {"A A", " B ", 'A', Blocks.glass, 'B', "plateLead"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.distillerTray, 2), true, new Object[] {"AA", "BB", 'A', "plateBoron", 'B', "plateLead"}));
 	// Обшив брони экраном: один рецепт на все подходящие части. Условия
 	// (что броня, что не в чёрном списке, вкл/выкл) решает сам рецепт —
 	// см. nc.radiation.RadArmorRecipe.

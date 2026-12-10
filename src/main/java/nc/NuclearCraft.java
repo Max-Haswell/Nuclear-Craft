@@ -172,6 +172,7 @@ public class NuclearCraft {
 	public static final int guiIdIngotFormer = 40;
 	public static final int guiIdFuelReprocessor = 41;
 	public static final int guiIdExtractor = 42;
+	public static final int guiIdDistiller = 43;
 	
 	// Config File
 	public static boolean workspace;

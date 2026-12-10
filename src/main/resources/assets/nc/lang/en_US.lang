@@ -1439,3 +1439,19 @@ tile.sodiumSulfateBlock.name=Sodium Sulfate Solution
 item.bucket_sodiumSulfate.name=Sodium Sulfate Solution Bucket
 tile.potassiumSulfateBlock.name=Potassium Sulfate Solution
 item.bucket_potassiumSulfate.name=Potassium Sulfate Solution Bucket
+
+# --- Distiller (multiblock) ---
+tile.distillerControllerIdle.name=Distiller Controller
+tile.distillerControllerActive.name=Distiller Controller
+tile.distillerFrame.name=Distiller Frame
+tile.distillerWall.name=Distiller Wall
+tile.distillerGlass.name=Distiller Glass
+tile.distillerTray.name=Distiller Tray
+nc.tooltip.distiller_frame=Distiller casing frame. Build the shell around the controller.
+nc.tooltip.distiller_wall=Distiller casing wall.
+nc.tooltip.distiller_glass=Distiller viewport glass.
+nc.tooltip.distiller_tray=Tray inside the column: each one speeds separation by 10% (up to twice as fast).
+container.distiller=Distiller
+gui.distiller.trays=Trays
+gui.distiller.time=Separation time
+gui.ticks=ticks

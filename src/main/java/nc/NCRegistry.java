@@ -1382,6 +1382,20 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.turbineOutlet, ItemBlockMultiblockPart.class, "turbineOutlet", "nc.tooltip.turbine_outlet");
 	NCBlocks.turbineRotorShaft = new BlockMultiblockPart("turbine", false, "turbine_rotor_shaft").setBlockName("turbineRotorShaft").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.turbineRotorShaft, ItemBlockMultiblockPart.class, "turbineRotorShaft", "nc.tooltip.turbine_rotor_shaft");
+	// --- Дистиллер (мультиблок 2.19d): контроллер, корпус и тарелки ---
+	NCBlocks.distillerControllerIdle = new nc.block.multiblock.BlockDistillerController(false).setBlockName("distillerControllerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.distillerControllerIdle, nc.itemblock.multiblock.ItemBlockMultiblockPart.class, "distillerControllerIdle");
+	NCBlocks.distillerControllerActive = new nc.block.multiblock.BlockDistillerController(true).setBlockName("distillerControllerActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.distillerControllerActive, nc.itemblock.multiblock.ItemBlockMultiblockPart.class, "distillerControllerActive");
+	NCBlocks.distillerFrame = new BlockMultiblockPart("multiblock/distiller", false, "frame").setBlockName("distillerFrame").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.distillerFrame, ItemBlockMultiblockPart.class, "distillerFrame", "nc.tooltip.distiller_frame");
+	NCBlocks.distillerWall = new BlockMultiblockPart("multiblock/distiller", false, "wall").setBlockName("distillerWall").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.distillerWall, ItemBlockMultiblockPart.class, "distillerWall", "nc.tooltip.distiller_wall");
+	NCBlocks.distillerGlass = new BlockMultiblockPart("multiblock/distiller", true, "glass").setBlockName("distillerGlass").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeGlass);
+	GameRegistry.registerBlock(NCBlocks.distillerGlass, ItemBlockMultiblockPart.class, "distillerGlass", "nc.tooltip.distiller_glass");
+	NCBlocks.distillerTray = new BlockMultiblockPart("multiblock/distiller", false, "tray").setBlockName("distillerTray").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.distillerTray, ItemBlockMultiblockPart.class, "distillerTray", "nc.tooltip.distiller_tray");
+	GameRegistry.registerTileEntity(nc.tile.multiblock.TileDistiller.class, "distillerNC");
 	NCBlocks.turbineRotorBearing = new BlockMultiblockPart("turbine", false, "turbine_rotor_bearing").setBlockName("turbineRotorBearing").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.turbineRotorBearing, ItemBlockMultiblockPart.class, "turbineRotorBearing", "nc.tooltip.turbine_rotor_bearing");
 	NCBlocks.turbineRotorStator = new BlockMultiblockPart("turbine", false, "turbine_rotor_stator").setBlockName("turbineRotorStator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);

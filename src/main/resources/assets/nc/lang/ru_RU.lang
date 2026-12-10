@@ -1444,3 +1444,19 @@ tile.sodiumSulfateBlock.name=Раствор сульфата натрия
 item.bucket_sodiumSulfate.name=Раствор сульфата натрия (ведро)
 tile.potassiumSulfateBlock.name=Раствор сульфата калия
 item.bucket_potassiumSulfate.name=Раствор сульфата калия (ведро)
+
+# --- Дистиллер (мультиблок) ---
+tile.distillerControllerIdle.name=Контроллер дистиллера
+tile.distillerControllerActive.name=Контроллер дистиллера
+tile.distillerFrame.name=Рама дистиллера
+tile.distillerWall.name=Стена дистиллера
+tile.distillerGlass.name=Стекло дистиллера
+tile.distillerTray.name=Тарелка дистиллера
+nc.tooltip.distiller_frame=Каркас дистиллера. Соберите корпус вокруг контроллера.
+nc.tooltip.distiller_wall=Стенка корпуса дистиллера.
+nc.tooltip.distiller_glass=Смотровое стекло дистиллера.
+nc.tooltip.distiller_tray=Тарелка внутри колонны: каждая ускоряет разделение на 10% (до удвоения).
+container.distiller=Дистиллер
+gui.distiller.trays=Тарелки
+gui.distiller.time=Время разделения
+gui.ticks=тиков
