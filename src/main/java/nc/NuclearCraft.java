@@ -704,6 +704,10 @@ public class NuclearCraft {
 		// Измерение «ядерная пустошь»: биом нужен уже в preInit, иначе
 		// генератор чанков не сможет его назначить.
 		nc.world.NCWorlds.preInit(event);
+
+		// Мягкая совместимость: если TConstruct в сборке, регистрируем плавку
+		// наших металлов. Без него — просто ничего не делает.
+		nc.compat.TConstructCompat.preInit();
 		
 		// Настройки взрывов (config/Events/NuclearCraft.cfg)
 		nc.util.NCExplosionConfig.load();
