@@ -1504,3 +1504,8 @@ fluid.lightWater=Light Water
 fluid.semiHeavyWater=Semi-Heavy Water
 fluid.hydrogenSulfide=Hydrogen Sulfide
 fluid.depletedHydrogenSulfide=Depleted Hydrogen Sulfide
+
+# --- Distiller fluid GUI lines ---
+gui.distiller.input=Input
+gui.distiller.output=Output
+gui.distiller.catalyst=Carrier

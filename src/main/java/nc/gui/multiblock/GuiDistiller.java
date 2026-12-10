@@ -45,6 +45,20 @@ public class GuiDistiller extends GuiContainer {
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.trays") + ": " + tile.trays, 8, 20, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.time") + ": "
 			+ tile.processTime + " " + StatCollector.translateToLocal("gui.ticks"), 8, 32, color);
-		fontRendererObj.drawString(tile.storage.getEnergyStored() + " RF", 8, 56, color);
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.catalyst") + ": "
+			+ fluidName(tile.catalystTank), 8, 44, color);
+		// Жидкостная часть: вход, выход и переносчик. Показываем всегда, чтобы
+		// было видно, почему колонна стоит: нет воды, нет сероводорода или
+		// некуда сливать готовую фракцию.
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.input") + ": "
+			+ fluidName(tile.tank) + " " + tile.tank.getFluidAmount() + " mB", 8, 56, color);
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.output") + ": "
+			+ fluidName(tile.outputTank) + " " + tile.outputTank.getFluidAmount() + " mB", 8, 68, color);
+		fontRendererObj.drawString(tile.storage.getEnergyStored() + " RF", 8, 80, color);
+	}
+
+	/** Имя жидкости для строки интерфейса: «—», если бак пуст. */
+	private String fluidName(net.minecraftforge.fluids.FluidTank tank) {
+		return tank.getFluid() == null ? "—" : tank.getFluid().getFluid().getLocalizedName();
 	}
 }

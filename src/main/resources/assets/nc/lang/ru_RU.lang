@@ -1509,3 +1509,8 @@ fluid.lightWater=Лёгкая вода
 fluid.semiHeavyWater=Полутяжёлая вода
 fluid.hydrogenSulfide=Сероводород
 fluid.depletedHydrogenSulfide=Отработанный сероводород
+
+# --- Дистиллер: жидкостные строки интерфейса ---
+gui.distiller.input=Вход
+gui.distiller.output=Выход
+gui.distiller.catalyst=Переносчик
