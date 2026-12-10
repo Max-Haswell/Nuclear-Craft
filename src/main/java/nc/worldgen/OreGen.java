@@ -40,8 +40,23 @@ public class OreGen implements IWorldGenerator {
         liquidHelium = new WorldGenMinable(NCBlocks.blockHelium, 0, 8, Blocks.end_stone);
     }
 	
+	/** Заброшенные хранилища: только в измерении пустоши и нечасто. */
+	private final nc.world.WorldGenWastelandVault vault = new nc.world.WorldGenWastelandVault();
+
+	private void generateWasteland(Random random, int chunkX, int chunkZ, World world) {
+		if (random.nextInt(24) != 0) return;
+		int x = chunkX * 16 + random.nextInt(16);
+		int z = chunkZ * 16 + random.nextInt(16);
+		int y = 18 + random.nextInt(28);
+		vault.generate(world, random, x, y, z);
+	}
+
 	@Override
     public void generate(Random random, int chunkX, int chunkZ, World world, IChunkProvider chunkGenerator, IChunkProvider chunkProvider) {
+        if (world.provider.dimensionId == nc.world.NCWorlds.WASTELAND_ID) {
+        	generateWasteland(random, chunkX, chunkZ, world);
+        	return;
+        }
         if (world.provider.isHellWorld) generateNether(random, chunkX * 16, chunkZ * 16, world);
         else if (world.provider.dimensionId == 1) generateEnd(random, chunkX * 16, chunkZ * 16, world);
         else if (world.provider.terrainType != WorldType.FLAT) generateSurface(random, chunkX * 16, chunkZ * 16, world);
