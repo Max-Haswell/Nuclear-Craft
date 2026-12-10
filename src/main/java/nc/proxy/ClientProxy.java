@@ -43,6 +43,8 @@ import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraftforge.client.MinecraftForgeClient;
+import nc.render.entity.RenderFeralGhoul;
+import nc.entity.EntityFeralGhoul;
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
@@ -92,6 +94,12 @@ public void registerRenderThings() {
 		RenderingRegistry.registerEntityRenderingHandler(EntityPaul.class, new RenderPaul(new ModelPaul(), 1.0F));
 		RenderingRegistry.registerEntityRenderingHandler(EntityBrian.class, new RenderBrian(new ModelBrian(), 1.0F));
 		
+		//Feral Ghoul: обычный и светящийся (со свечением вторым проходом)
+		RenderingRegistry.registerEntityRenderingHandler(EntityFeralGhoul.class,
+			new RenderFeralGhoul("feral_ghoul", null));
+		RenderingRegistry.registerEntityRenderingHandler(EntityFeralGhoul.Glowing.class,
+			new RenderFeralGhoul("glowing_ghoul", "glowing_ghoul_glow"));
+
 		//Nuclear Grenade
 		RenderingRegistry.registerEntityRenderingHandler(EntityNuclearGrenade.class, new RenderSnowball(NCItems.nuclearGrenadeThrown));
 		

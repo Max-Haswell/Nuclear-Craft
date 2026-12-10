@@ -7,6 +7,7 @@ import nc.entity.EntityBullet;
 import nc.entity.EntityEMPPrimed;
 import nc.entity.EntityNuclearGrenade;
 import nc.entity.EntityNuclearMonster;
+import nc.entity.FeralGhoulType;
 import nc.entity.EntityNukePrimed;
 import nc.entity.EntityPaul;
 import nc.gui.GuiHandler;
@@ -94,6 +95,7 @@ import net.minecraftforge.oredict.ShapelessOreRecipe;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.Mod.EventHandler;
+import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.Mod.Instance;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -341,6 +343,8 @@ public class NuclearCraft {
 	public static boolean enablePaul;
 	public static boolean enableBrian;
 	public static boolean enableNuclearMonster;
+	/** Спавн гулей по видам: 0 — обычный, 1 — светящийся. */
+	public static boolean[] feralGhoulEnabled;
 	public static boolean enableNukes;
 	public static boolean enableEMP;
 	public static boolean enableLoot;
@@ -744,6 +748,10 @@ public class NuclearCraft {
 		EntityHandler.registerEMP(EntityEMPPrimed.class, "EMPPrimed");
 		EntityHandler.registerAntimatterBomb(EntityAntimatterBombPrimed.class, "AntimatterBombPrimed");
 		EntityHandler.registerNuclearGrenade(EntityNuclearGrenade.class, "NuclearGrenade");
+		EntityHandler.registerFeralGhoul(nc.entity.EntityFeralGhoul.class, FeralGhoulType.STANDARD.name,
+			feralGhoulEnabled[FeralGhoulType.STANDARD.id]);
+		EntityHandler.registerFeralGhoul(nc.entity.EntityFeralGhoul.Glowing.class, FeralGhoulType.GLOWING.name,
+			feralGhoulEnabled[FeralGhoulType.GLOWING.id]);
 		EntityHandler.registerEntityBullet(EntityBullet.class, "EntityBullet");
 				
 		// Fuel Handler	
@@ -1513,6 +1521,12 @@ public class NuclearCraft {
 	
 	public Achievement a(String name, int x, int y, ItemStack req, Achievement pre) {
 		return achievements.registerAchievement(new Achievement("achievement." + name, name, x, y, req, pre));
+	}
+	
+	/** Команды радиации регистрируются на старте сервера, не клиента. */
+	@EventHandler
+	public void serverStarting(FMLServerStartingEvent event) {
+		if (radiationEnabled) nc.command.CommandNC.register(event);
 	}
 	
 	@EventHandler

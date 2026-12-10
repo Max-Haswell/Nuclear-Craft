@@ -42,6 +42,17 @@ public class RadiationWorldData extends WorldSavedData {
 		return value == null ? 0D : value;
 	}
 	
+	/** Установить фон чанка точно (команды администратора). */
+	public void set(int chunkX, int chunkZ, double value) {
+		long key = chunkKey(chunkX, chunkZ);
+		if (value <= 0D) {
+			if (chunks.remove(key) != null) markDirty();
+			return;
+		}
+		chunks.put(key, Double.valueOf(value));
+		markDirty();
+	}
+
 	/** Добавить загрязнение к чанку (авария, разлив). */
 	public void add(int chunkX, int chunkZ, double amount) {
 		if (amount <= 0D) return;

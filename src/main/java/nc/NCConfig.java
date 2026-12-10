@@ -217,6 +217,10 @@ public final class NCConfig {
 	NuclearCraft.explosionRadius = config.getInt("General Explosion Radius Modifier", "1.5: Explosions", 100, 10, 1000, "");
 	
 	NuclearCraft.enableNuclearMonster = config.getBoolean("Enable Nuclear Monsters Spawning", "2.0: Mobs", true, "");
+	NuclearCraft.feralGhoulEnabled = new boolean[] {
+		config.getBoolean("Enable Feral Ghoul Spawning", "2.0: Mobs", true, "Обычный гуль появляется в обычных биомах"),
+		config.getBoolean("Enable Glowing Ghoul Spawning", "2.0: Mobs", true, "Светящийся гуль появляется только там, где есть фон радиации")
+	};
 	NuclearCraft.enablePaul = config.getBoolean("Enable Paul", "2.0: Mobs", false, "Спавнить моба Пауль. По умолчанию выключено.");
 	NuclearCraft.enableBrian = config.getBoolean("Enable Brian", "2.0: Mobs", false, "Спавнить моба Брайан. По умолчанию выключено.");
 	NuclearCraft.enableNukes = config.getBoolean("Enable Nuclear and Antimatter Weapons", "2.1: Other", true, "");

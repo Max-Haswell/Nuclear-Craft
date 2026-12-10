@@ -98,4 +98,31 @@ public class EntityHandler {
 		EntityRegistry.registerGlobalEntityID(entityClass, name, entityId);
 		EntityRegistry.registerModEntity(entityClass, name, entityId, NuclearCraft.instance, 64, 1, true);
 	}
+
+	/**
+	 * Гуль: обычный и светящийся.
+	 *
+	 * Спавн включается отдельно для каждого вида ({@code feralGhoulEnabled}).
+	 * Обычный гуль появляется в тех же биомах, что и зомби, светящийся — там,
+	 * где есть фон радиации (это проверяет {@code isValidLightLevel} самого
+	 * моба), поэтому в общий список он попадает, но появляется только в заражённых местах.
+	 */
+	@SuppressWarnings({ "unchecked", "rawtypes" })
+	public static void registerFeralGhoul(Class entityClass, String name, boolean spawnable) {
+		int entityId = EntityRegistry.findGlobalUniqueEntityId();
+		EntityRegistry.registerGlobalEntityID(entityClass, name, entityId);
+		if (spawnable) {
+			EntityRegistry.addSpawn(entityClass, 4, 1, 2, EnumCreatureType.monster,
+				BiomeGenBase.beach, BiomeGenBase.desert, BiomeGenBase.desertHills,
+				BiomeGenBase.extremeHills, BiomeGenBase.forest, BiomeGenBase.forestHills,
+				BiomeGenBase.plains, BiomeGenBase.river, BiomeGenBase.savanna,
+				BiomeGenBase.swampland, BiomeGenBase.taiga, BiomeGenBase.hell);
+		}
+		EntityRegistry.registerModEntity(entityClass, name, entityId, NuclearCraft.instance, 64, 1, true);
+		// Яйцо призыва: зелёные оттенки, у светящегося — салатовые.
+		int mainColor = spawnable ? 0x4B6118 : 0x7BD13A;
+		int subColor = spawnable ? 0x2F3D0F : 0xB9F27C;
+		EntityList.entityEggs.put(Integer.valueOf(entityId),
+			new EntityList.EntityEggInfo(entityId, mainColor, subColor));
+	}
 }

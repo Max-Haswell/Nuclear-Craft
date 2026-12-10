@@ -56,6 +56,9 @@ public class RadiationHandler {
 				tickPlayer(world, (EntityPlayer) entry);
 			}
 		}
+		// Мобы тоже копят дозу от места: в апстриме для них отдельный проход
+		// по сущностям чанка, здесь — по загруженным сущностям мира.
+		RadMobEffects.tickWorld(world);
 	}
 	
 	private void tickPlayer(World world, EntityPlayer player) {
