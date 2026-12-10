@@ -158,6 +158,10 @@ public abstract class NCRecipeHelper {
 		nc.crafting.machine.IoniserRecipes.instance();
 		nc.crafting.machine.IrradiatorRecipes.instance();
 		nc.crafting.machine.ManufactoryRecipes.instance();
+		// Мультиблоки: дистиллер и электролизёр. Без этого вызова их наборы
+		// рецептов оставались пустыми до первого открытия интерфейса.
+		nc.crafting.multiblock.DistillerRecipes.instance();
+		nc.crafting.multiblock.ElectrolyserMultiblockRecipes.instance();
 		nc.crafting.machine.MelterRecipes.instance();
 		nc.crafting.machine.OxidiserRecipes.instance();
 		nc.crafting.machine.PressurizerRecipes.instance();
