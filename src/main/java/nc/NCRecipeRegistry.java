@@ -568,6 +568,12 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.radShielding, 1, 0), true, new Object[] {"AA", "AA", 'A', "plateLead"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.radShielding, 1, 1), true, new Object[] {"AA", "AA", 'A', "ingotBoron"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.radShielding, 1, 2), true, new Object[] {"AB", "BA", 'A', "ingotBoron", 'B', "plateLead"}));
+	// Обшив брони экраном: один рецепт на все подходящие части. Условия
+	// (что броня, что не в чёрном списке, вкл/выкл) решает сам рецепт —
+	// см. nc.radiation.RadArmorRecipe.
+	if (NuclearCraft.radiationEnabled && NuclearCraft.radiationShieldingDefaultRecipes) {
+		GameRegistry.addRecipe(new nc.radiation.RadArmorRecipe());
+	}
 	// Турбина: контроллер на корпусе машины и лопатки из прочных пластин
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineIdle), true, new Object[] {"ABA", "BCB", "ADA", 'A', "plateIron", 'B', "plateReinforced", 'C', NCBlocks.machineBlock, 'D', "blockCopper"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.turbineBlade, 4), true, new Object[] {" A ", "ABA", " A ", 'A', "plateBasic", 'B', "ingotCopper"}));

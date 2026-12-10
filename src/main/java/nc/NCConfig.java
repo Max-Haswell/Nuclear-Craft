@@ -154,6 +154,22 @@ public final class NCConfig {
 	// и разбираем в RadBiomes — кривая строка просто пропускается.
 	NuclearCraft.radiationBiomeDimsBlacklist = config.getStringList("Radiation Biomes Dimension Blacklist", "2.0: Radiation",
 		new String[0], "Измерения, в которых радиация биомов не учитывается: по одному id в строке.");
+	NuclearCraft.radiationStructures = config.getStringList("Radiation Structures", "2.0: Radiation",
+		new String[] {"Mineshaft_0.00005", "Stronghold_0.001", "Fortress_0.0025"},
+		"Радиация структур: имя_доза через запятую. Пример: Stronghold_0.001.\nИмя — как у файла данных структуры: Mineshaft, Stronghold, Fortress, Temple, Village, ScatteredFeature.");
+	NuclearCraft.radiationCheckBlocks = config.getBoolean("Radiation From Blocks", "2.0: Radiation", true, "Учитывать дозу от радиоактивных блоков рядом с игроком");
+	NuclearCraft.radiationShieldingItemBlacklist = config.getStringList("Radiation Shielding Item Blacklist", "2.0: Radiation",
+		new String[] {"NuclearCraft:helm_hazmat", "NuclearCraft:chest_hazmat", "NuclearCraft:legs_hazmat", "NuclearCraft:boots_hazmat"},
+		"Броня, которую нельзя обшить экраном: она уже защищает сама (химзащита, чужие скафандры).");
+	NuclearCraft.radiationShieldingCustomStacks = config.getStringList("Radiation Shielding Custom Stacks", "2.0: Radiation",
+		new String[0],
+		"Чужая броня, которую всё же разрешено обшивать экраном: modid:name.");
+	NuclearCraft.radiationShieldingDefaultRecipes = config.getBoolean("Radiation Shielding Default Recipes", "2.0: Radiation", true, "Включить крафт «броня + экран = обшитая броня»");
+	NuclearCraft.radiationShieldingLevel = new double[] {
+		config.get("2.0: Radiation", "Radiation Shielding Level Light", 0.10D, "Прибавка защиты лёгкого экрана (доля)").getDouble(0.10D),
+		config.get("2.0: Radiation", "Radiation Shielding Level Medium", 0.25D, "Прибавка защиты среднего экрана (доля)").getDouble(0.25D),
+		config.get("2.0: Radiation", "Radiation Shielding Level Heavy", 0.45D, "Прибавка защиты тяжёлого экрана (доля)").getDouble(0.45D)
+	};
 	NuclearCraft.electrolyserSpeed = config.getInt("Electrolyser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserEfficiency = config.getInt("Electrolyser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.oxidiserSpeed = config.getInt("Oxidiser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");

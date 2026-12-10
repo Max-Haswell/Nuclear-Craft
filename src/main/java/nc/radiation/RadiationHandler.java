@@ -105,11 +105,13 @@ public class RadiationHandler {
 		RadiationWorldData saved = RadiationWorldDataHolder.get(world);
 		double value = saved.get(player.chunkCoordX, player.chunkCoordZ);
 		value += RadWorlds.radiation(world.provider.dimensionId);
+		value += structureBackground(world, player);
 		if (!RadBiomes.DIM_BLACKLIST.contains(Integer.valueOf(world.provider.dimensionId))) {
 			value += RadBiomes.radiation(world.getBiomeGenForCoords(
 				(int) Math.floor(player.posX), (int) Math.floor(player.posZ)));
 		}
 		
+		if (!NuclearCraft.radiationCheckBlocks) return value;
 		// Радиоактивные блоки в радиусе пяти блоков вокруг игрока.
 		AxisAlignedBB box = AxisAlignedBB.getBoundingBox(
 			player.posX - 5D, player.posY - 5D, player.posZ - 5D,
@@ -136,24 +138,45 @@ public class RadiationHandler {
 	}
 	
 	/**
+	 * Фон от структур — перенос {@code RadStructures} из 2.19d.
+	 *
+	 * В апстриме это делается для случайной точки чанка раз в несколько
+	 * тиков; здесь точка одна и та же — сам игрок. Так проверка честно
+	 * отвечает на вопрос «стоит ли игрок внутри структуры», а не «попала ли
+	 * случайная точка чанка в структуру», и не требует обхода чанков.
+	 */
+	private double structureBackground(World world, EntityPlayer player) {
+		if (RadStructures.STRUCTURE_LIST.isEmpty()) return 0D;
+		int x = (int) Math.floor(player.posX);
+		int z = (int) Math.floor(player.posZ);
+		for (int i = 0; i < RadStructures.STRUCTURE_LIST.size(); i++) {
+			String structure = RadStructures.STRUCTURE_LIST.get(i);
+			if (RadStructures.isInStructure(world, structure, x, z)) {
+				return RadStructures.radiation(structure);
+			}
+		}
+		return 0D;
+	}
+
+	/**
 	 * Суммарная защита от радиации, 0..1.
 	 *
-	 * Складываются две вещи: каждая надетая часть костюма химзащиты (по
-	 * {@link nc.item.armour.HazmatArmour#PROTECTION_PER_PIECE}) и экран
-	 * радиационной защиты, надетый в нагрудный слот — он надевается поверх
-	 * костюма и потому суммируется отдельно.
+	 * Складываются три вещи: каждая надетая часть костюма химзащиты (по
+	 * {@link nc.item.armour.HazmatArmour#PROTECTION_PER_PIECE}), стойкость,
+	 * записанная в NBT брони обшивом экраном ({@link RadArmor}) и сам экран,
+	 * надетый в нагрудный слот — он надевается поверх костюма и потому
+	 * считается отдельно.
+	 *
+	 * Верхний предел 0.9 — как в 2.19d: полной неуязвимости от радиации
+	 * не бывает, последние проценты всегда остаются.
 	 */
 	public static double protection(EntityPlayer player) {
-		double value = 0D;
+		double value = RadArmor.resistanceOf(player);
 		for (int slot = 0; slot < 4; slot++) {
 			ItemStack stack = player.inventory.armorInventory[slot];
 			if (stack != null && stack.getItem() instanceof nc.item.armour.HazmatArmour) {
 				value += nc.item.armour.HazmatArmour.PROTECTION_PER_PIECE;
 			}
-		}
-		ItemStack chest = player.inventory.armorInventory[2];
-		if (chest != null && chest.getItem() instanceof nc.item.ItemRadShielding) {
-			value += nc.item.ItemRadShielding.protectionOf(chest);
 		}
 		return Math.min(0.9D, value);
 	}

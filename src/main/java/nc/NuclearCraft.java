@@ -291,6 +291,15 @@ public class NuclearCraft {
 	public static String[] radiationBiomes;
 	/** Измерения, в которых радиация биомов не учитывается. */
 	public static String[] radiationBiomeDimsBlacklist;
+	/** Радиация структур: имя_доза. */
+	public static String[] radiationStructures;
+	/** Учитывать радиоактивные блоки рядом с игроком. */
+	public static boolean radiationCheckBlocks;
+	/** Обшив брони экраном: исключения, белый список, вкл/выкл и уровни. */
+	public static String[] radiationShieldingItemBlacklist;
+	public static String[] radiationShieldingCustomStacks;
+	public static boolean radiationShieldingDefaultRecipes;
+	public static double[] radiationShieldingLevel;
 
 	/** Необязательный токен GitHub: API разрешает 60 запросов в час без него. */
 	public static String updateToken;
@@ -1450,6 +1459,12 @@ public class NuclearCraft {
 			// конфиге ничего не задано, — тогда фон считается как раньше.
 			nc.radiation.RadWorlds.init(radiationWorlds, new String[0]);
 			nc.radiation.RadBiomes.init(radiationBiomes, new String[0], radiationBiomeDimsBlacklist);
+			nc.radiation.RadStructures.init(radiationStructures);
+			nc.radiation.RadArmor.init(radiationShieldingItemBlacklist, radiationShieldingCustomStacks);
+			nc.radiation.RadArmor.DEFAULT_RECIPES = radiationShieldingDefaultRecipes;
+			if (radiationShieldingLevel != null && radiationShieldingLevel.length == 3) {
+				nc.radiation.RadArmor.SHIELDING_LEVEL = radiationShieldingLevel;
+			}
 			FMLCommonHandler.instance().bus().register(new nc.radiation.RadiationHandler());
 		}
 		
