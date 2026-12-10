@@ -113,6 +113,13 @@ public class NCBlocks {
 	public static Block electrolyserWall;
 	public static Block electrolyserGlass;
 	public static Block electrolyserElectrode;
+	/** Мультиблок-сборщик: контроллер, корпус и ядра. */
+	public static Block assemblerMultiblockControllerIdle;
+	public static Block assemblerMultiblockControllerActive;
+	public static Block assemblerMultiblockFrame;
+	public static Block assemblerMultiblockWall;
+	public static Block assemblerMultiblockGlass;
+	public static Block assemblerMultiblockCore;
 	public static Block condenserComputerPort;
 	public static Block condenserTubeCopper;
 	public static Block condenserTubeHardCarbon;

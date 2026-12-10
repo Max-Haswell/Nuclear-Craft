@@ -1473,3 +1473,17 @@ gui.electrolyser.electrodes=Electrodes
 # --- Nuclear Wasteland dimension ---
 dimension.Nuclear Wasteland=Nuclear Wasteland
 biome.Nuclear Wasteland=Nuclear Wasteland
+
+# --- Assembler multiblock ---
+tile.assemblerMultiblockControllerIdle.name=Assembler Controller
+tile.assemblerMultiblockControllerActive.name=Assembler Controller
+tile.assemblerMultiblockFrame.name=Assembler Frame
+tile.assemblerMultiblockWall.name=Assembler Wall
+tile.assemblerMultiblockGlass.name=Assembler Glass
+tile.assemblerMultiblockCore.name=Assembler Core
+nc.tooltip.assembler_frame=Assembler casing frame.
+nc.tooltip.assembler_wall=Assembler casing wall.
+nc.tooltip.assembler_glass=Assembler viewport glass.
+nc.tooltip.assembler_core=Core inside the chamber: each one adds another item to the output (up to eight).
+container.assemblerMultiblock=Assembler
+gui.assembler.cores=Cores

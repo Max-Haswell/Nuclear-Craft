@@ -35,6 +35,10 @@ public final class MultiblockCubeValidator {
 		boolean isController(Block block, int meta);
 		/** Максимальный размер ребра. */
 		int maxLength();
+		/** Можно ли собирать корпус с проёмами из «узлов» (по умолчанию нет). */
+		default boolean allowOpenShell() { return false; }
+		/** Узел мультиблока: блок, который можно ставить в стенку вместо оболочки. */
+		default boolean isNode(Block block, int meta) { return false; }
 	}
 
 	private MultiblockCubeValidator() {}
@@ -164,7 +168,17 @@ public final class MultiblockCubeValidator {
 			}
 		}
 
-		// 7. Оболочка по шести стенкам.
+		// 7. Проверка оболочки. У обычных мультиблоков корпус должен быть
+		// плотным; у «сборных» (реактор с графитовыми блоками в стенке)
+		// допускаются проёмы — тогда отдельные узлы должны быть закреплены.
+		if (host.allowOpenShell()) {
+			if (!validateOpenShell(host, x1, y0, y1, z0, z1)) {
+				return new Result(false, CASING, 0, 0, 0, 0, 0, 0);
+			}
+			return new Result(true, "", 0, y0, z0, x1, y1, z1);
+		}
+
+		// 8. Оболочка по шести стенкам.
 		for (int z = z0 + 1; z <= z1 - 1; z++) {
 			for (int x = 1; x <= x1 - 1; x++) {
 				if (!casing(host, x, y0, z)) return new Result(false, CASING, 0, 0, 0, 0, 0, 0);
@@ -182,7 +196,7 @@ public final class MultiblockCubeValidator {
 			}
 		}
 
-		// 8. Контроллер в полости — тоже ошибка.
+		// 9. Контроллер в полости — тоже ошибка.
 		for (int z = z0 + 1; z <= z1 - 1; z++) {
 			for (int x = 1; x <= x1 - 1; x++) {
 				for (int y = y0 + 1; y <= y1 - 1; y++) {
@@ -192,6 +206,38 @@ public final class MultiblockCubeValidator {
 		}
 
 		return new Result(true, "", 0, y0, z0, x1, y1, z1);
+	}
+
+	/**
+	 * Оболочка с проёмами: каждая точка стенки — либо блок оболочки, либо
+	 * «узел» мультиблока, который держится в сетке. Проёмов без узла быть не
+	 * может, иначе корпус не отличить от случайной коробки.
+	 */
+	private static boolean validateOpenShell(Host host, int x1, int y0, int y1, int z0, int z1) {
+		for (int z = z0 + 1; z <= z1 - 1; z++) {
+			for (int x = 1; x <= x1 - 1; x++) {
+				if (!shellOrNode(host, x, y0, z)) return false;
+				if (!shellOrNode(host, x, y1, z)) return false;
+			}
+		}
+		for (int y = y0 + 1; y <= y1 - 1; y++) {
+			for (int x = 1; x <= x1 - 1; x++) {
+				if (!shellOrNode(host, x, y, z0)) return false;
+				if (!shellOrNode(host, x, y, z1)) return false;
+			}
+			for (int z = z0 + 1; z <= z1 - 1; z++) {
+				if (!shellOrNode(host, 0, y, z)) return false;
+				if (!shellOrNode(host, x1, y, z)) return false;
+			}
+		}
+		return true;
+	}
+
+	private static boolean shellOrNode(Host host, int x, int y, int z) {
+		Block block = host.blockAt(x, y, z);
+		if (block == null) return false;
+		if (host.isCasing(block, host.metaAt(x, y, z))) return true;
+		return host.isNode(block, host.metaAt(x, y, z));
 	}
 
 	private static boolean casing(Host host, int x, int y, int z) {
