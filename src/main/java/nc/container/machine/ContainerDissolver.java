@@ -11,6 +11,7 @@ public class ContainerDissolver extends ContainerMachineFluidIn {
 	public ContainerDissolver(InventoryPlayer inventory, TileDissolver tileentity) {
 		super(inventory, tileentity, DissolverRecipes.instance());
 		addSlotToContainer(new Slot(tileentity, 0, 53, 35));
+		addUpgradeSlots(tileentity, 108, 55);
 		addSlotToContainer(new SlotFurnace(inventory.player, tileentity, 1, 108, 35));
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++) {

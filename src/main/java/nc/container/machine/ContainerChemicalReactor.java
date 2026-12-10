@@ -16,6 +16,7 @@ public class ContainerChemicalReactor extends ContainerMachineBase {
 		addSlotToContainer(new SlotFurnace(inventory.player, tileentity, 3, 150, 33));
 		addSlotToContainer(new Slot(tileentity, 4, 31, 20));
 		addSlotToContainer(new Slot(tileentity, 5, 51, 20));
+		addUpgradeSlots(tileentity, 51, 40);
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++) {
 				addSlotToContainer(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 92 + i * 18));

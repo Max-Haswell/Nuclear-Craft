@@ -26,6 +26,40 @@ public abstract class ContainerMachineBase extends Container {
 		recipes = recipe;
 	}
   
+	/**
+	 * Слоты апгрейдов.
+	 *
+	 * В 1.7.10 нет автоподстановки слотов, поэтому каждая машина с
+	 * апгрейдами добавляет их сама — но координаты и проверки одни на всех,
+	 * здесь. Раньше это были обычные {@code Slot}, и в них можно было
+	 * положить что угодно; теперь слам апгрейда принимает только свой
+	 * предмет, а машина без апгрейдов их и не добавляет.
+	 */
+	protected void addUpgradeSlots(nc.tile.machine.TileMachineBase tile, int x, int y) {
+		if (!tile.hasUpgrades) return;
+		int base = tile.inputSize + tile.outputSize;
+		addSlotToContainer(new UpgradeSlot(tile, base, x, y));
+		addSlotToContainer(new UpgradeSlot(tile, base + 1, x, y + 18));
+	}
+
+	/** Слот, который принимает только апгрейды. */
+	public static class UpgradeSlot extends Slot {
+		public UpgradeSlot(net.minecraft.inventory.IInventory inventory, int index, int x, int y) {
+			super(inventory, index, x, y);
+		}
+
+		@Override
+		public boolean isItemValid(ItemStack stack) {
+			return TileMachineBase.isSpeedUpgrade(stack) || TileMachineBase.isEnergyUpgrade(stack);
+		}
+
+		@Override
+		public int getSlotStackLimit() {
+			// Апгрейды складываются в стопку: каждый следующий усиливает эффект.
+			return 64;
+		}
+	}
+
 	public void addCraftingToCrafters(ICrafting icrafting) {
 		super.addCraftingToCrafters(icrafting);
 		icrafting.sendProgressBarUpdate(this, 0, entity.cookTime);

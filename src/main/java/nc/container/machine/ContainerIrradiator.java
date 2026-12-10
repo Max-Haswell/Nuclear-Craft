@@ -16,6 +16,7 @@ public class ContainerIrradiator extends ContainerMachineBase {
 		addSlotToContainer(new SlotFurnace(inventory.player, tileentity, 4, 130, 58));
 		addSlotToContainer(new Slot(tileentity, 5, 31, 15));
 		addSlotToContainer(new Slot(tileentity, 6, 51, 15));
+		addUpgradeSlots(tileentity, 51, 35);
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++) {
 				addSlotToContainer(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 92 + i * 18));

@@ -22,6 +22,14 @@ public abstract class ContainerMachineFluidIn extends Container {
 	public int lastGetSpeed;
 	public int lastReqEnergy;
 	
+	/** Слоты апгрейдов: та же пара, что у обычных машин (см. базу). */
+	protected void addUpgradeSlots(nc.tile.machine.TileMachineFluidIn tile, int x, int y) {
+		if (!tile.hasUpgrades) return;
+		int base = tile.inputSize + tile.outputSize;
+		addSlotToContainer(new ContainerMachineBase.UpgradeSlot(tile, base, x, y));
+		addSlotToContainer(new ContainerMachineBase.UpgradeSlot(tile, base + 1, x, y + 18));
+	}
+
 	public ContainerMachineFluidIn(InventoryPlayer inventory, TileMachineFluidIn tileentity, NCRecipeHelper recipe) {
 		entity = tileentity;
 		recipes = recipe;

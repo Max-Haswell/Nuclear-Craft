@@ -11,6 +11,7 @@ public class ContainerCollector extends ContainerMachineBase {
 		super(inventory, tileentity, CollectorRecipes.instance());
 		addSlotToContainer(new Slot(tileentity, 0, 12, 39));
 		addSlotToContainer(new SlotFurnace(inventory.player, tileentity, 1, 148, 39));
+		addUpgradeSlots(tileentity, 148, 59);
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++) {
 				addSlotToContainer(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 92 + i * 18));

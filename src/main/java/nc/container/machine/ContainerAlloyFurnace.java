@@ -15,6 +15,7 @@ public class ContainerAlloyFurnace extends ContainerMachineBase {
 		addSlotToContainer(new SlotFurnace(inventory.player, tileentity, 2, 116, 35));
 		addSlotToContainer(new Slot(tileentity, 3, 132, 64));
 		addSlotToContainer(new Slot(tileentity, 4, 152, 64));
+		addUpgradeSlots(tileentity, 152, 84);
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++) {
 				addSlotToContainer(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));

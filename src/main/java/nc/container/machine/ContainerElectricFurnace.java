@@ -29,8 +29,10 @@ public class ContainerElectricFurnace extends Container {
 		
 		this.addSlotToContainer(new Slot(tileentity, 0, 56, 35));
 		this.addSlotToContainer(new SlotFurnace(inventory.player, tileentity, 1, 116, 35));
-		this.addSlotToContainer(new Slot(tileentity, 2, 132, 64));
-		this.addSlotToContainer(new Slot(tileentity, 3, 152, 64));
+		// Апгрейды печи (слоты 2 и 3) принимают только нужный предмет:
+		// раньше туда можно было положить что угодно, и это ломало NBT.
+		this.addSlotToContainer(new ContainerMachineBase.UpgradeSlot(tileentity, 2, 132, 64));
+		this.addSlotToContainer(new ContainerMachineBase.UpgradeSlot(tileentity, 3, 152, 64));
 		
 		for(int i = 0; i < 3; i++)
 		{
