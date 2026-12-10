@@ -3,8 +3,6 @@ package nc.command;
 import nc.radiation.RadiationWorldData;
 import nc.radiation.RadiationWorldDataHolder;
 import net.minecraft.command.ICommandSender;
-import net.minecraft.entity.Entity;
-import net.minecraft.util.MathHelper;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.World;
 
@@ -46,11 +44,11 @@ public class CommandSetChunkRadiation extends NCCommand {
 			blockX = parseInt(sender, args[1], "x");
 			blockZ = parseInt(sender, args[2], "z");
 		} else {
-			Entity entity = sender.getEntity();
-			if (entity == null) throw new net.minecraft.command.WrongUsageException(
+			if (!(sender instanceof net.minecraft.entity.player.EntityPlayer)) throw new net.minecraft.command.WrongUsageException(
 				"Из консоли нужны координаты: /ncchunkrad <мкрад> <x> <z>");
-			blockX = MathHelper.floor_double(entity.posX);
-			blockZ = MathHelper.floor_double(entity.posZ);
+			net.minecraft.util.ChunkCoordinates pos = sender.getPlayerCoordinates();
+			blockX = pos.posX;
+			blockZ = pos.posZ;
 		}
 		RadiationWorldData data = RadiationWorldDataHolder.get(world);
 		data.set(blockX >> 4, blockZ >> 4, value);

@@ -3,9 +3,7 @@ package nc.command;
 import nc.radiation.RadiationWorldData;
 import nc.radiation.RadiationWorldDataHolder;
 import net.minecraft.command.ICommandSender;
-import net.minecraft.entity.Entity;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 /**
@@ -41,12 +39,12 @@ public class CommandSetChunkRadiusRadiation extends NCCommand {
 		if (radius > 64) throw new net.minecraft.command.WrongUsageException(
 			"Радиус больше 64 чанков не поддерживается: это уже полтора километра");
 
-		Entity entity = sender.getEntity();
-		if (entity == null) throw new net.minecraft.command.WrongUsageException(
+		if (!(sender instanceof net.minecraft.entity.player.EntityPlayer)) throw new net.minecraft.command.WrongUsageException(
 			"Из консоли команда не работает: нужна точка отсчёта — игрок");
-		World world = entity.worldObj;
-		int chunkX = MathHelper.floor_double(entity.posX) >> 4;
-		int chunkZ = MathHelper.floor_double(entity.posZ) >> 4;
+		World world = sender.getEntityWorld();
+		net.minecraft.util.ChunkCoordinates pos = sender.getPlayerCoordinates();
+		int chunkX = pos.posX >> 4;
+		int chunkZ = pos.posZ >> 4;
 		RadiationWorldData data = RadiationWorldDataHolder.get(world);
 		int changed = 0;
 		for (int dx = -radius; dx <= radius; dx++) {
