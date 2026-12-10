@@ -56,9 +56,9 @@ public class TileRTGMultiblock extends TileMultiblockMachine {
 	@Override
 	protected void tickMachine() {
 		if (!isComplete() || rtgs <= 0) { generation = 0; return; }
-		int perTick = rtgs * GENERATION_PER_RTG;
-		generation = Math.min(perTick, storage.getMaxEnergyStored() - storage.getEnergyStored());
-		if (generation < 0) generation = 0;
+		// Выработка ограничена свободным местом буфера: иначе «переполнение»
+		// съедало бы топливо впустую.
+		generation = nc.util.MultiblockEnergy.roomFor(storage, rtgs * GENERATION_PER_RTG);
 		storage.receiveEnergy(generation, false);
 	}
 
@@ -119,9 +119,7 @@ public class TileRTGMultiblock extends TileMultiblockMachine {
 	private void applyCapacity() {
 		int capacity = Math.max(0, rtgs) * CAPACITY_PER_RTG;
 		if (storage.getMaxEnergyStored() == capacity) return;
-		int keep = Math.min(storage.getEnergyStored(), capacity);
-		storage = new cofh.api.energy.EnergyStorage(capacity, Math.max(0, rtgs) * GENERATION_PER_RTG);
-		if (keep > 0) storage.setEnergyStored(keep);
+		storage = nc.util.MultiblockEnergy.resize(storage, capacity, Math.max(0, rtgs) * GENERATION_PER_RTG);
 	}
 
 	private Block worldBlock(int x, int y, int z, int meta) {
@@ -146,6 +144,11 @@ public class TileRTGMultiblock extends TileMultiblockMachine {
 		if (meta == 5) return zCoord - z;
 		if (meta == 3) return zCoord - x;
 		return zCoord;
+	}
+
+	/** Сила сигнала компаратора: 0..15 по доле заряда. */
+	public int comparatorStrength() {
+		return nc.util.MultiblockEnergy.comparatorStrength(storage);
 	}
 
 	/** РИТЭГ энергию только отдаёт: снаружи её не заливают. */

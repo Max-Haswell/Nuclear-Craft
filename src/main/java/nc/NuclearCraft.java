@@ -177,6 +177,7 @@ public class NuclearCraft {
 	public static final int guiIdAssemblerMultiblock = 45;
 	public static final int guiIdEnergyStorageMultiblock = 46;
 	public static final int guiIdRTGMultiblock = 47;
+	public static final int guiIdBatteryMultiblock = 48;
 	
 	// Config File
 	public static boolean workspace;

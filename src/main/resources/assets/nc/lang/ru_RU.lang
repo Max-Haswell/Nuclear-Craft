@@ -1554,3 +1554,20 @@ tile.storageMultiblockCellUltimate.name=Ячейка энергохранили�
 nc.tooltip.storage_cell_advanced=Батарея 2-го уровня: ёмкость и отдача пула x2.
 nc.tooltip.storage_cell_elite=Батарея 3-го уровня: ёмкость и отдача пула x4.
 nc.tooltip.storage_cell_ultimate=Батарея 4-го уровня: ёмкость и отдача пула x8.
+
+# --- Мультиблок-батарея ---
+tile.batteryMultiblockControllerIdle.name=Контроллер батареи
+tile.batteryMultiblockControllerActive.name=Контроллер батареи
+tile.batteryMultiblockFrame.name=Рама батареи
+tile.batteryMultiblockWall.name=Стена батареи
+tile.batteryMultiblockGlass.name=Стекло батареи
+tile.batteryMultiblockCell.name=Ячейка батареи
+nc.tooltip.battery_frame=Каркас мультиблока-батареи.
+nc.tooltip.battery_wall=Стенка корпуса батареи.
+nc.tooltip.battery_glass=Смотровое стекло батареи.
+nc.tooltip.battery_cell=Ячейка в полости: 500 000 RF ёмкости и 20 000 RF/т отдачи на каждую.
+container.batteryMultiblock=Батарея
+gui.battery.cells=Ячейки
+gui.battery.stored=Заряд
+gui.battery.output=Отдача
+gui.battery.signal=Сигнал компаратора

@@ -75,9 +75,9 @@ public class TileEnergyStorageMultiblock extends TileMultiblockMachine {
 		int capacity = Math.max(0, cells) * CAPACITY_PER_CELL * tier;
 		if (storage.getMaxEnergyStored() != capacity) {
 			int keep = Math.min(stored, capacity);
-			storage = new cofh.api.energy.EnergyStorage(capacity, Math.max(0, cells) * TRANSFER_PER_CELL * tier);
-			storage.setEnergyStored(keep);
-			stored = keep;
+			storage = nc.util.MultiblockEnergy.resize(storage, capacity,
+				Math.max(0, cells) * TRANSFER_PER_CELL * tier);
+			stored = storage.getEnergyStored();
 		}
 	}
 
@@ -87,9 +87,7 @@ public class TileEnergyStorageMultiblock extends TileMultiblockMachine {
 
 	/** Сила сигнала компаратора: 0..15 по доле заряда, как у блока-хранилища. */
 	public int comparatorStrength() {
-		int max = storage.getMaxEnergyStored();
-		if (max <= 0) return 0;
-		return (int) Math.floor(15D * storage.getEnergyStored() / max);
+		return nc.util.MultiblockEnergy.comparatorStrength(storage);
 	}
 
 	private static Block[] casings() {

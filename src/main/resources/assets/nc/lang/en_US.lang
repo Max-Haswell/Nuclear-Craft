@@ -1549,3 +1549,20 @@ tile.storageMultiblockCellUltimate.name=Energy Storage Cell (Ultimate)
 nc.tooltip.storage_cell_advanced=Level 2 cell: pool capacity and transfer x2.
 nc.tooltip.storage_cell_elite=Level 3 cell: pool capacity and transfer x4.
 nc.tooltip.storage_cell_ultimate=Level 4 cell: pool capacity and transfer x8.
+
+# --- Battery multiblock ---
+tile.batteryMultiblockControllerIdle.name=Battery Controller
+tile.batteryMultiblockControllerActive.name=Battery Controller
+tile.batteryMultiblockFrame.name=Battery Frame
+tile.batteryMultiblockWall.name=Battery Wall
+tile.batteryMultiblockGlass.name=Battery Glass
+tile.batteryMultiblockCell.name=Battery Cell
+nc.tooltip.battery_frame=Battery multiblock casing frame.
+nc.tooltip.battery_wall=Battery casing wall.
+nc.tooltip.battery_glass=Battery viewport glass.
+nc.tooltip.battery_cell=Cell inside the chamber: 500,000 RF capacity and 20,000 RF/t output each.
+container.batteryMultiblock=Battery
+gui.battery.cells=Cells
+gui.battery.stored=Stored
+gui.battery.output=Output
+gui.battery.signal=Comparator signal

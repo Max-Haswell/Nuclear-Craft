@@ -601,6 +601,12 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.rtgMultiblockWall, 8), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', "plateIron"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.rtgMultiblockGlass, 4), true, new Object[] {"A A", " B ", 'A', Blocks.glass, 'B', "plateLead"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.rtgMultiblockRtgs, 1), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', new ItemStack(NCBlocks.RTG)}));
+	// Мультиблок-батарея: контроллер, корпус и ячейки.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.batteryMultiblockControllerIdle), true, new Object[] {"ABA", "BCB", "ADA", 'A', "plateIron", 'B', "plateReinforced", 'C', new ItemStack(NCBlocks.machineBlock), 'D', new ItemStack(NCBlocks.lithiumIonBatteryBlockDU)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.batteryMultiblockFrame, 8), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', new ItemStack(NCItems.parts, 1, 3)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.batteryMultiblockWall, 8), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', "plateIron"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.batteryMultiblockGlass, 4), true, new Object[] {"A A", " B ", 'A', Blocks.glass, 'B', "plateLead"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.batteryMultiblockCell, 1), true, new Object[] {"AAA", "ABA", "AAA", 'A', "ingotGold", 'B', new ItemStack(NCBlocks.lithiumIonBatteryBlockAdvanced)}));
 	// Обшив брони экраном: один рецепт на все подходящие части. Условия
 	// (что броня, что не в чёрном списке, вкл/выкл) решает сам рецепт —
 	// см. nc.radiation.RadArmorRecipe.
