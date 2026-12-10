@@ -1474,3 +1474,7 @@ nc.tooltip.electrolyser_glass=Смотровое стекло электроли
 nc.tooltip.electrolyser_electrode=Электрод в полости: каждый ускоряет разложение и увеличивает выход на 12,5% (до удвоения).
 container.electrolyserMultiblock=Электролизёр
 gui.electrolyser.electrodes=Электроды
+
+# --- Измерение «ядерная пустошь» ---
+dimension.Nuclear Wasteland=Ядерная пустошь
+biome.Nuclear Wasteland=Ядерная пустошь

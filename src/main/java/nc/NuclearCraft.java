@@ -699,6 +699,10 @@ public class NuclearCraft {
 	public void preInit(FMLPreInitializationEvent event) {	
 		//config
 		NCConfig.load();
+
+		// Измерение «ядерная пустошь»: биом нужен уже в preInit, иначе
+		// генератор чанков не сможет его назначить.
+		nc.world.NCWorlds.preInit(event);
 		
 		// Настройки взрывов (config/Events/NuclearCraft.cfg)
 		nc.util.NCExplosionConfig.load();
@@ -959,6 +963,9 @@ public class NuclearCraft {
 	
 	@EventHandler
 	public void init(FMLInitializationEvent event) {
+		// Измерение пустоши регистрируем после блоков и биома.
+		nc.world.NCWorlds.init();
+
 		// Ores Ore Dictionary
 		OreDictionary.registerOre("oreUranium", new ItemStack(NCBlocks.blockOre, 1, 4));
 		OreDictionary.registerOre("oreCopper", new ItemStack(NCBlocks.blockOre, 1, 0));

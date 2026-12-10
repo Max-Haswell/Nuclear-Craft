@@ -1469,3 +1469,7 @@ nc.tooltip.electrolyser_glass=Electrolyser viewport glass.
 nc.tooltip.electrolyser_electrode=Electrode inside the chamber: each one speeds up decomposition and adds 12.5% output (up to twice).
 container.electrolyserMultiblock=Electrolyser
 gui.electrolyser.electrodes=Electrodes
+
+# --- Nuclear Wasteland dimension ---
+dimension.Nuclear Wasteland=Nuclear Wasteland
+biome.Nuclear Wasteland=Nuclear Wasteland
