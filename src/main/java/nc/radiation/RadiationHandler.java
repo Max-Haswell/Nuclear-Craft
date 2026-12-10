@@ -12,6 +12,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.BiomeGenBase;
 
 /**
  * Ежесекундный расчёт облучения игроков.
@@ -107,9 +108,16 @@ public class RadiationHandler {
 		value += RadWorlds.radiation(world.provider.dimensionId);
 		value += structureBackground(world, player);
 		if (!RadBiomes.DIM_BLACKLIST.contains(Integer.valueOf(world.provider.dimensionId))) {
-			value += RadBiomes.radiation(world.getBiomeGenForCoords(
-				(int) Math.floor(player.posX), (int) Math.floor(player.posZ)));
+			BiomeGenBase biome = world.getBiomeGenForCoords(
+				(int) Math.floor(player.posX), (int) Math.floor(player.posZ));
+			value += RadBiomes.radiation(biome);
+			// Пределы фона по биому и измерению: как radiation_chunk_limit в
+			// 2.19d, выше заданного фон в этом месте не поднимается.
+			double biomeLimit = RadBiomes.limit(biome);
+			if (biomeLimit >= 0D) value = Math.min(value, biomeLimit);
 		}
+		double worldLimit = RadWorlds.limit(world.provider.dimensionId);
+		if (worldLimit >= 0D) value = Math.min(value, worldLimit);
 		
 		if (!NuclearCraft.radiationCheckBlocks) return value;
 		// Радиоактивные блоки в радиусе пяти блоков вокруг игрока.

@@ -291,6 +291,9 @@ public class NuclearCraft {
 	public static String[] radiationBiomes;
 	/** Измерения, в которых радиация биомов не учитывается. */
 	public static String[] radiationBiomeDimsBlacklist;
+	/** Пределы фона по измерению и биому. */
+	public static String[] radiationWorldLimits;
+	public static String[] radiationBiomeLimits;
 	/** Радиация структур: имя_доза. */
 	public static String[] radiationStructures;
 	/** Учитывать радиоактивные блоки рядом с игроком. */
@@ -1457,8 +1460,8 @@ public class NuclearCraft {
 			nc.radiation.RadPotionEffects.init(radiationEffects, 200);
 			// Фоновые источники: измерение и биом. Таблицы пустые, если в
 			// конфиге ничего не задано, — тогда фон считается как раньше.
-			nc.radiation.RadWorlds.init(radiationWorlds, new String[0]);
-			nc.radiation.RadBiomes.init(radiationBiomes, new String[0], radiationBiomeDimsBlacklist);
+			nc.radiation.RadWorlds.init(radiationWorlds, radiationWorldLimits);
+			nc.radiation.RadBiomes.init(radiationBiomes, radiationBiomeLimits, radiationBiomeDimsBlacklist);
 			nc.radiation.RadStructures.init(radiationStructures);
 			nc.radiation.RadArmor.init(radiationShieldingItemBlacklist, radiationShieldingCustomStacks);
 			nc.radiation.RadArmor.DEFAULT_RECIPES = radiationShieldingDefaultRecipes;

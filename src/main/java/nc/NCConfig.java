@@ -150,6 +150,12 @@ public final class NCConfig {
 	NuclearCraft.radiationBiomes = config.getStringList("Radiation Biomes", "2.0: Radiation",
 		new String[0],
 		"Радиация биома: имя_доза, например minecraft:desert_0.1. Имя берётся из реестра биомов.");
+	// Пределы фона: имя/id_доза. Если предел задан, суммарный фон в измерении
+	// (или биоме) не поднимается выше него — как radiation_chunk_limit в 2.19d.
+	NuclearCraft.radiationWorldLimits = config.getStringList("Radiation Dimension Limits", "2.0: Radiation",
+		new String[0], "Предел фона по измерению: id_доза. Пример: -1_500.");
+	NuclearCraft.radiationBiomeLimits = config.getStringList("Radiation Biome Limits", "2.0: Radiation",
+		new String[0], "Предел фона по биому: имя_доза. Пример: minecraft:desert_50.");
 	// getIntList в Configuration 1.7.10 нет: чёрный список задаём строками
 	// и разбираем в RadBiomes — кривая строка просто пропускается.
 	NuclearCraft.radiationBiomeDimsBlacklist = config.getStringList("Radiation Biomes Dimension Blacklist", "2.0: Radiation",

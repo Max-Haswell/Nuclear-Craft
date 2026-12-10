@@ -52,19 +52,6 @@ public class RadWorlds {
 		}
 	}
 
-	/**
-	 * Есть ли в таблице измерения хоть одна ненулевая доза.
-	 *
-	 * Нужно вызывающему коду, чтобы зря не считать фон: по умолчанию в
-	 * конфиге стоят два измерения с нулём, и это значит «как раньше».
-	 */
-	public static boolean hasAnyRadiation() {
-		for (Double value : RAD_MAP.values()) {
-			if (value != null && value.doubleValue() != 0D) return true;
-		}
-		return false;
-	}
-
 	/** Добавка к фону для измерения; 0, если измерения нет в таблице. */
 	public static double radiation(int dimension) {
 		Double value = RAD_MAP.get(Integer.valueOf(dimension));
