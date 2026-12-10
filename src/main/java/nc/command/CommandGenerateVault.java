@@ -45,9 +45,9 @@ public class CommandGenerateVault extends NCCommand {
 			z = (int) player.posZ;
 		} else if (args.length >= 3) {
 			world = sender.getEntityWorld();
-			x = parseInt(sender, args[0]);
-			y = parseInt(sender, args[1]);
-			z = parseInt(sender, args[2]);
+			x = coord(sender, args[0]);
+			y = coord(sender, args[1]);
+			z = coord(sender, args[2]);
 		} else {
 			sender.addChatMessage(new net.minecraft.util.ChatComponentText(
 				EnumChatFormatting.RED + "Из консоли нужны координаты: /ncvault x y z"));
@@ -63,7 +63,8 @@ public class CommandGenerateVault extends NCCommand {
 			: EnumChatFormatting.RED + "Здесь нельзя строить: нужен камень или гравий на глубине 12–60."));
 	}
 
-	private static int parseInt(ICommandSender sender, String value) {
+	/** Своё имя метода: parseInt в CommandBase уже есть и другой сигнатуры. */
+	private static int coord(ICommandSender sender, String value) {
 		try {
 			return (int) Math.floor(Double.parseDouble(value));
 		} catch (NumberFormatException e) {
