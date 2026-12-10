@@ -32,6 +32,9 @@ public class ChunkProviderNuclearWasteland implements IChunkProvider {
 	private final Random random;
 	private final MapGenBase caveGen = new MapGenCaves();
 	private final MapGenBase ravineGen = new MapGenRavine();
+	/** Украшения пустоши: сухие кусты на поверхности и грибы под землёй. */
+	private final BushGenerator bushes = new BushGenerator(4);
+	private final MushroomGenerator mushrooms = new MushroomGenerator(3);
 
 	public ChunkProviderNuclearWasteland(World world, long seed, boolean features) {
 		this.world = world;
@@ -113,6 +116,9 @@ public class ChunkProviderNuclearWasteland implements IChunkProvider {
 		long b = random.nextLong() / 2L * 2L + 1L;
 		random.setSeed(chunkX * a + chunkZ * b ^ world.getSeed());
 		generateOres(chunk);
+		// Украшения ставятся после руды, чтобы не затирать жилы.
+		bushes.generate(world, random, chunkX * 16, 64, chunkZ * 16);
+		mushrooms.generate(world, random, chunkX * 16, 40, chunkZ * 16);
 	}
 
 	/** Загрузка чанка из сохранения в этом измерении не нужна: мир только читается. */
