@@ -1602,3 +1602,5 @@ tile.distillerPort.name=Порт дистиллера
 tile.electrolyserPort.name=Порт электролизёра
 tile.assemblerMultiblockPort.name=Порт сборщика
 tile.decayPoolMultiblockPort.name=Порт пула распада
+
+gui.port.hint=Встраивается в стенку корпуса вместо стены.

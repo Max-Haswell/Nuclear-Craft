@@ -1597,3 +1597,5 @@ tile.distillerPort.name=Distiller Port
 tile.electrolyserPort.name=Electrolyser Port
 tile.assemblerMultiblockPort.name=Assembler Port
 tile.decayPoolMultiblockPort.name=Decay Pool Port
+
+gui.port.hint=Fits into the casing wall instead of a wall.
