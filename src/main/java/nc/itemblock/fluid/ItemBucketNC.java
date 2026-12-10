@@ -18,6 +18,15 @@ import cpw.mods.fml.relauncher.SideOnly;
  * {@code MISSING_ICON_ITEM_<id>_<имя>}: регистрация идёт через
  * {@code registerIcons}, а не через обращение к блоку. Поэтому иконка
  * регистрируется явно, тем же путём, что и у блока.
+ *
+ * Вторая тонкость — атлас. Предмет по умолчанию ищет спрайт в
+ * {@code textures/items/}, а спрайт жидкости лежит в {@code textures/blocks/}.
+ * Отсюда {@code textures/items/fluid/liquidstill.png} в списке ненайденных:
+ * регистрировать блок-текстуру в атласе предметов бессмысленно, файла там
+ * нет и не должно быть. Поэтому {@link #getSpriteNumber()} возвращает 0 —
+ * «рисуюсь из атласа блоков», как это делают предметы-блоки. Тогда
+ * регистрация и рендер идут по одному атласу, и дублировать картинки не
+ * нужно.
  */
 public class ItemBucketNC extends ItemBucket {
 
@@ -27,6 +36,15 @@ public class ItemBucketNC extends ItemBucket {
 		super(block);
 		this.fluidBlock = block;
 		setMaxStackSize(1);
+	}
+
+	/**
+	 * Атлас блоков, а не предметов: спрайт жидкости лежит в
+	 * {@code textures/blocks/fluid/}.
+	 */
+	@Override
+	public int getSpriteNumber() {
+		return 0;
 	}
 
 	@SideOnly(Side.CLIENT)
