@@ -198,6 +198,16 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 		}
 	}
 
+	/** Дистиллер не хранит жидкость: разделение идёт по предметам. */
+	public boolean canDrain(ForgeDirection from, net.minecraftforge.fluids.Fluid fluid) {
+		return false;
+	}
+
+	/** Дистиллер не хранит жидкость: разделение идёт по предметам. */
+	public boolean canFill(ForgeDirection from, net.minecraftforge.fluids.Fluid fluid) {
+		return false;
+	}
+
 	// --- инвентарь ---------------------------------------------------------
 
 	public int getSizeInventory() {
