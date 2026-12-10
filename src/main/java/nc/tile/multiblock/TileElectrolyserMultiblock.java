@@ -210,6 +210,16 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		return false;
 	}
 
+	/**
+	 * Машина-потребитель: база мультиблоков энергию только отдаёт, потому что
+	 * реактор, турбина и конденсатор — генераторы. Дистиллеру, электролизёру
+	 * и сборщику энергия нужна наоборот, поэтому приём включается здесь.
+	 */
+	@Override
+	public int receiveEnergy(ForgeDirection from, int maxReceive, boolean simulate) {
+		return storage.receiveEnergy(maxReceive, simulate);
+	}
+
 	// --- инвентарь ---------------------------------------------------------
 
 	public int getSizeInventory() { return slots.length; }

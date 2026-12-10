@@ -42,6 +42,11 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 	/** Время одного разделения с учётом тарелок. */
 	public int processTime = 200;
 
+	/** Бак готовой фракции: вход принимается в {@code tank}, выход — сюда. */
+	public net.minecraftforge.fluids.FluidTank outputTank = new net.minecraftforge.fluids.FluidTank(TANK_CAPACITY);
+	/** Бак сероводорода: он не расходуется, а служит переносчиком фракции. */
+	public net.minecraftforge.fluids.FluidTank catalystTank = new net.minecraftforge.fluids.FluidTank(TANK_CAPACITY);
+
 	private MultiblockCubeValidator.Result structure;
 	private boolean active;
 
@@ -141,14 +146,18 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 	}
 
 	public boolean isWorking() {
-		return isComplete() && progress > 0;
+		return isComplete() && (progress > 0 || distilling());
 	}
 
 	/** Основная механика: разделение предмета по рецепту. */
 	protected void tickMachine() {
 		if (!isComplete()) { progress = 0; return; }
 		ItemStack input = slots[SLOT_INPUT];
-		if (input == null) { progress = 0; return; }
+		if (input == null) {
+			// Предметного входа нет — работает жидкостная часть.
+			tickFluid();
+			return;
+		}
 		ItemStack[] outputs = DistillerRecipes.instance().getOutput(input);
 		if (!hasRecipe(outputs) || !canStore(outputs)) { progress = 0; return; }
 		if (storage.extractEnergy(80, true) < 80) { progress = 0; return; }
@@ -198,14 +207,115 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 		}
 	}
 
-	/** Дистиллер не хранит жидкость: разделение идёт по предметам. */
+	/** На выход отдаётся только то, что уже разделено. */
 	public boolean canDrain(ForgeDirection from, net.minecraftforge.fluids.Fluid fluid) {
-		return false;
+		return outputTank.getFluid() != null
+			&& (fluid == null || outputTank.getFluid().getFluid() == fluid);
 	}
 
-	/** Дистиллер не хранит жидкость: разделение идёт по предметам. */
+	/** Приём: вода и её ступени — в основной бак, сероводород — в бак-переносчик. */
 	public boolean canFill(ForgeDirection from, net.minecraftforge.fluids.Fluid fluid) {
-		return false;
+		if (fluid == null) return false;
+		return fluid == net.minecraftforge.fluids.FluidRegistry.WATER
+			|| fluid == NuclearCraft.heavyWater
+			|| fluid == NuclearCraft.lightWater
+			|| fluid == NuclearCraft.semiHeavyWater
+			|| fluid == NuclearCraft.hydrogenSulfide;
+	}
+
+	/** Сероводород идёт в отдельный бак, чтобы не смешиваться с водой. */
+	@Override
+	public int fill(ForgeDirection from, net.minecraftforge.fluids.FluidStack resource, boolean doFill) {
+		if (resource == null || resource.getFluid() != NuclearCraft.hydrogenSulfide) {
+			return super.fill(from, resource, doFill);
+		}
+		return catalystTank.fill(resource, doFill);
+	}
+
+	/** Слив: смотрим, из какого бака отдавать. */
+	@Override
+	public net.minecraftforge.fluids.FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
+		net.minecraftforge.fluids.FluidStack drained = outputTank.drain(maxDrain, doDrain);
+		if (drained != null) return drained;
+		return super.drain(from, maxDrain, doDrain);
+	}
+
+	@Override
+	public net.minecraftforge.fluids.FluidStack drain(ForgeDirection from, net.minecraftforge.fluids.FluidStack resource, boolean doDrain) {
+		if (resource == null) return null;
+		if (outputTank.getFluid() != null && outputTank.getFluid().getFluid() == resource.getFluid()) {
+			return outputTank.drain(resource.amount, doDrain);
+		}
+		return super.drain(from, resource, doDrain);
+	}
+
+	@Override
+	public net.minecraftforge.fluids.FluidTankInfo[] getTankInfo(ForgeDirection from) {
+		return new net.minecraftforge.fluids.FluidTankInfo[] {
+			tank.getInfo(), outputTank.getInfo(), catalystTank.getInfo()
+		};
+	}
+
+	/**
+	 * Машина-потребитель: база мультиблоков энергию только отдаёт, потому что
+	 * реактор, турбина и конденсатор — генераторы. Дистиллеру, электролизёру
+	 * и сборщику энергия нужна наоборот, поэтому приём включается здесь.
+	 */
+	@Override
+	public int receiveEnergy(ForgeDirection from, int maxReceive, boolean simulate) {
+		return storage.receiveEnergy(maxReceive, simulate);
+	}
+
+	// --- жидкостная часть (рецепты дистиллера из 2.19d) --------------------
+
+	/** Объём одной операции, как в апстриме: 250 mB. */
+	public static final int FLUID_AMOUNT = 250;
+	/** Энергия за тик жидкостной операции. */
+	public static final int FLUID_ENERGY_PER_TICK = 60;
+
+	/**
+	 * Ступень разделения: что на входе, что на выходе и нужен ли
+	 * сероводород-переносчик. Цепочка повторяет апстрим: вода → лёгкая →
+	 * полутяжёлая → тяжёлая, а первая ступень идёт только с сероводородом.
+	 */
+	private net.minecraftforge.fluids.FluidStack fluidOutput() {
+		if (tank.getFluid() == null || tank.getFluidAmount() < FLUID_AMOUNT) return null;
+		net.minecraftforge.fluids.Fluid in = tank.getFluid().getFluid();
+		if (in == net.minecraftforge.fluids.FluidRegistry.WATER) {
+			return hasCatalyst() ? new net.minecraftforge.fluids.FluidStack(NuclearCraft.lightWater, FLUID_AMOUNT) : null;
+		}
+		if (in == NuclearCraft.lightWater) {
+			return new net.minecraftforge.fluids.FluidStack(NuclearCraft.semiHeavyWater, FLUID_AMOUNT);
+		}
+		if (in == NuclearCraft.semiHeavyWater) {
+			return new net.minecraftforge.fluids.FluidStack(NuclearCraft.heavyWater, FLUID_AMOUNT);
+		}
+		return null;
+	}
+
+	private boolean hasCatalyst() {
+		return catalystTank.getFluid() != null
+			&& catalystTank.getFluid().getFluid() == NuclearCraft.hydrogenSulfide
+			&& catalystTank.getFluidAmount() >= FLUID_AMOUNT;
+	}
+
+	/** Есть ли чем заняться жидкостной части. */
+	public boolean distilling() {
+		return isComplete() && fluidOutput() != null;
+	}
+
+	private void tickFluid() {
+		net.minecraftforge.fluids.FluidStack output = fluidOutput();
+		if (output == null) { progress = 0; return; }
+		if (outputTank.fill(output, false) < output.amount) { progress = 0; return; }
+		if (storage.extractEnergy(FLUID_ENERGY_PER_TICK, true) < FLUID_ENERGY_PER_TICK) { progress = 0; return; }
+		storage.extractEnergy(FLUID_ENERGY_PER_TICK, false);
+		progress++;
+		if (progress >= processTime) {
+			progress = 0;
+			tank.drain(FLUID_AMOUNT, true);
+			outputTank.fill(output, true);
+		}
 	}
 
 	// --- инвентарь ---------------------------------------------------------
@@ -286,6 +396,10 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 		progress = nbt.getInteger("progress");
 		trays = nbt.getInteger("trays");
 		processTime = nbt.getInteger("processTime");
+		// Баки выхода и переносчика сохраняются отдельными тегами: у базового
+		// класса сохраняется только входной бак.
+		if (nbt.hasKey("outputTank")) outputTank.readFromNBT(nbt.getCompoundTag("outputTank"));
+		if (nbt.hasKey("catalystTank")) catalystTank.readFromNBT(nbt.getCompoundTag("catalystTank"));
 		slots = new ItemStack[3];
 		net.minecraft.nbt.NBTTagList list = nbt.getTagList("Items", 10);
 		for (int i = 0; i < list.tagCount(); i++) {
@@ -301,6 +415,12 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 		nbt.setInteger("progress", progress);
 		nbt.setInteger("trays", trays);
 		nbt.setInteger("processTime", processTime);
+		NBTTagCompound output = new NBTTagCompound();
+		outputTank.writeToNBT(output);
+		nbt.setTag("outputTank", output);
+		NBTTagCompound catalyst = new NBTTagCompound();
+		catalystTank.writeToNBT(catalyst);
+		nbt.setTag("catalystTank", catalyst);
 		net.minecraft.nbt.NBTTagList list = new net.minecraft.nbt.NBTTagList();
 		for (int i = 0; i < slots.length; i++) {
 			if (slots[i] == null) continue;
