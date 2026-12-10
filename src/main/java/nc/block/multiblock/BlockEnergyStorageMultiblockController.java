@@ -58,4 +58,21 @@ public class BlockEnergyStorageMultiblockController extends BlockMachine {
 	public ItemStack getPickBlock(MovingObjectPosition target, World world, int x, int y, int z, EntityPlayer player) {
 		return new ItemStack(NCBlocks.storageMultiblockControllerIdle);
 	}
+
+	/**
+	 * Компаратор читает заряд пула. У аккумуляторных мультиблоков это
+	 * единственный «датчик» без открытия интерфейса: сигнал растёт от 0 до 15
+	 * по мере заряда, как у одиночного блока-хранилища.
+	 */
+	public boolean hasComparatorInputOverride() {
+		return true;
+	}
+
+	public int getComparatorInputOverride(World world, int x, int y, int z, int side) {
+		TileEntity tile = world.getTileEntity(x, y, z);
+		if (tile instanceof TileEnergyStorageMultiblock) {
+			return ((TileEnergyStorageMultiblock) tile).comparatorStrength();
+		}
+		return 0;
+	}
 }
