@@ -1550,6 +1550,11 @@ public class NuclearCraft {
 		// Рецепты наборов машин создаются лениво, поэтому итог по пропущенным
 		// рецептам подводим здесь: одной строкой INFO вместо WARN на каждый рецепт.
 		nc.crafting.NCRecipeHelper.logAllSkipped();
+
+		// Правки рецептов из config/NuclearCraft/recipe_overrides.json —
+		// замена CraftTweaker для сборок, где его нет. Файла нет — ничего
+		// не происходит.
+		nc.crafting.RecipeOverrides.apply(new java.io.File("config/NuclearCraft/recipe_overrides.json"));
 		
 		// Проверка обновлений: один фоновый запрос к GitHub, результат — строкой в чат.
 		nc.update.UpdateChecker.registerHandler();
