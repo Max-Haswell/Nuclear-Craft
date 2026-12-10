@@ -1586,3 +1586,14 @@ nc.tooltip.decay_pool_cell=Cell inside the chamber: 120 RF/t generation each.
 container.decayPoolMultiblock=Decay Pool
 gui.decayPool.cells=Cells
 gui.decayPool.generation=Generation
+
+# --- Large machine ports ---
+gui.port.energy=Energy port
+gui.port.fluid=Fluid port
+gui.port.item=Item port
+gui.port.redstone=Redstone port
+gui.port.of=Machine:
+tile.distillerPort.name=Distiller Port
+tile.electrolyserPort.name=Electrolyser Port
+tile.assemblerMultiblockPort.name=Assembler Port
+tile.decayPoolMultiblockPort.name=Decay Pool Port

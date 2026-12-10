@@ -67,7 +67,7 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 
 	private static Block[] casings() {
 		return new Block[] {
-			NCBlocks.decayPoolMultiblockFrame, NCBlocks.decayPoolMultiblockWall, NCBlocks.decayPoolMultiblockGlass
+			NCBlocks.decayPoolMultiblockFrame, NCBlocks.decayPoolMultiblockWall, NCBlocks.decayPoolMultiblockGlass, NCBlocks.decayPoolMultiblockPort
 		};
 	}
 

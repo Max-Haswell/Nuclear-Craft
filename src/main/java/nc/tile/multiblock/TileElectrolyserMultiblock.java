@@ -64,7 +64,7 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 	}
 
 	private static Block[] casings() {
-		return new Block[] { NCBlocks.electrolyserFrame, NCBlocks.electrolyserWall, NCBlocks.electrolyserGlass };
+		return new Block[] { NCBlocks.electrolyserFrame, NCBlocks.electrolyserWall, NCBlocks.electrolyserGlass, NCBlocks.electrolyserPort };
 	}
 
 	public void scanStructure() {

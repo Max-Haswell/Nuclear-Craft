@@ -1591,3 +1591,14 @@ nc.tooltip.decay_pool_cell=Ячейка в полости: 120 RF/т выраб�
 container.decayPoolMultiblock=Пул распада
 gui.decayPool.cells=Ячейки
 gui.decayPool.generation=Выработка
+
+# --- Порты больших машин ---
+gui.port.energy=Энергопорт
+gui.port.fluid=Жидкостный порт
+gui.port.item=Предметный порт
+gui.port.redstone=Редстоун-порт
+gui.port.of=Машина:
+tile.distillerPort.name=Порт дистиллера
+tile.electrolyserPort.name=Порт электролизёра
+tile.assemblerMultiblockPort.name=Порт сборщика
+tile.decayPoolMultiblockPort.name=Порт пула распада

@@ -981,6 +981,9 @@ public class NuclearCraft {
 	public void init(FMLInitializationEvent event) {
 		// Измерение пустоши регистрируем после блоков и биома.
 		nc.world.NCWorlds.init();
+		// Описания больших машин — для отчёта и единой точки настройки.
+		nc.multiblock.large.LargeMachineInit.init();
+
 		// Обработчик событий пустоши: слабость от долгого пребывания.
 		FMLCommonHandler.instance().bus().register(new nc.world.WastelandEventHandler());
 

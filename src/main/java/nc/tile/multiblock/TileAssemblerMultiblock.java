@@ -66,7 +66,7 @@ public class TileAssemblerMultiblock extends TileMultiblockMachine implements IS
 
 	private static Block[] casings() {
 		return new Block[] {
-			NCBlocks.assemblerMultiblockFrame, NCBlocks.assemblerMultiblockWall, NCBlocks.assemblerMultiblockGlass
+			NCBlocks.assemblerMultiblockFrame, NCBlocks.assemblerMultiblockWall, NCBlocks.assemblerMultiblockGlass, NCBlocks.assemblerMultiblockPort
 		};
 	}
 

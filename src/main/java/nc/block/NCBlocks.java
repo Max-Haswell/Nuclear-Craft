@@ -151,6 +151,11 @@ public class NCBlocks {
 	public static Block decayPoolMultiblockWall;
 	public static Block decayPoolMultiblockGlass;
 	public static Block decayPoolMultiblockCell;
+	/** Порты больших машин: энергия, жидкость, предметы, редстоун. */
+	public static Block distillerPort;
+	public static Block electrolyserPort;
+	public static Block assemblerMultiblockPort;
+	public static Block decayPoolMultiblockPort;
 	public static Block condenserComputerPort;
 	public static Block condenserTubeCopper;
 	public static Block condenserTubeHardCarbon;

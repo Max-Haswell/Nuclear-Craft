@@ -70,7 +70,7 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 	}
 
 	private static Block[] casings() {
-		return new Block[] { NCBlocks.distillerFrame, NCBlocks.distillerWall, NCBlocks.distillerGlass };
+		return new Block[] { NCBlocks.distillerFrame, NCBlocks.distillerWall, NCBlocks.distillerGlass, NCBlocks.distillerPort };
 	}
 
 	public void scanStructure() {

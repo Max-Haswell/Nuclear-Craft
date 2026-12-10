@@ -1527,6 +1527,15 @@ public final class NCRegistry {
 	NCBlocks.decayPoolMultiblockCell = new BlockMultiblockPart("multiblock/decay_pool", false, "cell").setBlockName("decayPoolMultiblockCell").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.decayPoolMultiblockCell, ItemBlockMultiblockPart.class, "decayPoolMultiblockCell", "nc.tooltip.decay_pool_cell");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileDecayPoolMultiblock.class, "decayPoolMultiblockNC");
+	// --- Порты больших машин (энергия, жидкость, предметы, редстоун) ---
+	NCBlocks.distillerPort = new nc.block.multiblock.BlockLargeMachinePort("distiller").setBlockName("distillerPort");
+	GameRegistry.registerBlock(NCBlocks.distillerPort, nc.itemblock.multiblock.ItemBlockMultiblockPart.class, "distillerPort");
+	NCBlocks.electrolyserPort = new nc.block.multiblock.BlockLargeMachinePort("electrolyser").setBlockName("electrolyserPort");
+	GameRegistry.registerBlock(NCBlocks.electrolyserPort, nc.itemblock.multiblock.ItemBlockMultiblockPart.class, "electrolyserPort");
+	NCBlocks.assemblerMultiblockPort = new nc.block.multiblock.BlockLargeMachinePort("assembler").setBlockName("assemblerMultiblockPort");
+	GameRegistry.registerBlock(NCBlocks.assemblerMultiblockPort, nc.itemblock.multiblock.ItemBlockMultiblockPart.class, "assemblerMultiblockPort");
+	NCBlocks.decayPoolMultiblockPort = new nc.block.multiblock.BlockLargeMachinePort("decay_pool").setBlockName("decayPoolMultiblockPort");
+	GameRegistry.registerBlock(NCBlocks.decayPoolMultiblockPort, nc.itemblock.multiblock.ItemBlockMultiblockPart.class, "decayPoolMultiblockPort");
 	NCBlocks.turbineRotorBearing = new BlockMultiblockPart("turbine", false, "turbine_rotor_bearing").setBlockName("turbineRotorBearing").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.turbineRotorBearing, ItemBlockMultiblockPart.class, "turbineRotorBearing", "nc.tooltip.turbine_rotor_bearing");
 	NCBlocks.turbineRotorStator = new BlockMultiblockPart("turbine", false, "turbine_rotor_stator").setBlockName("turbineRotorStator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);

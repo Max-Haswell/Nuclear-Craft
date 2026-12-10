@@ -613,6 +613,14 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.decayPoolMultiblockWall, 8), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', "plateIron"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.decayPoolMultiblockGlass, 4), true, new Object[] {"A A", " B ", 'A', Blocks.glass, 'B', "plateLead"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.decayPoolMultiblockCell, 1), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', "ingotThorium"}));
+	// Порты больших машин: энергия, жидкость, предметы, редстоун.
+	for (int meta = 0; meta < 4; meta++) {
+		Object middle = meta == 0 ? "ingotGold" : meta == 1 ? "plateLead" : meta == 2 ? "plateIron" : "dustRedstone";
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.distillerPort, 1, meta), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "plateIron", 'C', middle}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.electrolyserPort, 1, meta), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "plateIron", 'C', middle}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.assemblerMultiblockPort, 1, meta), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "plateIron", 'C', middle}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.decayPoolMultiblockPort, 1, meta), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "plateIron", 'C', middle}));
+	}
 	// Обшив брони экраном: один рецепт на все подходящие части. Условия
 	// (что броня, что не в чёрном списке, вкл/выкл) решает сам рецепт —
 	// см. nc.radiation.RadArmorRecipe.
