@@ -22,6 +22,14 @@ public abstract class ContainerMachineFluidOut extends Container {
 	public int lastGetSpeed;
 	public int lastReqEnergy;
 	
+	/** Слоты апгрейдов — те же, что у машин с баком на входе. */
+	protected void addUpgradeSlots(nc.tile.machine.TileMachineFluidOut tile, int x, int y) {
+		if (!tile.hasUpgrades) return;
+		int base = tile.inputSize + tile.outputSize;
+		addSlotToContainer(new ContainerMachineBase.UpgradeSlot(tile, base, x, y));
+		addSlotToContainer(new ContainerMachineBase.UpgradeSlot(tile, base + 1, x, y + 18));
+	}
+
 	public ContainerMachineFluidOut(InventoryPlayer inventory, TileMachineFluidOut tileentity, NCRecipeHelper recipe) {
 		entity = tileentity;
 		recipes = recipe;
