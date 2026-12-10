@@ -1460,3 +1460,17 @@ container.distiller=Дистиллер
 gui.distiller.trays=Тарелки
 gui.distiller.time=Время разделения
 gui.ticks=тиков
+
+# --- Мультиблок-электролизёр ---
+tile.electrolyserControllerIdle.name=Контроллер электролизёра
+tile.electrolyserControllerActive.name=Контроллер электролизёра
+tile.electrolyserFrame.name=Рама электролизёра
+tile.electrolyserWall.name=Стена электролизёра
+tile.electrolyserGlass.name=Стекло электролизёра
+tile.electrolyserElectrode.name=Электрод электролизёра
+nc.tooltip.electrolyser_frame=Каркас мультиблок-электролизёра.
+nc.tooltip.electrolyser_wall=Стенка корпуса электролизёра.
+nc.tooltip.electrolyser_glass=Смотровое стекло электролизёра.
+nc.tooltip.electrolyser_electrode=Электрод в полости: каждый ускоряет разложение и увеличивает выход на 12,5% (до удвоения).
+container.electrolyserMultiblock=Электролизёр
+gui.electrolyser.electrodes=Электроды

@@ -1455,3 +1455,17 @@ container.distiller=Distiller
 gui.distiller.trays=Trays
 gui.distiller.time=Separation time
 gui.ticks=ticks
+
+# --- Electrolyser multiblock ---
+tile.electrolyserControllerIdle.name=Electrolyser Controller
+tile.electrolyserControllerActive.name=Electrolyser Controller
+tile.electrolyserFrame.name=Electrolyser Frame
+tile.electrolyserWall.name=Electrolyser Wall
+tile.electrolyserGlass.name=Electrolyser Glass
+tile.electrolyserElectrode.name=Electrolyser Electrode
+nc.tooltip.electrolyser_frame=Electrolyser casing frame.
+nc.tooltip.electrolyser_wall=Electrolyser casing wall.
+nc.tooltip.electrolyser_glass=Electrolyser viewport glass.
+nc.tooltip.electrolyser_electrode=Electrode inside the chamber: each one speeds up decomposition and adds 12.5% output (up to twice).
+container.electrolyserMultiblock=Electrolyser
+gui.electrolyser.electrodes=Electrodes

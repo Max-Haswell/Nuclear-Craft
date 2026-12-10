@@ -106,6 +106,13 @@ public class NCBlocks {
 	public static Block distillerWall;
 	public static Block distillerGlass;
 	public static Block distillerTray;
+	/** Мультиблок-электролизёр: контроллер, корпус и электроды. */
+	public static Block electrolyserControllerIdle;
+	public static Block electrolyserControllerActive;
+	public static Block electrolyserFrame;
+	public static Block electrolyserWall;
+	public static Block electrolyserGlass;
+	public static Block electrolyserElectrode;
 	public static Block condenserComputerPort;
 	public static Block condenserTubeCopper;
 	public static Block condenserTubeHardCarbon;

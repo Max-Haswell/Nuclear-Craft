@@ -1396,6 +1396,20 @@ public final class NCRegistry {
 	NCBlocks.distillerTray = new BlockMultiblockPart("multiblock/distiller", false, "tray").setBlockName("distillerTray").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.distillerTray, ItemBlockMultiblockPart.class, "distillerTray", "nc.tooltip.distiller_tray");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileDistiller.class, "distillerNC");
+	// --- Мультиблок-электролизёр (2.19d) ---
+	NCBlocks.electrolyserControllerIdle = new nc.block.multiblock.BlockElectrolyserController(false).setBlockName("electrolyserControllerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.electrolyserControllerIdle, nc.itemblock.multiblock.ItemBlockMultiblockPart.class, "electrolyserControllerIdle");
+	NCBlocks.electrolyserControllerActive = new nc.block.multiblock.BlockElectrolyserController(true).setBlockName("electrolyserControllerActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.electrolyserControllerActive, nc.itemblock.multiblock.ItemBlockMultiblockPart.class, "electrolyserControllerActive");
+	NCBlocks.electrolyserFrame = new BlockMultiblockPart("multiblock/electrolyser", false, "frame").setBlockName("electrolyserFrame").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.electrolyserFrame, ItemBlockMultiblockPart.class, "electrolyserFrame", "nc.tooltip.electrolyser_frame");
+	NCBlocks.electrolyserWall = new BlockMultiblockPart("multiblock/electrolyser", false, "wall").setBlockName("electrolyserWall").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.electrolyserWall, ItemBlockMultiblockPart.class, "electrolyserWall", "nc.tooltip.electrolyser_wall");
+	NCBlocks.electrolyserGlass = new BlockMultiblockPart("multiblock/electrolyser", true, "glass").setBlockName("electrolyserGlass").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeGlass);
+	GameRegistry.registerBlock(NCBlocks.electrolyserGlass, ItemBlockMultiblockPart.class, "electrolyserGlass", "nc.tooltip.electrolyser_glass");
+	NCBlocks.electrolyserElectrode = new BlockMultiblockPart("multiblock/electrolyser", false, "electrode").setBlockName("electrolyserElectrode").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.electrolyserElectrode, ItemBlockMultiblockPart.class, "electrolyserElectrode", "nc.tooltip.electrolyser_electrode");
+	GameRegistry.registerTileEntity(nc.tile.multiblock.TileElectrolyserMultiblock.class, "electrolyserMultiblockNC");
 	NCBlocks.turbineRotorBearing = new BlockMultiblockPart("turbine", false, "turbine_rotor_bearing").setBlockName("turbineRotorBearing").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.turbineRotorBearing, ItemBlockMultiblockPart.class, "turbineRotorBearing", "nc.tooltip.turbine_rotor_bearing");
 	NCBlocks.turbineRotorStator = new BlockMultiblockPart("turbine", false, "turbine_rotor_stator").setBlockName("turbineRotorStator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
