@@ -103,6 +103,11 @@ public class NCItems {
 	public static Item bucketMolten;
 	public static Item bucketSaltSolution;
 	public static Item bucketSugar;
+	public static Item bucketHeavyWater;
+	public static Item bucketLightWater;
+	public static Item bucketSemiHeavyWater;
+	public static Item bucketHydrogenSulfide;
+	public static Item bucketDepletedHydrogenSulfide;
 	public static Item bucketSulfuricAcid;
 	public static Item bucketSulfurDioxide;
 	public static Item bucketSulfurTrioxide;

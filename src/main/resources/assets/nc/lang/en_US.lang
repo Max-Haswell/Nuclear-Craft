@@ -1487,3 +1487,20 @@ nc.tooltip.assembler_glass=Assembler viewport glass.
 nc.tooltip.assembler_core=Core inside the chamber: each one adds another item to the output (up to eight).
 container.assemblerMultiblock=Assembler
 gui.assembler.cores=Cores
+
+# --- Water isotopes and hydrogen sulfide ---
+tile.heavyWaterBlock.name=Heavy Water
+tile.lightWaterBlock.name=Light Water
+tile.semiHeavyWaterBlock.name=Semi-Heavy Water
+tile.hydrogenSulfideBlock.name=Hydrogen Sulfide
+tile.depletedHydrogenSulfideBlock.name=Depleted Hydrogen Sulfide
+item.bucket_heavyWater.name=Bucket: Heavy Water
+item.bucket_lightWater.name=Bucket: Light Water
+item.bucket_semiHeavyWater.name=Bucket: Semi-Heavy Water
+item.bucket_hydrogenSulfide.name=Bucket: Hydrogen Sulfide
+item.bucket_depletedHydrogenSulfide.name=Bucket: Depleted Hydrogen Sulfide
+fluid.heavyWater=Heavy Water
+fluid.lightWater=Light Water
+fluid.semiHeavyWater=Semi-Heavy Water
+fluid.hydrogenSulfide=Hydrogen Sulfide
+fluid.depletedHydrogenSulfide=Depleted Hydrogen Sulfide

@@ -225,6 +225,12 @@ public class NCBlocks {
 	public static Block blockSteam;
 	// Жидкости 2.19d
 	public static Block blockAcid;
+	/** Вода и её изотопные ступени, сероводород. */
+	public static Block blockHeavyWater;
+	public static Block blockLightWater;
+	public static Block blockSemiHeavyWater;
+	public static Block blockHydrogenSulfide;
+	public static Block blockDepletedHydrogenSulfide;
 	public static Block blockCorrosiveAcid;
 	public static Block blockChocolate;
 	public static Block blockUnsweetenedChocolate;

@@ -459,6 +459,30 @@ public final class NCRegistry {
 	FluidRegistry.registerFluid(NuclearCraft.saltSolution);
 	NCBlocks.blockSaltSolution = new BlockFluidGeneric(NuclearCraft.saltSolution, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("saltSolutionBlock");
 	GameRegistry.registerBlock(NCBlocks.blockSaltSolution, "saltSolutionBlock");
+	// --- Вода и её ступени, сероводород (дистиллер из 2.19d) ---
+	// В апстриме это отдельные жидкости со своими цветами: обычная вода —
+	// голубая, лёгкая (le_water) и сверхлёгкая (he_water) — светлее,
+	// сероводород — бледно-жёлтый, отработанный — мутно-серый.
+	NuclearCraft.heavyWater = new FluidLiquid("heavyWater", 0, 0x2F5FBF, 1100, 300, 900);
+	FluidRegistry.registerFluid(NuclearCraft.heavyWater);
+	NCBlocks.blockHeavyWater = new BlockFluidGeneric(NuclearCraft.heavyWater, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("heavyWaterBlock");
+	GameRegistry.registerBlock(NCBlocks.blockHeavyWater, "heavyWaterBlock");
+	NuclearCraft.lightWater = new FluidLiquid("lightWater", 0, 0x5FA8E8, 1000, 300, 800);
+	FluidRegistry.registerFluid(NuclearCraft.lightWater);
+	NCBlocks.blockLightWater = new BlockFluidGeneric(NuclearCraft.lightWater, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("lightWaterBlock");
+	GameRegistry.registerBlock(NCBlocks.blockLightWater, "lightWaterBlock");
+	NuclearCraft.semiHeavyWater = new FluidLiquid("semiHeavyWater", 0, 0x7FC4F0, 1050, 300, 850);
+	FluidRegistry.registerFluid(NuclearCraft.semiHeavyWater);
+	NCBlocks.blockSemiHeavyWater = new BlockFluidGeneric(NuclearCraft.semiHeavyWater, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("semiHeavyWaterBlock");
+	GameRegistry.registerBlock(NCBlocks.blockSemiHeavyWater, "semiHeavyWaterBlock");
+	NuclearCraft.hydrogenSulfide = new FluidLiquid("hydrogenSulfide", 2, 0xD8D46A, 1, 250, 200);
+	FluidRegistry.registerFluid(NuclearCraft.hydrogenSulfide);
+	NCBlocks.blockHydrogenSulfide = new BlockFluidGeneric(NuclearCraft.hydrogenSulfide, NuclearCraft.steamMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("hydrogenSulfideBlock");
+	GameRegistry.registerBlock(NCBlocks.blockHydrogenSulfide, "hydrogenSulfideBlock");
+	NuclearCraft.depletedHydrogenSulfide = new FluidLiquid("depletedHydrogenSulfide", 2, 0x9A9A8A, 1, 250, 200);
+	FluidRegistry.registerFluid(NuclearCraft.depletedHydrogenSulfide);
+	NCBlocks.blockDepletedHydrogenSulfide = new BlockFluidGeneric(NuclearCraft.depletedHydrogenSulfide, NuclearCraft.steamMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("depletedHydrogenSulfideBlock");
+	GameRegistry.registerBlock(NCBlocks.blockDepletedHydrogenSulfide, "depletedHydrogenSulfideBlock");
 	NuclearCraft.sugar = new FluidLiquid("sugar", 1, 0xFFFFFF, 1300, 320, 2800);
 	FluidRegistry.registerFluid(NuclearCraft.sugar);
 	NCBlocks.blockSugar = new BlockFluidGeneric(NuclearCraft.sugar, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("sugarBlock");
@@ -1061,6 +1085,16 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.bucketMolten, "bucket_molten");
 	NCItems.bucketSaltSolution = new ItemBucketNC(NCBlocks.blockSaltSolution).setUnlocalizedName("bucket_saltSolution").setCreativeTab(NuclearCraft.tabNC);
 	GameRegistry.registerItem(NCItems.bucketSaltSolution, "bucket_saltSolution");
+	NCItems.bucketHeavyWater = new ItemBucketNC(NCBlocks.blockHeavyWater).setUnlocalizedName("bucket_heavyWater").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketHeavyWater, "bucket_heavyWater");
+	NCItems.bucketLightWater = new ItemBucketNC(NCBlocks.blockLightWater).setUnlocalizedName("bucket_lightWater").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketLightWater, "bucket_lightWater");
+	NCItems.bucketSemiHeavyWater = new ItemBucketNC(NCBlocks.blockSemiHeavyWater).setUnlocalizedName("bucket_semiHeavyWater").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketSemiHeavyWater, "bucket_semiHeavyWater");
+	NCItems.bucketHydrogenSulfide = new ItemBucketNC(NCBlocks.blockHydrogenSulfide).setUnlocalizedName("bucket_hydrogenSulfide").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketHydrogenSulfide, "bucket_hydrogenSulfide");
+	NCItems.bucketDepletedHydrogenSulfide = new ItemBucketNC(NCBlocks.blockDepletedHydrogenSulfide).setUnlocalizedName("bucket_depletedHydrogenSulfide").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketDepletedHydrogenSulfide, "bucket_depletedHydrogenSulfide");
 	NCItems.bucketSugar = new ItemBucketNC(NCBlocks.blockSugar).setUnlocalizedName("bucket_sugar").setCreativeTab(NuclearCraft.tabNC);
 	GameRegistry.registerItem(NCItems.bucketSugar, "bucket_sugar");
 	NCItems.bucketSulfuricAcid = new ItemBucketNC(NCBlocks.blockSulfuricAcid).setUnlocalizedName("bucket_sulfuricAcid").setCreativeTab(NuclearCraft.tabNC);

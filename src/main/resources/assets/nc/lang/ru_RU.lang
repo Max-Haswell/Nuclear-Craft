@@ -1492,3 +1492,20 @@ nc.tooltip.assembler_glass=Смотровое стекло сборщика.
 nc.tooltip.assembler_core=Ядро в полости: каждое добавляет ещё один предмет к выходу (до восьми).
 container.assemblerMultiblock=Сборщик
 gui.assembler.cores=Ядра
+
+# --- Вода и её ступени, сероводород ---
+tile.heavyWaterBlock.name=Тяжёлая вода
+tile.lightWaterBlock.name=Лёгкая вода
+tile.semiHeavyWaterBlock.name=Полутяжёлая вода
+tile.hydrogenSulfideBlock.name=Сероводород
+tile.depletedHydrogenSulfideBlock.name=Отработанный сероводород
+item.bucket_heavyWater.name=Ведро: Тяжёлая вода
+item.bucket_lightWater.name=Ведро: Лёгкая вода
+item.bucket_semiHeavyWater.name=Ведро: Полутяжёлая вода
+item.bucket_hydrogenSulfide.name=Ведро: Сероводород
+item.bucket_depletedHydrogenSulfide.name=Ведро: Отработанный сероводород
+fluid.heavyWater=Тяжёлая вода
+fluid.lightWater=Лёгкая вода
+fluid.semiHeavyWater=Полутяжёлая вода
+fluid.hydrogenSulfide=Сероводород
+fluid.depletedHydrogenSulfide=Отработанный сероводород

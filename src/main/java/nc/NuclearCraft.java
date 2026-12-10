@@ -650,6 +650,13 @@ public class NuclearCraft {
 	public static Fluid hotGas;
 	public static Fluid molten;
 	public static Fluid saltSolution;
+	/** Тяжёлая вода и её ступени — для дистиллера из 2.19d. */
+	public static Fluid heavyWater;
+	public static Fluid lightWater;
+	public static Fluid semiHeavyWater;
+	/** Сероводород и его «отработанная» форма. */
+	public static Fluid hydrogenSulfide;
+	public static Fluid depletedHydrogenSulfide;
 	public static Fluid sugar;
 	/** Серная кислота и её соединения: перенос жидкостей 2.19d, которых не было. */
 	public static Fluid sulfuricAcid;
