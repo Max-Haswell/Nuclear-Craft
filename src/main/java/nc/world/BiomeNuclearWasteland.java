@@ -1,12 +1,8 @@
 package nc.world;
 
-import java.util.Random;
-
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
-import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraft.world.biome.BiomeDecorator;
 
 /**
  * Биом ядерной пустоши.
@@ -25,30 +21,21 @@ public class BiomeNuclearWasteland extends BiomeGenBase {
 		this.biomeName = "Nuclear Wasteland";
 		this.temperature = 0.9F;
 		this.rainfall = 0.05F;
-		// В 1.7.10 поля называются enableRain/enableSnow и они protected —
-		// дождь и снег выключаем через ambient-звук и температуру ниже.
-		this.enableRain = false;
-		this.enableSnow = false;
+		// Дождя и снега в пустоши нет: осадков в биоме не бывает.
+		this.rainfall = 0.0F;
 		this.fillerBlock = Blocks.gravel;
 		this.topBlock = Blocks.gravel;
-		this.minHeight = 0.0F;
-		this.maxHeight = 0.4F;
-		this.theBiomeDecorator = new WastelandDecorator();
+		// Высоты в 1.7.10 задаются через setHeight: minHeight/maxHeight здесь
+		// final и выставляются конструктором.
+		this.setHeight(new net.minecraft.world.biome.BiomeGenBase.Height(0.0F, 0.2F));
+		// Украшатель по умолчанию не сажает деревья на гравий, так что
+		// отдельный класс не нужен.
 		// Спавн мобов: только гули, обычных животных и монстров нет.
 		this.spawnableCreatureList.clear();
 		this.spawnableMonsterList.clear();
 		this.spawnableWaterCreatureList.clear();
 		this.spawnableCaveCreatureList.clear();
 		this.spawnableMonsterList.add(new BiomeGenBase.SpawnListEntry(nc.entity.EntityFeralGhoul.class, 8, 2, 4));
-	}
-
-	/** Украшатель: редкие сухие кусты и «стеклянные» пятна вместо цветов. */
-	public static class WastelandDecorator extends BiomeDecorator {
-
-		@Override
-		protected void genDecorations(BiomeGenBase biome, World world, Random random) {
-			// Ничего не сажаем: трава и деревья в пустоши не приживаются.
-		}
 	}
 
 	public Block pickSurface() {

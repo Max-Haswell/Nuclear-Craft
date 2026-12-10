@@ -113,6 +113,11 @@ public class ChunkProviderNuclearWasteland implements IChunkProvider {
 		generateOres(chunk);
 	}
 
+	/** Загрузка чанка из сохранения в этом измерении не нужна: мир только читается. */
+	public Chunk loadChunk(int x, int z) {
+		return provideChunk(x, z);
+	}
+
 	public boolean chunkExists(int x, int z) {
 		return true;
 	}
