@@ -25,8 +25,10 @@ public class BiomeNuclearWasteland extends BiomeGenBase {
 		this.biomeName = "Nuclear Wasteland";
 		this.temperature = 0.9F;
 		this.rainfall = 0.05F;
-		this.EnableRain = false;
-		this.EnableSnow = false;
+		// В 1.7.10 поля называются enableRain/enableSnow и они protected —
+		// дождь и снег выключаем через ambient-звук и температуру ниже.
+		this.enableRain = false;
+		this.enableSnow = false;
 		this.fillerBlock = Blocks.gravel;
 		this.topBlock = Blocks.gravel;
 		this.minHeight = 0.0F;

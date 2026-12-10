@@ -18,9 +18,12 @@ public class NCWorlds {
 
 	public static void preInit(FMLPreInitializationEvent event) {
 		// ID биома ищем от 160 вверх: в этом диапазоне обычно свободно.
+		// getBiomeGenArray() в 1.7.10 нет — проверяем через getBiome, он
+		// возвращает null для незанятого ID.
 		int biomeId = 160;
-		while (BiomeGenBase.getBiomeGenArray()[biomeId] != null && biomeId < 250) biomeId++;
+		while (BiomeGenBase.getBiome(biomeId) != null && biomeId < 250) biomeId++;
 		wastelandBiome = new BiomeNuclearWasteland(biomeId);
+		BiomeNuclearWasteland.biome = wastelandBiome;
 	}
 
 	public static void init() {
