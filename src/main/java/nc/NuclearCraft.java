@@ -1479,6 +1479,9 @@ public class NuclearCraft {
 			// конфиге ничего не задано, — тогда фон считается как раньше.
 			nc.radiation.RadWorlds.init(radiationWorlds, radiationWorldLimits);
 			nc.radiation.RadBiomes.init(radiationBiomes, radiationBiomeLimits, radiationBiomeDimsBlacklist);
+			// Пустошь по умолчанию «фонит»: значения ставятся, только если
+			// в конфиге для неё ничего не задано.
+			nc.world.NCWorlds.applyRadiationDefaults();
 			nc.radiation.RadStructures.init(radiationStructures);
 			nc.radiation.RadArmor.init(radiationShieldingItemBlacklist, radiationShieldingCustomStacks);
 			nc.radiation.RadArmor.DEFAULT_RECIPES = radiationShieldingDefaultRecipes;

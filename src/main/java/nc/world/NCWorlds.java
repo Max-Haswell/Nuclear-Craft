@@ -26,6 +26,21 @@ public class NCWorlds {
 		BiomeNuclearWasteland.biome = wastelandBiome;
 	}
 
+	/**
+	 * Фон радиации пустоши. В апстриме биом-пустошь даёт заметную дозу; здесь
+	 * то же значение ставится по умолчанию, но только если игрок не задал
+	 * своё в конфиге — тогда его настройка важнее.
+	 */
+	public static void applyRadiationDefaults() {
+		if (!nc.radiation.RadWorlds.RAD_MAP.containsKey(Integer.valueOf(WASTELAND_ID))) {
+			nc.radiation.RadWorlds.RAD_MAP.put(Integer.valueOf(WASTELAND_ID), Double.valueOf(0.5D));
+		}
+		if (wastelandBiome != null
+			&& !nc.radiation.RadBiomes.RAD_MAP.containsKey(wastelandBiome)) {
+			nc.radiation.RadBiomes.RAD_MAP.put(wastelandBiome, Double.valueOf(2D));
+		}
+	}
+
 	public static void init() {
 		DimensionManager.registerProviderType(WASTELAND_ID, WorldProviderNuclearWasteland.class, false);
 		DimensionManager.registerDimension(WASTELAND_ID, WASTELAND_ID);
