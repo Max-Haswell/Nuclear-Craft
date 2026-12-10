@@ -15,7 +15,6 @@ import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.gen.MapGenBase;
 import net.minecraft.world.gen.MapGenCaves;
 import net.minecraft.world.gen.MapGenRavine;
-import net.minecraft.world.gen.NoiseGeneratorOctaves;
 import net.minecraft.world.gen.feature.WorldGenMinable;
 
 import nc.block.NCBlocks;
@@ -31,14 +30,12 @@ public class ChunkProviderNuclearWasteland implements IChunkProvider {
 
 	private final World world;
 	private final Random random;
-	private final NoiseGeneratorOctaves noise;
 	private final MapGenBase caveGen = new MapGenCaves();
 	private final MapGenBase ravineGen = new MapGenRavine();
 
 	public ChunkProviderNuclearWasteland(World world, long seed, boolean features) {
 		this.world = world;
 		this.random = new Random(seed);
-		this.noise = new NoiseGeneratorOctaves(this.random, 4);
 	}
 
 	public Chunk provideChunk(int chunkX, int chunkZ) {
@@ -70,10 +67,15 @@ public class ChunkProviderNuclearWasteland implements IChunkProvider {
 		return chunk;
 	}
 
-	/** Высота рельефа: медленные волны плюс мелкая рябь выжженной равнины. */
+	/**
+	 * Высота рельефа: медленные волны плюс мелкая рябь выжженной равнины.
+	 * Пара синусов вместо шума — рельеф ровный по определению, а шумовой
+	 * генератор в 1.7.10 требует ручной настройки массивов.
+	 */
 	private int baseHeight(int x, int z, Random rand) {
-		double wave = noise.func_76315_a(x * 0.004D, z * 0.004D, 0.5D) * 12D;
-		return (int) Math.max(20, Math.min(110, 64D + wave + rand.nextInt(3)));
+		double wave = Math.sin(x / 96D) * 6D + Math.cos(z / 128D) * 5D
+			+ Math.sin((x + z) / 41D) * 2D;
+		return (int) Math.max(38, Math.min(96, 64D + wave + rand.nextInt(2)));
 	}
 
 	private int index(int x, int y, int z) {
