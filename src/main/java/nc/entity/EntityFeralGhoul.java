@@ -28,6 +28,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
+import net.minecraftforge.common.ForgeHooks;
 import net.minecraft.world.World;
 
 /**
@@ -116,12 +117,17 @@ public class EntityFeralGhoul extends EntityZombie implements IRadiationMob {
 
 	/** Броня гуля: в 1.7.10 она задаётся числом, а не атрибутом. */
 	@Override
-	protected int getTotalArmorValue() {
+	public int getTotalArmorValue() {
 		return (int) Math.round(getGhoulType().armor);
 	}
 
-	@Override
-	protected void applyEntityAI() {
+	/**
+	 * ИИ собирается здесь, а не в {@code applyEntityAI}: в 1.7.10 такого
+	 * метода нет, зомби раскладывает задачи прямо в конструкторе. Гуль
+	 * должен уметь разное в зависимости от вида, поэтому список задач
+	 * заполняется из {@link #initEntityAI()}, вызванного конструктором.
+	 */
+	protected void initEntityAI() {
 		FeralGhoulType type = getGhoulType();
 		this.tasks.addTask(0, new EntityAISwimming(this));
 		if (type.canLeap) {
@@ -212,25 +218,21 @@ public class EntityFeralGhoul extends EntityZombie implements IRadiationMob {
 		return hit;
 	}
 
-	/** Гуль прыгает выше зомби и не боится падений. */
-	@Override
-	protected float getJumpUpwardsMotion() {
-		return 0.5F;
-	}
-
+	/**
+	 * Гуль прыгает выше зомби (0.42) и не боится падений: в 1.7.10 нет
+	 * отдельного метода высоты безопасного падения, поэтому урон считается
+	 * в {@link #fall(float)}.
+	 */
 	@Override
 	protected void jump() {
 		leap(1D);
-	}
-
-	@Override
-	public int getMaxFallHeight() {
-		return 255;
+		ForgeHooks.onLivingJump(this);
 	}
 
 	/** Прыжок в сторону цели: усиливает горизонтальную скорость. */
 	public void leap(double speedBoost) {
-		this.motionY = getJumpUpwardsMotion();
+		// Высота прыжка как в апстриме; в 1.7.10 отдельного getter нет.
+		this.motionY = 0.5D;
 		this.motionX *= speedBoost;
 		this.motionZ *= speedBoost;
 		if (isPotionActive(Potion.jump)) {
@@ -263,6 +265,17 @@ public class EntityFeralGhoul extends EntityZombie implements IRadiationMob {
 	@Override
 	protected void dropRareDrop(int looting) {
 		dropItem(nc.item.NCItems.material, 1);
+	}
+
+	/**
+	 * Падение гуль переносит легко: урон начинается только после пятнадцати
+	 * блоков, и вдвое слабее. Прыжок с разгона — его основной приём, и он не
+	 * должен разбиваться о первый же уступ.
+	 */
+	@Override
+	protected void fall(float distance) {
+		if (distance <= 15F) return;
+		super.fall(distance - 15F);
 	}
 
 	@Override
