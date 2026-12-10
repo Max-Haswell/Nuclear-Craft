@@ -104,10 +104,11 @@ public class RecipeOverrides {
 		}
 		String[] lines = rows.toString().split("\\|");
 		for (int i = 0; i < lines.length; i++) args.add(lines[i]);
-		for (String symbol : key.keySet()) {
-			Object ingredient = parseIngredient(key.get(symbol).getAsString());
+		// entrySet вместо keySet: в Gson 1.7.10 нет метода keySet().
+		for (java.util.Map.Entry<String, JsonElement> entry : key.entrySet()) {
+			Object ingredient = parseIngredient(entry.getValue().getAsString());
 			if (ingredient == null) return;
-			args.add(symbol.charAt(0));
+			args.add(entry.getKey().charAt(0));
 			args.add(ingredient);
 		}
 		GameRegistry.addRecipe(new ShapedOreRecipe(output, args.toArray()));
