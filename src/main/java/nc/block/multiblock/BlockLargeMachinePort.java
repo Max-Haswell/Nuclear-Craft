@@ -1,16 +1,10 @@
 package nc.block.multiblock;
 
-import java.util.List;
-
-import nc.multiblock.large.LargeMachine;
-import nc.multiblock.large.LargeMachineRegistry;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -72,23 +66,6 @@ public class BlockLargeMachinePort extends Block {
 	@Override
 	public void getSubBlocks(net.minecraft.item.Item item, CreativeTabs tab, List list) {
 		for (int i = 0; i < names.length; i++) list.add(new ItemStack(item, 1, i));
-	}
-
-	@SuppressWarnings({ "unchecked", "rawtypes" })
-	@Override
-	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advanced) {
-		LargeMachine machine = LargeMachineRegistry.get(machineId);
-		String kind;
-		switch (stack.getItemDamage()) {
-			case ENERGY: kind = "gui.port.energy"; break;
-			case FLUID: kind = "gui.port.fluid"; break;
-			case ITEM: kind = "gui.port.item"; break;
-			default: kind = "gui.port.redstone"; break;
-		}
-		list.add(EnumChatFormatting.GRAY + nc.util.NCChat.text(kind));
-		if (machine != null) {
-			list.add(EnumChatFormatting.DARK_GRAY + nc.util.NCChat.text("gui.port.of") + " " + machine.id);
-		}
 	}
 
 	/** Какой машине принадлежит порт — по нему тайл решает, что разрешать. */
