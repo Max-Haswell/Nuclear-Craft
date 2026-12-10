@@ -41,7 +41,8 @@ public class CommandNC extends NCCommand {
 			"/ncchunkrad <мкрад> [x z] — фон чанка",
 			"/ncchunkradradius <мкрад> <радиус> — залить фоном круг чанков",
 			"/ncplayerrad <игрок> <мкрад> — накопленная доза игрока",
-			"/ncworldrad [измерение] [мкрад] — фон измерения (до перезапуска)"
+			"/ncworldrad [измерение] [мкрад] — фон измерения (до перезапуска)",
+			"/ncwasteland [игрок] — переход в ядерную пустошь и обратно"
 		};
 		for (int i = 0; i < lines.length; i++) {
 			sender.addChatMessage(new net.minecraft.util.ChatComponentText(EnumChatFormatting.GRAY + lines[i]));
@@ -58,7 +59,8 @@ public class CommandNC extends NCCommand {
 			new CommandSetChunkRadiation(),
 			new CommandSetChunkRadiusRadiation(),
 			new CommandSetPlayerRadiation(),
-			new CommandSetWorldRadiation()
+			new CommandSetWorldRadiation(),
+			new CommandWasteland()
 		};
 		for (int i = 0; i < commands.length; i++) handler.registerCommand(commands[i]);
 	}
