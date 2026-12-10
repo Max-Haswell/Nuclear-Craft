@@ -1571,3 +1571,8 @@ gui.battery.cells=Ячейки
 gui.battery.stored=Заряд
 gui.battery.output=Отдача
 gui.battery.signal=Сигнал компаратора
+
+# --- Мультиинструмент ---
+item.multitoolToughAlloy.name=Мультиинструмент (прочный сплав)
+item.multitool.desc=Копает, рубит, вспахивает и бьёт. Ремонт — в наковальне.
+item.multitoolDU.name=Мультиинструмент (обеднённый уран)

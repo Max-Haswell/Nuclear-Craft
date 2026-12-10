@@ -155,6 +155,7 @@ import nc.item.ItemUpgrade;
 import nc.item.NCAxe;
 import nc.item.NCHoe;
 import nc.item.NCItems;
+import nc.item.ItemMultitool;
 import nc.item.NCPaxel;
 import nc.item.NCPickaxe;
 import nc.item.NCRecord;
@@ -1205,6 +1206,12 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.toughAlloyHoe, "toughAlloyHoe");
 	NCItems.toughAlloySword = new NCSword(ToughAlloy, "toughAlloySword", "Can be repaired in an Anvil using Tough Alloy.");
 	GameRegistry.registerItem(NCItems.toughAlloySword, "toughAlloySword");
+	// Мультиинструмент из 2.19d: тот же набор возможностей, что у пазеля,
+	// но с текстурой и подсказкой отдельного предмета.
+	NCItems.multitoolToughAlloy = new ItemMultitool(ToughAlloy, "multitoolToughAlloy", "A multitool that mines, chops, digs,", "tills and fights. Repaired with Tough Alloy.");
+	GameRegistry.registerItem(NCItems.multitoolToughAlloy, "multitoolToughAlloy");
+	NCItems.multitoolDU = new ItemMultitool(dU, "multitoolDU", "A multitool that mines, chops, digs,", "tills and fights. Repaired with Depleted Uranium Plating.");
+	GameRegistry.registerItem(NCItems.multitoolDU, "multitoolDU");
 	NCItems.toughAlloyPaxel = new NCPaxel(ToughPaxel, "toughAlloyPaxel", "A multitool that can be repaired", "in an Anvil using Tough Alloy.");
 	GameRegistry.registerItem(NCItems.toughAlloyPaxel, "toughAlloyPaxel");
 	

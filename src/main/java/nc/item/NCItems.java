@@ -102,6 +102,8 @@ public class NCItems {
 	public static Item bucketHotGas;
 	public static Item bucketMolten;
 	public static Item bucketSaltSolution;
+	public static Item multitoolToughAlloy;
+	public static Item multitoolDU;
 	public static Item bucketSugar;
 	public static Item bucketHeavyWater;
 	public static Item bucketLightWater;

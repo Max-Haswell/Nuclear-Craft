@@ -1566,3 +1566,8 @@ gui.battery.cells=Cells
 gui.battery.stored=Stored
 gui.battery.output=Output
 gui.battery.signal=Comparator signal
+
+# --- Multitool ---
+item.multitoolToughAlloy.name=Multitool (Tough Alloy)
+item.multitool.desc=Mines, chops, tills and fights. Repaired in an anvil.
+item.multitoolDU.name=Multitool (Depleted Uranium)

@@ -681,6 +681,9 @@ public final class NCRecipeRegistry {
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.toughAlloyHoe, true, new Object[] {"XX", " S", " S", 'X', "ingotTough", 'S', "ingotIron"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.toughAlloySword, true, new Object[] {"X", "X", "S", 'X', "ingotTough", 'S', "ingotIron"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.toughAlloyPaxel, true, new Object[] {"ASP", "HIW", " I ", 'I', "ingotIron", 'A', NCItems.toughAlloyAxe, 'S', NCItems.toughAlloyShovel, 'P', NCItems.toughAlloyPickaxe, 'H', NCItems.toughAlloyHoe, 'W', NCItems.toughAlloySword}));
+	// Мультиинструмент: пазель + топор и лопата того же материала.
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.multitoolToughAlloy), new Object[] {new ItemStack(NCItems.toughAlloyPaxel), new ItemStack(NCItems.toughAlloyAxe), new ItemStack(NCItems.toughAlloyShovel)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.multitoolDU), new Object[] {new ItemStack(NCItems.dUPaxel), new ItemStack(NCItems.dUAxe), new ItemStack(NCItems.dUShovel)}));
 		// Твёрдый углерод 2.19d: инструменты и броня
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.hardCarbonPickaxe, true, new Object[] {"XXX", " S ", " S ", 'X', "ingotHardCarbon", 'S', "ingotIron"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.hardCarbonShovel, true, new Object[] {"X", "S", "S", 'X', "ingotHardCarbon", 'S', "ingotIron"}));
