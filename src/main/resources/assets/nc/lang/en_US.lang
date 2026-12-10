@@ -1541,3 +1541,11 @@ container.rtgMultiblock=RTG
 gui.rtg.rtgs=Generators
 gui.rtg.generation=Generation
 gui.rtg.stored=Buffer
+
+# --- Energy storage cell tiers ---
+tile.storageMultiblockCellAdvanced.name=Energy Storage Cell (Advanced)
+tile.storageMultiblockCellElite.name=Energy Storage Cell (Elite)
+tile.storageMultiblockCellUltimate.name=Energy Storage Cell (Ultimate)
+nc.tooltip.storage_cell_advanced=Level 2 cell: pool capacity and transfer x2.
+nc.tooltip.storage_cell_elite=Level 3 cell: pool capacity and transfer x4.
+nc.tooltip.storage_cell_ultimate=Level 4 cell: pool capacity and transfer x8.

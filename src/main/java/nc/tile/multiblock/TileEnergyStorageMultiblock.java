@@ -25,11 +25,21 @@ public class TileEnergyStorageMultiblock extends TileMultiblockMachine {
 	public static final int TRANSFER_PER_CELL = 8000;
 	/** Потолок: 64 батареи в полости — 64 млн RF. */
 	public static final int MAX_CELLS = 64;
+	/**
+	 * Уровни пула. В апстриме батарея-мультиблок бывает медной, свинцовой,
+	 * оловянной и серебряной, и уровень задаёт множитель ёмкости. Уровень
+	 * здесь определяется материалом ячейки в полости: берётся самая дорогая
+	 * из найденных, а не средняя, — иначе одна медная ячейка обнуляла бы
+	 * весь пул.
+	 */
+	public static final int TIER_BASIC = 1, TIER_ADVANCED = 2, TIER_ELITE = 4, TIER_ULTIMATE = 8;
 
 	/** Сколько батарей найдено в полости. */
 	public int cells;
 	/** Заряд пула (хранится отдельно от базового storage: ёмкость меняется). */
 	private int stored;
+	/** Уровень пула: множитель ёмкости и отдачи. */
+	public int tier = TIER_BASIC;
 
 	private MultiblockCubeValidator.Result structure;
 	private boolean active;
@@ -62,10 +72,10 @@ public class TileEnergyStorageMultiblock extends TileMultiblockMachine {
 
 	/** Ёмкость пула = число батарей; заряд переносим, чтобы он не терялся. */
 	private void applyPool() {
-		int capacity = Math.max(0, cells) * CAPACITY_PER_CELL;
+		int capacity = Math.max(0, cells) * CAPACITY_PER_CELL * tier;
 		if (storage.getMaxEnergyStored() != capacity) {
 			int keep = Math.min(stored, capacity);
-			storage = new cofh.api.energy.EnergyStorage(capacity, Math.max(0, cells) * TRANSFER_PER_CELL);
+			storage = new cofh.api.energy.EnergyStorage(capacity, Math.max(0, cells) * TRANSFER_PER_CELL * tier);
 			storage.setEnergyStored(keep);
 			stored = keep;
 		}
@@ -73,6 +83,13 @@ public class TileEnergyStorageMultiblock extends TileMultiblockMachine {
 
 	private boolean isWorking() {
 		return isComplete();
+	}
+
+	/** Сила сигнала компаратора: 0..15 по доле заряда, как у блока-хранилища. */
+	public int comparatorStrength() {
+		int max = storage.getMaxEnergyStored();
+		if (max <= 0) return 0;
+		return (int) Math.floor(15D * storage.getEnergyStored() / max);
 	}
 
 	private static Block[] casings() {
@@ -108,12 +125,25 @@ public class TileEnergyStorageMultiblock extends TileMultiblockMachine {
 
 	private void countCells() {
 		cells = 0;
+		tier = TIER_BASIC;
 		if (complete != 1) return;
 		int meta = getBlockMetadata();
 		for (int x = 1; x <= x1 - 1; x++) {
 			for (int y = y0 + 1; y <= y1 - 1; y++) {
 				for (int z = z0 + 1; z <= z1 - 1; z++) {
-					if (worldBlock(x, y, z, meta) == NCBlocks.storageMultiblockCell) cells++;
+					Block block = worldBlock(x, y, z, meta);
+					if (block == NCBlocks.storageMultiblockCell) {
+						cells++;
+					} else if (block == NCBlocks.storageMultiblockCellAdvanced) {
+						cells++;
+						if (tier < TIER_ADVANCED) tier = TIER_ADVANCED;
+					} else if (block == NCBlocks.storageMultiblockCellElite) {
+						cells++;
+						if (tier < TIER_ELITE) tier = TIER_ELITE;
+					} else if (block == NCBlocks.storageMultiblockCellUltimate) {
+						cells++;
+						if (tier < TIER_ULTIMATE) tier = TIER_ULTIMATE;
+					}
 				}
 			}
 		}
@@ -174,6 +204,7 @@ public class TileEnergyStorageMultiblock extends TileMultiblockMachine {
 	public void readFromNBT(NBTTagCompound nbt) {
 		super.readFromNBT(nbt);
 		cells = nbt.getInteger("cells");
+		tier = Math.max(1, nbt.getInteger("tier"));
 		stored = nbt.getInteger("stored");
 		applyPool();
 		if (stored > 0) storage.setEnergyStored(Math.min(stored, storage.getMaxEnergyStored()));
@@ -183,6 +214,7 @@ public class TileEnergyStorageMultiblock extends TileMultiblockMachine {
 	public void writeToNBT(NBTTagCompound nbt) {
 		super.writeToNBT(nbt);
 		nbt.setInteger("cells", cells);
+		nbt.setInteger("tier", tier);
 		nbt.setInteger("stored", storage.getEnergyStored());
 	}
 }

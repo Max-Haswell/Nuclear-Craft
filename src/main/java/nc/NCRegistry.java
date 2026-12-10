@@ -1471,6 +1471,12 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.storageMultiblockGlass, ItemBlockMultiblockPart.class, "storageMultiblockGlass", "nc.tooltip.storage_glass");
 	NCBlocks.storageMultiblockCell = new BlockMultiblockPart("multiblock/storage", false, "cell").setBlockName("storageMultiblockCell").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.storageMultiblockCell, ItemBlockMultiblockPart.class, "storageMultiblockCell", "nc.tooltip.storage_cell");
+	NCBlocks.storageMultiblockCellAdvanced = new BlockMultiblockPart("multiblock/storage", false, "cell_advanced").setBlockName("storageMultiblockCellAdvanced").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.storageMultiblockCellAdvanced, ItemBlockMultiblockPart.class, "storageMultiblockCellAdvanced", "nc.tooltip.storage_cell_advanced");
+	NCBlocks.storageMultiblockCellElite = new BlockMultiblockPart("multiblock/storage", false, "cell_elite").setBlockName("storageMultiblockCellElite").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.storageMultiblockCellElite, ItemBlockMultiblockPart.class, "storageMultiblockCellElite", "nc.tooltip.storage_cell_elite");
+	NCBlocks.storageMultiblockCellUltimate = new BlockMultiblockPart("multiblock/storage", false, "cell_ultimate").setBlockName("storageMultiblockCellUltimate").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.storageMultiblockCellUltimate, ItemBlockMultiblockPart.class, "storageMultiblockCellUltimate", "nc.tooltip.storage_cell_ultimate");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileEnergyStorageMultiblock.class, "storageMultiblockNC");
 	// --- Мультиблок РИТЭГ ---
 	NCBlocks.rtgMultiblockControllerIdle = new nc.block.multiblock.BlockRTGMultiblockController(false).setBlockName("rtgMultiblockControllerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);

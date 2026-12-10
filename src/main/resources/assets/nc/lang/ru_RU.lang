@@ -1546,3 +1546,11 @@ container.rtgMultiblock=РИТЭГ
 gui.rtg.rtgs=Генераторы
 gui.rtg.generation=Выработка
 gui.rtg.stored=Буфер
+
+# --- Уровни ячеек энергохранилища ---
+tile.storageMultiblockCellAdvanced.name=Ячейка энергохранилища (продвинутая)
+tile.storageMultiblockCellElite.name=Ячейка энергохранилища (элитная)
+tile.storageMultiblockCellUltimate.name=Ячейка энергохранилища (предельная)
+nc.tooltip.storage_cell_advanced=Батарея 2-го уровня: ёмкость и отдача пула x2.
+nc.tooltip.storage_cell_elite=Батарея 3-го уровня: ёмкость и отдача пула x4.
+nc.tooltip.storage_cell_ultimate=Батарея 4-го уровня: ёмкость и отдача пула x8.

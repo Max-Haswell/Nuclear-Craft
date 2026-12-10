@@ -592,6 +592,9 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.storageMultiblockWall, 8), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', "plateIron"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.storageMultiblockGlass, 4), true, new Object[] {"A A", " B ", 'A', Blocks.glass, 'B', "plateLead"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.storageMultiblockCell, 1), true, new Object[] {"AAA", "ABA", "AAA", 'A', "ingotGold", 'B', new ItemStack(NCBlocks.lithiumIonBatteryBlock)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.storageMultiblockCellAdvanced, 1), true, new Object[] {"AAA", "ABA", "AAA", 'A', "ingotGold", 'B', new ItemStack(NCBlocks.storageMultiblockCell)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.storageMultiblockCellElite, 1), true, new Object[] {"AAA", "ABA", "AAA", 'A', "ingotLeadPlatinum", 'B', new ItemStack(NCBlocks.storageMultiblockCellAdvanced)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.storageMultiblockCellUltimate, 1), true, new Object[] {"AAA", "ABA", "AAA", 'A', "ingotUranium", 'B', new ItemStack(NCBlocks.storageMultiblockCellElite)}));
 	// Мультиблок РИТЭГ: контроллер, корпус и генераторы.
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.rtgMultiblockControllerIdle), true, new Object[] {"ABA", "BCB", "ADA", 'A', "plateIron", 'B', "plateReinforced", 'C', new ItemStack(NCBlocks.machineBlock), 'D', new ItemStack(NCBlocks.RTG)}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.rtgMultiblockFrame, 8), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', new ItemStack(NCItems.parts, 1, 3)}));

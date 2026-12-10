@@ -127,6 +127,9 @@ public class NCBlocks {
 	public static Block storageMultiblockWall;
 	public static Block storageMultiblockGlass;
 	public static Block storageMultiblockCell;
+	public static Block storageMultiblockCellAdvanced;
+	public static Block storageMultiblockCellElite;
+	public static Block storageMultiblockCellUltimate;
 	/** Мультиблок РИТЭГ: контроллер, корпус и сами генераторы. */
 	public static Block rtgMultiblockControllerIdle;
 	public static Block rtgMultiblockControllerActive;
