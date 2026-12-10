@@ -1472,6 +1472,20 @@ public final class NCRegistry {
 	NCBlocks.storageMultiblockCell = new BlockMultiblockPart("multiblock/storage", false, "cell").setBlockName("storageMultiblockCell").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.storageMultiblockCell, ItemBlockMultiblockPart.class, "storageMultiblockCell", "nc.tooltip.storage_cell");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileEnergyStorageMultiblock.class, "storageMultiblockNC");
+	// --- Мультиблок РИТЭГ ---
+	NCBlocks.rtgMultiblockControllerIdle = new nc.block.multiblock.BlockRTGMultiblockController(false).setBlockName("rtgMultiblockControllerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.rtgMultiblockControllerIdle, nc.itemblock.multiblock.ItemBlockMultiblockPart.class, "rtgMultiblockControllerIdle");
+	NCBlocks.rtgMultiblockControllerActive = new nc.block.multiblock.BlockRTGMultiblockController(true).setBlockName("rtgMultiblockControllerActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.rtgMultiblockControllerActive, nc.itemblock.multiblock.ItemBlockMultiblockPart.class, "rtgMultiblockControllerActive");
+	NCBlocks.rtgMultiblockFrame = new BlockMultiblockPart("multiblock/rtg", false, "frame").setBlockName("rtgMultiblockFrame").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.rtgMultiblockFrame, ItemBlockMultiblockPart.class, "rtgMultiblockFrame", "nc.tooltip.rtg_frame");
+	NCBlocks.rtgMultiblockWall = new BlockMultiblockPart("multiblock/rtg", false, "wall").setBlockName("rtgMultiblockWall").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.rtgMultiblockWall, ItemBlockMultiblockPart.class, "rtgMultiblockWall", "nc.tooltip.rtg_wall");
+	NCBlocks.rtgMultiblockGlass = new BlockMultiblockPart("multiblock/rtg", true, "glass").setBlockName("rtgMultiblockGlass").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeGlass);
+	GameRegistry.registerBlock(NCBlocks.rtgMultiblockGlass, ItemBlockMultiblockPart.class, "rtgMultiblockGlass", "nc.tooltip.rtg_glass");
+	NCBlocks.rtgMultiblockRtgs = new BlockMultiblockPart("multiblock/rtg", false, "rtgs").setBlockName("rtgMultiblockRtgs").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.rtgMultiblockRtgs, ItemBlockMultiblockPart.class, "rtgMultiblockRtgs", "nc.tooltip.rtg_rtgs");
+	GameRegistry.registerTileEntity(nc.tile.multiblock.TileRTGMultiblock.class, "rtgMultiblockNC");
 	NCBlocks.turbineRotorBearing = new BlockMultiblockPart("turbine", false, "turbine_rotor_bearing").setBlockName("turbineRotorBearing").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.turbineRotorBearing, ItemBlockMultiblockPart.class, "turbineRotorBearing", "nc.tooltip.turbine_rotor_bearing");
 	NCBlocks.turbineRotorStator = new BlockMultiblockPart("turbine", false, "turbine_rotor_stator").setBlockName("turbineRotorStator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);

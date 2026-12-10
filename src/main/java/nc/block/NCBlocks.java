@@ -127,6 +127,13 @@ public class NCBlocks {
 	public static Block storageMultiblockWall;
 	public static Block storageMultiblockGlass;
 	public static Block storageMultiblockCell;
+	/** Мультиблок РИТЭГ: контроллер, корпус и сами генераторы. */
+	public static Block rtgMultiblockControllerIdle;
+	public static Block rtgMultiblockControllerActive;
+	public static Block rtgMultiblockFrame;
+	public static Block rtgMultiblockWall;
+	public static Block rtgMultiblockGlass;
+	public static Block rtgMultiblockRtgs;
 	public static Block condenserComputerPort;
 	public static Block condenserTubeCopper;
 	public static Block condenserTubeHardCarbon;

@@ -1525,3 +1525,19 @@ container.storageMultiblock=Energy Storage
 gui.storage.cells=Cells
 gui.storage.stored=Stored
 gui.storage.transfer=Transfer
+
+# --- RTG multiblock ---
+tile.rtgMultiblockControllerIdle.name=RTG Controller
+tile.rtgMultiblockControllerActive.name=RTG Controller
+tile.rtgMultiblockFrame.name=RTG Frame
+tile.rtgMultiblockWall.name=RTG Wall
+tile.rtgMultiblockGlass.name=RTG Glass
+tile.rtgMultiblockRtgs.name=RTG Block
+nc.tooltip.rtg_frame=RTG multiblock casing frame.
+nc.tooltip.rtg_wall=RTG casing wall.
+nc.tooltip.rtg_glass=RTG viewport glass.
+nc.tooltip.rtg_rtgs=Radioisotope generator inside the chamber: 40 RF/t and 200,000 RF buffer each.
+container.rtgMultiblock=RTG
+gui.rtg.rtgs=Generators
+gui.rtg.generation=Generation
+gui.rtg.stored=Buffer

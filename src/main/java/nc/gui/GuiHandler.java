@@ -244,6 +244,9 @@ public class GuiHandler implements IGuiHandler {
 					if(entity instanceof nc.tile.multiblock.TileEnergyStorageMultiblock) {
 						return new nc.container.multiblock.ContainerMultiblockSimple(player.inventory);
 					}
+					if(entity instanceof nc.tile.multiblock.TileRTGMultiblock) {
+						return new nc.container.multiblock.ContainerMultiblockSimple(player.inventory);
+					}
 					return null;
 				case 8:
 					if(entity instanceof TileFissionReactor) return new ContainerFissionReactor(player.inventory, (TileFissionReactor) entity);
@@ -396,6 +399,9 @@ public class GuiHandler implements IGuiHandler {
 					}
 					if(entity instanceof nc.tile.multiblock.TileEnergyStorageMultiblock) {
 						return new nc.gui.multiblock.GuiEnergyStorageMultiblock(player.inventory, (nc.tile.multiblock.TileEnergyStorageMultiblock) entity);
+					}
+					if(entity instanceof nc.tile.multiblock.TileRTGMultiblock) {
+						return new nc.gui.multiblock.GuiRTGMultiblock(player.inventory, (nc.tile.multiblock.TileRTGMultiblock) entity);
 					}
 					return null;
 				case 8:

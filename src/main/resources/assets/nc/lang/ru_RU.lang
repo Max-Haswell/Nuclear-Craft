@@ -1530,3 +1530,19 @@ container.storageMultiblock=Энергохранилище
 gui.storage.cells=Ячейки
 gui.storage.stored=Заряд
 gui.storage.transfer=Отдача
+
+# --- Мультиблок РИТЭГ ---
+tile.rtgMultiblockControllerIdle.name=Контроллер РИТЭГ
+tile.rtgMultiblockControllerActive.name=Контроллер РИТЭГ
+tile.rtgMultiblockFrame.name=Рама РИТЭГ
+tile.rtgMultiblockWall.name=Стена РИТЭГ
+tile.rtgMultiblockGlass.name=Стекло РИТЭГ
+tile.rtgMultiblockRtgs.name=Блок РИТЭГ
+nc.tooltip.rtg_frame=Каркас мультиблока РИТЭГ.
+nc.tooltip.rtg_wall=Стенка корпуса РИТЭГ.
+nc.tooltip.rtg_glass=Смотровое стекло РИТЭГ.
+nc.tooltip.rtg_rtgs=Радиоизотопный генератор в полости: 40 RF/т и 200 000 RF буфера на каждый.
+container.rtgMultiblock=РИТЭГ
+gui.rtg.rtgs=Генераторы
+gui.rtg.generation=Выработка
+gui.rtg.stored=Буфер
