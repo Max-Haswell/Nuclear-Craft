@@ -1514,3 +1514,19 @@ fluid.depletedHydrogenSulfide=Отработанный сероводород
 gui.distiller.input=Вход
 gui.distiller.output=Выход
 gui.distiller.catalyst=Переносчик
+
+# --- Мультиблок-энергохранилище ---
+tile.storageMultiblockControllerIdle.name=Контроллер энергохранилища
+tile.storageMultiblockControllerActive.name=Контроллер энергохранилища
+tile.storageMultiblockFrame.name=Рама энергохранилища
+tile.storageMultiblockWall.name=Стена энергохранилища
+tile.storageMultiblockGlass.name=Стекло энергохранилища
+tile.storageMultiblockCell.name=Ячейка энергохранилища
+nc.tooltip.storage_frame=Каркас мультиблок-энергохранилища.
+nc.tooltip.storage_wall=Стенка корпуса энергохранилища.
+nc.tooltip.storage_glass=Смотровое стекло энергохранилища.
+nc.tooltip.storage_cell=Батарея в полости: 1 000 000 RF ёмкости и 8 000 RF/т на каждую.
+container.storageMultiblock=Энергохранилище
+gui.storage.cells=Ячейки
+gui.storage.stored=Заряд
+gui.storage.transfer=Отдача

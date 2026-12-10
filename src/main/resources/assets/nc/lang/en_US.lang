@@ -1509,3 +1509,19 @@ fluid.depletedHydrogenSulfide=Depleted Hydrogen Sulfide
 gui.distiller.input=Input
 gui.distiller.output=Output
 gui.distiller.catalyst=Carrier
+
+# --- Energy storage multiblock ---
+tile.storageMultiblockControllerIdle.name=Energy Storage Controller
+tile.storageMultiblockControllerActive.name=Energy Storage Controller
+tile.storageMultiblockFrame.name=Energy Storage Frame
+tile.storageMultiblockWall.name=Energy Storage Wall
+tile.storageMultiblockGlass.name=Energy Storage Glass
+tile.storageMultiblockCell.name=Energy Storage Cell
+nc.tooltip.storage_frame=Energy storage casing frame.
+nc.tooltip.storage_wall=Energy storage casing wall.
+nc.tooltip.storage_glass=Energy storage viewport glass.
+nc.tooltip.storage_cell=Battery inside the chamber: 1,000,000 RF capacity and 8,000 RF/t each.
+container.storageMultiblock=Energy Storage
+gui.storage.cells=Cells
+gui.storage.stored=Stored
+gui.storage.transfer=Transfer

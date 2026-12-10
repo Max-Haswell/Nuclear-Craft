@@ -120,6 +120,13 @@ public class NCBlocks {
 	public static Block assemblerMultiblockWall;
 	public static Block assemblerMultiblockGlass;
 	public static Block assemblerMultiblockCore;
+	/** Мультиблок-энергохранилище: контроллер, корпус и ячейки. */
+	public static Block storageMultiblockControllerIdle;
+	public static Block storageMultiblockControllerActive;
+	public static Block storageMultiblockFrame;
+	public static Block storageMultiblockWall;
+	public static Block storageMultiblockGlass;
+	public static Block storageMultiblockCell;
 	public static Block condenserComputerPort;
 	public static Block condenserTubeCopper;
 	public static Block condenserTubeHardCarbon;
