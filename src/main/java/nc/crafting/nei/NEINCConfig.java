@@ -110,6 +110,11 @@ public class NEINCConfig implements IConfigureNEI {
 		API.registerUsageHandler(new CollectorRecipeHandler());
 		API.registerRecipeHandler(new ElectrolyserRecipeHandler());
 		API.registerUsageHandler(new ElectrolyserRecipeHandler());
+		// Мультиблоки: дистиллер и электролизёр.
+		API.registerRecipeHandler(new DistillerMultiblockRecipeHandler());
+		API.registerUsageHandler(new DistillerMultiblockRecipeHandler());
+		API.registerRecipeHandler(new ElectrolyserMultiblockRecipeHandler());
+		API.registerUsageHandler(new ElectrolyserMultiblockRecipeHandler());
 		API.registerRecipeHandler(new OxidiserRecipeHandler());
 		API.registerUsageHandler(new OxidiserRecipeHandler());
 		API.registerRecipeHandler(new IoniserRecipeHandler());
