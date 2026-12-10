@@ -5,22 +5,22 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-import net.minecraft.world.biome.Biome;
+import net.minecraft.world.biome.BiomeGenBase;
 
 /**
  * Радиация биомов — перенос {@code nc.radiation.RadBiomes} из 2.19d.
  *
  * В апстриме биомы задаются строками {@code имя_доза}, где имя — регистровое
  * имя биома ({@code minecraft:desert}). Здесь та же запись, но имя ищется по
- * реестру 1.7.10 через {@link Biome#biomeList}, поэтому подходят и биомы
+ * реестру 1.7.10 через {@link BiomeGenBase#getBiomeGenArray()}, поэтому подходят и биомы
  * других мод.
  */
 public class RadBiomes {
 
 	/** Добавка к фону по биому, мкрад/тик. */
-	public static final Map<Biome, Double> RAD_MAP = new HashMap<Biome, Double>();
+	public static final Map<BiomeGenBase, Double> RAD_MAP = new HashMap<BiomeGenBase, Double>();
 	/** Предел облучённости по биому. */
-	public static final Map<Biome, Double> LIMIT_MAP = new HashMap<Biome, Double>();
+	public static final Map<BiomeGenBase, Double> LIMIT_MAP = new HashMap<BiomeGenBase, Double>();
 	/** Измерения, в которых биомы не учитываются. */
 	public static final Set<Integer> DIM_BLACKLIST = new HashSet<Integer>();
 
@@ -35,7 +35,7 @@ public class RadBiomes {
 		read(limits, LIMIT_MAP);
 	}
 
-	private static void read(String[] entries, Map<Biome, Double> target) {
+	private static void read(String[] entries, Map<BiomeGenBase, Double> target) {
 		if (entries == null) return;
 		for (int i = 0; i < entries.length; i++) {
 			String entry = entries[i];
@@ -43,7 +43,7 @@ public class RadBiomes {
 			// Разделитель — последнее подчёркивание: в имени биома их бывает много.
 			int split = entry.lastIndexOf('_');
 			if (split <= 0) continue;
-			Biome biome = biomeByName(entry.substring(0, split).trim());
+			BiomeGenBase biome = biomeByName(entry.substring(0, split).trim());
 			if (biome == null) continue;
 			try {
 				target.put(biome, Double.valueOf(Double.parseDouble(entry.substring(split + 1).trim())));
@@ -56,15 +56,16 @@ public class RadBiomes {
 	 * Поиск биома по имени. Подходят записи с доменом ({@code minecraft:plains})
 	 * и без него ({@code plains}); регистр не важен.
 	 */
-	public static Biome biomeByName(String name) {
+	public static BiomeGenBase biomeByName(String name) {
 		if (name == null || name.isEmpty()) return null;
 		String wanted = name.toLowerCase();
 		int colon = wanted.indexOf(':');
 		if (colon >= 0) wanted = wanted.substring(colon + 1);
-		@SuppressWarnings("unchecked")
-		java.util.List<Biome> list = Biome.biomeList;
-		for (int i = 0; i < list.size(); i++) {
-			Biome biome = list.get(i);
+		// Реестр биомов 1.7.10 — массив на 256 мест, а не карта имён:
+		// getBiomeGenArray() отдаёт его копию без дыр.
+		BiomeGenBase[] list = BiomeGenBase.getBiomeGenArray();
+		for (int i = 0; i < list.length; i++) {
+			BiomeGenBase biome = list[i];
 			if (biome == null) continue;
 			String key = biome.biomeName;
 			if (key == null) continue;
@@ -77,13 +78,13 @@ public class RadBiomes {
 	}
 
 	/** Добавка к фону для биома; 0, если биома нет в таблице. */
-	public static double radiation(Biome biome) {
+	public static double radiation(BiomeGenBase biome) {
 		Double value = biome == null ? null : RAD_MAP.get(biome);
 		return value == null ? 0D : value.doubleValue();
 	}
 
 	/** Предел фона для биома; -1, если предела нет. */
-	public static double limit(Biome biome) {
+	public static double limit(BiomeGenBase biome) {
 		Double value = biome == null ? null : LIMIT_MAP.get(biome);
 		return value == null ? -1D : value.doubleValue();
 	}
