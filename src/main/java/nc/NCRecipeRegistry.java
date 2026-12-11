@@ -621,6 +621,17 @@ public final class NCRecipeRegistry {
 		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.assemblerMultiblockPort, 1, meta), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "plateIron", 'C', middle}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.decayPoolMultiblockPort, 1, meta), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "plateIron", 'C', middle}));
 	}
+	// Мультиблок-инфильтратор: контроллер, корпус, камеры давления и нагреватели.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.infiltratorControllerIdle), true, new Object[] {"ABA", "BCB", "ADA", 'A', "plateIron", 'B', "plateReinforced", 'C', new ItemStack(NCBlocks.machineBlock), 'D', new ItemStack(NCItems.parts, 1, 20)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.infiltratorFrame, 8), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', new ItemStack(NCItems.parts, 1, 3)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.infiltratorWall, 8), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', "plateIron"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.infiltratorGlass, 4), true, new Object[] {"A A", " B ", 'A', Blocks.glass, 'B', "plateLead"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.infiltratorPressureChamber, 1), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', "ingotSteel"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.infiltratorHeatingUnit, 1), true, new Object[] {"A A", "ABA", "A A", 'A', "ingotCopper", 'B', "dustRedstone"}));
+	for (int meta = 0; meta < 4; meta++) {
+		Object middle = meta == 0 ? "ingotGold" : meta == 1 ? "plateLead" : meta == 2 ? "plateIron" : "dustRedstone";
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.infiltratorPort, 1, meta), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "plateIron", 'C', middle}));
+	}
 	// Обшив брони экраном: один рецепт на все подходящие части. Условия
 	// (что броня, что не в чёрном списке, вкл/выкл) решает сам рецепт —
 	// см. nc.radiation.RadArmorRecipe.

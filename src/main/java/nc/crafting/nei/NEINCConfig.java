@@ -115,6 +115,8 @@ public class NEINCConfig implements IConfigureNEI {
 		API.registerUsageHandler(new DistillerMultiblockRecipeHandler());
 		API.registerRecipeHandler(new ElectrolyserMultiblockRecipeHandler());
 		API.registerUsageHandler(new ElectrolyserMultiblockRecipeHandler());
+		API.registerRecipeHandler(new InfiltratorRecipeHandler());
+		API.registerUsageHandler(new InfiltratorRecipeHandler());
 		API.registerRecipeHandler(new OxidiserRecipeHandler());
 		API.registerUsageHandler(new OxidiserRecipeHandler());
 		API.registerRecipeHandler(new IoniserRecipeHandler());

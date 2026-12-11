@@ -1599,3 +1599,22 @@ tile.assemblerMultiblockPort.name=Assembler Port
 tile.decayPoolMultiblockPort.name=Decay Pool Port
 
 gui.port.hint=Fits into the casing wall instead of a wall.
+
+tile.infiltratorControllerIdle.name=Infiltrator
+tile.infiltratorControllerActive.name=Infiltrator
+tile.infiltratorFrame.name=Infiltrator Frame
+tile.infiltratorWall.name=Infiltrator Wall
+tile.infiltratorGlass.name=Infiltrator Glass
+tile.infiltratorPressureChamber.name=Pressure Chamber
+tile.infiltratorHeatingUnit.name=Infiltrator Heating Unit
+tile.infiltratorPort.name=Infiltrator Port
+nc.tooltip.infiltrator_frame=Infiltrator frame. Build the casing around the controller.
+nc.tooltip.infiltrator_wall=Infiltrator casing wall.
+nc.tooltip.infiltrator_glass=Infiltrator sight glass.
+nc.tooltip.infiltrator_chamber=Interior pressure chamber: each speeds infiltration up by 10% (up to double).
+nc.tooltip.infiltrator_heater=Heating unit next to a chamber: +5% speed, up to +50%.
+container.infiltrator=Infiltrator
+gui.infiltrator.chambers=Chambers
+gui.infiltrator.heating=Heating units
+gui.infiltrator.pressure=Pressure
+gui.infiltrator.time=Infiltration time

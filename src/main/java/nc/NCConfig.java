@@ -176,6 +176,9 @@ public final class NCConfig {
 		config.get("2.0: Radiation", "Radiation Shielding Level Medium", 0.25D, "Прибавка защиты среднего экрана (доля)").getDouble(0.25D),
 		config.get("2.0: Radiation", "Radiation Shielding Level Heavy", 0.45D, "Прибавка защиты тяжёлого экрана (доля)").getDouble(0.45D)
 	};
+	// Инфильтратор (большая машина 2.19d): числа как в апстриме.
+	NuclearCraft.infiltratorTime = config.getInt("Infiltrator Process Time", "1.0: RF Machines", 1600, 20, 128000, "Базовое время операции инфильтратора, тиков");
+	NuclearCraft.infiltratorPower = config.getInt("Infiltrator Process Power", "1.0: RF Machines", 320, 1, 128000, "Расход энергии инфильтратора, RF/т");
 	NuclearCraft.electrolyserSpeed = config.getInt("Electrolyser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserEfficiency = config.getInt("Electrolyser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.oxidiserSpeed = config.getInt("Oxidiser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");

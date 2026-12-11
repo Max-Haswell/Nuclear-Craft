@@ -151,6 +151,15 @@ public class NCBlocks {
 	public static Block decayPoolMultiblockWall;
 	public static Block decayPoolMultiblockGlass;
 	public static Block decayPoolMultiblockCell;
+	/** Мультиблок-инфильтратор: контроллер, корпус, камеры и нагреватели. */
+	public static Block infiltratorControllerIdle;
+	public static Block infiltratorControllerActive;
+	public static Block infiltratorFrame;
+	public static Block infiltratorWall;
+	public static Block infiltratorGlass;
+	public static Block infiltratorPressureChamber;
+	public static Block infiltratorHeatingUnit;
+	public static Block infiltratorPort;
 	/** Порты больших машин: энергия, жидкость, предметы, редстоун. */
 	public static Block distillerPort;
 	public static Block electrolyserPort;

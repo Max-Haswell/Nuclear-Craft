@@ -1536,6 +1536,24 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.assemblerMultiblockPort, nc.itemblock.multiblock.ItemBlockLargeMachinePort.class, "assemblerMultiblockPort");
 	NCBlocks.decayPoolMultiblockPort = new nc.block.multiblock.BlockLargeMachinePort("decay_pool").setBlockName("decayPoolMultiblockPort");
 	GameRegistry.registerBlock(NCBlocks.decayPoolMultiblockPort, nc.itemblock.multiblock.ItemBlockLargeMachinePort.class, "decayPoolMultiblockPort");
+	// --- Мультиблок-инфильтратор (2.19d): контроллер, корпус, камеры и нагреватели ---
+	NCBlocks.infiltratorControllerIdle = new nc.block.multiblock.BlockInfiltratorController(false).setBlockName("infiltratorControllerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.infiltratorControllerIdle, nc.itemblock.multiblock.ItemBlockMultiblockPart.class, "infiltratorControllerIdle");
+	NCBlocks.infiltratorControllerActive = new nc.block.multiblock.BlockInfiltratorController(true).setBlockName("infiltratorControllerActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.infiltratorControllerActive, nc.itemblock.multiblock.ItemBlockMultiblockPart.class, "infiltratorControllerActive");
+	NCBlocks.infiltratorFrame = new BlockMultiblockPart("multiblock/infiltrator", false, "frame").setBlockName("infiltratorFrame").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.infiltratorFrame, ItemBlockMultiblockPart.class, "infiltratorFrame", "nc.tooltip.infiltrator_frame");
+	NCBlocks.infiltratorWall = new BlockMultiblockPart("multiblock/infiltrator", false, "wall").setBlockName("infiltratorWall").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.infiltratorWall, ItemBlockMultiblockPart.class, "infiltratorWall", "nc.tooltip.infiltrator_wall");
+	NCBlocks.infiltratorGlass = new BlockMultiblockPart("multiblock/infiltrator", true, "glass").setBlockName("infiltratorGlass").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeGlass);
+	GameRegistry.registerBlock(NCBlocks.infiltratorGlass, ItemBlockMultiblockPart.class, "infiltratorGlass", "nc.tooltip.infiltrator_glass");
+	NCBlocks.infiltratorPressureChamber = new BlockMultiblockPart("multiblock/infiltrator", false, "chamber").setBlockName("infiltratorPressureChamber").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.infiltratorPressureChamber, ItemBlockMultiblockPart.class, "infiltratorPressureChamber", "nc.tooltip.infiltrator_chamber");
+	NCBlocks.infiltratorHeatingUnit = new BlockMultiblockPart("multiblock/infiltrator", false, "heater").setBlockName("infiltratorHeatingUnit").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.infiltratorHeatingUnit, ItemBlockMultiblockPart.class, "infiltratorHeatingUnit", "nc.tooltip.infiltrator_heater");
+	NCBlocks.infiltratorPort = new nc.block.multiblock.BlockLargeMachinePort("infiltrator").setBlockName("infiltratorPort");
+	GameRegistry.registerBlock(NCBlocks.infiltratorPort, nc.itemblock.multiblock.ItemBlockLargeMachinePort.class, "infiltratorPort");
+	GameRegistry.registerTileEntity(nc.tile.multiblock.TileInfiltratorMultiblock.class, "infiltratorMultiblockNC");
 	NCBlocks.turbineRotorBearing = new BlockMultiblockPart("turbine", false, "turbine_rotor_bearing").setBlockName("turbineRotorBearing").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.turbineRotorBearing, ItemBlockMultiblockPart.class, "turbineRotorBearing", "nc.tooltip.turbine_rotor_bearing");
 	NCBlocks.turbineRotorStator = new BlockMultiblockPart("turbine", false, "turbine_rotor_stator").setBlockName("turbineRotorStator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);

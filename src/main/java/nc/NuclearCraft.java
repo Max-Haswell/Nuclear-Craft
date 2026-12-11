@@ -179,6 +179,7 @@ public class NuclearCraft {
 	public static final int guiIdRTGMultiblock = 47;
 	public static final int guiIdBatteryMultiblock = 48;
 	public static final int guiIdDecayPoolMultiblock = 49;
+	public static final int guiIdInfiltrator = 50;
 	
 	// Config File
 	public static boolean workspace;
@@ -316,6 +317,9 @@ public class NuclearCraft {
 	/** Необязательный токен GitHub: API разрешает 60 запросов в час без него. */
 	public static String updateToken;
 	public static int collectorSpeed;
+	/** Инфильтратор: базовое время операции и расход энергии. */
+	public static int infiltratorTime;
+	public static int infiltratorPower;
 	public static int electrolyserSpeed;
 	public static int electrolyserEfficiency;
 	public static int oxidiserSpeed;

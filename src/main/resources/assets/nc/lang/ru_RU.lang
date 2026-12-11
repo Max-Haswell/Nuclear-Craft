@@ -1604,3 +1604,22 @@ tile.assemblerMultiblockPort.name=Порт сборщика
 tile.decayPoolMultiblockPort.name=Порт пула распада
 
 gui.port.hint=Встраивается в стенку корпуса вместо стены.
+
+tile.infiltratorControllerIdle.name=Инфильтратор
+tile.infiltratorControllerActive.name=Инфильтратор
+tile.infiltratorFrame.name=Рама инфильтратора
+tile.infiltratorWall.name=Стена инфильтратора
+tile.infiltratorGlass.name=Стекло инфильтратора
+tile.infiltratorPressureChamber.name=Камера давления
+tile.infiltratorHeatingUnit.name=Нагреватель инфильтратора
+tile.infiltratorPort.name=Порт инфильтратора
+nc.tooltip.infiltrator_frame=Каркас инфильтратора. Соберите корпус вокруг контроллера.
+nc.tooltip.infiltrator_wall=Стенка корпуса инфильтратора.
+nc.tooltip.infiltrator_glass=Смотровое стекло инфильтратора.
+nc.tooltip.infiltrator_chamber=Камера давления в полости: каждая ускоряет пропитку на 10% (до удвоения).
+nc.tooltip.infiltrator_heater=Нагреватель рядом с камерой: +5% к скорости, не больше +50%.
+container.infiltrator=Инфильтратор
+gui.infiltrator.chambers=Камеры
+gui.infiltrator.heating=Нагреватели
+gui.infiltrator.pressure=Давление
+gui.infiltrator.time=Время пропитки

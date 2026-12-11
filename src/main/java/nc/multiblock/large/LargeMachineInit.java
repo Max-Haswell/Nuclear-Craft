@@ -42,6 +42,15 @@ public final class LargeMachineInit {
 			.maxLength(16)
 			.build());
 
+		LargeMachineRegistry.register(LargeMachine.builder("infiltrator")
+			.casing(NCBlocks.infiltratorFrame, NCBlocks.infiltratorWall, NCBlocks.infiltratorGlass)
+			.interiorPart(NCBlocks.infiltratorPressureChamber)
+			.items(2, 2)
+			.fluids(1, 0)
+			.power(320, 1600)
+			.maxLength(16)
+			.build());
+
 		LargeMachineRegistry.register(LargeMachine.builder("decay_pool")
 			.casing(NCBlocks.decayPoolMultiblockFrame, NCBlocks.decayPoolMultiblockWall, NCBlocks.decayPoolMultiblockGlass)
 			.interiorPart(NCBlocks.decayPoolMultiblockCell)

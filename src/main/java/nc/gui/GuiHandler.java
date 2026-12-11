@@ -194,6 +194,30 @@ public class GuiHandler implements IGuiHandler {
 				case 42:
 					if(entity instanceof TileExtractor) return new ContainerExtractor(player.inventory, (TileExtractor) entity);
 					return null;
+				case 43:
+					if(entity instanceof nc.tile.multiblock.TileDistiller) return new nc.container.multiblock.ContainerDistiller(player.inventory, (nc.tile.multiblock.TileDistiller) entity);
+					return null;
+				case 44:
+					if(entity instanceof nc.tile.multiblock.TileElectrolyserMultiblock) return new nc.container.multiblock.ContainerElectrolyserMulti(player.inventory, (nc.tile.multiblock.TileElectrolyserMultiblock) entity);
+					return null;
+				case 45:
+					if(entity instanceof nc.tile.multiblock.TileAssemblerMultiblock) return new nc.container.multiblock.ContainerAssemblerMultiblock(player.inventory, (nc.tile.multiblock.TileAssemblerMultiblock) entity);
+					return null;
+				case 46:
+					if(entity instanceof nc.tile.multiblock.TileEnergyStorageMultiblock) return new nc.container.multiblock.ContainerMultiblockSimple(player.inventory);
+					return null;
+				case 47:
+					if(entity instanceof nc.tile.multiblock.TileRTGMultiblock) return new nc.container.multiblock.ContainerMultiblockSimple(player.inventory);
+					return null;
+				case 48:
+					if(entity instanceof nc.tile.multiblock.TileBatteryMultiblock) return new nc.container.multiblock.ContainerMultiblockSimple(player.inventory);
+					return null;
+				case 49:
+					if(entity instanceof nc.tile.multiblock.TileDecayPoolMultiblock) return new nc.container.multiblock.ContainerDecayPoolMultiblock(player.inventory, (nc.tile.multiblock.TileDecayPoolMultiblock) entity);
+					return null;
+				case 50:
+					if(entity instanceof nc.tile.multiblock.TileInfiltratorMultiblock) return new nc.container.multiblock.ContainerInfiltrator(player.inventory, (nc.tile.multiblock.TileInfiltratorMultiblock) entity);
+					return null;
 				case 39:
 					if(entity instanceof TileSupercoolerProcessor) return new ContainerSupercoolerProcessor(player.inventory, (TileSupercoolerProcessor) entity);
 					return null;
@@ -355,6 +379,30 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 42:
 					if(entity instanceof TileExtractor) return new GuiExtractor(player.inventory, (TileExtractor) entity);
+					return null;
+				case 43:
+					if(entity instanceof nc.tile.multiblock.TileDistiller) return new nc.gui.multiblock.GuiDistiller(player.inventory, (nc.tile.multiblock.TileDistiller) entity);
+					return null;
+				case 44:
+					if(entity instanceof nc.tile.multiblock.TileElectrolyserMultiblock) return new nc.gui.multiblock.GuiElectrolyserMulti(player.inventory, (nc.tile.multiblock.TileElectrolyserMultiblock) entity);
+					return null;
+				case 45:
+					if(entity instanceof nc.tile.multiblock.TileAssemblerMultiblock) return new nc.gui.multiblock.GuiAssemblerMultiblock(player.inventory, (nc.tile.multiblock.TileAssemblerMultiblock) entity);
+					return null;
+				case 46:
+					if(entity instanceof nc.tile.multiblock.TileEnergyStorageMultiblock) return new nc.gui.multiblock.GuiEnergyStorageMultiblock(player.inventory, (nc.tile.multiblock.TileEnergyStorageMultiblock) entity);
+					return null;
+				case 47:
+					if(entity instanceof nc.tile.multiblock.TileRTGMultiblock) return new nc.gui.multiblock.GuiRTGMultiblock(player.inventory, (nc.tile.multiblock.TileRTGMultiblock) entity);
+					return null;
+				case 48:
+					if(entity instanceof nc.tile.multiblock.TileBatteryMultiblock) return new nc.gui.multiblock.GuiBatteryMultiblock(player.inventory, (nc.tile.multiblock.TileBatteryMultiblock) entity);
+					return null;
+				case 49:
+					if(entity instanceof nc.tile.multiblock.TileDecayPoolMultiblock) return new nc.gui.multiblock.GuiDecayPoolMultiblock(player.inventory, (nc.tile.multiblock.TileDecayPoolMultiblock) entity);
+					return null;
+				case 50:
+					if(entity instanceof nc.tile.multiblock.TileInfiltratorMultiblock) return new nc.gui.multiblock.GuiInfiltrator(player.inventory, (nc.tile.multiblock.TileInfiltratorMultiblock) entity);
 					return null;
 				case 39:
 					if(entity instanceof TileSupercoolerProcessor) return new GuiSupercoolerProcessor(player.inventory, (TileSupercoolerProcessor) entity);
