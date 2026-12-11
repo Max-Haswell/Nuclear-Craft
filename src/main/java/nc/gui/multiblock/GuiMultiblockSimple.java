@@ -4,6 +4,7 @@ import nc.container.multiblock.ContainerMultiblockSimple;
 import nc.tile.multiblock.TileCondenser;
 import nc.tile.multiblock.TileMultiblockMachine;
 import nc.tile.multiblock.TileSaltFission;
+import nc.tile.multiblock.TileSolidFission;
 import nc.tile.multiblock.TileTurbine;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -47,7 +48,20 @@ public class GuiMultiblockSimple extends GuiContainer {
 			: (built ? sizeString() + " " : "") + tile.getBlockType().getLocalizedName();
 		fontRendererObj.drawString(title, 8, 6, color);
 
-		if (tile instanceof TileSaltFission) {
+		if (tile instanceof TileSolidFission) {
+			TileSolidFission reactor = (TileSolidFission) tile;
+			line(StatCollector.translateToLocal("gui.solid_fission.cells") + ": " + reactor.cells, 8, 20, color);
+			line(StatCollector.translateToLocal("gui.solid_fission.critical") + ": " + reactor.criticalFuelCells, 95, 20, color);
+			line(StatCollector.translateToLocal("gui.solid_fission.flux") + ": " + reactor.totalNeutronFlux, 29, color);
+			line(StatCollector.translateToLocal("gui.solid_fission.moderators") + ": " + reactor.moderators, 8, 38, color);
+			line(StatCollector.translateToLocal("gui.solid_fission.sources") + ": " + reactor.sources, 95, 38, color);
+			line(StatCollector.translateToLocal("gui.solid_fission.reflectors") + ": " + reactor.reflectors, 8, 47, color);
+			line(StatCollector.translateToLocal("gui.solid_fission.heat") + ": " + reactor.heatPercent() + "%", 95, 47, color);
+			line(StatCollector.translateToLocal("gui.solid_fission.power") + ": " + reactor.generation + " RF/t", 8, 56, color);
+			line(StatCollector.translateToLocal("gui.solid_fission.burn") + ": " + reactor.fuelBurnPercent + "%", 95, 56, color);
+			line(StatCollector.translateToLocal("gui.solid_fission.steam_output") + ": " + reactor.steamOutput + " mB/t", 8, 64, color);
+			line(StatCollector.translateToLocal("gui.solid_fission.tank") + ": " + reactor.tank.getFluidAmount(), 95, 64, color);
+		} else if (tile instanceof TileSaltFission) {
 			TileSaltFission reactor = (TileSaltFission) tile;
 			line(StatCollector.translateToLocal("gui.vessels") + ": " + reactor.vessels
 				+ " / " + StatCollector.translateToLocal("gui.moderators") + " " + reactor.moderators, 20, color);
@@ -77,7 +91,11 @@ public class GuiMultiblockSimple extends GuiContainer {
 	}
 
 	private void line(String text, int y, int color) {
-		fontRendererObj.drawString(text, 8, y, color);
+		line(text, 8, y, color);
+	}
+
+	private void line(String text, int x, int y, int color) {
+		fontRendererObj.drawString(text, x, y, color);
 	}
 
 	private void heatLine(TileMultiblockMachine machine, int y) {

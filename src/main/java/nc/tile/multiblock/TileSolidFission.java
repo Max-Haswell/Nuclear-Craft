@@ -1,0 +1,766 @@
+package nc.tile.multiblock;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import nc.NuclearCraft;
+import nc.block.NCBlocks;
+import nc.block.multiblock.BlockSolidFissionCell;
+import nc.crafting.multiblock.SolidFissionRecipes;
+import nc.multiblock.MultiblockCubeValidator;
+import nc.util.MultiblockEnergy;
+import nc.util.NCDirty;
+import net.minecraft.block.Block;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.network.Packet;
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidStack;
+
+/** Solid Fuel Fission multiblock: fuel burn, bounded neutron transport and heat conversion. */
+public class TileSolidFission extends TileMultiblockMachine {
+
+	public static final int CAPACITY = 2000000;
+	public static final int TANK_CAPACITY = 32000;
+	public static final long HEAT_CAPACITY = 4800000L;
+
+	public int steamOutput;
+	public int generation;
+	public int cells;
+	public int moderators;
+	public int reflectors;
+	public int sources;
+	public int heatPerTick;
+	public int fuelBurnPercent;
+	public int criticalFuelCells;
+	public int totalNeutronFlux;
+
+	private MultiblockCubeValidator.Result structure;
+	private boolean active;
+	private boolean meltedDown;
+	private int lastComparatorSignal = -1;
+	private int lastControllerPower;
+	private long lastFluxUpdateTime = Long.MIN_VALUE;
+	private long[] burnDirtyState;
+	private FluxState cachedFlux;
+	private boolean fluxDirty = true;
+
+	private static final int[][] DIRECTIONS = new int[][] {
+		{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}
+	};
+
+	/** {worldX, worldY, worldZ, cellCode, localX, localY, localZ}. */
+	private final List<int[]> cellList = new ArrayList<int[]>();
+	/** {worldX, worldY, worldZ, metadata, localX, localY, localZ}. */
+	private final List<int[]> sourceList = new ArrayList<int[]>();
+	/** Fuel progress and optional decay fractions, indexed by world position and fuel code. */
+	private final Map<String, CellState> cellStates = new HashMap<String, CellState>();
+
+	private static final class CellState {
+		int burnProgress;
+		double decayHeat;
+		double iodine;
+		double poison;
+
+		void update(double factor, boolean processing) {
+			if (!NuclearCraft.solidFissionDecayMechanics || factor <= 0D) {
+				decayHeat = iodine = poison = 0D;
+				return;
+			}
+			double buildup = Math.max(1, NuclearCraft.solidFissionDecayBuildUpTime);
+			if (processing) {
+				decayHeat = approach(decayHeat, factor, buildup);
+				iodine = approach(iodine, 5D * factor, buildup);
+				poison = approach(poison, factor, buildup);
+			} else {
+				double decayStep = Math.min(decayHeat, Math.max(factor, decayHeat) / 6000D);
+				double iodineStep = Math.min(iodine, Math.max(5D * factor, iodine) / 8000D);
+				double poisonStep = Math.min(poison, Math.max(factor, poison) / 12000D);
+				decayHeat -= decayStep;
+				iodine = Math.max(0D, iodine - iodineStep + 5D * decayStep);
+				poison = Math.max(0D, poison - poisonStep + 5D * iodineStep);
+			}
+		}
+
+		private static double approach(double value, double target, double time) {
+			return Math.max(0D, Math.min(target, value + (target - value) / time));
+		}
+	}
+
+	private static final class FluxState {
+		final long[] flux;
+		final int[] lines;
+		final double[] moderatorEfficiencyTotal;
+		final double[] moderatorEfficiency;
+		final double[] sourceEfficiency;
+		final boolean[] valid;
+		final boolean[] producing;
+		final boolean[] emitted;
+		final boolean[] critical;
+		final SolidFissionRecipes.FuelInfo[] fuels;
+		int criticalCells;
+		int totalFlux;
+
+		FluxState(int size) {
+			flux = new long[size];
+			lines = new int[size];
+			moderatorEfficiencyTotal = new double[size];
+			moderatorEfficiency = new double[size];
+			sourceEfficiency = new double[size];
+			valid = new boolean[size];
+			producing = new boolean[size];
+			emitted = new boolean[size];
+			critical = new boolean[size];
+			fuels = new SolidFissionRecipes.FuelInfo[size];
+			for (int i = 0; i < size; i++) sourceEfficiency[i] = 1D;
+		}
+	}
+
+	public TileSolidFission() {
+		super(CAPACITY, 10000, TANK_CAPACITY, HEAT_CAPACITY);
+	}
+
+	@Override
+	public void updateEntity() {
+		if (worldObj == null) return;
+		if (!worldObj.isRemote && worldTicks() % 40 == 0) scanStructure();
+		super.updateEntity();
+		if (!worldObj.isRemote && worldTicks() % 10 == 0) worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
+		if (!worldObj.isRemote) {
+			boolean working = isWorking();
+			Block controller = worldObj.getBlock(xCoord, yCoord, zCoord);
+			boolean blockActive = controller == NCBlocks.solidFissionControllerActive;
+			if (active != working || (controller == NCBlocks.solidFissionControllerIdle
+					|| controller == NCBlocks.solidFissionControllerActive) && blockActive != working) {
+				active = working;
+				BlockSolidFissionController.updateBlockState(active, worldObj, xCoord, yCoord, zCoord);
+			}
+		}
+		if (!worldObj.isRemote) {
+			pushSteam();
+			coolDown();
+			updateComparatorOutput();
+		}
+	}
+
+	private int worldTicks() {
+		return (int) (worldObj.getTotalWorldTime() & 0x7FFFFFFF);
+	}
+
+	public boolean isWorking() {
+		return isComplete() && criticalFuelCells > 0;
+	}
+
+	public int comparatorStrength() {
+		long capacity = heatBuffer.getHeatCapacity();
+		long stored = heatBuffer.getHeatStored();
+		if (capacity <= 0L || stored <= 0L) return 0;
+		if (stored >= capacity) return 15;
+		return Math.max(0, Math.min(15, (int) Math.floor(15D * stored / capacity)));
+	}
+
+	private void updateComparatorOutput() {
+		int signal = comparatorStrength();
+		if (signal == lastComparatorSignal) return;
+		lastComparatorSignal = signal;
+		Block controller = worldObj.getBlock(xCoord, yCoord, zCoord);
+		if (controller == NCBlocks.solidFissionControllerIdle || controller == NCBlocks.solidFissionControllerActive) {
+			worldObj.func_147453_f(xCoord, yCoord, zCoord, controller);
+		}
+	}
+
+	private static int positiveInt(double value) {
+		if (Double.isNaN(value) || value <= 0D) return 0;
+		if (value >= Integer.MAX_VALUE) return Integer.MAX_VALUE;
+		return (int) Math.round(value);
+	}
+
+	private static long addSaturated(long value, long addition) {
+		if (addition <= 0L) return value;
+		return Long.MAX_VALUE - value < addition ? Long.MAX_VALUE : value + addition;
+	}
+
+	private static Block[] casings() {
+		return new Block[] {NCBlocks.solidFissionFrame, NCBlocks.solidFissionWall,
+			NCBlocks.solidFissionGlass, NCBlocks.solidFissionPort};
+	}
+
+	@Override
+	public void scanStructure() {
+		final int meta = getBlockMetadata();
+		structure = MultiblockCubeValidator.validate(new MultiblockCubeValidator.Host() {
+			public Block blockAt(int x, int y, int z) { return worldBlock(x, y, z, meta); }
+			public int metaAt(int x, int y, int z) { return worldMeta(x, y, z, meta); }
+			public boolean isCasing(Block block, int blockMeta) {
+				for (Block casing : casings()) if (block == casing) return true;
+				return false;
+			}
+			public boolean isController(Block block, int blockMeta) {
+				return block == NCBlocks.solidFissionControllerIdle || block == NCBlocks.solidFissionControllerActive;
+			}
+			public int maxLength() { return Math.max(3, NuclearCraft.solidFissionMaxLength); }
+		});
+		complete = structure.complete ? 1 : 0;
+		problem = structure.complete ? "" : structure.problem;
+		if (structure.complete) {
+			x0 = structure.x0; y0 = structure.y0; z0 = structure.z0;
+			x1 = structure.x1; y1 = structure.y1; z1 = structure.z1;
+		}
+		countInterior();
+	}
+
+	private void countInterior() {
+		cellList.clear();
+		sourceList.clear();
+		moderators = reflectors = 0;
+		fluxDirty = true;
+		Set<String> present = new HashSet<String>();
+		if (complete == 1) {
+			int meta = getBlockMetadata();
+			for (int x = 1; x < x1; x++) {
+				for (int y = y0 + 1; y < y1; y++) {
+					for (int z = z0 + 1; z < z1; z++) {
+						Block block = worldBlock(x, y, z, meta);
+						int blockMeta = worldMeta(x, y, z, meta);
+						if (block instanceof BlockSolidFissionCell) {
+							int code = ((BlockSolidFissionCell) block).fuelCode(blockMeta);
+							if (code < 0 || code >= SolidFissionRecipes.cellVariantCount()) continue;
+							int wx = worldX(x, z, meta), wy = yCoord + y, wz = worldZ(x, z, meta);
+							cellList.add(new int[] {wx, wy, wz, code, x, y, z});
+							present.add(cellKey(wx, wy, wz, code));
+						} else if (block == NCBlocks.solidFissionSource) {
+						int wx = worldX(x, z, meta), wy = yCoord + y, wz = worldZ(x, z, meta);
+						sourceList.add(new int[] {wx, wy, wz, blockMeta, x, y, z});
+					} else if (block == NCBlocks.solidFissionReflector) {
+						reflectors++;
+					} else if (isModerator(block, blockMeta)) {
+						moderators++;
+					}
+				}
+			}
+		}
+		}
+		cells = cellList.size();
+		sources = sourceList.size();
+		if (complete == 1) {
+			cellStates.keySet().retainAll(present);
+		} else {
+			cellStates.clear();
+			criticalFuelCells = totalNeutronFlux = 0;
+		}
+	}
+
+	private static boolean isModerator(Block block, int meta) {
+		return block == NCBlocks.graphiteBlock || (block == NCBlocks.blockBlock && meta == 11)
+			|| block == NCBlocks.blockHeavyWater;
+	}
+
+	private boolean adjacentModerator(int localX, int localY, int localZ, int controllerMeta) {
+		for (int[] direction : DIRECTIONS) {
+			int x = localX + direction[0], y = localY + direction[1], z = localZ + direction[2];
+			if (isModerator(worldBlock(x, y, z, controllerMeta), worldMeta(x, y, z, controllerMeta))) return true;
+		}
+		return false;
+	}
+
+	private Block worldBlock(int x, int y, int z, int meta) {
+		return worldObj.getBlock(worldX(x, z, meta), yCoord + y, worldZ(x, z, meta));
+	}
+
+	private int worldMeta(int x, int y, int z, int meta) {
+		return worldObj.getBlockMetadata(worldX(x, z, meta), yCoord + y, worldZ(x, z, meta));
+	}
+
+	private int worldX(int x, int z, int meta) {
+		if (meta == 4) return xCoord + x;
+		if (meta == 2) return xCoord - z;
+		if (meta == 5) return xCoord - x;
+		if (meta == 3) return xCoord + z;
+		return xCoord;
+	}
+
+	private int worldZ(int x, int z, int meta) {
+		if (meta == 4) return zCoord + z;
+		if (meta == 2) return zCoord + x;
+		if (meta == 5) return zCoord - z;
+		if (meta == 3) return zCoord - x;
+		return zCoord;
+	}
+
+	private static String cellKey(int x, int y, int z, int code) {
+		return x + "," + y + "," + z + "," + code;
+	}
+
+	private CellState cellState(int[] cell) {
+		String key = cellKey(cell[0], cell[1], cell[2], cell[3]);
+		CellState state = cellStates.get(key);
+		if (state == null) {
+			state = new CellState();
+			cellStates.put(key, state);
+		}
+		return state;
+	}
+
+	private static long localKey(int x, int y, int z) {
+		return (((long) (x + 64) & 255L) << 16) | (((long) (y + 64) & 255L) << 8) | ((long) (z + 64) & 255L);
+	}
+
+	private FluxState fluxState() {
+		if (!isComplete()) {
+			criticalFuelCells = totalNeutronFlux = 0;
+			return new FluxState(0);
+		}
+		int powered = worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord) ? 1 : 0;
+		if (powered != lastControllerPower) {
+			lastControllerPower = powered;
+			fluxDirty = true;
+		}
+		long now = worldObj.getTotalWorldTime();
+		int period = Math.max(1, NuclearCraft.fissionUpdateRate);
+		if (cachedFlux == null || fluxDirty || now - lastFluxUpdateTime >= period) {
+			cachedFlux = calculateFlux(powered != 0);
+			lastFluxUpdateTime = now;
+			fluxDirty = false;
+			criticalFuelCells = cachedFlux.criticalCells;
+			totalNeutronFlux = cachedFlux.totalFlux;
+		}
+		return cachedFlux;
+	}
+
+	private FluxState calculateFlux(boolean controllerPowered) {
+		FluxState result = new FluxState(cellList.size());
+		if (cellList.isEmpty()) return result;
+		Map<Long, Integer> indexByPosition = new HashMap<Long, Integer>(Math.max(16, cellList.size() * 2));
+		for (int i = 0; i < cellList.size(); i++) {
+			int[] cell = cellList.get(i);
+			Block block = worldObj.getBlock(cell[0], cell[1], cell[2]);
+			int meta = worldObj.getBlockMetadata(cell[0], cell[1], cell[2]);
+			SolidFissionRecipes.FuelInfo fuel = SolidFissionRecipes.fuelInfo(cell[3]);
+			if (fuel == null || !(block instanceof BlockSolidFissionCell)
+					|| ((BlockSolidFissionCell) block).fuelCode(meta) != cell[3]) continue;
+			result.valid[i] = true;
+			result.fuels[i] = fuel;
+			indexByPosition.put(Long.valueOf(localKey(cell[4], cell[5], cell[6])), Integer.valueOf(i));
+			if (fuel.selfPriming) seedCell(result, i, 1D);
+		}
+		for (int i = 0; i < sourceList.size(); i++) {
+			int[] source = sourceList.get(i);
+			if (!worldObj.isBlockIndirectlyGettingPowered(source[0], source[1], source[2])) continue;
+			int target = nearestCell(source[4], source[5], source[6], result.valid);
+			if (target >= 0) seedCell(result, target, sourceEfficiency(source[3]));
+		}
+		if (controllerPowered) {
+			int target = nearestCell(0, 0, 0, result.valid);
+			if (target >= 0) seedCell(result, target, 1D);
+		}
+
+		ArrayDeque<Integer> queue = new ArrayDeque<Integer>();
+		boolean[] queued = new boolean[cellList.size()];
+		for (int i = 0; i < cellList.size(); i++) {
+			if (result.valid[i] && result.producing[i]) {
+				queue.addLast(Integer.valueOf(i));
+				queued[i] = true;
+			}
+		}
+		while (!queue.isEmpty()) {
+			int source = queue.removeFirst().intValue();
+			queued[source] = false;
+			if (!result.valid[source] || result.emitted[source]) continue;
+			result.emitted[source] = true;
+			distribute(source, result, indexByPosition, queue, queued);
+		}
+
+		long total = 0L;
+		for (int i = 0; i < cellList.size(); i++) {
+			if (!result.valid[i]) continue;
+			if (result.lines[i] > 0) result.moderatorEfficiency[i] = result.moderatorEfficiencyTotal[i] / result.lines[i];
+			int[] cell = cellList.get(i);
+			CellState state = cellState(cell);
+			result.critical[i] = result.flux[i] >= result.fuels[i].criticalityAtPoison(state.poison);
+			if (result.critical[i]) result.criticalCells++;
+			total = addSaturated(total, result.flux[i]);
+		}
+		result.totalFlux = total >= Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) total;
+		return result;
+	}
+
+	private static double sourceEfficiency(int sourceType) {
+		return sourceType <= 0 ? 0.9D : sourceType == 1 ? 0.95D : 1D;
+	}
+
+	private int nearestCell(int localX, int localY, int localZ, boolean[] valid) {
+		int best = -1, bestDistance = Integer.MAX_VALUE;
+		for (int i = 0; i < cellList.size(); i++) {
+			if (!valid[i]) continue;
+			int[] cell = cellList.get(i);
+			int distance = Math.abs(cell[4] - localX) + Math.abs(cell[5] - localY) + Math.abs(cell[6] - localZ);
+			if (distance < bestDistance) {
+				best = i;
+				bestDistance = distance;
+				if (distance <= 1) return i;
+			}
+		}
+		return best;
+	}
+
+	private void seedCell(FluxState result, int target, double efficiency) {
+		if (target < 0 || target >= result.flux.length || !result.valid[target]) return;
+		int[] cell = cellList.get(target);
+		CellState state = cellState(cell);
+		int threshold = result.fuels[target].criticalityAtPoison(state.poison);
+		result.producing[target] = true;
+		result.flux[target] = addSaturated(result.flux[target], Math.max(1, threshold));
+		result.lines[target]++;
+		result.moderatorEfficiencyTotal[target] += 1D;
+		result.sourceEfficiency[target] = Math.min(result.sourceEfficiency[target], efficiency);
+	}
+
+	private void distribute(int sourceIndex, FluxState result, Map<Long, Integer> indexByPosition,
+			ArrayDeque<Integer> queue, boolean[] queued) {
+		int[] source = cellList.get(sourceIndex);
+		SolidFissionRecipes.FuelInfo fuel = result.fuels[sourceIndex];
+		long threshold = Math.max(1L, fuel.criticalityAtPoison(cellState(source).poison));
+		long lineFlux = Math.max((long) fuel.intrinsicFlux, threshold);
+		int reach = Math.max(1, Math.min(32, NuclearCraft.solidFissionNeutronReach));
+		int controllerMeta = getBlockMetadata();
+		for (int d = 0; d < DIRECTIONS.length; d++) {
+			int[] direction = DIRECTIONS[d];
+			long flux = lineFlux;
+			double efficiencyTotal = 0D;
+			int moderatorCount = 0;
+			for (int distance = 1; distance <= reach + 1; distance++) {
+				int lx = source[4] + direction[0] * distance;
+				int ly = source[5] + direction[1] * distance;
+				int lz = source[6] + direction[2] * distance;
+				Integer target = indexByPosition.get(Long.valueOf(localKey(lx, ly, lz)));
+				if (target != null && result.valid[target.intValue()]) {
+					if (distance == 1 || moderatorCount > 0) {
+						double efficiency = moderatorCount == 0 ? 1D : efficiencyTotal / moderatorCount;
+						addNeutronLine(result, target.intValue(), flux, efficiency, queue, queued);
+					}
+					break;
+				}
+				int wx = worldX(lx, lz, controllerMeta), wy = yCoord + ly, wz = worldZ(lx, lz, controllerMeta);
+				Block block = worldObj.getBlock(wx, wy, wz);
+				int meta = worldObj.getBlockMetadata(wx, wy, wz);
+				if (block == NCBlocks.solidFissionReflector) {
+					if (distance - 1 <= reach / 2) {
+						double reflectivity = meta == 0 ? 1D : 0.5D;
+						addNeutronLine(result, sourceIndex, (long) (2D * flux * reflectivity),
+							(meta == 0 ? 0.5D : 0.25D), queue, queued);
+					}
+					break;
+				}
+				int factor = moderatorFluxFactor(block, meta, wx, wy, wz);
+				if (factor < 0) break;
+				flux = addSaturated(flux, factor);
+				efficiencyTotal += moderatorEfficiency(block, meta, wx, wy, wz);
+				moderatorCount++;
+			}
+		}
+	}
+
+	private void addNeutronLine(FluxState result, int target, long flux, double efficiency,
+			ArrayDeque<Integer> queue, boolean[] queued) {
+		if (target < 0 || target >= result.flux.length || !result.valid[target] || flux <= 0L) return;
+		result.flux[target] = addSaturated(result.flux[target], flux);
+		if (result.lines[target] < Integer.MAX_VALUE) result.lines[target]++;
+		result.moderatorEfficiencyTotal[target] += efficiency;
+		if (!result.producing[target]) {
+			int[] cell = cellList.get(target);
+			if (result.flux[target] >= result.fuels[target].criticalityAtPoison(cellState(cell).poison)) result.producing[target] = true;
+		}
+		if (result.producing[target] && !result.emitted[target] && !queued[target]) {
+			queue.addLast(Integer.valueOf(target));
+			queued[target] = true;
+		}
+	}
+
+	private int moderatorFluxFactor(Block block, int meta, int x, int y, int z) {
+		int flux;
+		if (block == NCBlocks.graphiteBlock) flux = 10;
+		else if (block == NCBlocks.blockBlock && meta == 11) flux = 22;
+		else if (block == NCBlocks.blockHeavyWater) flux = 36;
+		else return -1;
+		if (worldObj.isBlockIndirectlyGettingPowered(x, y, z)) {
+			flux = positiveInt((double) flux * Math.max(100, NuclearCraft.solidFissionActiveModeratorFluxMultiplier) / 100D);
+		}
+		return flux;
+	}
+
+	private double moderatorEfficiency(Block block, int meta, int x, int y, int z) {
+		double efficiency;
+		if (block == NCBlocks.graphiteBlock) efficiency = 1.1D;
+		else if (block == NCBlocks.blockBlock && meta == 11) efficiency = 1.05D;
+		else if (block == NCBlocks.blockHeavyWater) efficiency = 1D;
+		else return 1D;
+		if (worldObj.isBlockIndirectlyGettingPowered(x, y, z)) {
+			efficiency *= 1D + Math.max(0, NuclearCraft.solidFissionActiveModeratorEfficiencyBonus) / 100D;
+		}
+		return efficiency;
+	}
+
+	private static double fluxEfficiency(long flux, int criticality) {
+		double numerator = 1D + Math.exp(-2D * criticality);
+		double exponent = 2D * (flux - 2D * criticality);
+		if (exponent > 700D) return 0D;
+		if (exponent < -700D) return numerator;
+		return numerator / (1D + Math.exp(exponent));
+	}
+
+	@Override
+	protected void tickMachine() {
+		steamOutput = generation = heatPerTick = fuelBurnPercent = 0;
+		if (!isComplete()) {
+			criticalFuelCells = totalNeutronFlux = 0;
+			return;
+		}
+		FluxState flux = fluxState();
+		double rawHeat = 0D, weightedEfficiency = 0D, burnFraction = 0D;
+		long burnProgress = 0L;
+		int burnCount = 0, controllerMeta = getBlockMetadata();
+		for (int i = cellList.size() - 1; i >= 0; i--) {
+			int[] cell = cellList.get(i);
+			SolidFissionRecipes.FuelInfo fuel = SolidFissionRecipes.fuelInfo(cell[3]);
+			Block block = worldObj.getBlock(cell[0], cell[1], cell[2]);
+			int meta = worldObj.getBlockMetadata(cell[0], cell[1], cell[2]);
+			if (fuel == null || !(block instanceof BlockSolidFissionCell)
+					|| ((BlockSolidFissionCell) block).fuelCode(meta) != cell[3]) {
+				cellList.remove(i);
+				cellStates.remove(cellKey(cell[0], cell[1], cell[2], cell[3]));
+				fluxDirty = true;
+				continue;
+			}
+			CellState state = cellState(cell);
+			boolean running = i < flux.critical.length && flux.valid[i] && flux.critical[i];
+			state.update(fuel.decayFactor, running);
+			int progress = state.burnProgress;
+			int burnTime = fuel.scaledBurnTime();
+			if (running) {
+				int lineMultiplier = i < flux.lines.length ? flux.lines[i] : 0;
+				double moderatorBonus = adjacentModerator(cell[4], cell[5], cell[6], controllerMeta)
+					? Math.max(100, NuclearCraft.solidFissionModeratorHeatMultiplier) / 100D : 1D;
+				double fissionHeat = (double) fuel.scaledHeat() * Math.max(1, lineMultiplier) * moderatorBonus;
+				int criticality = fuel.criticalityAtPoison(state.poison);
+				double moderatorEff = i < flux.moderatorEfficiency.length ? flux.moderatorEfficiency[i] : 1D;
+				double sourceEff = i < flux.sourceEfficiency.length ? flux.sourceEfficiency[i] : 1D;
+				double cellEff = fuel.scaledEfficiency() * moderatorEff * sourceEff * fluxEfficiency(flux.flux[i], criticality);
+				rawHeat += fissionHeat;
+				weightedEfficiency += fissionHeat * cellEff;
+				progress++;
+				if (progress >= burnTime) {
+					deplete(cell, fuel);
+					cellStates.remove(cellKey(cell[0], cell[1], cell[2], cell[3]));
+					cellList.remove(i);
+					fluxDirty = true;
+					continue;
+				}
+				state.burnProgress = progress;
+			}
+			if (NuclearCraft.solidFissionDecayMechanics && state.decayHeat > 0D) rawHeat += fuel.scaledHeat() * state.decayHeat;
+			burnProgress += progress;
+			burnFraction += (double) progress / Math.max(1, burnTime);
+			burnCount++;
+		}
+		cells = cellList.size();
+		criticalFuelCells = Math.min(criticalFuelCells, cells);
+		fuelBurnPercent = burnCount == 0 ? 0 : (int) Math.round(100D * burnFraction / burnCount);
+		burnDirtyState = NCDirty.update(this, burnDirtyState, cells, burnProgress, criticalFuelCells, totalNeutronFlux);
+		if (rawHeat <= 0D) return;
+		heatPerTick = positiveInt(rawHeat);
+		heatBuffer.addHeat(Math.max(0L, Math.round(rawHeat)), false);
+		if (heatBuffer.isFull() && NuclearCraft.nuclearMeltdowns && !meltedDown) {
+			meltdown();
+			return;
+		}
+		double meanEfficiency = weightedEfficiency / rawHeat;
+		double thermalEfficiency = 0.25D + 0.75D * heatBuffer.getTemperature();
+		generation = MultiblockEnergy.roomFor(storage, positiveInt(rawHeat * 0.25D * thermalEfficiency * meanEfficiency
+				* Math.max(0, NuclearCraft.fissionRF) / 100D
+				* Math.max(0, NuclearCraft.solidFissionRFMultiplier) / 100D));
+		generation = storage.receiveEnergy(generation, false);
+		int proposedSteam = positiveInt(rawHeat * 0.2D * thermalEfficiency
+				* Math.max(0, NuclearCraft.fissionSteam) / 100D
+				* Math.max(0, NuclearCraft.solidFissionSteamMultiplier) / 100D);
+		steamOutput = Math.min(proposedSteam, Math.max(0, tank.getCapacity() - tank.getFluidAmount()));
+		if (steamOutput > 0) tank.fill(new FluidStack(NuclearCraft.steam, steamOutput), true);
+	}
+
+	private void deplete(int[] cell, SolidFissionRecipes.FuelInfo fuel) {
+		ItemStack input = new ItemStack(nc.item.NCItems.fuel, 1, fuel.cellMeta);
+		ItemStack output = SolidFissionRecipes.instance().getOutput(0, input);
+		if (output == null || output.getItemDamage() != fuel.depletedMeta) {
+			output = new ItemStack(nc.item.NCItems.fuel, 1, fuel.depletedMeta);
+		} else output = output.copy();
+		worldObj.setBlock(cell[0], cell[1], cell[2], Blocks.air);
+		worldObj.spawnEntityInWorld(new EntityItem(worldObj, cell[0] + 0.5D, cell[1] + 0.5D, cell[2] + 0.5D, output));
+	}
+
+	private void meltdown() {
+		if (meltedDown || !NuclearCraft.nuclearMeltdowns) return;
+		meltedDown = true;
+		int meta = getBlockMetadata();
+		int localX = (x0 + x1) / 2, localY = (y0 + y1) / 2, localZ = (z0 + z1) / 2;
+		double centerX = worldX(localX, localZ, meta) + 0.5D;
+		double centerY = yCoord + localY + 0.5D;
+		double centerZ = worldZ(localX, localZ, meta) + 0.5D;
+		float radius = Math.max(1F, 0.01F * (Math.max(1, x1 - x0) + Math.max(1, y1 - y0)
+				+ Math.max(1, z1 - z0)) * NuclearCraft.explosionRadius);
+		nc.handler.NCExplosion.createExplosion(new nc.handler.EntityBomb(worldObj)
+				.setType(nc.handler.BombType.BOMB_STANDARD), worldObj, centerX, centerY, centerZ,
+			radius, radius, nc.util.NCExplosionConfig.reactorCanGrief());
+		worldObj.setBlockToAir(xCoord, yCoord, zCoord);
+		if (NuclearCraft.radiationEnabled) {
+			nc.radiation.RadiationWorldDataHolder.get(worldObj).add(
+				xCoord >> 4, zCoord >> 4, NuclearCraft.radiationMeltdownContamination);
+		}
+	}
+
+	public int heatPercent() {
+		return (int) Math.round(heatBuffer.getTemperature() * 100D);
+	}
+
+	private void coolDown() {
+		long stored = heatBuffer.getHeatStored();
+		if (stored <= 0L) return;
+		long taken = 0L;
+		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
+			TileEntity tile = worldObj.getTileEntity(xCoord + side.offsetX, yCoord + side.offsetY, zCoord + side.offsetZ);
+			if (tile instanceof TileHeatExchanger) taken += ((TileHeatExchanger) tile).removeHeat(stored - taken);
+			else if (tile instanceof nc.tile.other.TileActiveCooler) taken += ((nc.tile.other.TileActiveCooler) tile).coolHeat(stored - taken);
+			if (taken >= stored) break;
+		}
+		heatBuffer.removeHeat(taken, false);
+		heatBuffer.removeHeat(Math.max(1L, heatBuffer.getHeatStored() / 8000L), false);
+	}
+
+	private void pushSteam() {
+		if (tank.getFluidAmount() <= 0) return;
+		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
+			if (tank.getFluidAmount() <= 0) return;
+			TileEntity tile = worldObj.getTileEntity(xCoord + side.offsetX, yCoord + side.offsetY, zCoord + side.offsetZ);
+			if (tile instanceof nc.tile.other.TileActiveCooler || !(tile instanceof net.minecraftforge.fluids.IFluidHandler)) continue;
+			net.minecraftforge.fluids.IFluidHandler handler = (net.minecraftforge.fluids.IFluidHandler) tile;
+			FluidStack offer = tank.drain(tank.getFluidAmount(), false);
+			if (offer == null) return;
+			int accepted = handler.fill(side.getOpposite(), offer, true);
+			if (accepted > 0) tank.drain(accepted, true);
+		}
+	}
+
+	@Override
+	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
+		return tank.drain(maxDrain, doDrain);
+	}
+
+	@Override
+	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
+		if (resource == null || tank.getFluid() == null || resource.getFluid() != tank.getFluid().getFluid()) return null;
+		return tank.drain(resource.amount, doDrain);
+	}
+
+	@Override
+	public boolean canDrain(ForgeDirection from, Fluid fluid) {
+		return tank.getFluid() != null && tank.getFluid().getFluid() == fluid;
+	}
+
+	@Override
+	public boolean canFill(ForgeDirection from, Fluid fluid) {
+		return false;
+	}
+
+	@Override
+	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
+		return 0;
+	}
+
+	@Override
+	public Packet getDescriptionPacket() {
+		NBTTagCompound nbt = new NBTTagCompound();
+		super.writeToNBT(nbt);
+		nbt.setInteger("steamOutput", steamOutput);
+		nbt.setInteger("generation", generation);
+		nbt.setInteger("cells", cells);
+		nbt.setInteger("moderators", moderators);
+		nbt.setInteger("reflectors", reflectors);
+		nbt.setInteger("sources", sources);
+		nbt.setInteger("heatPerTick", heatPerTick);
+		nbt.setInteger("fuelBurnPercent", fuelBurnPercent);
+		nbt.setInteger("criticalFuelCells", criticalFuelCells);
+		nbt.setInteger("totalNeutronFlux", totalNeutronFlux);
+		return new S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 0, nbt);
+	}
+
+	@Override
+	public void readFromNBT(NBTTagCompound nbt) {
+		super.readFromNBT(nbt);
+		steamOutput = nbt.getInteger("steamOutput");
+		generation = nbt.getInteger("generation");
+		cells = nbt.getInteger("cells");
+		moderators = nbt.getInteger("moderators");
+		reflectors = nbt.getInteger("reflectors");
+		sources = nbt.getInteger("sources");
+		heatPerTick = nbt.getInteger("heatPerTick");
+		fuelBurnPercent = nbt.getInteger("fuelBurnPercent");
+		criticalFuelCells = nbt.getInteger("criticalFuelCells");
+		totalNeutronFlux = nbt.getInteger("totalNeutronFlux");
+		meltedDown = nbt.getBoolean("meltedDown");
+		cachedFlux = null;
+		fluxDirty = true;
+		cellStates.clear();
+		NBTTagList list = nbt.getTagList("fuelCells", 10);
+		for (int i = 0; i < list.tagCount(); i++) {
+			NBTTagCompound tag = list.getCompoundTagAt(i);
+			CellState state = new CellState();
+			state.burnProgress = Math.max(0, tag.getInteger("progress"));
+			state.decayHeat = Math.max(0D, tag.getDouble("heat"));
+			state.iodine = Math.max(0D, tag.getDouble("iodine"));
+			state.poison = Math.max(0D, tag.getDouble("poison"));
+			cellStates.put(cellKey(tag.getInteger("x"), tag.getInteger("y"), tag.getInteger("z"), tag.getInteger("code")), state);
+		}
+	}
+
+	@Override
+	public void writeToNBT(NBTTagCompound nbt) {
+		super.writeToNBT(nbt);
+		nbt.setInteger("steamOutput", steamOutput);
+		nbt.setInteger("generation", generation);
+		nbt.setInteger("cells", cells);
+		nbt.setInteger("moderators", moderators);
+		nbt.setInteger("reflectors", reflectors);
+		nbt.setInteger("sources", sources);
+		nbt.setInteger("heatPerTick", heatPerTick);
+		nbt.setInteger("fuelBurnPercent", fuelBurnPercent);
+		nbt.setInteger("criticalFuelCells", criticalFuelCells);
+		nbt.setInteger("totalNeutronFlux", totalNeutronFlux);
+		nbt.setBoolean("meltedDown", meltedDown);
+		NBTTagList list = new NBTTagList();
+		for (Map.Entry<String, CellState> entry : cellStates.entrySet()) {
+			String[] parts = entry.getKey().split(",");
+			if (parts.length != 4) continue;
+			NBTTagCompound tag = new NBTTagCompound();
+			tag.setInteger("x", Integer.parseInt(parts[0]));
+			tag.setInteger("y", Integer.parseInt(parts[1]));
+			tag.setInteger("z", Integer.parseInt(parts[2]));
+			tag.setInteger("code", Integer.parseInt(parts[3]));
+			CellState state = entry.getValue();
+			tag.setInteger("progress", state.burnProgress);
+			tag.setDouble("heat", state.decayHeat);
+			tag.setDouble("iodine", state.iodine);
+			tag.setDouble("poison", state.poison);
+			list.appendTag(tag);
+		}
+		nbt.setTag("fuelCells", list);
+	}
+}

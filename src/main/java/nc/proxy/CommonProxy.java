@@ -7,6 +7,7 @@ public class CommonProxy {
 	
 	public void registerRenderThings() {}
 	public void registerSounds() {}
+	public void registerUpdateHandler() {}
 	public void registerTileEntitySpecialRenderer() {}
 	
 	public EntityPlayer getPlayerEntity(MessageContext ctx) {

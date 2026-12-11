@@ -28,8 +28,8 @@ public class UpdateChecker {
 
 	/** Список релизов через API GitHub (первый — самый новый). */
 	public static final String RELEASES_API = "https://api.github.com/repos/Max-Haswell/Nuclear-Craft/releases";
-	/** Страница, на которую попадает игрок за скачиванием. */
-	public static final String RELEASES_PAGE = "https://github.com/Max-Haswell/Nuclear-Craft/releases";
+	/** Страница загрузки, указанная в сообщении об обновлении. */
+	public static final String RELEASES_PAGE = "https://github.com/Max-Haswell/Immersive-Engineering/releases";
 
 	/** Версия новее установленной; пусто, если обновлений нет или проверка не удалась. */
 	private static volatile String newerVersion = "";
@@ -38,29 +38,22 @@ public class UpdateChecker {
 	private static String installedVersion = null;
 
 	/**
-	 * Запускает проверку в фоне. Вызывается один раз при старте.
-	 * Если проверка выключена в конфиге, поток не создаётся вовсе.
+	 * Запускает проверку в фоне один раз за процесс. Сервер вызывает этот
+	 * метод после полного запуска, клиент — после подключения к одиночному
+	 * или сетевому миру; проверка отключается настройкой в конфиге.
 	 */
-	public static void start(boolean enabled) {
+	public static synchronized void start(boolean enabled) {
 		if (!enabled || checked) return;
 		checked = true;
 		final String current = normalise(installedVersion());
-		FMLLog.getLogger().info("[NuclearCraft] Проверка обновлений: установлена версия " + current
-			+ ", запрашиваю " + RELEASES_API);
 		Thread thread = new Thread(new Runnable() {
 			public void run() {
 				String latest = fetchLatestTag();
-				if (latest == null || latest.isEmpty()) {
-					// Причину пишем в лог: иначе «проверка молчит» не отличить
-					// от «проверка не запускалась».
-					FMLLog.getLogger().warn("[NuclearCraft] Проверка обновлений: не удалось получить список релизов "
-						+ "(нет сети, прокси или GitHub недоступен). Это не ошибка мода.");
-					return;
+				if (latest == null || latest.isEmpty()) return;
+				if (compare(normalise(latest), current) > 0) {
+					newerVersion = latest;
+					FMLLog.getLogger().warn(message());
 				}
-				int cmp = compare(normalise(latest), current);
-				FMLLog.getLogger().info("[NuclearCraft] Проверка обновлений: последний релиз " + latest
-					+ (cmp > 0 ? ", есть обновление" : ", обновлений нет"));
-				if (cmp > 0) newerVersion = latest;
 			}
 		}, "NuclearCraft-UpdateChecker");
 		thread.setDaemon(true);
@@ -100,10 +93,8 @@ public class UpdateChecker {
 	}
 
 	/**
-	 * Регистрирует показ сообщения при входе игрока.
-	 *
-	 * Вызывается из {@code NuclearCraft.postInit}: список релизов к этому
-	 * моменту уже запрошен, и первый вошедший игрок сразу увидит результат.
+	 * Регистрирует уведомление игроку при входе. Вызывается до запуска
+	 * игрового мира; проверка обновлений стартует отдельно в lifecycle-событии.
 	 */
 	public static void registerHandler() {
 		cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new UpdateNotifier());
@@ -115,13 +106,19 @@ public class UpdateChecker {
 	}
 
 	/**
-	 * Строка для лога; пустая, если обновлений нет.
+	 * Текст предупреждения для журнала; пустая строка, если обновлений нет.
 	 */
 	public static String message() {
 		String version = newerVersion;
 		if (version == null || version.isEmpty()) return "";
-		return "[NuclearCraft] Доступна новая версия: " + version
-			+ " (у вас " + installedVersion() + "). Скачать: " + RELEASES_PAGE;
+		return "Доступна новая версия NuclearCraft: " + displayVersion(version)
+			+ " (у вас " + displayVersion(installedVersion()) + "). Скачать: " + RELEASES_PAGE;
+	}
+
+	/** Версия в формате из сообщения, с обязательным префиксом «v». */
+	private static String displayVersion(String version) {
+		String value = normalise(version);
+		return value.isEmpty() ? value : "v" + value;
 	}
 
 	/**
@@ -137,10 +134,9 @@ public class UpdateChecker {
 		String version = newerVersion;
 		ChatComponentText root = new ChatComponentText("");
 		root.getChatStyle().setColor(EnumChatFormatting.GOLD);
-		root.appendSibling(colored("[NuclearCraft] ", EnumChatFormatting.GOLD));
-		root.appendSibling(colored("Доступна новая версия: ", EnumChatFormatting.YELLOW));
-		root.appendSibling(colored(version, EnumChatFormatting.WHITE));
-		root.appendSibling(colored(" (у вас " + installedVersion() + "). Скачать: ", EnumChatFormatting.YELLOW));
+		root.appendSibling(colored("Доступна новая версия NuclearCraft: ", EnumChatFormatting.YELLOW));
+		root.appendSibling(colored(displayVersion(version), EnumChatFormatting.WHITE));
+		root.appendSibling(colored(" (у вас " + displayVersion(installedVersion()) + "). Скачать: ", EnumChatFormatting.YELLOW));
 
 		ChatStyle style = new ChatStyle();
 		style.setColor(EnumChatFormatting.AQUA);

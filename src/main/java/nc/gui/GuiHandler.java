@@ -131,6 +131,7 @@ import nc.tile.machine.TileSaltMixer;
 import nc.tile.machine.TileSeparator;
 import nc.tile.machine.TileSupercoolerProcessor;
 import nc.tile.multiblock.TileHeatExchanger;
+import nc.tile.multiblock.TileSolidFission;
 import nc.tile.turbine.TileTurbine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
@@ -253,7 +254,7 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 32:
 					if(entity instanceof TileHeatExchanger) return new ContainerHeatExchanger(player.inventory, (TileHeatExchanger) entity);
-					if(entity instanceof nc.tile.multiblock.TileTurbine || entity instanceof nc.tile.multiblock.TileSaltFission || entity instanceof nc.tile.multiblock.TileCondenser) {
+					if(entity instanceof nc.tile.multiblock.TileTurbine || entity instanceof nc.tile.multiblock.TileSaltFission || entity instanceof TileSolidFission || entity instanceof nc.tile.multiblock.TileCondenser) {
 						return new nc.container.multiblock.ContainerMultiblockSimple(player.inventory);
 					}
 					if(entity instanceof nc.tile.multiblock.TileDistiller) {
@@ -439,7 +440,7 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 32:
 					if(entity instanceof TileHeatExchanger) return new GuiHeatExchanger(player.inventory, (TileHeatExchanger) entity);
-					if(entity instanceof nc.tile.multiblock.TileTurbine || entity instanceof nc.tile.multiblock.TileSaltFission || entity instanceof nc.tile.multiblock.TileCondenser) {
+					if(entity instanceof nc.tile.multiblock.TileTurbine || entity instanceof nc.tile.multiblock.TileSaltFission || entity instanceof TileSolidFission || entity instanceof nc.tile.multiblock.TileCondenser) {
 						return new nc.gui.multiblock.GuiMultiblockSimple(player.inventory, entity);
 					}
 					if(entity instanceof nc.tile.multiblock.TileDistiller) {

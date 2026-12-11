@@ -73,7 +73,7 @@ public final class NCConfig {
 	
 	// Обновления и журнал
 	NuclearCraft.updateCheckEnabled = config.getBoolean("Update Check", "0.9: General", true,
-		"Проверять обновления мода на GitHub при запуске. Новее версия сообщается игроку в чат.");
+		"Проверять обновления после полного запуска сервера или после подключения клиента к игровому миру.");
 	NuclearCraft.updateToken = config.getString("GitHub Token", "0.9: General", "",
 		"Необязательный токен GitHub для проверки обновлений. Без него API GitHub тоже работает, но лимит 60 запросов в час на IP.");
 	NuclearCraft.oreGenPlutonium = config.getBoolean("Generation", "0.9: Plutonium Ore", true, "");
@@ -244,7 +244,20 @@ public final class NCConfig {
 	NuclearCraft.fissionHeat = fissionConfig.getInt("Fission Reactor Heat Production Multiplier", "0: General", 100, 10, 1000, "");
 	NuclearCraft.nuclearMeltdowns = fissionConfig.getBoolean("Enable Fission Reactor Meltdowns", "0: General", true, "");
 	NuclearCraft.alternateCasing = fissionConfig.getBoolean("Use Alternate Casing Texture", "0: General", false, "");
-	
+
+	NuclearCraft.solidFissionFuelTimeMultiplier = fissionConfig.getInt("Solid Fission Fuel Lifetime Multiplier (%)", "6: Solid Fuel Fission", 100, 10, 1000, "Higher values slow fuel depletion.");
+	NuclearCraft.solidFissionHeatMultiplier = fissionConfig.getInt("Solid Fission Heat Production Multiplier (%)", "6: Solid Fuel Fission", 100, 0, 1000, "");
+	NuclearCraft.solidFissionEfficiencyMultiplier = fissionConfig.getInt("Solid Fission Fuel Efficiency Multiplier (%)", "6: Solid Fuel Fission", 100, 0, 1000, "");
+	NuclearCraft.solidFissionRFMultiplier = fissionConfig.getInt("Solid Fission RF Production Multiplier (%)", "6: Solid Fuel Fission", 100, 0, 1000, "");
+	NuclearCraft.solidFissionSteamMultiplier = fissionConfig.getInt("Solid Fission Steam Production Multiplier (%)", "6: Solid Fuel Fission", 100, 0, 1000, "");
+	NuclearCraft.solidFissionModeratorHeatMultiplier = fissionConfig.getInt("Solid Fission Moderator Heat Multiplier (%)", "6: Solid Fuel Fission", 200, 100, 400, "");
+	NuclearCraft.solidFissionActiveModeratorFluxMultiplier = fissionConfig.getInt("Redstone-Active Moderator Flux Multiplier (%)", "6: Solid Fuel Fission", 200, 100, 1000, "");
+	NuclearCraft.solidFissionActiveModeratorEfficiencyBonus = fissionConfig.getInt("Redstone-Active Moderator Efficiency Bonus (%)", "6: Solid Fuel Fission", 10, 0, 100, "");
+	NuclearCraft.solidFissionMaxLength = fissionConfig.getInt("Solid Fission Maximum Structure Edge Length", "6: Solid Fuel Fission", 32, 3, 32, "");
+	NuclearCraft.solidFissionNeutronReach = fissionConfig.getInt("Solid Fission Neutron Reach", "6: Solid Fuel Fission", 4, 1, 32, "");
+	NuclearCraft.solidFissionDecayMechanics = fissionConfig.getBoolean("Solid Fission Decay Mechanics", "6: Solid Fuel Fission", false, "");
+	NuclearCraft.solidFissionDecayBuildUpTime = fissionConfig.getInt("Solid Fission Decay Build-up Time (ticks)", "6: Solid Fuel Fission", 24000, 1, Integer.MAX_VALUE, "");
+
 	NuclearCraft.baseRFLEU = fissionConfig.getInt("LEU Base Power", "1: Fission Fuel Base Power/Steam Production", 200, 20, 2000, "");
 	NuclearCraft.baseRFHEU = fissionConfig.getInt("HEU Base Power", "1: Fission Fuel Base Power/Steam Production", 800, 80, 8000, "");
 	NuclearCraft.baseRFLEP = fissionConfig.getInt("LEP Base Power", "1: Fission Fuel Base Power/Steam Production", 400, 40, 4000, "");

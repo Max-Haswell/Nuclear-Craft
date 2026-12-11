@@ -457,6 +457,23 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionVent, 2), true, new Object[] {"Z Z", "Z Z", 'Z', "ingotZircaloy"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionRedstonePort, 1), true, new Object[] {"ZRZ", "R R", "ZRZ", 'Z', "ingotZircaloy", 'R', "dustRedstone"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionComputerPort, 1), true, new Object[] {"PCP", "CMC", "PCP", 'P', "plateAdvanced", 'C', new ItemStack(NCItems.parts, 1, 18), 'M', "actuator"}));
+
+	// --- твёрдотопливный реактор деления ---
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.solidFissionControllerIdle, 1), true, new Object[] {"PAP", "ACA", "PAP", 'P', "plateAdvanced", 'A', "ingotSteel", 'C', new ItemStack(NCItems.parts, 1, 24)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.solidFissionFrame, 4), true, new Object[] {"SS", "SS", 'S', "ingotSteel"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.solidFissionWall, 8), true, new Object[] {"PPP", "PIP", "PPP", 'P', "plateBasic", 'I', "ingotSteel"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.solidFissionGlass, 4), new Object[] {new ItemStack(Blocks.glass, 4), "ingotHardCarbon"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.solidFissionPort, 1), true, new Object[] {"PCP", "CMC", "PCP", 'P', "plateAdvanced", 'C', new ItemStack(NCItems.parts, 1, 18), 'M', "actuator"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.solidFissionSource, 1, 0), true, new Object[] {" P ", "RGR", " P ", 'P', "plateBasic", 'R', "dustRedstone", 'G', "ingotGraphite"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.solidFissionSource, 1, 1), new Object[] {new ItemStack(NCBlocks.solidFissionSource, 1, 0), "ingotGold"}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.solidFissionSource, 1, 2), new Object[] {new ItemStack(NCBlocks.solidFissionSource, 1, 1), "ingotTough"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.solidFissionReflector, 1, 0), true, new Object[] {"BGB", "GSG", "BGB", 'B', "ingotBeryllium", 'G', "ingotGraphite", 'S', "ingotSteel"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.solidFissionReflector, 1, 1), true, new Object[] {"LSL", "S S", "LSL", 'L', "ingotLead", 'S', "ingotSteel"}));
+	for (int code = 0; code < nc.crafting.multiblock.SolidFissionRecipes.cellVariantCount(); code++) {
+		nc.crafting.multiblock.SolidFissionRecipes.FuelInfo fuel = nc.crafting.multiblock.SolidFissionRecipes.fuelInfo(code);
+		GameRegistry.addRecipe(new ShapelessOreRecipe(solidFissionCellStack(code),
+				new Object[] {new ItemStack(NCItems.fuel, 1, fuel.cellMeta)}));
+	}
 	
 	// --- конденсатор 2.19d ---
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.heatExchangerComputerPort, 1), true, new Object[] {"III", "ICI", "III", 'I', "ingotSteel", 'C', "circuitBasic"}));
@@ -980,6 +997,16 @@ public final class NCRecipeRegistry {
 	
 	}
 	
+	/** Item form of a fuel-cell block, split into 16/16/8 metadata ranges. */
+	private static ItemStack solidFissionCellStack(int code) {
+		if (code < 0 || code >= nc.crafting.multiblock.SolidFissionRecipes.cellVariantCount()) {
+			throw new IllegalArgumentException("Invalid solid-fission cell code: " + code);
+		}
+		if (code < 16) return new ItemStack(NCBlocks.solidFissionCell0, 1, code);
+		if (code < 32) return new ItemStack(NCBlocks.solidFissionCell1, 1, code - 16);
+		return new ItemStack(NCBlocks.solidFissionCell2, 1, code - 32);
+	}
+
 	/** Переплавка предмета с одного метаданного в другое. */
 	public static void s(Item item, int metaIn, int metaOut) {
 		GameRegistry.addSmelting(new ItemStack(item, 1, metaIn), new ItemStack(item, 1, metaOut), 0F);

@@ -93,6 +93,8 @@ import nc.block.generator.BlockFusionDummy;
 import nc.block.reactor.BlockFissionPort;
 import nc.block.multiblock.BlockMultiblockPart;
 import nc.block.multiblock.BlockSaltFissionController;
+import nc.block.multiblock.BlockSolidFissionCell;
+import nc.block.multiblock.BlockSolidFissionController;
 import nc.block.multiblock.BlockTurbineMulti;
 import nc.block.machine.BlockFluidExtractor;
 import nc.block.machine.BlockFuelReprocessor;
@@ -215,6 +217,8 @@ import nc.itemblock.multiblock.ItemBlockHeatExchangerCondenserTube;
 import nc.itemblock.multiblock.ItemBlockHeatExchangerTube;
 import nc.itemblock.multiblock.ItemBlockMultiblockPart;
 import nc.itemblock.multiblock.ItemBlockSaltFission;
+import nc.itemblock.multiblock.ItemBlockSolidFission;
+import nc.itemblock.multiblock.ItemBlockSolidFissionCell;
 import nc.itemblock.multiblock.ItemBlockTurbineMulti;
 import nc.itemblock.machine.ItemBlockFluidExtractor;
 import nc.itemblock.machine.ItemBlockFuelReprocessor;
@@ -1014,6 +1018,7 @@ public final class NCRegistry {
 	GameRegistry.registerTileEntity(TileHeatExchanger.class, "heatExchangerNC");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileTurbine.class, "turbineMultiblockNC");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileSaltFission.class, "saltFissionNC");
+	GameRegistry.registerTileEntity(nc.tile.multiblock.TileSolidFission.class, "solidFissionNC");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileCondenser.class, "condenserNC");
 	// Наборы рецептов машин строятся в NuclearCraft.init(), после того как
 	// OreDictionary заполнен своими слитками и пылью: в preInit рецепты на
@@ -1670,6 +1675,30 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.saltFissionVent, ItemBlockMultiblockPart.class, "saltFissionVent", "nc.tooltip.salt_fission_vent");
 	NCBlocks.saltFissionVessel = new BlockMultiblockPart("salt_fission", false, "salt_fission_vessel").setBlockName("saltFissionVessel").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionVessel, ItemBlockMultiblockPart.class, "saltFissionVessel", "nc.tooltip.salt_fission_vessel");
+
+	// --- Твёрдотопливный реактор деления ---
+	NCBlocks.solidFissionControllerIdle = new BlockSolidFissionController(false).setBlockName("solidFissionControllerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20F).setHardness(5F);
+	GameRegistry.registerBlock(NCBlocks.solidFissionControllerIdle, ItemBlockSolidFission.class, "solidFissionControllerIdle");
+	NCBlocks.solidFissionControllerActive = new BlockSolidFissionController(true).setBlockName("solidFissionControllerActive").setStepSound(Block.soundTypeMetal).setResistance(20F).setHardness(5F);
+	GameRegistry.registerBlock(NCBlocks.solidFissionControllerActive, ItemBlockSolidFission.class, "solidFissionControllerActive");
+	NCBlocks.solidFissionFrame = new BlockMultiblockPart("salt_fission", false, "salt_fission_frame").setBlockName("solidFissionFrame").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.solidFissionFrame, ItemBlockMultiblockPart.class, "solidFissionFrame", "nc.tooltip.solid_fission_frame");
+	NCBlocks.solidFissionWall = new BlockMultiblockPart("salt_fission", false, "salt_fission_wall").setBlockName("solidFissionWall").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.solidFissionWall, ItemBlockMultiblockPart.class, "solidFissionWall", "nc.tooltip.solid_fission_wall");
+	NCBlocks.solidFissionGlass = new BlockMultiblockPart("salt_fission", true, "salt_fission_glass").setBlockName("solidFissionGlass").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeGlass);
+	GameRegistry.registerBlock(NCBlocks.solidFissionGlass, ItemBlockMultiblockPart.class, "solidFissionGlass", "nc.tooltip.solid_fission_glass");
+	NCBlocks.solidFissionPort = new BlockMultiblockPart("salt_fission", false, "salt_fission_computer_port").setBlockName("solidFissionPort").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.solidFissionPort, ItemBlockMultiblockPart.class, "solidFissionPort", "nc.tooltip.solid_fission_port");
+	NCBlocks.solidFissionCell0 = new BlockSolidFissionCell(0, 16).setBlockName("solidFissionCell0").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.solidFissionCell0, ItemBlockSolidFissionCell.class, "solidFissionCell0");
+	NCBlocks.solidFissionCell1 = new BlockSolidFissionCell(16, 16).setBlockName("solidFissionCell1").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.solidFissionCell1, ItemBlockSolidFissionCell.class, "solidFissionCell1");
+	NCBlocks.solidFissionCell2 = new BlockSolidFissionCell(32, 8).setBlockName("solidFissionCell2").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.solidFissionCell2, ItemBlockSolidFissionCell.class, "solidFissionCell2");
+	NCBlocks.solidFissionSource = new BlockMultiblockPart("reactor", false, "graphiteBlock", "speedBlock", "reactorBlock").setBlockName("solidFissionSource").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.solidFissionSource, ItemBlockMultiblockPart.class, "solidFissionSource", "nc.tooltip.solid_fission_source");
+	NCBlocks.solidFissionReflector = new BlockMultiblockPart("reactor", false, "graphiteBlock", "reactorBlock").setBlockName("solidFissionReflector").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.solidFissionReflector, ItemBlockMultiblockPart.class, "solidFissionReflector", "nc.tooltip.solid_fission_reflector");
 	
 	// Рецепты блоков, созданных выше: их нельзя добавлять в addRecipes(),
 	// потому что на тот момент блоки турбины, конденсатора, солевого реактора

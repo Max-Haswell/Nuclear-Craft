@@ -96,6 +96,7 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.Mod.EventHandler;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.Mod.Instance;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -371,7 +372,21 @@ public class NuclearCraft {
 	public static int fissionHeat;
 	public static boolean nuclearMeltdowns;
 	public static boolean alternateCasing;
-	
+
+	// Solid Fuel Fission settings; percentages use 100 as the default.
+	public static int solidFissionFuelTimeMultiplier = 100;
+	public static int solidFissionHeatMultiplier = 100;
+	public static int solidFissionEfficiencyMultiplier = 100;
+	public static int solidFissionRFMultiplier = 100;
+	public static int solidFissionSteamMultiplier = 100;
+	public static int solidFissionModeratorHeatMultiplier = 200;
+	public static int solidFissionActiveModeratorFluxMultiplier = 200;
+	public static int solidFissionActiveModeratorEfficiencyBonus = 10;
+	public static int solidFissionMaxLength = 32;
+	public static int solidFissionNeutronReach = 4;
+	public static boolean solidFissionDecayMechanics = false;
+	public static int solidFissionDecayBuildUpTime = 24000;
+
 	public static int baseRFLEU;
 	public static int baseRFHEU;
 	public static int baseRFLEP;
@@ -1583,6 +1598,12 @@ public class NuclearCraft {
 	public void serverStarting(FMLServerStartingEvent event) {
 		if (radiationEnabled) nc.command.CommandNC.register(event);
 	}
+
+	/** Запускаем сетевую проверку только после полной готовности сервера. */
+	@EventHandler
+	public void serverStarted(FMLServerStartedEvent event) {
+		nc.update.UpdateChecker.start(updateCheckEnabled);
+	}
 	
 	@EventHandler
 	public void postInit(FMLPostInitializationEvent event) {
@@ -1602,8 +1623,9 @@ public class NuclearCraft {
 		// не происходит.
 		nc.crafting.RecipeOverrides.apply(new java.io.File("config/NuclearCraft/recipe_overrides.json"));
 		
-		// Проверка обновлений: один фоновый запрос к GitHub, результат — строкой в чат.
+		// Регистрируем уведомление при входе и (на клиенте) запуск проверки
+		// после подключения; запрос на сервере запускается в FMLServerStartedEvent.
 		nc.update.UpdateChecker.registerHandler();
-		nc.update.UpdateChecker.start(updateCheckEnabled);
+		NCProxy.registerUpdateHandler();
 	}
 }

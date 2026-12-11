@@ -93,6 +93,18 @@ public class NCBlocks {
 	public static Block saltFissionVessel;
 	public static Block saltFissionControllerIdle;
 	public static Block saltFissionControllerActive;
+	/** Solid Fuel Fission controller and casing blocks. */
+	public static Block solidFissionControllerIdle;
+	public static Block solidFissionControllerActive;
+	public static Block solidFissionFrame;
+	public static Block solidFissionWall;
+	public static Block solidFissionGlass;
+	public static Block solidFissionPort;
+	public static Block solidFissionCell0;
+	public static Block solidFissionCell1;
+	public static Block solidFissionCell2;
+	public static Block solidFissionSource;
+	public static Block solidFissionReflector;
 	// Конденсатор: в 2.19d это отдельные блоки-трубы, по одному на материал.
 	public static Block condenserControllerIdle;
 	public static Block condenserControllerActive;

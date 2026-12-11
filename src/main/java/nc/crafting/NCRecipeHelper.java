@@ -161,6 +161,7 @@ public abstract class NCRecipeHelper {
 		// Мультиблоки: дистиллер и электролизёр. Без этого вызова их наборы
 		// рецептов оставались пустыми до первого открытия интерфейса.
 		nc.crafting.multiblock.DistillerRecipes.instance();
+		nc.crafting.multiblock.SolidFissionRecipes.instance();
 		nc.crafting.multiblock.ElectrolyserMultiblockRecipes.instance();
 		nc.crafting.multiblock.AssemblerMultiblockRecipes.instance();
 		nc.crafting.multiblock.DecayPoolRecipes.instance();

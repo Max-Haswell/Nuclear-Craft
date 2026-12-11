@@ -32,6 +32,7 @@ import nc.render.RenderTubing1;
 import nc.render.RenderTurbineRotor;
 import nc.render.RenderTubing2;
 import nc.tile.crafting.TileNuclearWorkspace;
+import nc.update.UpdateChecker;
 import nc.tile.generator.TileFusionReactor;
 import nc.tile.generator.TileFusionReactorSteam;
 import nc.tile.other.TileTubing1;
@@ -48,9 +49,25 @@ import nc.entity.EntityFeralGhoul;
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.network.FMLNetworkEvent;
+import cpw.mods.fml.common.FMLCommonHandler;
 
 public class ClientProxy extends CommonProxy {
-	
+
+	@Override
+	public void registerUpdateHandler() {
+		FMLCommonHandler.instance().bus().register(this);
+	}
+
+	/** Start the local check after connecting to a singleplayer or multiplayer world. */
+	@SubscribeEvent
+	public void onClientConnected(FMLNetworkEvent.ClientConnectedToServerEvent event) {
+		if (event != null) {
+			UpdateChecker.start(nc.NuclearCraft.updateCheckEnabled);
+		}
+	}
+
 public void registerRenderThings() {
 		//Nuclear Workspace
 		TileEntitySpecialRenderer render = new RenderNuclearWorkspace();
