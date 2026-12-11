@@ -51,10 +51,12 @@ public class GuiMultiblockSimple extends GuiContainer {
 			TileSaltFission reactor = (TileSaltFission) tile;
 			line(StatCollector.translateToLocal("gui.vessels") + ": " + reactor.vessels
 				+ " / " + StatCollector.translateToLocal("gui.moderators") + " " + reactor.moderators, 20, color);
-			line(StatCollector.translateToLocal("gui.steamOutput") + ": " + reactor.steamOutput + " mB/t", 32, color);
-			line(StatCollector.translateToLocal("gui.steam") + ": " + reactor.tank.getFluidAmount() + " mB", 44, color);
-			heatLine(reactor, 56);
-			line(reactor.storage.getEnergyStored() + " RF", 68, color);
+			line(StatCollector.translateToLocal("gui.heaters") + ": " + reactor.heaters
+				+ " (" + reactor.heaterCooling + ")", 28, color);
+			line(StatCollector.translateToLocal("gui.steamOutput") + ": " + reactor.steamOutput + " mB/t", 40, color);
+			line(StatCollector.translateToLocal("gui.steam") + ": " + reactor.tank.getFluidAmount() + " mB", 52, color);
+			heatLine(reactor, 64);
+			line(reactor.storage.getEnergyStored() + " RF", 76, color);
 		} else if (tile instanceof TileTurbine) {
 			TileTurbine turbine = (TileTurbine) tile;
 			line(turbine.generation + " RF/t, " + turbine.rpm + " " + StatCollector.translateToLocal("gui.rpm"), 20, color);

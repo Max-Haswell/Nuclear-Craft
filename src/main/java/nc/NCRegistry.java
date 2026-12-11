@@ -1652,7 +1652,12 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.saltFissionComputerPort, ItemBlockMultiblockPart.class, "saltFissionComputerPort", "nc.tooltip.salt_fission_computer_port");
 	NCBlocks.saltFissionDistributor = new BlockMultiblockPart("salt_fission", false, "salt_fission_distributor").setBlockName("saltFissionDistributor").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionDistributor, ItemBlockMultiblockPart.class, "saltFissionDistributor", "nc.tooltip.salt_fission_distributor");
-	NCBlocks.saltFissionHeater = new BlockMultiblockPart("salt_fission", false, "salt_fission_heater").setBlockName("saltFissionHeater").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	// Нагреватели солевого реактора: в апстриме это CoolantHeaterType, где
+	// материал задаёт скорость охлаждения (fission_heater_cooling_rate).
+	// Здесь шесть первых материалов, метаданные — индекс в MachineParts.
+	NCBlocks.saltFissionHeater = new BlockMultiblockPart("salt_fission", false, "salt_fission_heater",
+		"salt_fission_heater_iron", "salt_fission_heater_redstone", "salt_fission_heater_quartz",
+		"salt_fission_heater_obsidian", "salt_fission_heater_glowstone").setBlockName("saltFissionHeater").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionHeater, ItemBlockMultiblockPart.class, "saltFissionHeater", "nc.tooltip.salt_fission_heater");
 	NCBlocks.saltFissionModerator = new BlockMultiblockPart("salt_fission", false, "salt_fission_moderator").setBlockName("saltFissionModerator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionModerator, ItemBlockMultiblockPart.class, "saltFissionModerator", "nc.tooltip.salt_fission_moderator");

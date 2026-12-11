@@ -37,6 +37,9 @@ public class TileSaltFission extends TileMultiblockMachine {
 	/** Сколько сосудов и модераторов найдено в полости. */
 	public int vessels;
 	public int moderators;
+	/** Нагреватели в полости и их суммарная скорость охлаждения. */
+	public int heaters;
+	public int heaterCooling;
 
 	private MultiblockCubeValidator.Result structure;
 	private boolean active;
@@ -107,6 +110,8 @@ public class TileSaltFission extends TileMultiblockMachine {
 	private void countVessels() {
 		vessels = 0;
 		moderators = 0;
+		heaters = 0;
+		heaterCooling = 0;
 		if (complete != 1) return;
 		int meta = getBlockMetadata();
 		for (int x = 1; x <= x1 - 1; x++) {
@@ -115,6 +120,10 @@ public class TileSaltFission extends TileMultiblockMachine {
 					Block block = worldBlock(x, y, z, meta);
 					if (block == NCBlocks.saltFissionVessel) vessels++;
 					else if (block == NCBlocks.saltFissionModerator) moderators++;
+					else if (block == NCBlocks.saltFissionHeater) {
+						heaters++;
+						heaterCooling += (int) nc.util.MachineParts.heaterCooling(worldMeta(x, y, z, meta));
+					}
 				}
 			}
 		}
@@ -159,6 +168,9 @@ public class TileSaltFission extends TileMultiblockMachine {
 		double efficiency = 0.25D + 0.75D * heatBuffer.getTemperature();
 		// 20 mB пара в тик с сосуда, с поправкой на модератор и нагрев.
 		steamOutput = (int) Math.round(vessels * 20D * bonus * efficiency);
+		// Нагреватели из 2.19d: их суммарная скорость охлаждения даёт
+		// добавочный пар — material задаёт цифру, как fission_heater_cooling_rate.
+		steamOutput += Math.round(heaterCooling * 0.2F * efficiency);
 		if (steamOutput <= 0) return;
 		if (tank.getFluidAmount() + steamOutput > tank.getCapacity()) {
 			steamOutput = Math.max(0, tank.getCapacity() - tank.getFluidAmount());

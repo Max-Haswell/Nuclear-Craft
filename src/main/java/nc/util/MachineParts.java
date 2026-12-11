@@ -38,6 +38,14 @@ public final class MachineParts {
 
 	public static final String[] DIAPHRAGM_NAMES = { "sinteredSteel", "polyethersulfone", "zirfon" };
 	public static final String[] SIEVE_NAMES = { "steel", "polytetrafluoroethene", "hastelloy" };
+	/**
+	 * Нагреватели солевого реактора: скорость охлаждения по материалу —
+	 * первые шесть чисел апстримного {@code fission_heater_cooling_rate}
+	 * (standard 55, iron 50, redstone 85, quartz 80, obsidian 70, glowstone 90).
+	 */
+	public static final double[] HEATER_COOLING = { 55D, 50D, 85D, 80D, 70D, 90D };
+	public static final String[] HEATER_NAMES = { "standard", "iron", "redstone", "quartz", "obsidian", "glowstone" };
+
 	public static final String[] CATHODE_NAMES = { "cathode_iron", "cathode_steel", "cathode_zirconium" };
 	public static final String[] ANODE_NAMES = { "anode_copper", "anode_tin", "anode_tinsilver" };
 
@@ -97,6 +105,12 @@ public final class MachineParts {
 			if (counts[i] > 0) best = Math.max(best, efficiency[i]);
 		}
 		return best;
+	}
+
+	/** Скорость охлаждения нагревателя по метаданным (standard, если мета вне таблицы). */
+	public static double heaterCooling(int meta) {
+		if (meta < 0 || meta >= HEATER_COOLING.length) return HEATER_COOLING[0];
+		return HEATER_COOLING[meta];
 	}
 
 	/** Лучшая из найденных диафрагм даёт множитель эффективности (1.0, если их нет). */

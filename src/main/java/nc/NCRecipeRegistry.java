@@ -657,6 +657,15 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.distillerRefluxUnit, 2), true, new Object[] {" A ", "ABA", " A ", 'A', new ItemStack(NCBlocks.distillerTray, 1), 'B', "plateAdvanced"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.distillerReboilingUnit, 2), true, new Object[] {" A ", "ABA", " A ", 'A', new ItemStack(NCBlocks.distillerTray, 1), 'B', "ingotCopper"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.distillerLiquidDistributor, 2), true, new Object[] {" A ", "ABA", " A ", 'A', new ItemStack(NCBlocks.distillerTray, 1), 'B', "plateTin"}));
+
+	// Нагреватели солевого реактора: материал задаёт скорость охлаждения
+	// (fission_heater_cooling_rate). Стальной уже есть, остальные — из него.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionHeater, 2, 0), true, new Object[] {" A ", "ABA", " A ", 'A', "ingotSteel", 'B', new ItemStack(NCBlocks.saltFissionVessel, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionHeater, 2, 1), true, new Object[] {" A ", "ABA", " A ", 'A', "ingotIron", 'B', new ItemStack(NCBlocks.saltFissionVessel, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionHeater, 2, 2), true, new Object[] {" A ", "ABA", " A ", 'A', "dustRedstone", 'B', new ItemStack(NCBlocks.saltFissionVessel, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionHeater, 2, 3), true, new Object[] {" A ", "ABA", " A ", 'A', "gemQuartz", 'B', new ItemStack(NCBlocks.saltFissionVessel, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionHeater, 2, 4), true, new Object[] {" A ", "ABA", " A ", 'A', "dustObsidian", 'B', new ItemStack(NCBlocks.saltFissionVessel, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionHeater, 2, 5), true, new Object[] {" A ", "ABA", " A ", 'A', "dustGlowstone", 'B', new ItemStack(NCBlocks.saltFissionVessel, 1)}));
 	// Обшив брони экраном: один рецепт на все подходящие части. Условия
 	// (что броня, что не в чёрном списке, вкл/выкл) решает сам рецепт —
 	// см. nc.radiation.RadArmorRecipe.
