@@ -20,8 +20,12 @@ import net.minecraftforge.oredict.OreDictionary;
  */
 public class DecayGeneratorRecipes extends NCRecipeHelper {
 	
-	/** Самый долгий цикл распада: четыреста секунд. */
-	public static final int DEFAULT_TICKS = 8000;
+	/**
+	 * Время распада по умолчанию — как у апстрима (12000 тиков, десять
+	 * минут). В 2.19d оно ещё умножается на радиацию изотопа, здесь взято
+	 * само базовое значение.
+	 */
+	public static final int DEFAULT_TICKS = 12000;
 	
 	private static final DecayGeneratorRecipes recipes = new DecayGeneratorRecipes();
 	
@@ -34,13 +38,26 @@ public class DecayGeneratorRecipes extends NCRecipeHelper {
 	}
 	
 	public void addRecipes() {
-		// Самый долгий распад: торий превращается в свинец
-		decay("blockThorium", "blockLead", 8000);
-		// Дальше по цепочке — всё быстрее
-		decay("blockUranium", "blockLead", 7000);
-		decay("blockU238", "blockThorium", 6000);
-		decay("blockPu239", "blockU235", 5000);
-		decay("blockU235", "blockLead", 5000);
+		// Цепочка из DecayGeneratorRecipes 2.19d: торий -> свинец,
+		// уран -> уран-238, уран-238 -> радий (в порте радия нет, поэтому
+		// свинец), нептуний-237 -> висмут (его тоже нет — свинец),
+		// плутоний-242 -> уран-238, америций-243 -> свинец,
+		// кюрий-246 -> плутоний-242, берклий-247 -> америций-243,
+		// калифорний-252 -> свинец.
+		//
+		// В апстриме распадаются блоки топлива, здесь блоков изотопов нет:
+		// у урана и тория есть блоки, у остальных — только предметы из
+		// словаря руд, поэтому цепочка продолжается ими.
+		decay("blockThorium", "blockLead", DEFAULT_TICKS);
+		decay("blockUranium", "U238", DEFAULT_TICKS);
+		decay("U238", "blockLead", DEFAULT_TICKS);
+		decay("Np237", "blockLead", DEFAULT_TICKS);
+		decay("Pu242", "U238", DEFAULT_TICKS);
+		decay("Am243", "blockLead", DEFAULT_TICKS);
+		decay("Cm246", "Pu242", DEFAULT_TICKS);
+		decay("Bk247", "Am243", DEFAULT_TICKS);
+		decay("Cf252", "blockLead", DEFAULT_TICKS);
+		// Лёгкие элементы: литий и бор тоже распадаются, но быстрее.
 		decay("blockLithium", "blockBoron", 4000);
 		decay("blockBoron", "blockGraphite", 4000);
 	}
