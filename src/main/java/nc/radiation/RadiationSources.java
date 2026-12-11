@@ -95,6 +95,22 @@ public final class RadiationSources {
 		register("HEP239Oxide", 6.2D);
 		register("TBUOxide", 2.2D);
 		
+		// Пыль деления 2.19d: активность по RadSources апстрима, пересчитанная
+		// в шкалу порта. Полоний и протактиний-233 опаснее урана в тысячи раз,
+		// висмут практически неактивен.
+		register("dustBismuth", 0.0D);
+		register("dustRadium", 10.0D);
+		register("dustPolonium", 55.0D);
+		register("dustTBP", 2.5D);
+		register("dustProtactinium233", 48.0D);
+		register("dustStrontium90", 12.0D);
+		register("dustRuthenium106", 30.0D);
+		register("dustCesium137", 11.0D);
+		register("dustCaesium137", 11.0D);
+		register("dustPromethium147", 26.0D);
+		register("dustEuropium155", 20.0D);
+		register("dustMolybdenum", 0.4D);
+
 		// Термоядерные материалы и отходы
 		register("dustTritium", 6.0D);
 		register("cellTritium", 5.0D);
