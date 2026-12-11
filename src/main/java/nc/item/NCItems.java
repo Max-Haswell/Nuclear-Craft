@@ -136,6 +136,8 @@ public class NCItems {
 	public static Item dominoes;
 	public static Item upgradeSpeed;
 	public static Item upgradeEnergy;
+	/** Пыль деления 2.19d: висмут, радий, полоний и продукты распада. */
+	public static Item fissionDust;
 	
 	public static Item nuclearGrenade;
 	public static Item nuclearGrenadeThrown;

@@ -151,6 +151,7 @@ import nc.item.ItemNuclearGrenade;
 import nc.item.ItemPart;
 import nc.item.ItemPistol;
 import nc.item.ItemToughBow;
+import nc.item.ItemFissionDust;
 import nc.item.ItemUpgrade;
 import nc.item.NCAxe;
 import nc.item.NCHoe;
@@ -1194,6 +1195,10 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.upgradeSpeed, "upgradeSpeed");
 	NCItems.upgradeEnergy = new ItemUpgrade("upgradeEnergy", "Used to increase the energy efficiency of machines.", "Stacked upgrades increase the efficiency exponentially.").setMaxStackSize(8);
 	GameRegistry.registerItem(NCItems.upgradeEnergy, "upgradeEnergy");
+
+	// Пыль деления 2.19d: одиннадцать изотопов из FissionDustType.
+	NCItems.fissionDust = new ItemFissionDust();
+	GameRegistry.registerItem(NCItems.fissionDust, "fission_dust");
 	
 	NCItems.nuclearGrenade = new ItemNuclearGrenade("nuclearGrenade", "A VERY deadly bomb. It is highly recommended", "that this is kept off your hotbar while not", "about to be used.");
 	GameRegistry.registerItem(NCItems.nuclearGrenade, "nuclearGrenade");

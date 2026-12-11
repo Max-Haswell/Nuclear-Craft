@@ -260,6 +260,28 @@ public class EntityFeralGhoul extends EntityZombie implements IRadiationMob {
 	protected void dropFewItems(boolean hitByPlayer, int looting) {
 		int flesh = this.rand.nextInt(3 + looting);
 		for (int i = 0; i < flesh; i++) dropItem(Items.rotten_flesh, 1);
+		dropFissionDust(looting);
+	}
+
+	/**
+	 * Пыль деления из 2.19d ({@code DropHandler.addEntityDrops}): светящийся
+	 * гуль с шансом 1/25 оставляет полоний, протактиний-233, стронций-90,
+	 * рутений-106, цезий-137, прометий-147 и европий-155, обычный — с шансом
+	 * 1/50 висмут, радий и молибден. Добыча с уровнем «Fortune» повторяет
+	 * апстримную: 1–2 пылинки.
+	 */
+	private void dropFissionDust(int looting) {
+		int[] glowing = { 2, 4, 5, 7, 8, 9, 10 };
+		int[] ordinary = { 0, 1, 6 };
+		boolean isGlowing = getGhoulType() == FeralGhoulType.GLOWING;
+		int[] types = isGlowing ? glowing : ordinary;
+		int chance = isGlowing ? 25 : 50;
+		for (int i = 0; i < types.length; i++) {
+			if (this.rand.nextInt(chance) != 0) continue;
+			// У dropItem в 1.7.10 нет метаданных, поэтому пыль выбрасывается
+			// готовой стопкой: у каждого изотопа свой мет.
+			entityDropItem(new net.minecraft.item.ItemStack(nc.item.NCItems.fissionDust, 1 + this.rand.nextInt(2), types[i]), 0F);
+		}
 	}
 
 	@Override

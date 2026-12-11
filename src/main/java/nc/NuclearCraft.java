@@ -1040,6 +1040,19 @@ public class NuclearCraft {
 		OreDictionary.registerOre("dustSulfur", new ItemStack(NCItems.material, 1, 147));
 		OreDictionary.registerOre("dustEndStone", new ItemStack(NCItems.material, 1, 148));
 		OreDictionary.registerOre("dustRhodochrosite", new ItemStack(NCItems.material, 1, 149));
+		// Пыль деления 2.19d (FissionDustType)
+		OreDictionary.registerOre("dustBismuth", new ItemStack(NCItems.fissionDust, 1, 0));
+		OreDictionary.registerOre("dustRadium", new ItemStack(NCItems.fissionDust, 1, 1));
+		OreDictionary.registerOre("dustPolonium", new ItemStack(NCItems.fissionDust, 1, 2));
+		OreDictionary.registerOre("dustTBP", new ItemStack(NCItems.fissionDust, 1, 3));
+		OreDictionary.registerOre("dustProtactinium233", new ItemStack(NCItems.fissionDust, 1, 4));
+		OreDictionary.registerOre("dustStrontium90", new ItemStack(NCItems.fissionDust, 1, 5));
+		OreDictionary.registerOre("dustMolybdenum", new ItemStack(NCItems.fissionDust, 1, 6));
+		OreDictionary.registerOre("dustRuthenium106", new ItemStack(NCItems.fissionDust, 1, 7));
+		OreDictionary.registerOre("dustCesium137", new ItemStack(NCItems.fissionDust, 1, 8));
+		OreDictionary.registerOre("dustCaesium137", new ItemStack(NCItems.fissionDust, 1, 8));
+		OreDictionary.registerOre("dustPromethium147", new ItemStack(NCItems.fissionDust, 1, 9));
+		OreDictionary.registerOre("dustEuropium155", new ItemStack(NCItems.fissionDust, 1, 10));
 		// Сплавы 2.19d
 		OreDictionary.registerOre("ingotSteel", new ItemStack(NCItems.alloy, 1, 3));
 		OreDictionary.registerOre("ingotFerroboron", new ItemStack(NCItems.alloy, 1, 4));
