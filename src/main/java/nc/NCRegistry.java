@@ -1471,6 +1471,15 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.distillerGlass, ItemBlockMultiblockPart.class, "distillerGlass", "nc.tooltip.distiller_glass");
 	NCBlocks.distillerTray = new BlockMultiblockPart("multiblock/distiller", false, "tray").setBlockName("distillerTray").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.distillerTray, ItemBlockMultiblockPart.class, "distillerTray", "nc.tooltip.distiller_tray");
+	// Узлы дистиллера из 2.19d (TileDistiller{RefluxUnit,ReboilingUnit,LiquidDistributor}).
+	// Дефлегматор ставится в верхний слой колонны, кипятильник — в нижний,
+	// распределитель жидкости — тоже в верхний; каждый ускоряет разделение.
+	NCBlocks.distillerRefluxUnit = new BlockMultiblockPart("multiblock/distiller", false, "reflux_unit").setBlockName("distillerRefluxUnit").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.distillerRefluxUnit, ItemBlockMultiblockPart.class, "distillerRefluxUnit", "nc.tooltip.distiller_reflux_unit");
+	NCBlocks.distillerReboilingUnit = new BlockMultiblockPart("multiblock/distiller", false, "reboiling_unit").setBlockName("distillerReboilingUnit").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.distillerReboilingUnit, ItemBlockMultiblockPart.class, "distillerReboilingUnit", "nc.tooltip.distiller_reboiling_unit");
+	NCBlocks.distillerLiquidDistributor = new BlockMultiblockPart("multiblock/distiller", false, "liquid_distributor").setBlockName("distillerLiquidDistributor").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.distillerLiquidDistributor, ItemBlockMultiblockPart.class, "distillerLiquidDistributor", "nc.tooltip.distiller_liquid_distributor");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileDistiller.class, "distillerNC");
 	// --- Мультиблок-электролизёр (2.19d) ---
 	NCBlocks.electrolyserControllerIdle = new nc.block.multiblock.BlockElectrolyserController(false).setBlockName("electrolyserControllerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);

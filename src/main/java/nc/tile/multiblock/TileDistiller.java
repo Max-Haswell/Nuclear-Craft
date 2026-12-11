@@ -39,6 +39,13 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 	public int trays;
 	/** Ситовые сборки над тарелками: их эффективность входит в скорость. */
 	public int sieves;
+	/** Узлы колонны из 2.19d: дефлегматор, кипятильник, распределитель жидкости. */
+	public int refluxUnits;
+	public int reboilingUnits;
+	public int liquidDistributors;
+	/** Доли узлов от площади полости, в процентах (для интерфейса). */
+	public int refluxPercent;
+	public int reboilingPercent;
 	/** Прогресс текущего разделения, тиков. */
 	public int progress;
 	/** Время одного разделения с учётом тарелок. */
@@ -107,12 +114,19 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 	private void countTrays() {
 		trays = 0;
 		sieves = 0;
+		refluxUnits = 0;
+		reboilingUnits = 0;
+		liquidDistributors = 0;
 		if (complete != 1) return;
 		int meta = getBlockMetadata();
 		for (int x = 1; x <= x1 - 1; x++) {
 			for (int y = y0 + 1; y <= y1 - 1; y++) {
 				for (int z = z0 + 1; z <= z1 - 1; z++) {
-					if (worldBlock(x, y, z, meta) == NCBlocks.distillerTray) trays++;
+					Block block = worldBlock(x, y, z, meta);
+					if (block == NCBlocks.distillerTray) trays++;
+					else if (block == NCBlocks.distillerRefluxUnit) refluxUnits++;
+					else if (block == NCBlocks.distillerReboilingUnit) reboilingUnits++;
+					else if (block == NCBlocks.distillerLiquidDistributor) liquidDistributors++;
 				}
 			}
 		}
@@ -127,7 +141,26 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 	private void recalculateTime() {
 		double speed = Math.min(2D, 1D + trays * 0.1D);
 		speed *= nc.util.MachineParts.bestSieveEfficiency(sieveCounts());
+		// Узлы колонны: в апстриме доля узлов на площадь полости даёт бонус
+		// (1 + refluxUnitBonus) * (1 + reboilingUnitBonus) *
+		// (1 + liquidDistributorBonus). Здесь те же доли — плюс к скорости.
+		int area = interiorArea();
+		refluxPercent = area <= 0 ? 0 : (int) Math.round(100D * refluxUnits / area);
+		reboilingPercent = area <= 0 ? 0 : (int) Math.round(100D * reboilingUnits / area);
+		if (area > 0) {
+			speed *= 1D + (double) refluxUnits / area;
+			speed *= 1D + (double) reboilingUnits / area;
+			speed *= 1D + (double) liquidDistributors / (area * (1D + trays));
+		}
 		processTime = (int) Math.max(40, Math.round(200D / speed));
+	}
+
+	/** Площадь полости: произведение сторон без стенок. */
+	private int interiorArea() {
+		if (complete != 1) return 0;
+		int width = Math.abs(x1 - x0) - 1;
+		int depth = Math.abs(z1 - z0) - 1;
+		return Math.max(0, width) * Math.max(0, depth);
 	}
 
 	/** Сколько ситовых сборок каждого вида стоит в полости. */
@@ -424,6 +457,9 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 		progress = nbt.getInteger("progress");
 		trays = nbt.getInteger("trays");
 		sieves = nbt.getInteger("sieves");
+		refluxUnits = nbt.getInteger("refluxUnits");
+		reboilingUnits = nbt.getInteger("reboilingUnits");
+		liquidDistributors = nbt.getInteger("liquidDistributors");
 		processTime = nbt.getInteger("processTime");
 		// Баки выхода и переносчика сохраняются отдельными тегами: у базового
 		// класса сохраняется только входной бак.
@@ -444,6 +480,9 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 		nbt.setInteger("progress", progress);
 		nbt.setInteger("trays", trays);
 		nbt.setInteger("sieves", sieves);
+		nbt.setInteger("refluxUnits", refluxUnits);
+		nbt.setInteger("reboilingUnits", reboilingUnits);
+		nbt.setInteger("liquidDistributors", liquidDistributors);
 		nbt.setInteger("processTime", processTime);
 		NBTTagCompound output = new NBTTagCompound();
 		outputTank.writeToNBT(output);

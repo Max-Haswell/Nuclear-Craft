@@ -21,6 +21,9 @@ public class ContainerDistiller extends Container {
 	private int lastProgress;
 	private int lastTrays;
 	private int lastSieves;
+	private int lastReflux;
+	private int lastReboiling;
+	private int lastDistributors;
 
 	public ContainerDistiller(InventoryPlayer inventory, TileDistiller tile) {
 		this.tile = tile;
@@ -42,6 +45,9 @@ public class ContainerDistiller extends Container {
 		crafting.sendProgressBarUpdate(this, 0, tile.progress);
 		crafting.sendProgressBarUpdate(this, 1, tile.trays);
 		crafting.sendProgressBarUpdate(this, 2, tile.sieves);
+		crafting.sendProgressBarUpdate(this, 3, tile.refluxUnits);
+		crafting.sendProgressBarUpdate(this, 4, tile.reboilingUnits);
+		crafting.sendProgressBarUpdate(this, 5, tile.liquidDistributors);
 	}
 
 	public void detectAndSendChanges() {
@@ -51,16 +57,25 @@ public class ContainerDistiller extends Container {
 			if (lastProgress != tile.progress) crafting.sendProgressBarUpdate(this, 0, tile.progress);
 			if (lastTrays != tile.trays) crafting.sendProgressBarUpdate(this, 1, tile.trays);
 			if (lastSieves != tile.sieves) crafting.sendProgressBarUpdate(this, 2, tile.sieves);
+			if (lastReflux != tile.refluxUnits) crafting.sendProgressBarUpdate(this, 3, tile.refluxUnits);
+			if (lastReboiling != tile.reboilingUnits) crafting.sendProgressBarUpdate(this, 4, tile.reboilingUnits);
+			if (lastDistributors != tile.liquidDistributors) crafting.sendProgressBarUpdate(this, 5, tile.liquidDistributors);
 		}
 		lastProgress = tile.progress;
 		lastTrays = tile.trays;
 		lastSieves = tile.sieves;
+		lastReflux = tile.refluxUnits;
+		lastReboiling = tile.reboilingUnits;
+		lastDistributors = tile.liquidDistributors;
 	}
 
 	public void updateProgressBar(int id, int value) {
 		if (id == 0) tile.progress = value;
 		if (id == 1) tile.trays = value;
 		if (id == 2) tile.sieves = value;
+		if (id == 3) tile.refluxUnits = value;
+		if (id == 4) tile.reboilingUnits = value;
+		if (id == 5) tile.liquidDistributors = value;
 	}
 
 	public boolean canInteractWith(EntityPlayer player) {

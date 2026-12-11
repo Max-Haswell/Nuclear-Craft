@@ -651,6 +651,12 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.electrolyserAnode, 2, 0), true, new Object[] {" A ", "ABA", " A ", 'A', "ingotCopper", 'B', "dustCopper"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.electrolyserAnode, 2, 1), true, new Object[] {" A ", "ABA", " A ", 'A', "ingotTin", 'B', "dustTin"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.electrolyserAnode, 2, 2), true, new Object[] {" A ", "ABA", " A ", 'A', "ingotTinSilver", 'B', "dustSilver"}));
+
+	// Узлы колонны дистиллера из 2.19d: дефлегматор, кипятильник и
+	// распределитель жидкости. Основа — тарелка, начинка задаёт роль узла.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.distillerRefluxUnit, 2), true, new Object[] {" A ", "ABA", " A ", 'A', new ItemStack(NCBlocks.distillerTray, 1), 'B', "plateAdvanced"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.distillerReboilingUnit, 2), true, new Object[] {" A ", "ABA", " A ", 'A', new ItemStack(NCBlocks.distillerTray, 1), 'B', "ingotCopper"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.distillerLiquidDistributor, 2), true, new Object[] {" A ", "ABA", " A ", 'A', new ItemStack(NCBlocks.distillerTray, 1), 'B', "plateTin"}));
 	// Обшив брони экраном: один рецепт на все подходящие части. Условия
 	// (что броня, что не в чёрном списке, вкл/выкл) решает сам рецепт —
 	// см. nc.radiation.RadArmorRecipe.

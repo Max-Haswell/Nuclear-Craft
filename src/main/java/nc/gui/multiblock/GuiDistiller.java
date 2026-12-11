@@ -46,6 +46,8 @@ public class GuiDistiller extends GuiContainer {
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.sieves") + ": " + tile.sieves, 8, 26, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.time") + ": "
 			+ tile.processTime + " " + StatCollector.translateToLocal("gui.ticks"), 8, 32, color);
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.column") + ": "
+			+ tile.refluxUnits + " / " + tile.reboilingUnits + " / " + tile.liquidDistributors, 8, 38, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.catalyst") + ": "
 			+ fluidName(tile.catalystTank), 8, 44, color);
 		// Жидкостная часть: вход, выход и переносчик. Показываем всегда, чтобы

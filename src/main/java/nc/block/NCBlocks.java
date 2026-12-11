@@ -106,6 +106,10 @@ public class NCBlocks {
 	public static Block distillerWall;
 	public static Block distillerGlass;
 	public static Block distillerTray;
+	/** Узлы дистиллера из 2.19d: дефлегматор сверху, кипятильник снизу, распределитель жидкости сверху. */
+	public static Block distillerRefluxUnit;
+	public static Block distillerReboilingUnit;
+	public static Block distillerLiquidDistributor;
 	/** Мультиблок-электролизёр: контроллер, корпус и электроды. */
 	public static Block electrolyserControllerIdle;
 	public static Block electrolyserControllerActive;
