@@ -1089,6 +1089,7 @@ public class NuclearCraft {
 		OreDictionary.registerOre("dustDimensionalBlend", new ItemStack(NCItems.compound, 1, 8));
 		OreDictionary.registerOre("dustCMnBlend", new ItemStack(NCItems.compound, 1, 9));
 		OreDictionary.registerOre("dustAlugentum", new ItemStack(NCItems.compound, 1, 10));
+		OreDictionary.registerOre("dustIrradiatedBorax", new ItemStack(NCItems.compound, 1, 11));
 		// Детали машин 2.19d
 		OreDictionary.registerOre("servo", new ItemStack(NCItems.parts, 1, 21));
 		OreDictionary.registerOre("motor", new ItemStack(NCItems.parts, 1, 22));

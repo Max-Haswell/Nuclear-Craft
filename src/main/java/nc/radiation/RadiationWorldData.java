@@ -53,13 +53,19 @@ public class RadiationWorldData extends WorldSavedData {
 		markDirty();
 	}
 
-	/** Добавить загрязнение к чанку (авария, разлив). */
+	/** Добавить загрязнение или убрать его (авария, разлив, очистка). */
 	public void add(int chunkX, int chunkZ, double amount) {
-		if (amount <= 0D) return;
+		if (amount == 0D || Double.isNaN(amount) || Double.isInfinite(amount)) return;
 		long key = chunkKey(chunkX, chunkZ);
 		double now = get(chunkX, chunkZ);
-		chunks.put(key, now + amount);
-		markDirty();
+		double updated = now + amount;
+		if (Double.isNaN(updated) || Double.isInfinite(updated)) return;
+		if (updated <= 0D) {
+			if (chunks.remove(key) != null) markDirty();
+		} else if (updated != now) {
+			chunks.put(key, Double.valueOf(updated));
+			markDirty();
+		}
 	}
 	
 	/**

@@ -16,13 +16,13 @@ import cpw.mods.fml.relauncher.SideOnly;
 /**
  * Соединения 2.19d — промежуточные химикаты: сульфат кальция, связующее,
  * энергетическая и пространственная смеси, фториды и гидроксиды натрия и
- * калия, бура, углерод-марганцевая смесь и алугентум.
+ * калия, бура и облучённая бура, углерод-марганцевая смесь и алугентум.
  */
 public class ItemCompound extends Item {
 
 	public static final String[] NAMES = {"calciumSulfate", "crystalBinder", "energeticBlend",
 		"sodiumFluoride", "potassiumFluoride", "sodiumHydroxide", "potassiumHydroxide",
-		"borax", "dimensionalBlend", "cMnBlend", "alugentum"};
+		"borax", "dimensionalBlend", "cMnBlend", "alugentum", "irradiatedBorax"};
 
 	@SideOnly(Side.CLIENT)
 	private IIcon[] icons;

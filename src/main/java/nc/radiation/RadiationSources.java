@@ -119,6 +119,8 @@ public final class RadiationSources {
 		register("dustRuthenium106", 30.0D);
 		register("dustCesium137", 11.0D);
 		register("dustCaesium137", 11.0D);
+		// Irradiated borax carries one quarter of the caesium-137 radiation.
+		register("dustIrradiatedBorax", 2.75D);
 		register("dustPromethium147", 26.0D);
 		register("dustEuropium155", 20.0D);
 		register("dustMolybdenum", 0.4D);
