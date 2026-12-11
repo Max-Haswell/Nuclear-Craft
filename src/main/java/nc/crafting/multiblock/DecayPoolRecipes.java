@@ -38,6 +38,24 @@ public class DecayPoolRecipes extends NCRecipeHelper {
 		decay("blockU235", "blockLead");
 		decay("blockLithium", "blockBoron");
 		decay("blockBoron", "blockGraphite");
+
+		// Источники тепла пула распада (DecayPoolHeatSourceRecipes в 2.19d):
+		// короткоживущие продукты деления отдают тепло и превращаются в
+		// стабильные металлы. Стронций-90 — в цирконий, протактиний-233 — в
+		// уран-233, остальные — в ближайший стабильный материал порта.
+		dust(5, "dustZirconium");
+		dust(4, "U233Base");
+		dust(1, "dustLead");
+		dust(2, "dustLead");
+		dust(7, "dustHardCarbon");
+		dust(9, "dustZirconium");
+		dust(10, "dustManganese");
+	}
+
+	/** Пыль деления (метаданные) -> стабильный материал. */
+	private void dust(int meta, String output) {
+		if (net.minecraftforge.oredict.OreDictionary.getOres(output).isEmpty()) return;
+		addRecipe(new ItemStack(NCItems.fissionDust, 1, meta), oreStack(output, 1));
 	}
 
 	private void decay(String input, String output) {
