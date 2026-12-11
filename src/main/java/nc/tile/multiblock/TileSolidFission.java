@@ -11,6 +11,7 @@ import java.util.Set;
 import nc.NuclearCraft;
 import nc.block.NCBlocks;
 import nc.block.multiblock.BlockSolidFissionCell;
+import nc.block.multiblock.BlockSolidFissionController;
 import nc.crafting.multiblock.SolidFissionRecipes;
 import nc.multiblock.MultiblockCubeValidator;
 import nc.util.MultiblockEnergy;
