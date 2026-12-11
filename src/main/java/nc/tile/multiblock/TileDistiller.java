@@ -37,6 +37,8 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 	private ItemStack[] slots = new ItemStack[3];
 	/** Сколько тарелок найдено в полости. */
 	public int trays;
+	/** Ситовые сборки над тарелками: их эффективность входит в скорость. */
+	public int sieves;
 	/** Прогресс текущего разделения, тиков. */
 	public int progress;
 	/** Время одного разделения с учётом тарелок. */
@@ -104,6 +106,7 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 	 */
 	private void countTrays() {
 		trays = 0;
+		sieves = 0;
 		if (complete != 1) return;
 		int meta = getBlockMetadata();
 		for (int x = 1; x <= x1 - 1; x++) {
@@ -115,10 +118,35 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 		}
 	}
 
-	/** Каждая тарелка ускоряет разделение, но не больше чем вдвое. */
+	/**
+	 * Каждая тарелка ускоряет разделение, но не больше чем вдвое. Ситовые
+	 * сборки из 2.19d добавляют множитель эффективности: в апстриме тарелка
+	 * без сборки над ней не даёт ожидаемого разделения, здесь сборка просто
+	 * добавляет к скорости свой коэффициент (0,8 / 0,9 / 1,0).
+	 */
 	private void recalculateTime() {
 		double speed = Math.min(2D, 1D + trays * 0.1D);
+		speed *= nc.util.MachineParts.bestSieveEfficiency(sieveCounts());
 		processTime = (int) Math.max(40, Math.round(200D / speed));
+	}
+
+	/** Сколько ситовых сборок каждого вида стоит в полости. */
+	private int[] sieveCounts() {
+		int[] counts = new int[3];
+		if (complete != 1) return counts;
+		int meta = getBlockMetadata();
+		for (int x = 1; x <= x1 - 1; x++) {
+			for (int y = y0 + 1; y <= y1 - 1; y++) {
+				for (int z = z0 + 1; z <= z1 - 1; z++) {
+					int index = nc.util.MachineParts.sieveIndex(worldBlock(x, y, z, meta));
+					if (index >= 0) {
+						counts[index]++;
+						sieves++;
+					}
+				}
+			}
+		}
+		return counts;
 	}
 
 	private Block worldBlock(int x, int y, int z, int meta) {
@@ -395,6 +423,7 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 		super.readFromNBT(nbt);
 		progress = nbt.getInteger("progress");
 		trays = nbt.getInteger("trays");
+		sieves = nbt.getInteger("sieves");
 		processTime = nbt.getInteger("processTime");
 		// Баки выхода и переносчика сохраняются отдельными тегами: у базового
 		// класса сохраняется только входной бак.
@@ -414,6 +443,7 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 		super.writeToNBT(nbt);
 		nbt.setInteger("progress", progress);
 		nbt.setInteger("trays", trays);
+		nbt.setInteger("sieves", sieves);
 		nbt.setInteger("processTime", processTime);
 		NBTTagCompound output = new NBTTagCompound();
 		outputTank.writeToNBT(output);

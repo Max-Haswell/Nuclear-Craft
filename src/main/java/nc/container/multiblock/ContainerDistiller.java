@@ -20,6 +20,7 @@ public class ContainerDistiller extends Container {
 	private final TileDistiller tile;
 	private int lastProgress;
 	private int lastTrays;
+	private int lastSieves;
 
 	public ContainerDistiller(InventoryPlayer inventory, TileDistiller tile) {
 		this.tile = tile;
@@ -40,6 +41,7 @@ public class ContainerDistiller extends Container {
 		super.addCraftingToCrafters(crafting);
 		crafting.sendProgressBarUpdate(this, 0, tile.progress);
 		crafting.sendProgressBarUpdate(this, 1, tile.trays);
+		crafting.sendProgressBarUpdate(this, 2, tile.sieves);
 	}
 
 	public void detectAndSendChanges() {
@@ -48,14 +50,17 @@ public class ContainerDistiller extends Container {
 			ICrafting crafting = (ICrafting) crafters.get(i);
 			if (lastProgress != tile.progress) crafting.sendProgressBarUpdate(this, 0, tile.progress);
 			if (lastTrays != tile.trays) crafting.sendProgressBarUpdate(this, 1, tile.trays);
+			if (lastSieves != tile.sieves) crafting.sendProgressBarUpdate(this, 2, tile.sieves);
 		}
 		lastProgress = tile.progress;
 		lastTrays = tile.trays;
+		lastSieves = tile.sieves;
 	}
 
 	public void updateProgressBar(int id, int value) {
 		if (id == 0) tile.progress = value;
 		if (id == 1) tile.trays = value;
+		if (id == 2) tile.sieves = value;
 	}
 
 	public boolean canInteractWith(EntityPlayer player) {

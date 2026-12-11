@@ -14,6 +14,7 @@ public class ContainerElectrolyserMulti extends Container {
 	private final TileElectrolyserMultiblock tile;
 	private int lastProgress;
 	private int lastElectrodes;
+	private int lastDiaphragms;
 
 	public ContainerElectrolyserMulti(InventoryPlayer inventory, TileElectrolyserMultiblock tile) {
 		this.tile = tile;
@@ -36,6 +37,7 @@ public class ContainerElectrolyserMulti extends Container {
 		super.addCraftingToCrafters(crafting);
 		crafting.sendProgressBarUpdate(this, 0, tile.progress);
 		crafting.sendProgressBarUpdate(this, 1, tile.electrodes);
+		crafting.sendProgressBarUpdate(this, 2, tile.diaphragms);
 	}
 
 	public void detectAndSendChanges() {
@@ -44,14 +46,17 @@ public class ContainerElectrolyserMulti extends Container {
 			ICrafting crafting = (ICrafting) crafters.get(i);
 			if (lastProgress != tile.progress) crafting.sendProgressBarUpdate(this, 0, tile.progress);
 			if (lastElectrodes != tile.electrodes) crafting.sendProgressBarUpdate(this, 1, tile.electrodes);
+			if (lastDiaphragms != tile.diaphragms) crafting.sendProgressBarUpdate(this, 2, tile.diaphragms);
 		}
 		lastProgress = tile.progress;
 		lastElectrodes = tile.electrodes;
+		lastDiaphragms = tile.diaphragms;
 	}
 
 	public void updateProgressBar(int id, int value) {
 		if (id == 0) tile.progress = value;
 		if (id == 1) tile.electrodes = value;
+		if (id == 2) tile.diaphragms = value;
 	}
 
 	public boolean canInteractWith(EntityPlayer player) {

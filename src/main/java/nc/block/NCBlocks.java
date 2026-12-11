@@ -160,6 +160,13 @@ public class NCBlocks {
 	public static Block infiltratorPressureChamber;
 	public static Block infiltratorHeatingUnit;
 	public static Block infiltratorPort;
+	/** Диафрагмы и ситовые сборки больших машин 2.19d. */
+	public static Block machineDiaphragmSinteredSteel;
+	public static Block machineDiaphragmPolyethersulfone;
+	public static Block machineDiaphragmZirfon;
+	public static Block machineSieveAssemblySteel;
+	public static Block machineSieveAssemblyPolytetrafluoroethene;
+	public static Block machineSieveAssemblyHastelloy;
 	/** Порты больших машин: энергия, жидкость, предметы, редстоун. */
 	public static Block distillerPort;
 	public static Block electrolyserPort;

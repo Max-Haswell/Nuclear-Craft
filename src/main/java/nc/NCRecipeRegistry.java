@@ -632,6 +632,14 @@ public final class NCRecipeRegistry {
 		Object middle = meta == 0 ? "ingotGold" : meta == 1 ? "plateLead" : meta == 2 ? "plateIron" : "dustRedstone";
 		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.infiltratorPort, 1, meta), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "plateIron", 'C', middle}));
 	}
+	// Диафрагмы: стальная, полиэфирсульфоновая (пластик) и цирфоновая (цирконий).
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.machineDiaphragmSinteredSteel, 2), true, new Object[] {"AAA", "ABA", "AAA", 'A', "ingotSteel", 'B', "dustHardCarbon"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.machineDiaphragmPolyethersulfone, 2), true, new Object[] {"AAA", "ABA", "AAA", 'A', new ItemStack(NCItems.parts, 1, 20), 'B', "dustSulfur"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.machineDiaphragmZirfon, 2), true, new Object[] {"AAA", "ABA", "AAA", 'A', "ingotZircaloy", 'B', new ItemStack(NCItems.parts, 1, 20)}));
+	// Ситовые сборки: сталь, фторопласт и хастеллой.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.machineSieveAssemblySteel, 2), true, new Object[] {"ABA", "BAB", "ABA", 'A', "ingotSteel", 'B', new ItemStack(NCItems.parts, 1, 10)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.machineSieveAssemblyPolytetrafluoroethene, 2), true, new Object[] {"ABA", "BAB", "ABA", 'A', new ItemStack(NCItems.parts, 1, 20), 'B', "dustFluorite"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.machineSieveAssemblyHastelloy, 2), true, new Object[] {"ABA", "BAB", "ABA", 'A', "ingotHSLASteel", 'B', "ingotNickel"}));
 	// Обшив брони экраном: один рецепт на все подходящие части. Условия
 	// (что броня, что не в чёрном списке, вкл/выкл) решает сам рецепт —
 	// см. nc.radiation.RadArmorRecipe.

@@ -43,6 +43,7 @@ public class GuiDistiller extends GuiContainer {
 			return;
 		}
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.trays") + ": " + tile.trays, 8, 20, color);
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.sieves") + ": " + tile.sieves, 8, 26, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.time") + ": "
 			+ tile.processTime + " " + StatCollector.translateToLocal("gui.ticks"), 8, 32, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.catalyst") + ": "

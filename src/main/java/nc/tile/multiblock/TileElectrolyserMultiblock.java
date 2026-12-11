@@ -36,6 +36,8 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 
 	private ItemStack[] slots = new ItemStack[5];
 	public int electrodes;
+	/** Диафрагмы в полости: их эффективность входит в скорость. */
+	public int diaphragms;
 	public int progress;
 	public int processTime = 160;
 	/** Сколько энергии уходит за тик работы. */
@@ -94,20 +96,44 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 
 	private void countElectrodes() {
 		electrodes = 0;
+		diaphragms = 0;
 		if (complete != 1) return;
 		int meta = getBlockMetadata();
 		for (int x = 1; x <= x1 - 1; x++) {
 			for (int y = y0 + 1; y <= y1 - 1; y++) {
 				for (int z = z0 + 1; z <= z1 - 1; z++) {
-					if (worldBlock(x, y, z, meta) == NCBlocks.electrolyserElectrode) electrodes++;
+					Block block = worldBlock(x, y, z, meta);
+					if (block == NCBlocks.electrolyserElectrode) electrodes++;
+					else if (nc.util.MachineParts.diaphragmIndex(block) >= 0) diaphragms++;
 				}
 			}
 		}
 	}
 
+	/**
+	 * Электроды дают до удвоения выхода, диафрагма из 2.19d добавляет
+	 * множитель эффективности (0,8 / 0,9 / 1,0): в апстриме без диафрагмы
+	 * катоды и аноды оказываются в одной камере и электролиз не идёт.
+	 */
 	private void recalculateTime() {
 		double speed = Math.min(2D, 1D + electrodes * 0.125D);
+		speed *= nc.util.MachineParts.bestDiaphragmEfficiency(diaphragmCounts());
 		processTime = (int) Math.max(40, Math.round(160D / speed));
+	}
+
+	private int[] diaphragmCounts() {
+		int[] counts = new int[3];
+		if (complete != 1) return counts;
+		int meta = getBlockMetadata();
+		for (int x = 1; x <= x1 - 1; x++) {
+			for (int y = y0 + 1; y <= y1 - 1; y++) {
+				for (int z = z0 + 1; z <= z1 - 1; z++) {
+					int index = nc.util.MachineParts.diaphragmIndex(worldBlock(x, y, z, meta));
+					if (index >= 0) counts[index]++;
+				}
+			}
+		}
+		return counts;
 	}
 
 	private Block worldBlock(int x, int y, int z, int meta) {
@@ -275,6 +301,7 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		super.readFromNBT(nbt);
 		progress = nbt.getInteger("progress");
 		electrodes = nbt.getInteger("electrodes");
+		diaphragms = nbt.getInteger("diaphragms");
 		processTime = nbt.getInteger("processTime");
 		slots = new ItemStack[5];
 		net.minecraft.nbt.NBTTagList list = nbt.getTagList("Items", 10);
@@ -290,6 +317,7 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		super.writeToNBT(nbt);
 		nbt.setInteger("progress", progress);
 		nbt.setInteger("electrodes", electrodes);
+		nbt.setInteger("diaphragms", diaphragms);
 		nbt.setInteger("processTime", processTime);
 		net.minecraft.nbt.NBTTagList list = new net.minecraft.nbt.NBTTagList();
 		for (int i = 0; i < slots.length; i++) {

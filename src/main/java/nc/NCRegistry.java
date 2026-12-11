@@ -1554,6 +1554,19 @@ public final class NCRegistry {
 	NCBlocks.infiltratorPort = new nc.block.multiblock.BlockLargeMachinePort("infiltrator").setBlockName("infiltratorPort");
 	GameRegistry.registerBlock(NCBlocks.infiltratorPort, nc.itemblock.multiblock.ItemBlockLargeMachinePort.class, "infiltratorPort");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileInfiltratorMultiblock.class, "infiltratorMultiblockNC");
+	// --- Диафрагмы и ситовые сборки больших машин (2.19d) ---
+	NCBlocks.machineDiaphragmSinteredSteel = new BlockMultiblockPart("multiblock/diaphragm", false, "diaphragm_sintered_steel").setBlockName("machineDiaphragmSinteredSteel").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.machineDiaphragmSinteredSteel, ItemBlockMultiblockPart.class, "machineDiaphragmSinteredSteel", "nc.tooltip.diaphragm_sintered_steel");
+	NCBlocks.machineDiaphragmPolyethersulfone = new BlockMultiblockPart("multiblock/diaphragm", false, "diaphragm_polyethersulfone").setBlockName("machineDiaphragmPolyethersulfone").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeCloth);
+	GameRegistry.registerBlock(NCBlocks.machineDiaphragmPolyethersulfone, ItemBlockMultiblockPart.class, "machineDiaphragmPolyethersulfone", "nc.tooltip.diaphragm_polyethersulfone");
+	NCBlocks.machineDiaphragmZirfon = new BlockMultiblockPart("multiblock/diaphragm", false, "diaphragm_zirfon").setBlockName("machineDiaphragmZirfon").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeStone);
+	GameRegistry.registerBlock(NCBlocks.machineDiaphragmZirfon, ItemBlockMultiblockPart.class, "machineDiaphragmZirfon", "nc.tooltip.diaphragm_zirfon");
+	NCBlocks.machineSieveAssemblySteel = new BlockMultiblockPart("multiblock/diaphragm", false, "sieve_steel").setBlockName("machineSieveAssemblySteel").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.machineSieveAssemblySteel, ItemBlockMultiblockPart.class, "machineSieveAssemblySteel", "nc.tooltip.sieve_steel");
+	NCBlocks.machineSieveAssemblyPolytetrafluoroethene = new BlockMultiblockPart("multiblock/diaphragm", false, "sieve_polytetrafluoroethene").setBlockName("machineSieveAssemblyPolytetrafluoroethene").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeCloth);
+	GameRegistry.registerBlock(NCBlocks.machineSieveAssemblyPolytetrafluoroethene, ItemBlockMultiblockPart.class, "machineSieveAssemblyPolytetrafluoroethene", "nc.tooltip.sieve_polytetrafluoroethene");
+	NCBlocks.machineSieveAssemblyHastelloy = new BlockMultiblockPart("multiblock/diaphragm", false, "sieve_hastelloy").setBlockName("machineSieveAssemblyHastelloy").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.machineSieveAssemblyHastelloy, ItemBlockMultiblockPart.class, "machineSieveAssemblyHastelloy", "nc.tooltip.sieve_hastelloy");
 	NCBlocks.turbineRotorBearing = new BlockMultiblockPart("turbine", false, "turbine_rotor_bearing").setBlockName("turbineRotorBearing").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.turbineRotorBearing, ItemBlockMultiblockPart.class, "turbineRotorBearing", "nc.tooltip.turbine_rotor_bearing");
 	NCBlocks.turbineRotorStator = new BlockMultiblockPart("turbine", false, "turbine_rotor_stator").setBlockName("turbineRotorStator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
