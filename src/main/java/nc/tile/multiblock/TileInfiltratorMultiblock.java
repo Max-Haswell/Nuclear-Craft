@@ -45,6 +45,8 @@ public class TileInfiltratorMultiblock extends TileMultiblockMachine implements 
 	public int heatingUnits;
 	/** Доля заполнения бака давления, 0..100 (для интерфейса). */
 	public int pressurePercent;
+	/** Эффективность газа, который сейчас в баке (x100 для интерфейса и сети). */
+	public int pressureEfficiencyPercent = 100;
 	public int progress;
 	public int processTime = 1600;
 
@@ -138,12 +140,72 @@ public class TileInfiltratorMultiblock extends TileMultiblockMachine implements 
 			|| worldBlock(x, y, z - 1, meta) == NCBlocks.infiltratorPressureChamber;
 	}
 
-	/** Множитель скорости: камеры, нагрев и давление. */
+	/**
+	 * Множитель скорости: камеры, нагрев и давление.
+	 *
+	 * Давление в апстриме — {@code baseSpeedMultiplier *
+	 * pressureFluidEfficiency * (1 + heatingBonus) * reservoirLevelFraction},
+	 * то есть произведение заполнения бака на эффективность газа (азот 0,8,
+	 * аргон и неон 0,9, гелий 1,0). Здесь так же: без газа или с пустым
+	 * баком машина стоит, половина бака даёт половину скорости.
+	 */
 	public double speedMultiplier() {
 		double chamberBonus = 1D + Math.min(1D, chambers * 0.1D);
 		double heatingBonus = 1D + Math.min(0.5D, heatingUnits * 0.05D);
-		double pressure = 0.5D + 0.5D * pressureFraction();
+		double pressure = pressureFraction() * pressureEfficiency();
 		return chamberBonus * heatingBonus * pressure;
+	}
+
+	/**
+	 * Эффективность газа в баке; без газа — 0, то есть машина стоит.
+	 * Считается по конфигу каждый раз, а не по кэшу: кэш
+	 * {@link #pressureEfficiencyPercent} нужен только интерфейсу и сети и
+	 * может отставать на тик.
+	 */
+	public double pressureEfficiency() {
+		return gasEfficiency(pressureTank.getFluid() == null ? null : pressureTank.getFluid().getFluid());
+	}
+
+	/**
+	 * Имя жидкости в общем виде: нижний регистр, без префикса мода, без
+	 * подчёркиваний. Так «NuclearCraft.liquidHelium» из реестра порта и
+	 * «liquid_helium» из чужого конфига совпадают с записью «liquidHelium».
+	 */
+	private static String normalize(String name) {
+		if (name == null) return null;
+		String out = name.trim().toLowerCase(java.util.Locale.ENGLISH).replace("_", "");
+		if (out.startsWith("nuclearcraft.")) out = out.substring("nuclearcraft.".length());
+		return out;
+	}
+
+	/** Разбор строки конфига «имя@эффективность». */
+	private static String[] splitGas(String entry) {
+		return entry == null ? null : entry.trim().split("@");
+	}
+
+	/** Эффективность газа по имени жидкости (доля единицы) или 0, если газ не подходит. */
+	public static double gasEfficiency(Fluid fluid) {
+		if (fluid == null) return 0D;
+		return gasEfficiency(fluid.getName());
+	}
+
+	/** То же по имени жидкости — газы приходят и из конфига, и из NBT. */
+	public static double gasEfficiency(String name) {
+		name = normalize(name);
+		if (name == null) return 0D;
+		String[] list = NuclearCraft.infiltratorPressureFluids;
+		if (list == null) return 0D;
+		for (int i = 0; i < list.length; i++) {
+			String[] parts = splitGas(list[i]);
+			if (parts == null || parts.length < 2) continue;
+			if (!name.equals(normalize(parts[0]))) continue;
+			try {
+				return Double.parseDouble(parts[1]);
+			} catch (NumberFormatException e) {
+				return 0D;
+			}
+		}
+		return 0D;
 	}
 
 	private double pressureFraction() {
@@ -197,7 +259,10 @@ public class TileInfiltratorMultiblock extends TileMultiblockMachine implements 
 	@Override
 	protected void tickMachine() {
 		pressurePercent = (int) Math.round(100D * pressureFraction());
-		if (!isComplete() || !hasPressure()) { progress = 0; return; }
+		Fluid gas = pressureTank.getFluid() == null ? null : pressureTank.getFluid().getFluid();
+		pressureEfficiencyPercent = (int) Math.round(100D * gasEfficiency(gas));
+		if (!isComplete() || !hasPressure() || pressureEfficiencyPercent <= 0) { progress = 0; return; }
+
 		ItemStack in0 = slots[SLOT_INPUT_0];
 		ItemStack in1 = slots[SLOT_INPUT_1];
 		if (in0 == null || in1 == null) { progress = 0; return; }
@@ -253,10 +318,9 @@ public class TileInfiltratorMultiblock extends TileMultiblockMachine implements 
 
 	// --- жидкости: только газ давления -------------------------------------
 
-	/** Давление создают азот и гелий — как в апстримном списке газов. */
+	/** Давление создаёт любой газ из списка конфига (по умолчанию азот, аргон, неон и гелий). */
 	public boolean canFill(ForgeDirection from, Fluid fluid) {
-		if (fluid == null) return false;
-		return fluid == NuclearCraft.nitrogen || fluid == NuclearCraft.liquidHelium;
+		return gasEfficiency(fluid) > 0D;
 	}
 
 	public boolean canDrain(ForgeDirection from, Fluid fluid) {
@@ -266,7 +330,11 @@ public class TileInfiltratorMultiblock extends TileMultiblockMachine implements 
 	@Override
 	public int fill(ForgeDirection from, net.minecraftforge.fluids.FluidStack resource, boolean doFill) {
 		if (resource == null || !canFill(from, resource.getFluid())) return 0;
-		return pressureTank.fill(resource, doFill);
+		int filled = pressureTank.fill(resource, doFill);
+		// Газ задаёт множитель скорости, поэтому время операции меняется
+		// сразу после заливки, не дожидаясь следующей проверки корпуса.
+		if (filled > 0 && doFill) recalculateTime();
+		return filled;
 	}
 
 	@Override

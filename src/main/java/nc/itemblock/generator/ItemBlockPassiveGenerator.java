@@ -42,6 +42,20 @@ public class ItemBlockPassiveGenerator extends ItemBlockNC {
 		}
 	}
 
+	/** Сборщик аргона (все три плотности). */
+	public static class Argon extends ItemBlockPassiveGenerator {
+		public Argon(Block block) {
+			super(block, "nc.tooltip.argon_collector");
+		}
+	}
+
+	/** Сборщик неона (все три плотности). */
+	public static class Neon extends ItemBlockPassiveGenerator {
+		public Neon(Block block) {
+			super(block, "nc.tooltip.neon_collector");
+		}
+	}
+
 	/** Сборщик азота (все три плотности). */
 	public static class Nitrogen extends ItemBlockPassiveGenerator {
 		public Nitrogen(Block block) {

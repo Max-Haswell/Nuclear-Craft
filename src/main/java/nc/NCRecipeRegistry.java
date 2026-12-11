@@ -533,6 +533,7 @@ public final class NCRecipeRegistry {
 
 	// Сборщик азота: особая воронка с фильтром
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.nitrogenCollector, 1), true, new Object[] {"PSP", "PCP", "PSP", 'S', "plateTin", 'P', "plateBasic", 'C', Items.cauldron}));
+
 	
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 2, 79), new Object[] {"dustGraphite", "dustDiamond"}));
 	// Радвей: лекарство от облучения
@@ -686,6 +687,14 @@ public final class NCRecipeRegistry {
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.cobblestoneGenerator, true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateBasic", 'B', net.minecraft.init.Blocks.cobblestone, 'C', NCBlocks.heliumCollector}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.cobblestoneGeneratorCompact, true, new Object[] {"AAA", "ABA", "AAA", 'A', NCBlocks.cobblestoneGenerator, 'B', "blockTough"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.cobblestoneGeneratorDense, true, new Object[] {"AAA", "ABA", "AAA", 'A', NCBlocks.cobblestoneGeneratorCompact, 'B', "blockTough"}));
+		// Сборщики аргона и неона: благородные газы давления инфильтратора.
+		// Основа — сборщик гелия, фильтр отличает фракцию воздуха.
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.argonCollector, true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateTin", 'B', "plateReinforced", 'C', NCBlocks.heliumCollector}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.argonCollectorCompact, true, new Object[] {"AAA", "ABA", "AAA", 'A', NCBlocks.argonCollector, 'B', "blockTough"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.argonCollectorDense, true, new Object[] {"AAA", "ABA", "AAA", 'A', NCBlocks.argonCollectorCompact, 'B', "blockTough"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.neonCollector, true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateTin", 'B', "plateAdvanced", 'C', NCBlocks.heliumCollector}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.neonCollectorCompact, true, new Object[] {"AAA", "ABA", "AAA", 'A', NCBlocks.neonCollector, 'B', "blockTough"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.neonCollectorDense, true, new Object[] {"AAA", "ABA", "AAA", 'A', NCBlocks.neonCollectorCompact, 'B', "blockTough"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.tritiumLamp, true, new Object[] {" A ", "ABA", " A ", 'A', "ingotIron", 'B', new ItemStack(NCItems.fuel, 1, 0)}));
 		GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.glowingMushroom, 2), NCBlocks.dryEarth, net.minecraft.init.Blocks.brown_mushroom, net.minecraft.init.Items.glowstone_dust));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.reactionGeneratorIdle, true, new Object[] {"ABA", "CDC", "ABA", 'A', "plateLead", 'B', new ItemStack(NCItems.parts, 1, 5), 'C', "plateBasic", 'D', NCBlocks.machineBlock}));

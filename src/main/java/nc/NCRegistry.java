@@ -389,6 +389,18 @@ public final class NCRegistry {
 	NCBlocks.blockNitrogen = new BlockNitrogen(NuclearCraft.nitrogen, NuclearCraft.gasMaterial.setReplaceable()).setBlockName("nitrogenBlock");
 	GameRegistry.registerBlock(NCBlocks.blockNitrogen, "nitrogenBlock");
 
+	// Аргон и неон: газы давления инфильтратора (список апстрима:
+	// nitrogen 0.8, argon 0.9, neon 0.9, helium 1.0). Тяжёлый инертный газ
+	// держится у пола, поэтому плотность положительная.
+	NuclearCraft.argon = new FluidLiquid("argon", FluidLiquid.GAS, 0x9F7FD0, 40, 90, 120);
+	FluidRegistry.registerFluid(NuclearCraft.argon);
+	NCBlocks.blockArgon = new BlockFluidGeneric(NuclearCraft.argon, NuclearCraft.gasMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("argonBlock");
+	GameRegistry.registerBlock(NCBlocks.blockArgon, "argonBlock");
+	NuclearCraft.neon = new FluidLiquid("neon", FluidLiquid.GAS, 0xE05A5A, -5, 60, 100);
+	FluidRegistry.registerFluid(NuclearCraft.neon);
+	NCBlocks.blockNeon = new BlockFluidGeneric(NuclearCraft.neon, NuclearCraft.gasMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("neonBlock");
+	GameRegistry.registerBlock(NCBlocks.blockNeon, "neonBlock");
+
 	NuclearCraft.steam = new FluidSteam("NuclearCraft.steam");
 	FluidRegistry.registerFluid(NuclearCraft.steam);
 	NCBlocks.blockSteam = new BlockSteam(NuclearCraft.steam, NuclearCraft.steamMaterial.setReplaceable(), NuclearCraft.steamburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("steamBlock");
@@ -884,6 +896,20 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.nitrogenCollectorCompact, ItemBlockPassiveGenerator.Nitrogen.class, "nitrogenCollectorCompact");
 	NCBlocks.nitrogenCollectorDense = new BlockPassiveGenerator(BlockPassiveGenerator.Type.NITROGEN, 64).setBlockName("nitrogenCollectorDense");
 	GameRegistry.registerBlock(NCBlocks.nitrogenCollectorDense, ItemBlockPassiveGenerator.Nitrogen.class, "nitrogenCollectorDense");
+	// Сборщики аргона и неона: газы давления инфильтратора с эффективностью 0,9
+	// (в апстримном списке nitrogen@0.8, argon@0.9, neon@0.9, helium@1.0).
+	NCBlocks.argonCollector = new BlockPassiveGenerator(BlockPassiveGenerator.Type.ARGON, 1).setBlockName("argonCollector");
+	GameRegistry.registerBlock(NCBlocks.argonCollector, ItemBlockPassiveGenerator.Argon.class, "argonCollector");
+	NCBlocks.argonCollectorCompact = new BlockPassiveGenerator(BlockPassiveGenerator.Type.ARGON, 8).setBlockName("argonCollectorCompact");
+	GameRegistry.registerBlock(NCBlocks.argonCollectorCompact, ItemBlockPassiveGenerator.Argon.class, "argonCollectorCompact");
+	NCBlocks.argonCollectorDense = new BlockPassiveGenerator(BlockPassiveGenerator.Type.ARGON, 64).setBlockName("argonCollectorDense");
+	GameRegistry.registerBlock(NCBlocks.argonCollectorDense, ItemBlockPassiveGenerator.Argon.class, "argonCollectorDense");
+	NCBlocks.neonCollector = new BlockPassiveGenerator(BlockPassiveGenerator.Type.NEON, 1).setBlockName("neonCollector");
+	GameRegistry.registerBlock(NCBlocks.neonCollector, ItemBlockPassiveGenerator.Neon.class, "neonCollector");
+	NCBlocks.neonCollectorCompact = new BlockPassiveGenerator(BlockPassiveGenerator.Type.NEON, 8).setBlockName("neonCollectorCompact");
+	GameRegistry.registerBlock(NCBlocks.neonCollectorCompact, ItemBlockPassiveGenerator.Neon.class, "neonCollectorCompact");
+	NCBlocks.neonCollectorDense = new BlockPassiveGenerator(BlockPassiveGenerator.Type.NEON, 64).setBlockName("neonCollectorDense");
+	GameRegistry.registerBlock(NCBlocks.neonCollectorDense, ItemBlockPassiveGenerator.Neon.class, "neonCollectorDense");
 
 	// Одноблочные механизмы 2.19d: буфер, мусорка, интерфейс машины, активный охладитель
 	NCBlocks.buffer = new BlockSimpleMachine("buffer", net.minecraft.block.material.Material.iron, TileBuffer.class).setBlockName("buffer");
@@ -1116,6 +1142,10 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.bucketSodiumSulfate, "bucket_sodiumSulfate");
 	NCItems.bucketPotassiumSulfate = new ItemBucketNC(NCBlocks.blockPotassiumSulfate).setUnlocalizedName("bucket_potassiumSulfate").setCreativeTab(NuclearCraft.tabNC);
 	GameRegistry.registerItem(NCItems.bucketPotassiumSulfate, "bucket_potassiumSulfate");
+	NCItems.bucketArgon = new ItemBucketNC(NCBlocks.blockArgon).setUnlocalizedName("bucket_argon").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketArgon, "bucket_argon");
+	NCItems.bucketNeon = new ItemBucketNC(NCBlocks.blockNeon).setUnlocalizedName("bucket_neon").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketNeon, "bucket_neon");
 	GameRegistry.registerItem(NCItems.lithiumIonCell = new ItemLithiumIonCell(), "lithiumIonCell");
 	GameRegistry.registerItem(NCItems.geiger = new ItemGeigerCounter(), "geiger");
 	GameRegistry.registerItem(NCItems.radX = new ItemRadX(), "radX");

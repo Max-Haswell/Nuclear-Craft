@@ -179,6 +179,9 @@ public final class NCConfig {
 	// Инфильтратор (большая машина 2.19d): числа как в апстриме.
 	NuclearCraft.infiltratorTime = config.getInt("Infiltrator Process Time", "1.0: RF Machines", 1600, 20, 128000, "Базовое время операции инфильтратора, тиков");
 	NuclearCraft.infiltratorPower = config.getInt("Infiltrator Process Power", "1.0: RF Machines", 320, 1, 128000, "Расход энергии инфильтратора, RF/т");
+	NuclearCraft.infiltratorPressureFluids = config.getStringList("Infiltrator Pressure Fluids", "1.0: RF Machines",
+		new String[] {"nitrogen@0.8", "argon@0.9", "neon@0.9", "helium@1.0", "liquidHelium@1.0"},
+		"Газы давления инфильтратора: имя_жидкости@эффективность, по одному в строке.\nПорядок и числа — как machine_infiltrator_pressure_fluid_efficiency в 2.19d.");
 	NuclearCraft.electrolyserSpeed = config.getInt("Electrolyser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserEfficiency = config.getInt("Electrolyser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.oxidiserSpeed = config.getInt("Oxidiser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");

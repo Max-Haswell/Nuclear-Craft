@@ -39,7 +39,11 @@ public class TilePassiveGenerator extends TileEntity implements IFluidHandler {
 		/** Булыжник — генератор булыжника. */
 		COBBLESTONE,
 		/** Азот — сборщик азота. */
-		NITROGEN
+		NITROGEN,
+		/** Аргон — сборщик аргона (газ давления инфильтратора). */
+		ARGON,
+		/** Неон — сборщик неона (газ давления инфильтратора). */
+		NEON
 	}
 
 	/** Сколько тиков между порциями ресурса при плотности ×1. */
@@ -71,8 +75,16 @@ public class TilePassiveGenerator extends TileEntity implements IFluidHandler {
 
 	private Fluid producedFluid() {
 		String name;
-		if (type == Type.HELIUM) name = "helium";
-		else if (type == Type.WATER) name = "water";
+		if (type == Type.HELIUM) {
+			// Гелий в порте зарегистрирован как «NuclearCraft.liquidHelium»
+			// (класс FluidHelium), поэтому сначала пробуем короткое имя — его
+			// может занять другой мод, — и только потом своё.
+			Fluid helium = FluidRegistry.getFluid("helium");
+			return helium != null ? helium : nc.NuclearCraft.liquidHelium;
+		}
+		if (type == Type.WATER) name = "water";
+		else if (type == Type.ARGON) name = "argon";
+		else if (type == Type.NEON) name = "neon";
 		else name = "nitrogen";
 		return FluidRegistry.getFluid(name);
 	}

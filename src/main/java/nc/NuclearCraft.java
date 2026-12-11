@@ -320,6 +320,8 @@ public class NuclearCraft {
 	/** Инфильтратор: базовое время операции и расход энергии. */
 	public static int infiltratorTime;
 	public static int infiltratorPower;
+	/** Газы давления инфильтратора: имя_жидкости@эффективность. */
+	public static String[] infiltratorPressureFluids;
 	public static int electrolyserSpeed;
 	public static int electrolyserEfficiency;
 	public static int oxidiserSpeed;
@@ -677,6 +679,9 @@ public class NuclearCraft {
 	public static Fluid copperSulfate;
 	public static Fluid sodiumSulfate;
 	public static Fluid potassiumSulfate;
+	/** Газы давления инфильтратора 2.19d. */
+	public static Fluid argon;
+	public static Fluid neon;
 	
 	@SidedProxy(clientSide = "nc.proxy.ClientProxy", serverSide = "nc.proxy.CommonProxy")
 	public static CommonProxy NCProxy;

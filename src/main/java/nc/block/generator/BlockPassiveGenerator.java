@@ -28,7 +28,11 @@ public class BlockPassiveGenerator extends BlockContainer {
 		HELIUM("heliumCollector"),
 		WATER("waterSource"),
 		COBBLESTONE("cobblestoneGenerator"),
-		NITROGEN("nitrogenCollector");
+		NITROGEN("nitrogenCollector"),
+		/** Аргон — тяжёлый инертный газ, лучший после гелия газ давления. */
+		ARGON("argonCollector"),
+		/** Неон — инертный газ с той же эффективностью, что и аргон. */
+		NEON("neonCollector");
 
 		public final String textureName;
 
@@ -77,6 +81,8 @@ public class BlockPassiveGenerator extends BlockContainer {
 		if (type == Type.HELIUM) tileType = TilePassiveGenerator.Type.HELIUM;
 		else if (type == Type.WATER) tileType = TilePassiveGenerator.Type.WATER;
 		else if (type == Type.NITROGEN) tileType = TilePassiveGenerator.Type.NITROGEN;
+		else if (type == Type.ARGON) tileType = TilePassiveGenerator.Type.ARGON;
+		else if (type == Type.NEON) tileType = TilePassiveGenerator.Type.NEON;
 		else tileType = TilePassiveGenerator.Type.COBBLESTONE;
 		return new TilePassiveGenerator(tileType, density);
 	}

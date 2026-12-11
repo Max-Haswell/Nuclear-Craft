@@ -16,6 +16,7 @@ public class ContainerInfiltrator extends Container {
 	private int lastChambers;
 	private int lastHeating;
 	private int lastPressure;
+	private int lastEfficiency;
 
 	public ContainerInfiltrator(InventoryPlayer inventory, TileInfiltratorMultiblock tile) {
 		this.tile = tile;
@@ -39,6 +40,7 @@ public class ContainerInfiltrator extends Container {
 		crafting.sendProgressBarUpdate(this, 1, tile.chambers);
 		crafting.sendProgressBarUpdate(this, 2, tile.heatingUnits);
 		crafting.sendProgressBarUpdate(this, 3, tile.pressurePercent);
+		crafting.sendProgressBarUpdate(this, 4, tile.pressureEfficiencyPercent);
 	}
 
 	public void detectAndSendChanges() {
@@ -49,11 +51,13 @@ public class ContainerInfiltrator extends Container {
 			if (lastChambers != tile.chambers) crafting.sendProgressBarUpdate(this, 1, tile.chambers);
 			if (lastHeating != tile.heatingUnits) crafting.sendProgressBarUpdate(this, 2, tile.heatingUnits);
 			if (lastPressure != tile.pressurePercent) crafting.sendProgressBarUpdate(this, 3, tile.pressurePercent);
+			if (lastEfficiency != tile.pressureEfficiencyPercent) crafting.sendProgressBarUpdate(this, 4, tile.pressureEfficiencyPercent);
 		}
 		lastProgress = tile.progress;
 		lastChambers = tile.chambers;
 		lastHeating = tile.heatingUnits;
 		lastPressure = tile.pressurePercent;
+		lastEfficiency = tile.pressureEfficiencyPercent;
 	}
 
 	public void updateProgressBar(int id, int value) {
@@ -61,6 +65,7 @@ public class ContainerInfiltrator extends Container {
 		if (id == 1) tile.chambers = value;
 		if (id == 2) tile.heatingUnits = value;
 		if (id == 3) tile.pressurePercent = value;
+		if (id == 4) tile.pressureEfficiencyPercent = value;
 	}
 
 	public boolean canInteractWith(EntityPlayer player) {

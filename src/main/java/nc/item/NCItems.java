@@ -119,6 +119,8 @@ public class NCItems {
 	public static Item bucketCopperSulfate;
 	public static Item bucketSodiumSulfate;
 	public static Item bucketPotassiumSulfate;
+	public static Item bucketArgon;
+	public static Item bucketNeon;
 	/** Литий-ионный элемент 2.19d. */
 	public static Item lithiumIonCell;
 	public static Item geiger;

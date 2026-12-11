@@ -309,6 +309,8 @@ public class NCBlocks {
 	public static Block blockDenseSteam;
 	public static Block blockSuperdenseSteam;
 	public static Block blockNitrogen;
+	public static Block blockArgon;
+	public static Block blockNeon;
 	
 	public static Block geigerBlock;
 	public static Block scrubber;
@@ -333,6 +335,12 @@ public class NCBlocks {
 	public static Block nitrogenCollector;
 	public static Block nitrogenCollectorCompact;
 	public static Block nitrogenCollectorDense;
+	public static Block argonCollector;
+	public static Block argonCollectorCompact;
+	public static Block argonCollectorDense;
+	public static Block neonCollector;
+	public static Block neonCollectorCompact;
+	public static Block neonCollectorDense;
 	
 	public static Block buffer;
 	public static Block bin;

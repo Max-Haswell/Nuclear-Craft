@@ -43,8 +43,11 @@ public class GuiInfiltrator extends GuiContainer {
 		}
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.infiltrator.chambers") + ": " + tile.chambers, 8, 18, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.infiltrator.heating") + ": " + tile.heatingUnits, 8, 30, color);
+		// Заполнение бака и эффективность газа в нём — разные величины:
+		// бак можно залить доверху плохим газом (азот 0,8) и наоборот.
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.infiltrator.pressure") + ": " + tile.pressurePercent + "%", 8, 42, color);
-		fontRendererObj.drawString(StatCollector.translateToLocal("gui.infiltrator.time") + ": " + tile.processTime, 8, 54, color);
-		fontRendererObj.drawString(tile.storage.getEnergyStored() + " RF", 8, 66, color);
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.infiltrator.gas_efficiency") + ": " + tile.pressureEfficiencyPercent + "%", 8, 54, color);
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.infiltrator.time") + ": " + tile.processTime, 8, 66, color);
+		fontRendererObj.drawString(tile.storage.getEnergyStored() + " RF", 8, 78, color);
 	}
 }
