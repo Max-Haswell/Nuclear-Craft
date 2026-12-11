@@ -26,7 +26,7 @@ public class ItemBlockLargeMachinePort extends ItemBlockMultiblockPart {
 	@Override
 	public int getMetadata(int meta) {
 		// Без этого все варианты порта ставились бы как энергопорт.
-		return meta & 3;
+		return meta & 7;
 	}
 
 	@SuppressWarnings({ "rawtypes", "unchecked" })
@@ -39,10 +39,11 @@ public class ItemBlockLargeMachinePort extends ItemBlockMultiblockPart {
 
 	/** Ключ подписи по метаданным варианта. */
 	public static String kindKey(int meta) {
-		switch (meta & 3) {
+		switch (meta & 7) {
 			case 1: return "gui.port.fluid";
 			case 2: return "gui.port.item";
 			case 3: return "gui.port.redstone";
+			case 4: return "gui.port.computer";
 			default: return "gui.port.energy";
 		}
 	}

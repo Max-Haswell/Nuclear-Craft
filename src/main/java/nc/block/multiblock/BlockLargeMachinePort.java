@@ -26,14 +26,15 @@ import nc.NuclearCraft;
  * работает с соседями, но порт делает подключение предсказуемым: игрок
  * ставит его туда, где хочет точку входа.
  *
- * Метаданные: 0 — энергопорт, 1 — жидкостный, 2 — предметный, 3 — редстоун.
+ * Метаданные: 0 — энергопорт, 1 — жидкостный, 2 — предметный, 3 — редстоун,
+ * 4 — компьютерный (как {@code machine_computer_port} в апстриме).
  */
 public class BlockLargeMachinePort extends Block {
 
-	public static final int ENERGY = 0, FLUID = 1, ITEM = 2, REDSTONE = 3;
+	public static final int ENERGY = 0, FLUID = 1, ITEM = 2, REDSTONE = 3, COMPUTER = 4;
 
 	private final String machineId;
-	private final String[] names = { "port_energy", "port_fluid", "port_item", "port_redstone" };
+	private final String[] names = { "port_energy", "port_fluid", "port_item", "port_redstone", "port_computer" };
 
 	@SideOnly(Side.CLIENT)
 	private IIcon[] icons;

@@ -614,12 +614,13 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.decayPoolMultiblockGlass, 4), true, new Object[] {"A A", " B ", 'A', Blocks.glass, 'B', "plateLead"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.decayPoolMultiblockCell, 1), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', "ingotThorium"}));
 	// Порты больших машин: энергия, жидкость, предметы, редстоун.
-	for (int meta = 0; meta < 4; meta++) {
-		Object middle = meta == 0 ? "ingotGold" : meta == 1 ? "plateLead" : meta == 2 ? "plateIron" : "dustRedstone";
+	for (int meta = 0; meta < 5; meta++) {
+		Object middle = meta == 0 ? "ingotGold" : meta == 1 ? "plateLead" : meta == 2 ? "plateIron" : meta == 3 ? "dustRedstone" : new ItemStack(NCItems.parts, 1, 18);
 		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.distillerPort, 1, meta), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "plateIron", 'C', middle}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.electrolyserPort, 1, meta), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "plateIron", 'C', middle}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.assemblerMultiblockPort, 1, meta), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "plateIron", 'C', middle}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.decayPoolMultiblockPort, 1, meta), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "plateIron", 'C', middle}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.infiltratorPort, 1, meta), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "plateIron", 'C', middle}));
 	}
 	// Мультиблок-инфильтратор: контроллер, корпус, камеры давления и нагреватели.
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.infiltratorControllerIdle), true, new Object[] {"ABA", "BCB", "ADA", 'A', "plateIron", 'B', "plateReinforced", 'C', new ItemStack(NCBlocks.machineBlock), 'D', new ItemStack(NCItems.parts, 1, 20)}));
@@ -628,10 +629,6 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.infiltratorGlass, 4), true, new Object[] {"A A", " B ", 'A', Blocks.glass, 'B', "plateLead"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.infiltratorPressureChamber, 1), true, new Object[] {"AAA", "ABA", "AAA", 'A', "plateLead", 'B', "ingotSteel"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.infiltratorHeatingUnit, 1), true, new Object[] {"A A", "ABA", "A A", 'A', "ingotCopper", 'B', "dustRedstone"}));
-	for (int meta = 0; meta < 4; meta++) {
-		Object middle = meta == 0 ? "ingotGold" : meta == 1 ? "plateLead" : meta == 2 ? "plateIron" : "dustRedstone";
-		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.infiltratorPort, 1, meta), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "plateIron", 'C', middle}));
-	}
 	// Диафрагмы: стальная, полиэфирсульфоновая (пластик) и цирфоновая (цирконий).
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.machineDiaphragmSinteredSteel, 2), true, new Object[] {"AAA", "ABA", "AAA", 'A', "ingotSteel", 'B', "dustHardCarbon"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.machineDiaphragmPolyethersulfone, 2), true, new Object[] {"AAA", "ABA", "AAA", 'A', new ItemStack(NCItems.parts, 1, 20), 'B', "dustSulfur"}));

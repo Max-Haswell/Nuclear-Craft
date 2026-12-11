@@ -1638,3 +1638,4 @@ nc.tooltip.sieve_polytetrafluoroethene=Ситовая сборка дистил�
 nc.tooltip.sieve_hastelloy=Ситовая сборка дистиллера: эффективность 1,0 — лучшая разделяющая способность.
 gui.distiller.sieves=Сит
 gui.electrolyser.diaphragms=Диафрагмы
+gui.port.computer=Компьютерный порт: терминал для управления машиной.
