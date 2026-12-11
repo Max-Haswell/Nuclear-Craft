@@ -38,6 +38,11 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 	public int electrodes;
 	/** Диафрагмы в полости: их эффективность входит в скорость. */
 	public int diaphragms;
+	/** Катоды и аноды в полости: их эффективность перемножается в скорости. */
+	public int cathodes;
+	public int anodes;
+	/** Множитель лучшей пары катод+анод, в процентах (для интерфейса). */
+	public int electrodeEfficiencyPercent = 100;
 	public int progress;
 	public int processTime = 160;
 	/** Сколько энергии уходит за тик работы. */
@@ -97,6 +102,8 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 	private void countElectrodes() {
 		electrodes = 0;
 		diaphragms = 0;
+		cathodes = 0;
+		anodes = 0;
 		if (complete != 1) return;
 		int meta = getBlockMetadata();
 		for (int x = 1; x <= x1 - 1; x++) {
@@ -104,6 +111,8 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 				for (int z = z0 + 1; z <= z1 - 1; z++) {
 					Block block = worldBlock(x, y, z, meta);
 					if (block == NCBlocks.electrolyserElectrode) electrodes++;
+					else if (block == NCBlocks.electrolyserCathode) cathodes++;
+					else if (block == NCBlocks.electrolyserAnode) anodes++;
 					else if (nc.util.MachineParts.diaphragmIndex(block) >= 0) diaphragms++;
 				}
 			}
@@ -118,7 +127,46 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 	private void recalculateTime() {
 		double speed = Math.min(2D, 1D + electrodes * 0.125D);
 		speed *= nc.util.MachineParts.bestDiaphragmEfficiency(diaphragmCounts());
+		// Катоды и аноды из 2.19d: их эффективности перемножаются, как
+		// cathodeEfficiency * anodeEfficiency в ElectrolyzerLogic.
+		double electrodesBonus = cathodeEfficiency() * anodeEfficiency();
+		electrodeEfficiencyPercent = (int) Math.round(100D * electrodesBonus);
+		speed *= electrodesBonus;
 		processTime = (int) Math.max(40, Math.round(160D / speed));
+	}
+
+	/** Лучший катод полости (1,0, если катодов нет). */
+	private double cathodeEfficiency() {
+		int[] counts = new int[3];
+		if (complete != 1) return 1D;
+		int meta = getBlockMetadata();
+		for (int x = 1; x <= x1 - 1; x++) {
+			for (int y = y0 + 1; y <= y1 - 1; y++) {
+				for (int z = z0 + 1; z <= z1 - 1; z++) {
+					if (worldBlock(x, y, z, meta) == NCBlocks.electrolyserCathode) {
+						counts[Math.min(2, Math.max(0, worldMeta(x, y, z, meta)))]++;
+					}
+				}
+			}
+		}
+		return nc.util.MachineParts.bestCathodeEfficiency(counts);
+	}
+
+	/** Лучший анод полости (1,0, если анодов нет). */
+	private double anodeEfficiency() {
+		int[] counts = new int[3];
+		if (complete != 1) return 1D;
+		int meta = getBlockMetadata();
+		for (int x = 1; x <= x1 - 1; x++) {
+			for (int y = y0 + 1; y <= y1 - 1; y++) {
+				for (int z = z0 + 1; z <= z1 - 1; z++) {
+					if (worldBlock(x, y, z, meta) == NCBlocks.electrolyserAnode) {
+						counts[Math.min(2, Math.max(0, worldMeta(x, y, z, meta)))]++;
+					}
+				}
+			}
+		}
+		return nc.util.MachineParts.bestAnodeEfficiency(counts);
 	}
 
 	private int[] diaphragmCounts() {
@@ -302,6 +350,8 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		progress = nbt.getInteger("progress");
 		electrodes = nbt.getInteger("electrodes");
 		diaphragms = nbt.getInteger("diaphragms");
+		cathodes = nbt.getInteger("cathodes");
+		anodes = nbt.getInteger("anodes");
 		processTime = nbt.getInteger("processTime");
 		slots = new ItemStack[5];
 		net.minecraft.nbt.NBTTagList list = nbt.getTagList("Items", 10);
@@ -318,6 +368,8 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		nbt.setInteger("progress", progress);
 		nbt.setInteger("electrodes", electrodes);
 		nbt.setInteger("diaphragms", diaphragms);
+		nbt.setInteger("cathodes", cathodes);
+		nbt.setInteger("anodes", anodes);
 		nbt.setInteger("processTime", processTime);
 		net.minecraft.nbt.NBTTagList list = new net.minecraft.nbt.NBTTagList();
 		for (int i = 0; i < slots.length; i++) {

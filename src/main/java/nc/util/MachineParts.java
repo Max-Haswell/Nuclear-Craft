@@ -26,8 +26,20 @@ public final class MachineParts {
 	/** Множители эффективности ситовых сборок: сталь, ПТФЭ, хастеллой. */
 	public static final double[] SIEVE_EFFICIENCY = { 0.8D, 0.9D, 1D };
 
+	/**
+	 * Катоды и аноды большого электролизёра: в апстриме это
+	 * {@code machine_cathode_efficiency} и {@code machine_anode_efficiency} —
+	 * списки вида «блок@эффективность», а скорость считается как
+	 * произведение эффективности катода и анода. Здесь те же числа для
+	 * трёх вариантов каждого электрода.
+	 */
+	public static final double[] CATHODE_EFFICIENCY = { 0.6D, 0.8D, 1D };
+	public static final double[] ANODE_EFFICIENCY = { 0.6D, 0.8D, 1D };
+
 	public static final String[] DIAPHRAGM_NAMES = { "sinteredSteel", "polyethersulfone", "zirfon" };
 	public static final String[] SIEVE_NAMES = { "steel", "polytetrafluoroethene", "hastelloy" };
+	public static final String[] CATHODE_NAMES = { "cathode_iron", "cathode_steel", "cathode_zirconium" };
+	public static final String[] ANODE_NAMES = { "anode_copper", "anode_tin", "anode_tinsilver" };
 
 	/** Блок по метаданным или null, если вариант неизвестен. */
 	public static Block diaphragm(int meta) {
@@ -48,6 +60,11 @@ public final class MachineParts {
 		}
 	}
 
+	/** Блоки катодов и анодов: по три варианта, вариант — метаданные. */
+	public static Block cathodes() { return NCBlocks.electrolyserCathode; }
+
+	public static Block anodes() { return NCBlocks.electrolyserAnode; }
+
 	/** Индекс варианта диафрагмы или -1. */
 	public static int diaphragmIndex(Block block) {
 		for (int i = 0; i < 3; i++) if (diaphragm(i) == block) return i;
@@ -58,6 +75,28 @@ public final class MachineParts {
 	public static int sieveIndex(Block block) {
 		for (int i = 0; i < 3; i++) if (sieve(i) == block) return i;
 		return -1;
+	}
+
+	/**
+	 * Эффективность лучшего катода и лучшего анода: произведение этих чисел
+	 * входит в скорость электролизёра. Если электродов какого-то вида нет,
+	 * множитель этого вида считается единичным — машина работает и без них,
+	 * но медленнее, чем с платиновым анодом и циркониевым катодом.
+	 */
+	public static double bestCathodeEfficiency(int[] counts) {
+		return best(counts, CATHODE_EFFICIENCY);
+	}
+
+	public static double bestAnodeEfficiency(int[] counts) {
+		return best(counts, ANODE_EFFICIENCY);
+	}
+
+	private static double best(int[] counts, double[] efficiency) {
+		double best = 1D;
+		for (int i = 0; i < counts.length && i < efficiency.length; i++) {
+			if (counts[i] > 0) best = Math.max(best, efficiency[i]);
+		}
+		return best;
 	}
 
 	/** Лучшая из найденных диафрагм даёт множитель эффективности (1.0, если их нет). */

@@ -15,6 +15,9 @@ public class ContainerElectrolyserMulti extends Container {
 	private int lastProgress;
 	private int lastElectrodes;
 	private int lastDiaphragms;
+	private int lastCathodes;
+	private int lastAnodes;
+	private int lastElectrodeEfficiency;
 
 	public ContainerElectrolyserMulti(InventoryPlayer inventory, TileElectrolyserMultiblock tile) {
 		this.tile = tile;
@@ -38,6 +41,9 @@ public class ContainerElectrolyserMulti extends Container {
 		crafting.sendProgressBarUpdate(this, 0, tile.progress);
 		crafting.sendProgressBarUpdate(this, 1, tile.electrodes);
 		crafting.sendProgressBarUpdate(this, 2, tile.diaphragms);
+		crafting.sendProgressBarUpdate(this, 3, tile.cathodes);
+		crafting.sendProgressBarUpdate(this, 4, tile.anodes);
+		crafting.sendProgressBarUpdate(this, 5, tile.electrodeEfficiencyPercent);
 	}
 
 	public void detectAndSendChanges() {
@@ -47,16 +53,25 @@ public class ContainerElectrolyserMulti extends Container {
 			if (lastProgress != tile.progress) crafting.sendProgressBarUpdate(this, 0, tile.progress);
 			if (lastElectrodes != tile.electrodes) crafting.sendProgressBarUpdate(this, 1, tile.electrodes);
 			if (lastDiaphragms != tile.diaphragms) crafting.sendProgressBarUpdate(this, 2, tile.diaphragms);
+			if (lastCathodes != tile.cathodes) crafting.sendProgressBarUpdate(this, 3, tile.cathodes);
+			if (lastAnodes != tile.anodes) crafting.sendProgressBarUpdate(this, 4, tile.anodes);
+			if (lastElectrodeEfficiency != tile.electrodeEfficiencyPercent) crafting.sendProgressBarUpdate(this, 5, tile.electrodeEfficiencyPercent);
 		}
 		lastProgress = tile.progress;
 		lastElectrodes = tile.electrodes;
 		lastDiaphragms = tile.diaphragms;
+		lastCathodes = tile.cathodes;
+		lastAnodes = tile.anodes;
+		lastElectrodeEfficiency = tile.electrodeEfficiencyPercent;
 	}
 
 	public void updateProgressBar(int id, int value) {
 		if (id == 0) tile.progress = value;
 		if (id == 1) tile.electrodes = value;
 		if (id == 2) tile.diaphragms = value;
+		if (id == 3) tile.cathodes = value;
+		if (id == 4) tile.anodes = value;
+		if (id == 5) tile.electrodeEfficiencyPercent = value;
 	}
 
 	public boolean canInteractWith(EntityPlayer player) {

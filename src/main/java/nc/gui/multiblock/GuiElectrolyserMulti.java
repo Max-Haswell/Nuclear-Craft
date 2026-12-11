@@ -42,6 +42,10 @@ public class GuiElectrolyserMulti extends GuiContainer {
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.electrolyser.diaphragms") + ": " + tile.diaphragms, 8, 44, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.time") + ": " + tile.processTime + " "
 			+ StatCollector.translateToLocal("gui.ticks"), 8, 32, color);
-		fontRendererObj.drawString(tile.storage.getEnergyStored() + " RF", 8, 56, color);
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.electrolyser.cathodes") + ": " + tile.cathodes, 8, 56, color);
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.electrolyser.anodes") + ": " + tile.anodes, 8, 68, color);
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.electrolyser.electrode_efficiency") + ": "
+			+ tile.electrodeEfficiencyPercent + "%", 8, 80, color);
+		fontRendererObj.drawString(tile.storage.getEnergyStored() + " RF", 8, 92, color);
 	}
 }

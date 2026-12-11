@@ -27,6 +27,34 @@ public class ItemBlockMultiblockPart extends ItemBlockNC {
 	public ItemBlockMultiblockPart(Block block, String tipKey) {
 		super(block, text(tipKey));
 		this.tipKey = tipKey;
+		// Блок с вариантами показывает их в творческой вкладке и в NEI, а
+		// предмету для этого нужен флаг подтипов: иначе все три катода
+		// получили бы метаданные 0.
+		if (block instanceof nc.block.multiblock.BlockMultiblockPart
+				&& ((nc.block.multiblock.BlockMultiblockPart) block).variantCount() > 1) {
+			setHasSubtypes(true);
+		}
+	}
+
+	/** Метаданные варианта сохраняются при установке блока. */
+	@Override
+	public int getMetadata(int meta) {
+		return meta;
+	}
+
+	/**
+	 * Имя варианта: у блока с несколькими вариантами к имени дописывается
+	 * номер метаданных, как у предметов мода. Иначе все три катода в
+	 * инвентаре назывались бы одинаково.
+	 */
+	@Override
+	public String getUnlocalizedName(net.minecraft.item.ItemStack stack) {
+		String base = super.getUnlocalizedName(stack);
+		if (field_150939_a instanceof nc.block.multiblock.BlockMultiblockPart
+				&& ((nc.block.multiblock.BlockMultiblockPart) field_150939_a).variantCount() > 1) {
+			return base + "." + stack.getItemDamage();
+		}
+		return base;
 	}
 
 	/** Ключ подсказки — пригодится отладке и NEI. */

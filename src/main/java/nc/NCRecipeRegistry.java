@@ -638,6 +638,19 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.machineSieveAssemblySteel, 2), true, new Object[] {"ABA", "BAB", "ABA", 'A', "ingotSteel", 'B', new ItemStack(NCItems.parts, 1, 10)}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.machineSieveAssemblyPolytetrafluoroethene, 2), true, new Object[] {"ABA", "BAB", "ABA", 'A', new ItemStack(NCItems.parts, 1, 20), 'B', "dustFluorite"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.machineSieveAssemblyHastelloy, 2), true, new Object[] {"ABA", "BAB", "ABA", 'A', "ingotHSLASteel", 'B', "ingotNickel"}));
+
+	// Катоды и аноды большого электролизёра: апстримные материалы из
+	// machine_cathode_efficiency (Iron, Nickel, Molybdenum, Cobalt, Platinum,
+	// Palladium) и machine_anode_efficiency (CopperOxide, TinOxide,
+	// NickelOxide, CobaltOxide, RutheniumOxide, IridiumOxide). В порте по три
+	// ступени из того, что есть: железо/сталь/цирконий и медь/олово/оловянная
+	// бронза. Числа эффективности — как первые три записи апстримных списков.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.electrolyserCathode, 2, 0), true, new Object[] {" A ", "ABA", " A ", 'A', "ingotIron", 'B', new ItemStack(NCItems.parts, 1, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.electrolyserCathode, 2, 1), true, new Object[] {" A ", "ABA", " A ", 'A', "ingotSteel", 'B', new ItemStack(NCItems.parts, 1, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.electrolyserCathode, 2, 2), true, new Object[] {" A ", "ABA", " A ", 'A', "ingotZirconium", 'B', new ItemStack(NCItems.parts, 1, 1)}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.electrolyserAnode, 2, 0), true, new Object[] {" A ", "ABA", " A ", 'A', "ingotCopper", 'B', "dustCopper"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.electrolyserAnode, 2, 1), true, new Object[] {" A ", "ABA", " A ", 'A', "ingotTin", 'B', "dustTin"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.electrolyserAnode, 2, 2), true, new Object[] {" A ", "ABA", " A ", 'A', "ingotTinSilver", 'B', "dustSilver"}));
 	// Обшив брони экраном: один рецепт на все подходящие части. Условия
 	// (что броня, что не в чёрном списке, вкл/выкл) решает сам рецепт —
 	// см. nc.radiation.RadArmorRecipe.

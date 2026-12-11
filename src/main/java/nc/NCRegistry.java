@@ -1485,6 +1485,13 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.electrolyserGlass, ItemBlockMultiblockPart.class, "electrolyserGlass", "nc.tooltip.electrolyser_glass");
 	NCBlocks.electrolyserElectrode = new BlockMultiblockPart("multiblock/electrolyser", false, "electrode").setBlockName("electrolyserElectrode").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.electrolyserElectrode, ItemBlockMultiblockPart.class, "electrolyserElectrode", "nc.tooltip.electrolyser_electrode");
+	// Катоды и аноды большого электролизёра из 2.19d: в апстриме их
+	// эффективность задают machine_cathode_efficiency и machine_anode_efficiency
+	// списками «блок@число»; здесь те же материалы трёх ступеней.
+	NCBlocks.electrolyserCathode = new BlockMultiblockPart("multiblock/electrolyser", false, "cathode_iron", "cathode_steel", "cathode_zirconium").setBlockName("electrolyserCathode").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.electrolyserCathode, ItemBlockMultiblockPart.class, "electrolyserCathode", "nc.tooltip.electrolyser_cathode");
+	NCBlocks.electrolyserAnode = new BlockMultiblockPart("multiblock/electrolyser", false, "anode_copper", "anode_tin", "anode_tinsilver").setBlockName("electrolyserAnode").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.electrolyserAnode, ItemBlockMultiblockPart.class, "electrolyserAnode", "nc.tooltip.electrolyser_anode");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileElectrolyserMultiblock.class, "electrolyserMultiblockNC");
 	// --- Мультиблок-сборщик ---
 	NCBlocks.assemblerMultiblockControllerIdle = new nc.block.multiblock.BlockAssemblerMultiblockController(false).setBlockName("assemblerMultiblockControllerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);

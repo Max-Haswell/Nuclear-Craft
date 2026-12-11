@@ -57,6 +57,11 @@ public class BlockMultiblockPart extends Block {
 		}
 	}
 
+	/** Сколько вариантов у блока: 1 — обычный блок, больше — метаданные. */
+	public int variantCount() {
+		return names.length;
+	}
+
 	@SideOnly(Side.CLIENT)
 	@Override
 	public IIcon getIcon(int side, int meta) {

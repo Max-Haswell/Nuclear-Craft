@@ -113,6 +113,9 @@ public class NCBlocks {
 	public static Block electrolyserWall;
 	public static Block electrolyserGlass;
 	public static Block electrolyserElectrode;
+	/** Катоды (железо, сталь, цирконий) и аноды (медь, олово, платина) — мета 0..2. */
+	public static Block electrolyserCathode;
+	public static Block electrolyserAnode;
 	/** Мультиблок-сборщик: контроллер, корпус и ядра. */
 	public static Block assemblerMultiblockControllerIdle;
 	public static Block assemblerMultiblockControllerActive;
