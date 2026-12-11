@@ -16,6 +16,19 @@ public class HastenerRecipes extends NCRecipeHelper {
 	}
 
 	public void addRecipes() {
+		// Цепочка распада пыли деления (DecayHastenerRecipes в 2.19d):
+		// обогащённый протактинием торий даёт торий-уран, протактиний-233 —
+		// уран-233, продукты деления — стабильные металлы.
+		addRecipe(new ItemStack(NCItems.fissionDust, 1, 3), new ItemStack(NCItems.material, 1, 27));
+		addRecipe(new ItemStack(NCItems.fissionDust, 1, 4), new ItemStack(NCItems.material, 1, 28));
+		addRecipe(new ItemStack(NCItems.fissionDust, 1, 5), oreStack("dustZirconium", 1));
+		addRecipe(new ItemStack(NCItems.fissionDust, 1, 1), oreStack("dustLead", 1));
+		addRecipe(new ItemStack(NCItems.fissionDust, 1, 2), oreStack("dustLead", 1));
+		addRecipe(new ItemStack(NCItems.fissionDust, 1, 0), oreStack("dustLead", 1));
+		// Цезий-137 распадается в барий, а стронций-90 — в цирконий; бариевой
+		// пыли в порте нет, поэтому осадок у цезия — свинец, как у остальных
+		// тяжёлых продуктов деления.
+		addRecipe(new ItemStack(NCItems.fissionDust, 1, 8), oreStack("dustLead", 1));
 		addRecipe("U238Base", "Th230Base");
 		addRecipe("U235Base", "dustLead");
 		addRecipe("U233Base", "dustLead");

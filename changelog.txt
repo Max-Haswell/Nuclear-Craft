@@ -7,6 +7,9 @@ v1.9.186
   с шансом 1/50 висмут, радий и молибден, как в апстримном DropHandler
 * Облучатель: торий (слиток или пыль) → обогащённая протактинием пыль,
   она → протактиний-233, по образцу FissionIrradiatorRecipes
+* Горячий распад (Hastener): пыль деления распадается по цепочке
+  DecayHastenerRecipes — TBP -> торий-уран, протактиний-233 -> уран-233,
+  стронций-90 -> цирконий, остальные -> свинец
 * Пыль зарегистрирована в словаре руд: dustBismuth, dustRadium, dustPolonium,
   dustTBP, dustProtactinium233, dustStrontium90, dustMolybdenum,
   dustRuthenium106, dustCesium137, dustPromethium147, dustEuropium155
