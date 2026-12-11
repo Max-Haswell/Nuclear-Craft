@@ -134,7 +134,8 @@ public class RadiationHandler {
 			for (int y = y0; y <= y1; y++) {
 				for (int z = z0; z <= z1; z++) {
 					if (world.isAirBlock(x, y, z)) continue;
-					double block = RadiationSources.ofBlock(world.getBlock(x, y, z));
+					double block = RadiationSources.ofBlock(world.getBlock(x, y, z),
+						world.getBlockMetadata(x, y, z));
 					if (block <= 0D) continue;
 					double dx = x + 0.5D - player.posX;
 					double dy = y + 0.5D - player.posY;

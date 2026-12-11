@@ -3,6 +3,9 @@ package nc.block.decor;
 import java.util.Random;
 
 import nc.NuclearCraft;
+import nc.block.NCBlocks;
+import nc.world.NCWorlds;
+import nc.world.WorldGenGlowingMushroom;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockMushroom;
 import net.minecraft.init.Blocks;
@@ -35,7 +38,7 @@ public class BlockGlowingMushroom extends BlockMushroom {
 
 	@Override
 	public int getLightValue(IBlockAccess world, int x, int y, int z) {
-		return 10;
+		return 15;
 	}
 
 	/** Гриб приживается на земле, камне и любом твёрдом блоке сверху. */
@@ -59,6 +62,15 @@ public class BlockGlowingMushroom extends BlockMushroom {
 	public void updateTick(World world, int x, int y, int z, Random random) {
 		if (world.isRemote) return;
 		if (random.nextInt(25) != 0) return;
+
+		// In the irradiated wasteland (and the Nether), a mature glowing
+		// mushroom can occasionally grow into the upstream giant form.
+		int dimension = world.provider.dimensionId;
+		if ((dimension == NCWorlds.WASTELAND_ID || dimension == -1)
+				&& NCBlocks.glowingMushroomBlock != null && random.nextInt(120) == 0
+				&& new WorldGenGlowingMushroom().generate(world, random, x, y, z)) {
+			return;
+		}
 
 		int count = 0;
 		for (int dx = -2; dx <= 2 && count < 5; dx++) {

@@ -11,7 +11,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ItemMaterial extends ItemMeta {
 	
 	public ItemMaterial() {
-		super("materials", "materials", 150);
+		super("materials", "materials", 152);
 	}
 	
 	@SuppressWarnings({ "rawtypes" })
@@ -188,8 +188,10 @@ public class ItemMaterial extends ItemMeta {
 		    case 146: return "arsenicDust";
 		    case 147: return "sulfurDust";
 		    case 148: return "endStoneDust";
-		    case 149: return "rhodochrositeDust";
-		    default: return super.getUnlocalizedName(stack);
+	    case 149: return "rhodochrositeDust";
+	    case 150: return "Bk247";
+	    case 151: return "Cf252";
+	    default: return super.getUnlocalizedName(stack);
 	    }
 	}
 }

@@ -1731,3 +1731,22 @@ gui.solid_fission.tank=Tank
 # Solid Fuel Fission - additional labels
 gui.solid_fission.moderators=Moderators
 gui.solid_fission.steam_output=Steam
+
+tile.solidifiedCorium.name=Solidified Corium
+nc.tooltip.solidified_corium=Radioactive residue from a fission reactor meltdown. It remains dangerously hot.
+tile.wastelandPortal.name=Wasteland Portal
+tile.wastelandEarth.name=Wasteland Earth
+tile.glowingMushroomBlock.name=Glowing Mushroom Block
+tile.heavyWaterModerator.name=Heavy Water Moderator
+tile.supercoldIce.name=Supercold Ice
+nc.tooltip.supercold_ice=Made with liquid helium; contact causes severe hypothermia
+blockUranium238.name=Uranium-238 Block
+blockNeptunium237.name=Neptunium-237 Block
+blockPlutonium242.name=Plutonium-242 Block
+blockAmericium243.name=Americium-243 Block
+blockCurium246.name=Curium-246 Block
+blockBerkelium247.name=Berkelium-247 Block
+blockCalifornium252.name=Californium-252 Block
+Bk247.name=Berkelium-247
+Cf252.name=Californium-252
+item.bucket_liquidHelium.name=Bucket of Liquid Helium

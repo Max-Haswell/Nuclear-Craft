@@ -1163,6 +1163,14 @@ public class NuclearCraft {
 		OreDictionary.registerOre("blockBoron", new ItemStack(NCBlocks.blockBlock, 1, 9));
 		OreDictionary.registerOre("blockMagnesium", new ItemStack(NCBlocks.blockBlock, 1, 10));
 		OreDictionary.registerOre("blockGraphite", new ItemStack(NCBlocks.graphiteBlock));
+		// Dense blocks of radioisotopes used by the upstream fission fuel chain.
+		String[] fertileBlockOreNames = {"blockUranium238", "blockNeptunium237", "blockPlutonium242",
+			"blockAmericium243", "blockCurium246", "blockBerkelium247", "blockCalifornium252"};
+		for (int i = 0; i < fertileBlockOreNames.length; i++) {
+			OreDictionary.registerOre(fertileBlockOreNames[i], new ItemStack(NCBlocks.fertileIsotope, 1, i));
+		}
+		OreDictionary.registerOre("corium", new ItemStack(NCItems.bucketCorium));
+		OreDictionary.registerOre("solidifiedCorium", new ItemStack(NCBlocks.solidifiedCorium));
 		
 		// Parts Ore Dictionary
 		OreDictionary.registerOre("plateBasic", new ItemStack(NCItems.parts, 1, 0));
@@ -1345,6 +1353,10 @@ public class NuclearCraft {
 		OreDictionary.registerOre("tinyCf250Base", new ItemStack(NCItems.material, 1, 123));
 		OreDictionary.registerOre("tinyCf250", new ItemStack(NCItems.material, 1, 125));
 		OreDictionary.registerOre("tinyCf250Oxide", new ItemStack(NCItems.material, 1, 125));
+		OreDictionary.registerOre("Bk247", new ItemStack(NCItems.material, 1, 150));
+		OreDictionary.registerOre("Bk247Base", new ItemStack(NCItems.material, 1, 150));
+		OreDictionary.registerOre("Cf252", new ItemStack(NCItems.material, 1, 151));
+		OreDictionary.registerOre("Cf252Base", new ItemStack(NCItems.material, 1, 151));
 		
 		// Lithium and Boron Isotopes
 		OreDictionary.registerOre("Li6", new ItemStack(NCItems.material, 1, 46));

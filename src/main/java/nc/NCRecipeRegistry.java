@@ -406,6 +406,28 @@ public final class NCRecipeRegistry {
 	 * Вызывается из {@code NCRegistry.register} уже после регистрации блоков.
 	 */
 	public static void addLateRecipes() {
+		// Compact fertile isotopes into dense blocks, and recover the same nine
+		// isotope items when the block is unpacked.
+		int[] fertileIsotopeMetas = {24, 88, 34, 94, 100, 150, 151};
+		for (int i = 0; i < fertileIsotopeMetas.length; i++) {
+			GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fertileIsotope, 1, i), true,
+				new Object[] {"XXX", "XXX", "XXX", 'X', new ItemStack(NCItems.material, 1, fertileIsotopeMetas[i])}));
+			GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, fertileIsotopeMetas[i]),
+				new Object[] {new ItemStack(NCBlocks.fertileIsotope, 1, i)}));
+		}
+
+		// Heavy-water moderators are framed volumes of the existing heavy-water
+		// fluid; the filled bucket returns as an empty bucket during crafting.
+		GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.heavyWaterModerator, 1),
+			new Object[] {new ItemStack(NCItems.parts, 1, 25), NCItems.bucketHeavyWater}));
+
+		// The upstream infuser uses 50 mB per ice block. Adapt that to the
+		// bucket-only crafting API: one 1000 mB bucket yields twenty blocks.
+		GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.supercoldIce, 20),
+			new Object[] {Blocks.ice, NCItems.bucketLiquidHelium}));
+		GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.supercoldIce, 20),
+			new Object[] {Blocks.packed_ice, NCItems.bucketLiquidHelium}));
+
 		// Прозрачный электромагнит сферы: стекло и стальной корпус вокруг магнита.
 		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.fusionElectromagnetTransparentIdle, 2), true, new Object[] {" G ", "GEG", " G ", 'G', new ItemStack(Blocks.glass, 1), 'E', new ItemStack(NCBlocks.electromagnetIdle, 1)}));
 	

@@ -1,0 +1,32 @@
+# Upstream asset notice
+
+The following pixel textures were adapted from the NuclearCraft 1.12.2o source repository:
+
+- `src/main/resources/assets/nc/textures/blocks/corium/solidifiedCorium.png`
+- `src/main/resources/assets/nc/textures/blocks/decor/glowingMushroomBlockInside.png`
+- `src/main/resources/assets/nc/textures/blocks/decor/glowingMushroomBlockSkin.png`
+- `src/main/resources/assets/nc/textures/blocks/decor/glowingMushroomBlockStem.png`
+- `src/main/resources/assets/nc/textures/blocks/environment/wastelandEarth.png`
+- `src/main/resources/assets/nc/textures/blocks/environment/wastelandPortal.png`
+- `src/main/resources/assets/nc/textures/blocks/environment/wastelandPortal.png.mcmeta`
+- `src/main/resources/assets/nc/textures/blocks/fertileIsotope/uranium.png`
+- `src/main/resources/assets/nc/textures/blocks/fertileIsotope/neptunium.png`
+- `src/main/resources/assets/nc/textures/blocks/fertileIsotope/plutonium.png`
+- `src/main/resources/assets/nc/textures/blocks/fertileIsotope/americium.png`
+- `src/main/resources/assets/nc/textures/blocks/fertileIsotope/curium.png`
+- `src/main/resources/assets/nc/textures/blocks/fertileIsotope/berkelium.png`
+- `src/main/resources/assets/nc/textures/blocks/fertileIsotope/californium.png`
+- `src/main/resources/assets/nc/textures/items/materials/150.png`
+- `src/main/resources/assets/nc/textures/items/materials/151.png`
+- `src/main/resources/assets/nc/textures/blocks/reactor/heavyWaterModerator.png`
+- `src/main/resources/assets/nc/textures/blocks/reactor/supercoldIce.png`
+
+Source: https://github.com/tomdodd4598/NuclearCraft/tree/1.12.2o
+
+Copyright (c) 2020 "tomdodd4598"
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

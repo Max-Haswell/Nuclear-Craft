@@ -3,6 +3,7 @@ package nc.block.fluid;
 import java.util.Random;
 
 import nc.NuclearCraft;
+import nc.block.NCBlocks;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
@@ -14,6 +15,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.BlockFluidClassic;
 import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.common.util.ForgeDirection;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -78,6 +80,18 @@ public class BlockHelium extends BlockFluidClassic {
     public void updateTick(World world, int x, int y, int z, Random rand) {
     	super.updateTick(world, x, y, z, rand);
     	if (world.getBlock(x, y, z) == this) {
+            if (!world.isRemote && this.blockMaterial == NuclearCraft.liquidhelium && NCBlocks.supercoldIce != null) {
+                // Liquid helium freezes any water it touches into supercold ice.
+                for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
+                    int nx = x + side.offsetX;
+                    int ny = y + side.offsetY;
+                    int nz = z + side.offsetZ;
+                    net.minecraft.block.Block adjacent = world.getBlock(nx, ny, nz);
+                    if (adjacent == Blocks.water || adjacent == Blocks.flowing_water) {
+                        world.setBlock(nx, ny, nz, NCBlocks.supercoldIce, 0, 3);
+                    }
+                }
+            }
             if (this.blockMaterial == NuclearCraft.liquidhelium) {
                 int l = 0;
                 if (world.getBlock(x, y, z - 1).getMaterial() == Material.lava) {

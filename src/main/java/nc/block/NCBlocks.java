@@ -6,6 +6,7 @@ public class NCBlocks {
 	
 	public static Block blockOre;
 	public static Block blockBlock;
+	public static Block fertileIsotope;
 	public static Block nuclearFurnaceIdle;
 	public static Block nuclearFurnaceActive;
 	public static Block furnaceIdle;
@@ -298,6 +299,7 @@ public class NCBlocks {
 	public static Block blockAcid;
 	/** Вода и её изотопные ступени, сероводород. */
 	public static Block blockHeavyWater;
+	public static Block heavyWaterModerator;
 	public static Block blockLightWater;
 	public static Block blockSemiHeavyWater;
 	public static Block blockHydrogenSulfide;
@@ -308,6 +310,7 @@ public class NCBlocks {
 	public static Block blockCoolant;
 	public static Block blockHotCoolant;
 	public static Block blockCorium;
+	public static Block solidifiedCorium;
 	public static Block blockCryotheum;
 	public static Block blockFissionFuel;
 	public static Block blockFlammable;
@@ -339,6 +342,9 @@ public class NCBlocks {
 	public static Block steamDecompressor;
 	public static Block denseSteamDecompressor;
 	public static Block glowingMushroom;
+	public static Block glowingMushroomBlock;
+	public static Block wastelandPortal;
+	public static Block wastelandEarth;
 	public static Block dryEarth;
 	public static Block tritiumLamp;
 	public static Block heliumCollector;
@@ -377,6 +383,7 @@ public class NCBlocks {
 	public static Block magnesiumCoolerBlock;
 	
 	public static Block blockIce;
+	public static Block supercoldIce;
 	public static Block reactorDoor;
 	public static Block reactorTrapdoor;
 	

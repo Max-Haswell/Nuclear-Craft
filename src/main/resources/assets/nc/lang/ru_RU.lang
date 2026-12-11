@@ -1736,3 +1736,22 @@ gui.solid_fission.tank=Бак
 # Solid Fuel Fission - additional labels
 gui.solid_fission.moderators=Модераторы
 gui.solid_fission.steam_output=Пар
+
+tile.solidifiedCorium.name=Застывший кориум
+nc.tooltip.solidified_corium=Радиоактивный остаток аварии реактора деления. Он остаётся опасно горячим.
+tile.wastelandPortal.name=Портал пустоши
+tile.wastelandEarth.name=Земля пустоши
+tile.glowingMushroomBlock.name=Блок светящегося гриба
+tile.heavyWaterModerator.name=Модератор из тяжёлой воды
+tile.supercoldIce.name=Сверххолодный лёд
+nc.tooltip.supercold_ice=Изготавливается с жидким гелием; контакт вызывает сильное переохлаждение
+blockUranium238.name=Блок урана-238
+blockNeptunium237.name=Блок нептуния-237
+blockPlutonium242.name=Блок плутония-242
+blockAmericium243.name=Блок америция-243
+blockCurium246.name=Блок кюрия-246
+blockBerkelium247.name=Блок беркелия-247
+blockCalifornium252.name=Блок калифорния-252
+Bk247.name=Беркелий-247
+Cf252.name=Калифорний-252
+item.bucket_liquidHelium.name=Ведро жидкого гелия

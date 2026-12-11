@@ -4,6 +4,9 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import nc.block.radiation.BlockGeigerBlock;
 import nc.block.radiation.BlockScrubber;
 import nc.block.decor.BlockDryEarth;
+import nc.block.decor.BlockHugeGlowingMushroom;
+import nc.block.world.BlockPortalWasteland;
+import nc.block.world.BlockWastelandEarth;
 import nc.block.machine.BlockSimpleMachine;
 import nc.itemblock.machine.ItemBlockSimpleMachine;
 import nc.tile.other.TileBuffer;
@@ -21,8 +24,11 @@ import nc.tile.accelerator.TileElectromagnetSupercooler;
 import nc.block.accelerator.BlockSupercooler;
 import nc.block.accelerator.BlockSynchrotron;
 import nc.block.basic.BlockBlock;
+import nc.block.basic.BlockFertileIsotope;
 import nc.block.basic.BlockDepletedFuel;
 import nc.block.reactor.BlockIce;
+import nc.block.reactor.BlockHeavyWaterModerator;
+import nc.block.reactor.BlockSupercoldIce;
 import nc.block.reactor.BlockReactorDoor;
 import nc.block.reactor.BlockReactorTrapdoor;
 import nc.itemblock.reactor.ItemBlockReactorDoor;
@@ -41,6 +47,8 @@ import nc.block.fluid.FluidDenseSteam;
 import nc.block.fluid.FluidHelium;
 import nc.block.fluid.FluidPlasma;
 import nc.block.fluid.BlockFluidGeneric;
+import nc.block.fluid.BlockFluidCorium;
+import nc.block.fluid.BlockSolidifiedCorium;
 import nc.block.fluid.FluidLiquid;
 import nc.block.fluid.FluidSteam;
 import nc.block.fluid.FluidSuperdenseSteam;
@@ -175,6 +183,7 @@ import nc.itemblock.accelerator.ItemBlockSuperElectromagnet;
 import nc.itemblock.accelerator.ItemBlockSupercooler;
 import nc.itemblock.accelerator.ItemBlockSynchrotron;
 import nc.itemblock.basic.ItemBlockBlock;
+import nc.itemblock.basic.ItemBlockFertileIsotope;
 import nc.itemblock.basic.ItemBlockOre;
 import nc.itemblock.crafting.ItemBlockNuclearWorkspace;
 import nc.itemblock.fluid.ItemBucketNC;
@@ -323,13 +332,16 @@ import nc.tile.storage.TileVoltaicPileDU;
 import nc.tile.storage.TileVoltaicPileElite;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item.ToolMaterial;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor.ArmorMaterial;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidContainerRegistry;
 import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
 import static nc.util.InfoNC.params;
 
 /**
@@ -447,8 +459,10 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.blockHotCoolant, "hotCoolantBlock");
 	NuclearCraft.corium = new FluidLiquid("corium", 1, 0xFFFFFF, 3000, 2000, 4000);
 	FluidRegistry.registerFluid(NuclearCraft.corium);
-	NCBlocks.blockCorium = new BlockFluidGeneric(NuclearCraft.corium, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("coriumBlock");
+	NCBlocks.blockCorium = new BlockFluidCorium(NuclearCraft.corium, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("coriumBlock");
 	GameRegistry.registerBlock(NCBlocks.blockCorium, "coriumBlock");
+	NCBlocks.solidifiedCorium = new BlockSolidifiedCorium();
+	GameRegistry.registerBlock(NCBlocks.solidifiedCorium, "solidifiedCorium");
 	NuclearCraft.cryotheum = new FluidLiquid("cryotheum", 1, 0xFFFFFF, 1500, 80, 2000);
 	FluidRegistry.registerFluid(NuclearCraft.cryotheum);
 	NCBlocks.blockCryotheum = new BlockFluidGeneric(NuclearCraft.cryotheum, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("cryotheumBlock");
@@ -552,6 +566,8 @@ public final class NCRegistry {
 	
 	// Block Registry
 	GameRegistry.registerBlock(NCBlocks.blockBlock = new BlockBlock("blockBlock", Material.iron), ItemBlockBlock.class, "blockBlock");
+	NCBlocks.fertileIsotope = new BlockFertileIsotope();
+	GameRegistry.registerBlock(NCBlocks.fertileIsotope, ItemBlockFertileIsotope.class, "fertileIsotope");
 	
 	NCBlocks.simpleQuantumUp = new BlockSimpleQuantum(true).setBlockName("simpleQuantumUp").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(2.0F);
 	GameRegistry.registerBlock(NCBlocks.simpleQuantumUp, ItemBlockSimpleQuantum.class, "simpleQuantumUp");
@@ -893,8 +909,14 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.tritiumLamp, ItemBlockDecor.TritiumLamp.class, "tritiumLamp");
 	NCBlocks.glowingMushroom = new BlockGlowingMushroom();
 	GameRegistry.registerBlock(NCBlocks.glowingMushroom, ItemBlockDecor.GlowingMushroom.class, "glowingMushroom");
+	NCBlocks.glowingMushroomBlock = new BlockHugeGlowingMushroom();
+	GameRegistry.registerBlock(NCBlocks.glowingMushroomBlock, "glowingMushroomBlock");
 	NCBlocks.dryEarth = new BlockDryEarth();
 	GameRegistry.registerBlock(NCBlocks.dryEarth, ItemBlockDecor.DryEarth.class, "dryEarth");
+	NCBlocks.wastelandPortal = new BlockPortalWasteland();
+	GameRegistry.registerBlock(NCBlocks.wastelandPortal, "wastelandPortal");
+	NCBlocks.wastelandEarth = new BlockWastelandEarth();
+	GameRegistry.registerBlock(NCBlocks.wastelandEarth, "wastelandEarth");
 	NCBlocks.nitrogenCollector = new BlockPassiveGenerator(BlockPassiveGenerator.Type.NITROGEN, 1).setBlockName("nitrogenCollector");
 	GameRegistry.registerBlock(NCBlocks.nitrogenCollector, ItemBlockPassiveGenerator.Nitrogen.class, "nitrogenCollector");
 	NCBlocks.nitrogenCollectorCompact = new BlockPassiveGenerator(BlockPassiveGenerator.Type.NITROGEN, 8).setBlockName("nitrogenCollectorCompact");
@@ -949,6 +971,10 @@ public final class NCRegistry {
 
 	NCBlocks.blockIce = new BlockIce();
 	GameRegistry.registerBlock(NCBlocks.blockIce, "blockIce");
+	NCBlocks.supercoldIce = new BlockSupercoldIce();
+	GameRegistry.registerBlock(NCBlocks.supercoldIce, "supercoldIce");
+	NCBlocks.heavyWaterModerator = new BlockHeavyWaterModerator();
+	GameRegistry.registerBlock(NCBlocks.heavyWaterModerator, "heavyWaterModerator");
 	// Дверь реактора: блок ставит предмет (у дверей 1.7.10 нет своего item-а)
 	NCBlocks.reactorDoor = new BlockReactorDoor().setBlockName("reactorDoor");
 	new ItemBlockReactorDoor(NCBlocks.reactorDoor);
@@ -1152,6 +1178,14 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.bucketArgon, "bucket_argon");
 	NCItems.bucketNeon = new ItemBucketNC(NCBlocks.blockNeon).setUnlocalizedName("bucket_neon").setCreativeTab(NuclearCraft.tabNC);
 	GameRegistry.registerItem(NCItems.bucketNeon, "bucket_neon");
+	NCItems.bucketLiquidHelium = new ItemBucketNC(NCBlocks.blockHelium).setUnlocalizedName("bucket_liquidHelium").setCreativeTab(NuclearCraft.tabNC);
+	GameRegistry.registerItem(NCItems.bucketLiquidHelium, "bucket_liquidHelium");
+	FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.corium, FluidContainerRegistry.BUCKET_VOLUME),
+		new ItemStack(NCItems.bucketCorium), new ItemStack(Items.bucket));
+	FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.heavyWater, FluidContainerRegistry.BUCKET_VOLUME),
+		new ItemStack(NCItems.bucketHeavyWater), new ItemStack(Items.bucket));
+	FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.liquidHelium, FluidContainerRegistry.BUCKET_VOLUME),
+		new ItemStack(NCItems.bucketLiquidHelium), new ItemStack(Items.bucket));
 	GameRegistry.registerItem(NCItems.lithiumIonCell = new ItemLithiumIonCell(), "lithiumIonCell");
 	GameRegistry.registerItem(NCItems.geiger = new ItemGeigerCounter(), "geiger");
 	GameRegistry.registerItem(NCItems.radX = new ItemRadX(), "radX");

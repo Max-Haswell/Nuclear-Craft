@@ -3,6 +3,7 @@ package nc.radiation;
 import java.util.HashMap;
 import java.util.Map;
 
+import nc.block.NCBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -57,6 +58,17 @@ public final class RadiationSources {
 		register("Cm246", 16.0D);
 		register("Cm247", 14.0D);
 		register("Cf250", 40.0D);
+		register("Cf252", 45.0D);
+		// The fertile isotope storage blocks contain nine isotope items each.
+		register("blockUranium238", 13.5D);
+		register("blockNeptunium237", 63.0D);
+		register("blockPlutonium242", 54.0D);
+		register("blockAmericium243", 108.0D);
+		register("blockCurium246", 144.0D);
+		register("blockBerkelium247", 225.0D);
+		register("blockCalifornium252", 405.0D);
+		register("corium", 80.0D);
+		register("solidifiedCorium", 65.0D);
 		
 		// Радиоизотопы из 2.19d: те же элементы, что в топливных семействах
 		register("Bk247", 25.0D);
@@ -175,10 +187,19 @@ public final class RadiationSources {
 	
 	/** Радиация блока в мире (если он тоже радиоактивен). */
 	public static double ofBlock(Block block) {
+		return ofBlock(block, 0);
+	}
+
+	/** Радиация блока с учётом его варианта/метаданных. */
+	public static double ofBlock(Block block, int metadata) {
 		if (block == null) return 0D;
+		// Corium is a radioactive reactor-meltdown product, not an ore-dictionary
+		// material. Keep the fluid and its solid crust hazardous in-world.
+		if (block == NCBlocks.blockCorium) return 80D;
+		if (block == NCBlocks.solidifiedCorium) return 65D;
 		Item item = Item.getItemFromBlock(block);
 		if (item == null) return 0D;
-		return lookup(item, 0);
+		return lookup(item, metadata);
 	}
 	
 	/** Все известные источники — для отладочной команды и NEI. */

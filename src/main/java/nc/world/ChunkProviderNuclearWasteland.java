@@ -15,6 +15,7 @@ import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.gen.MapGenBase;
 import net.minecraft.world.gen.MapGenCaves;
 import net.minecraft.world.gen.MapGenRavine;
+import net.minecraft.world.gen.feature.WorldGenLakes;
 import net.minecraft.world.gen.feature.WorldGenMinable;
 
 import nc.block.NCBlocks;
@@ -53,7 +54,7 @@ public class ChunkProviderNuclearWasteland implements IChunkProvider {
 					if (y == 0) block = Blocks.bedrock;
 					else if (y < height - 4) block = Blocks.stone;
 					else if (y < height) block = Blocks.gravel;
-					else if (y == height) block = Blocks.gravel;
+					else if (y == height) block = BiomeNuclearWasteland.biome.pickSurface();
 					else block = Blocks.air;
 					blocks[index(x, y, z)] = block;
 				}
@@ -119,6 +120,22 @@ public class ChunkProviderNuclearWasteland implements IChunkProvider {
 		// Украшения ставятся после руды, чтобы не затирать жилы.
 		bushes.generate(world, random, chunkX * 16, 64, chunkZ * 16);
 		mushrooms.generate(world, random, chunkX * 16, 40, chunkZ * 16);
+
+		// Upstream uses a 256-chunk cooldown, then keeps retrying each chunk
+		// until the lake-like portal structure can be placed successfully.
+		BiomeNuclearWasteland biome = BiomeNuclearWasteland.biome;
+		if (NCBlocks.wastelandPortal != null && biome != null) {
+			if (random.nextInt(biome.portalGenChance) == 0) {
+				int x = chunkX * 16 + random.nextInt(16) + 8;
+				int y = random.nextInt(Math.max(1, world.getHeight()));
+				int z = chunkZ * 16 + random.nextInt(16) + 8;
+				if (new WorldGenLakes(NCBlocks.wastelandPortal).generate(world, random, x, y, z)) {
+					biome.portalGenChance = 256;
+				}
+			} else {
+				biome.portalGenChance--;
+			}
+		}
 	}
 
 	/** Загрузка чанка из сохранения в этом измерении не нужна: мир только читается. */

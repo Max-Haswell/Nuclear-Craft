@@ -156,7 +156,20 @@ public class TileFissionReactorSteam extends TileSteamProducer {
             	else if (getBlockMetadata() == 2) NCExplosion.createExplosion(new EntityBomb(worldObj).setType(BombType.BOMB_STANDARD), worldObj, xCoord-((z0 + z1)/2), yCoord+((y0 + y1)/2), zCoord+((x0 + x1)/2), 0.01F*(lx + ly + lz)*NuclearCraft.explosionRadius, 0.01F*(lx + ly + lz)*NuclearCraft.explosionRadius, nc.util.NCExplosionConfig.reactorCanGrief());
             	else if (getBlockMetadata() == 5) NCExplosion.createExplosion(new EntityBomb(worldObj).setType(BombType.BOMB_STANDARD), worldObj, xCoord-((x0 + x1)/2), yCoord+((y0 + y1)/2), zCoord-((z0 + z1)/2), 0.01F*(lx + ly + lz)*NuclearCraft.explosionRadius, 0.01F*(lx + ly + lz)*NuclearCraft.explosionRadius, nc.util.NCExplosionConfig.reactorCanGrief());
             	else if (getBlockMetadata() == 3) NCExplosion.createExplosion(new EntityBomb(worldObj).setType(BombType.BOMB_STANDARD), worldObj, xCoord+((z0 + z1)/2), yCoord+((y0 + y1)/2), zCoord-((x0 + x1)/2), 0.01F*(lx + ly + lz)*NuclearCraft.explosionRadius, 0.01F*(lx + ly + lz)*NuclearCraft.explosionRadius, nc.util.NCExplosionConfig.reactorCanGrief());
-    			worldObj.setBlockToAir(xCoord, yCoord, zCoord);
+			// Leave corium at the centre of the steam reactor's meltdown too.
+			int localCenterX = (x0 + x1) / 2;
+			int localCenterY = (y0 + y1) / 2;
+			int localCenterZ = (z0 + z1) / 2;
+			int centerX = xCoord, centerZ = zCoord;
+			int orientation = getBlockMetadata();
+			if (orientation == 4) { centerX += localCenterX; centerZ += localCenterZ; }
+			else if (orientation == 2) { centerX -= localCenterZ; centerZ += localCenterX; }
+			else if (orientation == 5) { centerX -= localCenterX; centerZ -= localCenterZ; }
+			else if (orientation == 3) { centerX += localCenterZ; centerZ -= localCenterX; }
+			if (NCBlocks.blockCorium != null && orientation >= 2 && orientation <= 5) {
+				worldObj.setBlock(centerX, yCoord + localCenterY, centerZ, NCBlocks.blockCorium, 0, 3);
+			}
+			worldObj.setBlockToAir(xCoord, yCoord, zCoord);
     		// Авария оставляет радиоактивное пятно: фон спадает постепенно.
     		if (NuclearCraft.radiationEnabled) {
     			nc.radiation.RadiationWorldDataHolder.get(worldObj).add(
@@ -436,7 +449,8 @@ public class TileFissionReactorSteam extends TileSteamProducer {
 
 	/** Блок-модератор по координатам конструкции. */
 	private boolean isModerator(int x, int y, int z) {
-		return find(NCBlocks.graphiteBlock, x, y, z) || findMeta(NCBlocks.blockBlock, 11, x, y, z);
+		return find(NCBlocks.graphiteBlock, x, y, z) || findMeta(NCBlocks.blockBlock, 11, x, y, z)
+			|| find(NCBlocks.heavyWaterModerator, x, y, z);
 	}
 
 	/** Рядом есть хотя бы один модератор. */

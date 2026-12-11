@@ -1,5 +1,6 @@
 package nc.world;
 
+import nc.block.NCBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -15,6 +16,8 @@ import net.minecraft.world.biome.BiomeGenBase;
 public class BiomeNuclearWasteland extends BiomeGenBase {
 
 	public static BiomeNuclearWasteland biome;
+	/** Upstream retries portal generation every chunk after the first due date until it succeeds. */
+	int portalGenChance = 256;
 
 	public BiomeNuclearWasteland(int id) {
 		super(id);
@@ -39,7 +42,7 @@ public class BiomeNuclearWasteland extends BiomeGenBase {
 	}
 
 	public Block pickSurface() {
-		return Blocks.gravel;
+		return NCBlocks.wastelandEarth == null ? Blocks.gravel : NCBlocks.wastelandEarth;
 	}
 
 	public int getSkyColorByTemp(float temperature) {

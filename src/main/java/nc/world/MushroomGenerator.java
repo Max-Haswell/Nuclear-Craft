@@ -2,6 +2,7 @@ package nc.world;
 
 import java.util.Random;
 
+import nc.block.NCBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
@@ -33,8 +34,14 @@ public class MushroomGenerator extends WorldGenerator {
 			if (!world.isAirBlock(px, py, pz)) continue;
 			Block below = world.getBlock(px, py - 1, pz);
 			if (below != Blocks.stone && below != Blocks.gravel) continue;
-			// Красный гриб светится в темноте — он и есть «находка».
-			world.setBlock(px, py, pz, random.nextInt(4) == 0 ? Blocks.brown_mushroom : Blocks.red_mushroom, 0, 2);
+			// Wasteland mushrooms are the glowing NuclearCraft variant. Keep a
+			// vanilla fallback for generator previews made before registry setup.
+			Block mushroom = NCBlocks.glowingMushroom != null ? NCBlocks.glowingMushroom
+				: (random.nextInt(4) == 0 ? Blocks.brown_mushroom : Blocks.red_mushroom);
+			world.setBlock(px, py, pz, mushroom, 0, 2);
+			if (mushroom == NCBlocks.glowingMushroom && random.nextInt(32) == 0) {
+				new WorldGenGlowingMushroom().generate(world, random, px, py, pz);
+			}
 			placed = true;
 		}
 		return placed;

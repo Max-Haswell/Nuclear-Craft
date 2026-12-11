@@ -264,7 +264,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 
 	private static boolean isModerator(Block block, int meta) {
 		return block == NCBlocks.graphiteBlock || (block == NCBlocks.blockBlock && meta == 11)
-			|| block == NCBlocks.blockHeavyWater;
+			|| block == NCBlocks.blockHeavyWater || block == NCBlocks.heavyWaterModerator;
 	}
 
 	private boolean adjacentModerator(int localX, int localY, int localZ, int controllerMeta) {
@@ -492,7 +492,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 		int flux;
 		if (block == NCBlocks.graphiteBlock) flux = 10;
 		else if (block == NCBlocks.blockBlock && meta == 11) flux = 22;
-		else if (block == NCBlocks.blockHeavyWater) flux = 36;
+		else if (block == NCBlocks.blockHeavyWater || block == NCBlocks.heavyWaterModerator) flux = 36;
 		else return -1;
 		if (worldObj.isBlockIndirectlyGettingPowered(x, y, z)) {
 			flux = positiveInt((double) flux * Math.max(100, NuclearCraft.solidFissionActiveModeratorFluxMultiplier) / 100D);
@@ -504,7 +504,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 		double efficiency;
 		if (block == NCBlocks.graphiteBlock) efficiency = 1.1D;
 		else if (block == NCBlocks.blockBlock && meta == 11) efficiency = 1.05D;
-		else if (block == NCBlocks.blockHeavyWater) efficiency = 1D;
+		else if (block == NCBlocks.blockHeavyWater || block == NCBlocks.heavyWaterModerator) efficiency = 1D;
 		else return 1D;
 		if (worldObj.isBlockIndirectlyGettingPowered(x, y, z)) {
 			efficiency *= 1D + Math.max(0, NuclearCraft.solidFissionActiveModeratorEfficiencyBonus) / 100D;
@@ -621,6 +621,12 @@ public class TileSolidFission extends TileMultiblockMachine {
 		nc.handler.NCExplosion.createExplosion(new nc.handler.EntityBomb(worldObj)
 				.setType(nc.handler.BombType.BOMB_STANDARD), worldObj, centerX, centerY, centerZ,
 			radius, radius, nc.util.NCExplosionConfig.reactorCanGrief());
+		// Leave the upstream corium melt at the accident centre; it can flow,
+		// irradiate nearby players, and eventually crust over into solid corium.
+		if (NCBlocks.blockCorium != null) {
+			worldObj.setBlock((int) Math.floor(centerX), (int) Math.floor(centerY),
+				(int) Math.floor(centerZ), NCBlocks.blockCorium, 0, 3);
+		}
 		worldObj.setBlockToAir(xCoord, yCoord, zCoord);
 		if (NuclearCraft.radiationEnabled) {
 			nc.radiation.RadiationWorldDataHolder.get(worldObj).add(

@@ -54,9 +54,14 @@ public class ItemBucketNC extends ItemBucket {
 		// поэтому здесь повторная регистрация по тому же имени просто
 		// возвращает тот же спрайт — зато предмет перестаёт считаться «без
 		// иконки».
-		String still = fluidBlock instanceof nc.block.fluid.BlockFluidGeneric
-			? ((nc.block.fluid.BlockFluidGeneric) fluidBlock).stillTextureName()
-			: fluidBlock.getUnlocalizedName().replace("tile.", "");
+		String still;
+		if (fluidBlock instanceof nc.block.fluid.BlockFluidGeneric) {
+			still = ((nc.block.fluid.BlockFluidGeneric) fluidBlock).stillTextureName();
+		} else if (fluidBlock instanceof nc.block.fluid.BlockHelium) {
+			still = "fluid/heliumStill";
+		} else {
+			still = fluidBlock.getUnlocalizedName().replace("tile.", "");
+		}
 		this.itemIcon = registry.registerIcon("nc:" + still);
 	}
 
