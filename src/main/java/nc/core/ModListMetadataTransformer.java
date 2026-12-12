@@ -22,7 +22,7 @@ import org.objectweb.asm.tree.MethodNode;
 public final class ModListMetadataTransformer implements IClassTransformer {
 
 	private static final String GUI_MOD_LIST = "cpw.mods.fml.client.GuiModList";
-	private static final String TRANSLATE_TO_LOCAL = "net/minecraft/util/StatCollector";
+	private static final String METADATA_TRANSLATOR = "nc/core/ModListMetadataTransformer";
 
 	@Override
 	public byte[] transform(String name, String transformedName, byte[] basicClass) {
@@ -44,8 +44,8 @@ public final class ModListMetadataTransformer implements IClassTransformer {
 						String key = translationKey((String) constant.cst);
 						if (key != null) {
 							constant.cst = key;
-						instructions.insert(constant, new MethodInsnNode(Opcodes.INVOKESTATIC,
-							TRANSLATE_TO_LOCAL, "translateToLocal", "(Ljava/lang/String;)Ljava/lang/String;"));
+							instructions.insert(constant, new MethodInsnNode(Opcodes.INVOKESTATIC,
+								METADATA_TRANSLATOR, "translate", "(Ljava/lang/String;)Ljava/lang/String;"));
 							changed = true;
 						}
 					}
@@ -58,6 +58,14 @@ public final class ModListMetadataTransformer implements IClassTransformer {
 		ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
 		classNode.accept(writer);
 		return writer.toByteArray();
+	}
+
+	/**
+	 * Called by the transformed FML GUI. Keeping the Minecraft reference in
+	 * compiled mod bytecode lets ForgeGradle reobfuscate it for production.
+	 */
+	public static String translate(String key) {
+		return net.minecraft.util.StatCollector.translateToLocal(key);
 	}
 
 	private static String translationKey(String value) {
