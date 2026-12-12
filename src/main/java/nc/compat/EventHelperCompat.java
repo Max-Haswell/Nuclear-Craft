@@ -1,13 +1,12 @@
 package nc.compat;
 
-import java.io.File;
 import java.lang.reflect.Method;
 
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.world.World;
-import net.minecraftforge.common.config.Configuration;
+import nc.util.NCExplosionConfig;
 
 /**
  * Мягкая совместимость NuclearCraft с модом-библиотекой EventHelper (серверный мод для 1.7.10).
@@ -17,7 +16,7 @@ import net.minecraftforge.common.config.Configuration;
  *  - если EventHelper не установлен, мод работает как раньше;
  *  - если установлен, ядерные и ЭМИ-взрывы перестают ломать чужие приваты.
  *
- * Всё поведение настраивается в конфиге config/Events/NuclearCraftEventHelper.cfg
+ * Всё поведение настраивается вместе с параметрами взрывов в config/Events/NuclearCraft.cfg
  */
 public class EventHelperCompat {
 	/**
@@ -35,8 +34,8 @@ public class EventHelperCompat {
 		"com.gamerforea.eventhelper.EventHelper"
 	};
 	
-	/** Путь к конфигу: та же папка, что использует EventHelper */
-	public static final String CONFIG_PATH = "config/Events/NuclearCraftEventHelper.cfg";
+	/** Общий конфиг настроек NuclearCraft */
+	public static final String CONFIG_PATH = NCExplosionConfig.CONFIG_PATH;
 	
 	private static Boolean available = null;
 	private static Boolean enabled = null;
@@ -52,26 +51,9 @@ public class EventHelperCompat {
 	/** Включена ли совместимость (конфиг + наличие мода) */
 	public static boolean isEnabled() {
 		if (enabled == null) {
-			enabled = Boolean.valueOf(readBoolean("compatibility", true,
-				"Включить совместимость с EventHelper (проверка приватов для взрывов NuclearCraft)."));
+			enabled = Boolean.valueOf(NCExplosionConfig.isEventHelperCompatibilityEnabled());
 		}
 		return enabled.booleanValue() && isAvailable();
-	}
-	
-	private static boolean readBoolean(String key, boolean def, String comment) {
-		try {
-			Configuration config = new Configuration(new File(CONFIG_PATH));
-			config.load();
-			boolean value = config.getBoolean(key, "NuclearCraft", def, comment);
-			config.save();
-			return value;
-		} catch (Throwable ignored) {
-			return def;   // если конфиг недоступен — работаем по умолчанию
-		}
-	}
-	
-	private static boolean read(String key, boolean def, String comment) {
-		return readBoolean(key, def, comment);
 	}
 	
 	/** Первый найденный класс API или {@code null}, если мода нет. */
@@ -125,8 +107,7 @@ public class EventHelperCompat {
 			return true;
 		}
 		if (!isEnabled()) return true;
-		if (!read("protectExplosions", true,
-			"Уважать приваты при взрывах: блоки в чужом привате не разрушаются.")) return true;
+		if (!NCExplosionConfig.shouldProtectExplosions()) return true;
 		try {
 			if (cantBreak == null) {
 				cantBreak = findMethod("cantBreak", EntityPlayer.class, World.class, Integer.TYPE, Integer.TYPE, Integer.TYPE);
