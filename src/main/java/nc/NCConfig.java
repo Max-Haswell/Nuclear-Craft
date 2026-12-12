@@ -140,7 +140,7 @@ public final class NCConfig {
 	// Dissolver (диссолвер)
 	NuclearCraft.dissolverSpeed = config.getInt("Dissolver Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.dissolverEfficiency = config.getInt("Dissolver Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
-	// Radiation (радиация) — как в 2.19d, по умолчанию выключена
+	// Radiation (радиация) — отключается этим переключателем; включена по умолчанию.
 	NuclearCraft.radiationEnabled = config.getBoolean("Radiation Enabled", "2.0: Radiation", true, "Радиация: доза от предметов, блоков и фона чанка");
 	NuclearCraft.radiationHurtThreshold = config.getInt("Radiation Hurt Threshold", "2.0: Radiation", 1000, 1, 1000000, "Доза в мкрад, после которой появляются эффекты");
 	NuclearCraft.radiationLethalThreshold = config.getInt("Radiation Lethal Threshold", "2.0: Radiation", 100000, 1, 100000000, "Доза в мкрад, после которой начинается урон");
@@ -196,10 +196,18 @@ public final class NCConfig {
 	NuclearCraft.ioniserEfficiency = config.getInt("Ioniser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.irradiatorSpeed = config.getInt("Neutron Irradiator Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.irradiatorEfficiency = config.getInt("Neutron Irradiator Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
-	NuclearCraft.coolerSpeed = config.getInt("Supercooler Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
-	NuclearCraft.coolerEfficiency = config.getInt("Supercooler Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
-	NuclearCraft.factorySpeed = config.getInt("Manufactory Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
-	NuclearCraft.factoryEfficiency = config.getInt("Manufactory Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	// Отдельные ключи Factory наследуют прежнее общее значение Manufactory,
+	// если пользователь ещё не настроил эти машины по отдельности.
+	NuclearCraft.factorySpeed = config.getInt("Factory Speed Multiplier", "1.0: RF Machines", NuclearCraft.manufactorySpeed, 10, 1000,
+		"Скорость Factory; по умолчанию используется прежнее общее значение Manufactory.");
+	NuclearCraft.factoryEfficiency = config.getInt("Factory Efficiency Multiplier", "1.0: RF Machines", NuclearCraft.manufactoryEfficiency, 10, 1000,
+		"Энергоэффективность Factory; по умолчанию используется прежнее общее значение Manufactory.");
+	// Cooler отделён от процессора Supercooler; старое значение переносится
+	// как начальное, сохраняя настройку существующих сборок.
+	NuclearCraft.coolerSpeed = config.getInt("Cooler Speed Multiplier", "1.0: RF Machines", NuclearCraft.supercoolerProcessorSpeed, 10, 1000,
+		"Скорость Cooler; по умолчанию используется прежнее общее значение Supercooler.");
+	NuclearCraft.coolerEfficiency = config.getInt("Cooler Efficiency Multiplier", "1.0: RF Machines", NuclearCraft.supercoolerProcessorEfficiency, 10, 1000,
+		"Энергоэффективность Cooler; по умолчанию используется прежнее общее значение Supercooler.");
 	NuclearCraft.heliumExtractorSpeed = config.getInt("Helium Extractor Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.heliumExtractorEfficiency = config.getInt("Helium Extractor Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.assemblerSpeed = config.getInt("Assembler Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");

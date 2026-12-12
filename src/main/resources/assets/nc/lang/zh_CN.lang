@@ -67,7 +67,7 @@ tile.liquidHeliumBlock.name=液氦
 fluid.liquidHelium=液氦
 tile.fusionPlasmaBlock.name=聚变等离子体
 fluid.fusionPlasma=聚变等离子体
-tile.plasmaFire.name燃料
+tile.plasmaFire.name=火焰
 tile.steamBlock.name=蒸汽
 fluid.steam=蒸汽
 tile.denseSteamBlock.name=密集的蒸汽
@@ -218,7 +218,6 @@ gui.radiationPower=辐射功率
 gui.tubeIncomplete=管道不完整
 gui.cornerIncomplete=角落不完整
 gui.ringNotBigEnough=环太小了
-gui.radiationPower=辐射功率
 gui.antimatterProgress=反物质
 
 gui.online=在线
@@ -648,9 +647,9 @@ achievement.pistol.desc=制作一个手枪
 achievement.solar=生态友好
 achievement.solar.desc=制作一个太阳能板
 achievement.synchrotron=至尊光电
-achievement.synchrotron.desc制作一个同步加速控制器
-achievement.nuke=死神，世界的毁灭者
-achievement.nuke.desc=制作一个反物质炸弹
+achievement.synchrotron.desc=制作一个同步加速器控制器
+achievement.antimatterBomb=死神，世界的毁灭者
+achievement.antimatterBomb.desc=制作一个反物质炸弹
 
 death.attack.heliumfreeze=%1$s冻死在液氦中
 death.attack.plasmaburn=%1$s 被超高温等离子体烧成灰烬

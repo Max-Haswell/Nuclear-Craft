@@ -29,7 +29,7 @@ public class UpdateChecker {
 	/** Список релизов через API GitHub (первый — самый новый). */
 	public static final String RELEASES_API = "https://api.github.com/repos/Max-Haswell/Nuclear-Craft/releases";
 	/** Страница загрузки, указанная в сообщении об обновлении. */
-	public static final String RELEASES_PAGE = "https://github.com/Max-Haswell/Immersive-Engineering/releases";
+	public static final String RELEASES_PAGE = "https://github.com/Max-Haswell/Nuclear-Craft/releases";
 
 	/** Версия новее установленной; пусто, если обновлений нет или проверка не удалась. */
 	private static volatile String newerVersion = "";

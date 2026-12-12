@@ -217,7 +217,6 @@ gui.radiationPower=Poder de Radiação
 gui.tubeIncomplete=Tubo Incompleto
 gui.cornerIncomplete=Canto Incompleto
 gui.ringNotBigEnough=Anél Pequeno Demais
-gui.radiationPower=Poder de Radiação
 gui.antimatterProgress=Antimatéria
 
 gui.online=Conectado

@@ -715,6 +715,7 @@ death.attack.steamburn=%1$s сварился в паре
 # Подсказки предметов (русский перевод)
 nc.tooltip.shift=Нажмите Shift для подробностей
 nc.tooltip.energy=Энергия: %s / %s RF
+nc.tooltip.at_12_hell_have_fish_and_a_ricecake_at_2_hell_have_fish_at_4_just=В 12 часов он поест рыбы с рисовой лепёшкой, в 2 — рыбы, а в 4 — просто…
 nc.tooltip.multi.pauls_favourite___hell_follow_anyone_he_sees_carrying_this_in_their_hand_restores_16_hunger=Любимая еда Пола — он пойдёт за любым, у кого она в руках... Восстанавливает 16 единиц голода.
 nc.tooltip.multi.at_8_in_the_morning_hell_have_fish_and_a_ricecake_at_10_hell_have_fish_at_12_hell_have_his_fish_hell_come_home_and_have_some_more_fish_with_a_ricecake_and_then_before_he_trains_hell_have_fish_and_a_ricecake_hell_train_hell_have_about_to_be_used_have_some_fish_before_he_goes_to_bed=В 8 утра он поест рыбы с рисовой лепёшкой, в 10 — рыбы, в 12 — снова рыбы, придёт домой, поест ещё рыбы с лепёшкой, а перед тренировкой — снова рыбы и лепёшки. Потренируется, потом поест рыбы перед сном.
 nc.tooltip.multi.a_very_deadly_bomb_it_is_highly_recommended_that_this_is_kept_off_your_hotbar_while_not_about_to_be_used=ОЧЕНЬ опасная бомба. Настоятельно рекомендуется держать её вне панели быстрого доступа, пока не собираетесь использовать.

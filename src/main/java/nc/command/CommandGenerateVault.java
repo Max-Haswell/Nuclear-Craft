@@ -65,10 +65,11 @@ public class CommandGenerateVault extends NCCommand {
 
 	/** Своё имя метода: parseInt в CommandBase уже есть и другой сигнатуры. */
 	private static int coord(ICommandSender sender, String value) {
-		try {
-			return (int) Math.floor(Double.parseDouble(value));
-		} catch (NumberFormatException e) {
+		double coordinate = parseDouble(sender, value, "координата");
+		double floored = Math.floor(coordinate);
+		if (floored < Integer.MIN_VALUE || floored > Integer.MAX_VALUE) {
 			throw new net.minecraft.command.NumberInvalidException();
 		}
+		return (int) floored;
 	}
 }

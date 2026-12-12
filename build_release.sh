@@ -1,7 +1,7 @@
 #!/bin/sh
 # Локальная сборка релизной версии мода в один клик (Linux / macOS).
 # Использование: ./build_release.sh
-# Результат: файл release/NuclearCraft-1.9g--1.7.10.jar
+# Результат: клиентский и серверный JAR с текущей версией в папке release/
 set -e
 
 echo "=== Сборка релизной версии NuclearCraft ==="
@@ -52,8 +52,21 @@ $GRADLE setupDecompWorkspace build --stacktrace
 
 # 5. Копирование результата
 mkdir -p release
-VERSION=$(grep -E '^version = ' build.gradle | head -n 1 | sed -E 's/version = "([^"]*)--.*/\1/')
-cp "build/libs/NuclearCraft-$VERSION--1.7.10.jar" "release/NuclearCraft-v$VERSION-client.jar"
-cp "build/libs/NuclearCraft-$VERSION--1.7.10.jar" "release/NuclearCraft-v$VERSION-server.jar"
-echo "ГОТОВО: релизная версия лежит в release/NuclearCraft-1.9g--1.7.10.jar"
-ls -lh release/
+if [ -f version.txt ] && [ -s version.txt ]; then
+  VERSION=$(tr -d '[:space:]' < version.txt)
+else
+  VERSION=$(sed -n 's/^ext\.ncVersion = "\([^"]*\)".*/\1/p' build.gradle | head -n 1)
+fi
+if [ -z "$VERSION" ]; then
+  echo "ОШИБКА: не удалось определить версию из version.txt или build.gradle."
+  exit 1
+fi
+JAR="build/libs/NuclearCraft-$VERSION--1.7.10.jar"
+if [ ! -f "$JAR" ]; then
+  echo "ОШИБКА: не найден результат сборки: $JAR"
+  exit 1
+fi
+cp "$JAR" "release/NuclearCraft-v$VERSION-client.jar"
+cp "$JAR" "release/NuclearCraft-v$VERSION-server.jar"
+echo "ГОТОВО: JAR версии $VERSION лежат в release/ (client и server — одинаковый модуль)."
+ls -lh "release/NuclearCraft-v$VERSION-client.jar" "release/NuclearCraft-v$VERSION-server.jar"

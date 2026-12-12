@@ -1,7 +1,7 @@
 @echo off
 REM Локальная сборка релизной версии мода в один клик (Windows).
 REM Использование: build_release.bat
-REM Результат: файл release\NuclearCraft-1.9g--1.7.10.jar
+REM Результат: клиентский и серверный JAR с текущей версией в папке release\
 echo === Сборка релизной версии NuclearCraft ===
 
 REM 1. Проверка Java 8
@@ -58,9 +58,31 @@ if errorlevel 1 (
 
 REM 5. Копирование результата
 if not exist release mkdir release
-for /f "tokens=2 delims= " %%v in ('findstr /b "version = " build.gradle') do set NCVER=%%v
-set NCVER=%NCVER:~1,-8%
+set "NCVER="
+if exist version.txt set /p NCVER=<version.txt
+if not defined NCVER (
+  for /f "tokens=2 delims== " %%v in ('findstr /b "ext.ncVersion = " build.gradle') do set "NCVER=%%~v"
+)
+if not defined NCVER (
+  echo ОШИБКА: не удалось определить версию из version.txt или build.gradle.
+  pause
+  exit /b 1
+)
+if not exist build\libs\NuclearCraft-%NCVER%--1.7.10.jar (
+  echo ОШИБКА: не найден результат сборки build\libs\NuclearCraft-%NCVER%--1.7.10.jar
+  pause
+  exit /b 1
+)
 copy /Y build\libs\NuclearCraft-%NCVER%--1.7.10.jar release\NuclearCraft-v%NCVER%-client.jar
+if errorlevel 1 goto copyerror
 copy /Y build\libs\NuclearCraft-%NCVER%--1.7.10.jar release\NuclearCraft-v%NCVER%-server.jar
-echo ГОТОВО: релизная версия лежит в release\NuclearCraft-1.9g--1.7.10.jar
+if errorlevel 1 goto copyerror
+echo ГОТОВО: JAR версии %NCVER% лежат в release\ (client и server — одинаковый модуль).
+dir /b release\NuclearCraft-v%NCVER%-*.jar
+goto done
+:copyerror
+echo ОШИБКА: не удалось скопировать релизные JAR.
+pause
+exit /b 1
+:done
 pause

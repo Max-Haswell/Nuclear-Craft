@@ -32,12 +32,18 @@ public abstract class NCCommand extends CommandBase {
 
 	/** Аргумент-число с проверкой: кривое значение — это ошибка, не ноль. */
 	protected static double parseDouble(ICommandSender sender, String text, String what) {
+		double value;
 		try {
-			return Double.parseDouble(text);
+			value = Double.parseDouble(text);
 		} catch (NumberFormatException e) {
 			throw new net.minecraft.command.WrongUsageException(
 				"Нужно число для «" + what + "», а не «" + text + "»");
 		}
+		if (Double.isNaN(value) || Double.isInfinite(value)) {
+			throw new net.minecraft.command.WrongUsageException(
+				"Значение для «" + what + "» должно быть конечным числом");
+		}
+		return value;
 	}
 
 	protected static int parseInt(ICommandSender sender, String text, String what) {

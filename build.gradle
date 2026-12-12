@@ -86,7 +86,7 @@ resources { srcDirs = ["src/main/resources"] }
 
 // Версия мода. Автоматическая сборка кладёт номер версии в файл version.txt
 // (он берётся из тега), поэтому нумерация 1.9.10, 1.9.11 и т.д. ведётся сама.
-ext.ncVersion = "1.9g"
+ext.ncVersion = "1.9.209"
 def versionFile = file("version.txt")
 if (versionFile.exists()) {
     def v = versionFile.text.trim()

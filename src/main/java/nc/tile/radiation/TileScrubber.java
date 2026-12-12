@@ -1,6 +1,5 @@
 package nc.tile.radiation;
 
-import nc.block.NCBlocks;
 import nc.block.radiation.BlockScrubber;
 import nc.item.NCItems;
 import nc.radiation.RadiationWorldData;
@@ -10,6 +9,7 @@ import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.world.chunk.Chunk;
 
 /**
  * Скруббер радиации (Radiation Scrubber).
@@ -70,25 +70,14 @@ public class TileScrubber extends TileEntity {
 		BlockScrubber.setActive(true, worldObj, xCoord, yCoord, zCoord);
 	}
 
-	/** Сколько скрубберов стоит в этом чанке (для убывающей отдачи). */
+	/** Сколько скрубберов загружено в этом чанке (для убывающей отдачи). */
 	private int scrubbersInChunk() {
 		int count = 0;
-		int cx = (xCoord >> 4) << 4;
-		int cz = (zCoord >> 4) << 4;
-		int y0 = Math.max(0, yCoord - 8);
-		int y1 = Math.min(255, yCoord + 8);
-		for (int x = cx; x < cx + 16; x++) {
-			for (int z = cz; z < cz + 16; z++) {
-				for (int y = y0; y <= y1; y++) {
-					if (isScrubber(worldObj.getBlock(x, y, z))) count++;
-				}
-			}
+		Chunk chunk = worldObj.getChunkFromBlockCoords(xCoord, zCoord);
+		for (Object tile : chunk.chunkTileEntityMap.values()) {
+			if (tile instanceof TileScrubber) count++;
 		}
 		return count;
-	}
-
-	private boolean isScrubber(net.minecraft.block.Block block) {
-		return block == NCBlocks.scrubber || block == NCBlocks.scrubberActive;
 	}
 
 	private boolean canAcceptOutput() {

@@ -217,7 +217,6 @@ gui.radiationPower=Strahlungsenergie
 gui.tubeIncomplete=Rohr unvollständig
 gui.cornerIncomplete=Eckteil unvollständig
 gui.ringNotBigEnough=Ring zu klein
-gui.radiationPower=Strahlungsenergie
 gui.antimatterProgress=Antimaterie
 
 gui.online=Online

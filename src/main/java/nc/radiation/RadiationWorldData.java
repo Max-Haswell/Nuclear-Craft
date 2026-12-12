@@ -44,6 +44,7 @@ public class RadiationWorldData extends WorldSavedData {
 	
 	/** Установить фон чанка точно (команды администратора). */
 	public void set(int chunkX, int chunkZ, double value) {
+		if (!isFinite(value)) return;
 		long key = chunkKey(chunkX, chunkZ);
 		if (value <= 0D) {
 			if (chunks.remove(key) != null) markDirty();
@@ -91,13 +92,20 @@ public class RadiationWorldData extends WorldSavedData {
 	public boolean isEmpty() {
 		return chunks.isEmpty();
 	}
+
+	private static boolean isFinite(double value) {
+		return !Double.isNaN(value) && !Double.isInfinite(value);
+	}
 	
 	public void readFromNBT(NBTTagCompound nbt) {
 		chunks.clear();
 		NBTTagList list = nbt.getTagList("chunks", 10);
 		for (int i = 0; i < list.tagCount(); i++) {
 			NBTTagCompound tag = list.getCompoundTagAt(i);
-			chunks.put(tag.getLong("key"), tag.getDouble("value"));
+			double value = tag.getDouble("value");
+			if (value > 0D && isFinite(value)) {
+				chunks.put(tag.getLong("key"), Double.valueOf(value));
+			}
 		}
 	}
 	

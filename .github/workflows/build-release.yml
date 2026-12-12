@@ -12,11 +12,6 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-    inputs:
-      build_type:
-        description: "Тип сборки: client (обычная) или server (с EventHelper)"
-        required: false
-        default: "both"
 
 # Нужно, чтобы сборка могла опубликовать мод в разделе Releases
 permissions:
@@ -276,9 +271,9 @@ jobs:
           mkdir -p release
           VERSION="$MOD_VERSION"
           echo "Версия мода: $VERSION"
-          # Две сборки из одного и того же мода:
-          #  - обычная (клиент+сервер без EventHelper)
-          #  - серверная (с совместимостью EventHelper, для серверов с приватами)
+          # Один и тот же JAR публикуется под двумя привычными именами.
+          # Совместимость с EventHelper ищется рефлексией; сам EventHelper
+          # устанавливается отдельно и нужен только на сервере.
           cp "build/libs/NuclearCraft-$VERSION--1.7.10.jar" "release/NuclearCraft-v$VERSION-client.jar"
           cp "build/libs/NuclearCraft-$VERSION--1.7.10.jar" "release/NuclearCraft-v$VERSION-server.jar"
           ls -lh release/
