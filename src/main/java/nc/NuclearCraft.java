@@ -264,6 +264,9 @@ public class NuclearCraft {
 	// Manufactory (мануфактура) и Rock Crusher (дробилка камня)
 	public static int manufactorySpeed;
 	public static int manufactoryEfficiency;
+	public static boolean manufactoryOreProcessing;
+	public static int manufactoryLogPlanks;
+	public static int manufactoryPlankSticks;
 	public static int rockCrusherSpeed;
 	public static int centrifugeSpeed;
 	public static int centrifugeEfficiency;
@@ -1054,6 +1057,8 @@ public class NuclearCraft {
 		OreDictionary.registerOre("dustArsenic", new ItemStack(NCItems.material, 1, 146));
 		OreDictionary.registerOre("dustSulfur", new ItemStack(NCItems.material, 1, 147));
 		OreDictionary.registerOre("dustEndStone", new ItemStack(NCItems.material, 1, 148));
+		// Alias spelling used by older NuclearCraft and other mods.
+		OreDictionary.registerOre("dustEndstone", new ItemStack(NCItems.material, 1, 148));
 		OreDictionary.registerOre("dustRhodochrosite", new ItemStack(NCItems.material, 1, 149));
 		// Пыль деления 2.19d (FissionDustType)
 		OreDictionary.registerOre("dustBismuth", new ItemStack(NCItems.fissionDust, 1, 0));
@@ -1090,7 +1095,6 @@ public class NuclearCraft {
 		OreDictionary.registerOre("dustCMnBlend", new ItemStack(NCItems.compound, 1, 9));
 		OreDictionary.registerOre("dustAlugentum", new ItemStack(NCItems.compound, 1, 10));
 		OreDictionary.registerOre("dustIrradiatedBorax", new ItemStack(NCItems.compound, 1, 11));
-		OreDictionary.registerOre("dustSilica", new ItemStack(NCItems.compound, 1, 12));
 		// Детали машин 2.19d
 		OreDictionary.registerOre("servo", new ItemStack(NCItems.parts, 1, 21));
 		OreDictionary.registerOre("motor", new ItemStack(NCItems.parts, 1, 22));

@@ -270,7 +270,7 @@ public final class NCRecipeRegistry {
 	// Other Shapeless Recipes
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.parts, 3, 4), new Object[] {Items.sugar, "dustLapis", Items.redstone}));
 	
-	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.fishAndRicecake, 1), new Object[] {Items.cooked_fished, NCItems.ricecake}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.fishAndRicecake, 1), new Object[] {"itemCookedFish", NCItems.ricecake}));
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.fishALaFred, 1), new Object[] {"itemCookedFish", "dustSilica"}));
 	
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.recordPractice, 1), new Object[] {"record", "ingotBoron"}));
@@ -325,6 +325,8 @@ public final class NCRecipeRegistry {
 	GameRegistry.addSmelting(new ItemStack(NCItems.material, 1, 133), new ItemStack(NCItems.material, 1, 129), 0.7F);
 	GameRegistry.addSmelting(new ItemStack(NCItems.material, 1, 134), new ItemStack(NCItems.material, 1, 130), 0.7F);
 	GameRegistry.addSmelting(new ItemStack(NCItems.material, 1, 135), new ItemStack(NCItems.material, 1, 131), 0.7F);
+	// Восстановление кремния из silica dust (Silica Reduction в 2.19d).
+	GameRegistry.addSmelting(new ItemStack(NCItems.compound, 1, 12), new ItemStack(NCItems.material, 1, 141), 0F);
 	// Пыль самоцветов: девять пылинок в порошок, порошок обратно в самоцвет.
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.material, 1, 136), true, new Object[] {"DDD", "DDD", "DDD", 'D', new ItemStack(NCItems.material, 1, 142)}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.material, 1, 137), true, new Object[] {"DDD", "DDD", "DDD", 'D', new ItemStack(NCItems.material, 1, 143)}));

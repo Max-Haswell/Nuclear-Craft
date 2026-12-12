@@ -332,6 +332,7 @@ import nc.tile.storage.TileVoltaicPileDU;
 import nc.tile.storage.TileVoltaicPileElite;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item.ToolMaterial;
 import net.minecraft.item.Item;
@@ -343,6 +344,7 @@ import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidContainerRegistry;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.oredict.OreDictionary;
 import static nc.util.InfoNC.params;
 
 /**
@@ -1470,6 +1472,31 @@ public final class NCRegistry {
 	NCItems.lithiumIonBattery = new ItemBattery(NuclearCraft.lithiumIonRF, (int) Math.ceil(NuclearCraft.lithiumIonRF/20), "lithiumIonBattery", nc.util.InfoNC.params("nc.tooltip.params.stores_s", (NuclearCraft.lithiumIonRF >= 1000000 ? NuclearCraft.lithiumIonRF/1000000 + " M" : (NuclearCraft.lithiumIonRF >= 1000 ? NuclearCraft.lithiumIonRF/1000 + " k" : NuclearCraft.lithiumIonRF + " "))) + "RF.");
 	GameRegistry.registerItem(NCItems.lithiumIonBattery, "lithiumIonBattery");
 	
+	// Ore Dictionary aliases used by the food recipes and processing chain.
+	// Register them before recipe construction so 1.7.10 sees the full inputs.
+	OreDictionary.registerOre("gearDominos", new ItemStack(NCItems.dominoes, 1));
+	OreDictionary.registerOre("cropWheat", new ItemStack(Items.wheat, 1));
+	OreDictionary.registerOre("dustWheat", new ItemStack(NCItems.flour, 1));
+	OreDictionary.registerOre("dyeBrown", new ItemStack(NCItems.cocoaSolids, 1));
+	OreDictionary.registerOre("foodCocoapowder", new ItemStack(NCItems.cocoaSolids, 1));
+	OreDictionary.registerOre("dustCocoa", new ItemStack(NCItems.cocoaSolids, 1));
+	OreDictionary.registerOre("ingotCocoaButter", new ItemStack(NCItems.cocoaButter, 1));
+	OreDictionary.registerOre("ingotUnsweetenedChocolate", new ItemStack(NCItems.unsweetenedChocolate, 1));
+	OreDictionary.registerOre("ingotDarkChocolate", new ItemStack(NCItems.darkChocolate, 1));
+	OreDictionary.registerOre("foodChocolatebar", new ItemStack(NCItems.milkChocolate, 1));
+	OreDictionary.registerOre("ingotChocolate", new ItemStack(NCItems.milkChocolate, 1));
+	OreDictionary.registerOre("ingotMarshmallow", new ItemStack(NCItems.marshmallow, 1));
+	OreDictionary.registerOre("dustSilica", new ItemStack(NCItems.compound, 1, 12));
+	for (int i = 0; i < 6; i++) {
+		OreDictionary.registerOre("plankWood", new ItemStack(Blocks.planks, 1, i));
+	}
+	for (int i = 0; i < 4; i++) {
+		OreDictionary.registerOre("itemFish", new ItemStack(Items.fish, 1, i));
+	}
+	for (int i = 0; i < 2; i++) {
+		OreDictionary.registerOre("itemCookedFish", new ItemStack(Items.cooked_fished, 1, i));
+	}
+
 	NCRecipeRegistry.addRecipes();
 	
 	NCRecipeRegistry.s(NCItems.material, 124, 122);

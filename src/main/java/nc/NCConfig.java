@@ -109,6 +109,12 @@ public final class NCConfig {
 	// Manufactory (мануфактура)
 	NuclearCraft.manufactorySpeed = config.getInt("Manufactory Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.manufactoryEfficiency = config.getInt("Manufactory Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.manufactoryOreProcessing = config.getBoolean("Manufactory Ore Processing", "1.0: RF Machines", true,
+		"Добавлять в мануфактуру рецепты переработки руд в две пыли по словарю руд.");
+	NuclearCraft.manufactoryLogPlanks = config.getInt("Manufactory Planks per Log", "1.0: RF Machines", 6, 1, 64,
+		"Количество досок, получаемых из бревна в мануфактуре.");
+	NuclearCraft.manufactoryPlankSticks = config.getInt("Manufactory Sticks per Plank", "1.0: RF Machines", 4, 1, 64,
+		"Количество палок, получаемых из доски в мануфактуре.");
 	// Rock Crusher (дробилка камня)
 	NuclearCraft.rockCrusherSpeed = config.getInt("Rock Crusher Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.rockCrusherEfficiency = config.getInt("Rock Crusher Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");

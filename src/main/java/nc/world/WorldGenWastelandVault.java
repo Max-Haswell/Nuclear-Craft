@@ -3,9 +3,12 @@ package nc.world;
 import java.util.Random;
 
 import nc.block.NCBlocks;
+import nc.item.NCItems;
 import nc.tile.storage.TileLithiumIonBattery;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.util.WeightedRandomChestContent;
@@ -24,14 +27,26 @@ import net.minecraft.world.gen.feature.WorldGenerator;
  */
 public class WorldGenWastelandVault extends WorldGenerator {
 
-	/** Набор лута: детали машин, пыль, немного топлива. */
+	/** Детали и ресурсы хранилища, плюс редкая добыча из vault-таблицы 2.19d. */
 	private static final WeightedRandomChestContent[] LOOT = new WeightedRandomChestContent[] {
-		new WeightedRandomChestContent(new net.minecraft.item.ItemStack(nc.item.NCItems.material, 4, 0), 2, 8, 20),
-		new WeightedRandomChestContent(new net.minecraft.item.ItemStack(nc.item.NCItems.material, 2, 1), 1, 4, 14),
-		new WeightedRandomChestContent(new net.minecraft.item.ItemStack(nc.item.NCItems.parts, 1, 3), 1, 3, 12),
-		new WeightedRandomChestContent(new net.minecraft.item.ItemStack(nc.item.NCItems.fuel, 1, 33), 1, 2, 6),
-		new WeightedRandomChestContent(new net.minecraft.item.ItemStack(net.minecraft.init.Items.iron_ingot, 2), 1, 4, 16),
-		new WeightedRandomChestContent(new net.minecraft.item.ItemStack(net.minecraft.init.Items.gold_ingot, 1), 1, 2, 8)
+		new WeightedRandomChestContent(new ItemStack(NCItems.material, 4, 0), 2, 8, 20),
+		new WeightedRandomChestContent(new ItemStack(NCItems.material, 2, 1), 1, 4, 14),
+		new WeightedRandomChestContent(new ItemStack(NCItems.parts, 1, 3), 1, 3, 12),
+		new WeightedRandomChestContent(new ItemStack(NCItems.fuel, 1, 33), 1, 2, 6),
+		new WeightedRandomChestContent(new ItemStack(Items.iron_ingot, 2), 1, 4, 16),
+		new WeightedRandomChestContent(new ItemStack(Items.gold_ingot, 1), 1, 2, 8),
+		// Средства защиты от радиации встречаются чаще редких изотопов и еды.
+		new WeightedRandomChestContent(new ItemStack(NCItems.radaway, 1), 2, 4, 2),
+		new WeightedRandomChestContent(new ItemStack(NCItems.radawaySlow, 1), 2, 4, 2),
+		new WeightedRandomChestContent(new ItemStack(NCItems.radX, 1), 2, 4, 2),
+		new WeightedRandomChestContent(new ItemStack(NCItems.radShielding, 1, 2), 1, 2, 2),
+		// Редкие и эпические предметы из таблицы лута NuclearCraft 2.19d.
+		new WeightedRandomChestContent(new ItemStack(Items.golden_apple, 1, 1), 1, 1, 1),
+		new WeightedRandomChestContent(new ItemStack(NCItems.material, 1, 30), 2, 4, 1), // Pu-238
+		new WeightedRandomChestContent(new ItemStack(NCItems.material, 1, 151), 2, 4, 1), // Cf-252
+		new WeightedRandomChestContent(new ItemStack(NCItems.pikelet, 1), 2, 4, 1),
+		new WeightedRandomChestContent(new ItemStack(NCItems.congressTart, 1), 2, 4, 1),
+		new WeightedRandomChestContent(new ItemStack(NCItems.ricecake, 1), 4, 8, 1)
 	};
 
 	public boolean generate(World world, Random random, int x, int y, int z) {
