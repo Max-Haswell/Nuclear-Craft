@@ -2,6 +2,12 @@ buildscript {
 repositories
 {
 mavenCentral()
+// GTNH ForgeGradle uses JitPack coordinates; try its publishing source first
+// so a temporary outage of unrelated Maven mirrors cannot block bootstrap.
+maven {
+name = "jitpack"
+url = "https://jitpack.io"
+}
 maven {
 name = "forge"
 url = "https://maven.minecraftforge.net/"
@@ -13,10 +19,6 @@ url = "https://repo.spongepowered.org/repository/maven-public/"
 maven {
 name = "sonatype"
 url = "https://oss.sonatype.org/content/repositories/snapshots/"
-}
-maven {
-name = "jitpack"
-url = "https://jitpack.io"
 }
 }
 dependencies
