@@ -74,7 +74,7 @@ public class ClientProxy extends CommonProxy {
 		String key = "nc.mod.description";
 		String description = StatCollector.translateToLocal(key);
 		if (key.equals(description)) {
-			description = "Description: Build complex nuclear fission and fusion reactors, particle accelerators, lots of unique machines, and much more! P.S. Our version stands out because it ports all features and blocks from the latest version of the mod and fixes dozens of bugs.";
+			description = "Build complex nuclear fission and fusion reactors, particle accelerators, lots of unique machines, and much more! P.S. Our version stands out because it ports all features and blocks from the latest version of the mod and fixes dozens of bugs.";
 		}
 		container.getMetadata().description = description;
 
