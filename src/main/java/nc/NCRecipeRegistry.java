@@ -881,6 +881,13 @@ public final class NCRecipeRegistry {
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.voltaicPileDU, true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateDU", 'B', NCBlocks.voltaicPileAdvanced, 'C', "blockBoron"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.voltaicPileElite, true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateReinforced", 'B', NCBlocks.voltaicPileDU, 'C', "ingotHardCarbon"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.portableEnderChest, true, new Object[] {"ABA", "CDC", "AAA", 'A', Blocks.wool, 'B', Items.string, 'C', "plateLead", 'D', Items.ender_eye}));
+		// 1.12.2o recipes: Ender Chest, string, tough alloy and either purple or black wool.
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.portableEnderChest, true, new Object[] {
+				" S ", "WCW", "LWL", 'C', Blocks.ender_chest, 'W', new ItemStack(Blocks.wool, 1, 10),
+				'S', Items.string, 'L', "ingotTough"}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.portableEnderChest, true, new Object[] {
+				" S ", "WCW", "LWL", 'C', Blocks.ender_chest, 'W', new ItemStack(Blocks.wool, 1, 15),
+				'S', Items.string, 'L', "ingotTough"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(NCItems.pistol, true, new Object[] {"AAA", "BBA", "CBA", 'A', "plateReinforced", 'B', "ingotTough", 'C', "plateAdvanced"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.parts, 2, 5), true, new Object[] {"ABA", "B B", "ABA", 'A', "universalReactant", 'B', "plateBasic"}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.parts, 1, 7), true, new Object[] {"ABA", "B B", "ABA", 'A', "plateTin", 'B', new ItemStack(NCItems.fuel, 1, 34)}));
