@@ -151,6 +151,8 @@ item.upgradeSpeed.name=Mejora de Velocidad
 item.upgradeEnergy.name=Mejora de Energía
 item.nuclearGrenade.name=Grana Nuclear
 item.portableEnderChest.name=Cofre de Ender Portable
+achievement.portableEnderChest=Mary Poppins
+achievement.portableEnderChest.desc=Crea un cofre de Ender portátil
 
 U238.name=Uranio-238
 tinyU238.name=Pequeño Trozo de Uranio-238

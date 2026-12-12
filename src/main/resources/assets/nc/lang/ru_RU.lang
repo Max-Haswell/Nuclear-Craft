@@ -707,6 +707,8 @@ achievement.synchrotron=Экстремальная фотоника
 achievement.synchrotron.desc=Создайте контроллер синхротрона
 achievement.antimatterBomb=Смерть, разрушительница миров
 achievement.antimatterBomb.desc=Создайте антиматерийную бомбу
+achievement.portableEnderChest=Мэри Поппинс
+achievement.portableEnderChest.desc=Создайте портативный сундук Края
 
 death.attack.heliumfreeze=%1$s замёрз насмерть в луже жидкого гелия
 death.attack.plasmaburn=%1$s был испепелён сверхгорячей плазмой

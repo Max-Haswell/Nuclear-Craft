@@ -648,6 +648,8 @@ achievement.synchrotron=Extreme Photonik
 achievement.synchrotron.desc=Baue eine Synchrotron-Steuerung
 achievement.antimatterBomb=Tod, zerstörer der Welten
 achievement.antimatterBomb.desc=Baue eine Antimaterienbombe
+achievement.portableEnderChest=Mary Poppins
+achievement.portableEnderChest.desc=Stelle eine tragbare Endertruhe her
 
 death.attack.heliumfreeze=%1$s fror zu einem Klotz in flüssigem Helium.
 death.attack.plasmaburn=%1$s wurde durch supererhitztes Plasma eingeäschert.

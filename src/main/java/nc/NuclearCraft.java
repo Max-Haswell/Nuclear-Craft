@@ -732,6 +732,7 @@ public class NuclearCraft {
 	public static Achievement oxidiserAchievement;
 	public static Achievement synchrotronAchievement;
 	public static Achievement antimatterBombAchievement;
+	public static Achievement portableEnderChestAchievement;
 	
 	public static SimpleNetworkWrapper network;
 	
@@ -1616,7 +1617,8 @@ public class NuclearCraft {
 		pistolAchievement = a("pistol", -4, 2, NCItems.pistol, separatorAchievement);
 		solarAchievement = a("solar", 2, 4, NCBlocks.solarPanel, factoryAchievement);
 		synchrotronAchievement = a("synchrotron", 4, 6, NCBlocks.synchrotronIdle, factoryAchievement);
-		synchrotronAchievement = a("antimatterBomb", 4, 8, NCBlocks.antimatterBombE, synchrotronAchievement);
+		antimatterBombAchievement = a("antimatterBomb", 4, 8, NCBlocks.antimatterBombE, synchrotronAchievement);
+		portableEnderChestAchievement = a("portableEnderChest", 6, -2, NCItems.portableEnderChest, null);
 	}
 	
 	public Achievement a(String name, int x, int y, Block req, Achievement pre) {

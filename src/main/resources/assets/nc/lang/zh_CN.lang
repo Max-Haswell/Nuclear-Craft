@@ -650,6 +650,8 @@ achievement.synchrotron=至尊光电
 achievement.synchrotron.desc=制作一个同步加速器控制器
 achievement.antimatterBomb=死神，世界的毁灭者
 achievement.antimatterBomb.desc=制作一个反物质炸弹
+achievement.portableEnderChest=玛丽·波平斯
+achievement.portableEnderChest.desc=合成一个便携式末影箱
 
 death.attack.heliumfreeze=%1$s冻死在液氦中
 death.attack.plasmaburn=%1$s 被超高温等离子体烧成灰烬

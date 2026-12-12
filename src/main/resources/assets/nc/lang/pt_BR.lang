@@ -654,6 +654,8 @@ achievement.synchrotron=Fotônica Extrema
 achievement.synchrotron.desc=Construa um Controlador de Sincrotron
 achievement.antimatterBomb=Morte,a destruidora de Mundos
 achievement.antimatterBomb.desc=Construa uma Bomba de Antimatéria
+achievement.portableEnderChest=Mary Poppins
+achievement.portableEnderChest.desc=Crie um Baú do Ender portátil
 
 death.attack.heliumfreeze=%1$s Congelou até morrer em uma piscina de Hélio Líquido
 death.attack.plasmaburn=%1$s Foi Incinerado por Plasma Super quente
