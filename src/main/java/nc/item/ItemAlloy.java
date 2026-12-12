@@ -14,22 +14,16 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * Сплавы, которых нет в 1.7.10-порте: термопроводящий, карбид кремния и
- * композит SiC-SiC.
- *
- * В 2.19d это отдельный предмет-метаданные из 16 сплавов. Локально большая
- * часть тех сплавов уже живёт в {@code NCItems.material} (бронза, твёрдый
- * углерод, диборид магния, сплав Tough), поэтому здесь только то, что нужно
- * корпусу и трубам теплообменника и чего до сих пор не было.
- *
- * Метаданные: 0 — термопроводящий сплав, 1 — карбид кремния, 2 — SiC-SiC,
- * 3 — сталь, 4 — ферробор, 5 — сибуити, 6 — олово-серебро, 7 — свинец-платина,
- * 8 — экстремальный сплав, 9 — циркалой, 10 — HSLA-сталь.
+ * Дополнительные сплавы 2.19d. Метаданные 0–10 сохраняют прежние значения;
+ * Цирконий-молибден, Hastelloy и самарий добавлены в конец (11–13) в
+ * порядке соответствующих upstream-метаданных, чтобы дополнить рецепты
+ * плавильной печи, пула распада и солевого реактора.
  */
 public class ItemAlloy extends Item {
 
 	public static final String[] NAMES = {"thermoconducting", "siliconCarbide", "sicSicCmc",
-			"steel", "ferroboron", "shibuichi", "tinSilver", "leadPlatinum", "extreme", "zircaloy", "hslaSteel"};
+			"steel", "ferroboron", "shibuichi", "tinSilver", "leadPlatinum", "extreme", "zircaloy", "hslaSteel",
+			"zirconiumMolybdenum", "hastelloy", "samarium"};
 
 	@SideOnly(Side.CLIENT)
 	private IIcon[] icons;

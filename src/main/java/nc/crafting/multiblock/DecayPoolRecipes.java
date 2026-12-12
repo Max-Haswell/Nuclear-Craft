@@ -39,17 +39,18 @@ public class DecayPoolRecipes extends NCRecipeHelper {
 		decay("blockLithium", "blockBoron");
 		decay("blockBoron", "blockGraphite");
 
-		// Источники тепла пула распада (DecayPoolHeatSourceRecipes в 2.19d):
-		// короткоживущие продукты деления отдают тепло и превращаются в
-		// стабильные металлы. Стронций-90 — в цирконий, протактиний-233 — в
-		// уран-233, остальные — в ближайший стабильный материал порта.
+		// Источники тепла пула распада (DecayPoolHeatSourceRecipes 2.19d):
+		// Sr-90 -> Zr, Pa-233 -> U-233, Ru-106 -> Pd, Pm-147 -> Sm,
+		// Eu-155 -> Gd. Палладий и гадолиний остаются необязательными
+		// выходами: рецепты появятся только если их добавит другая модификация.
 		dust(5, "dustZirconium");
 		dust(4, "U233Base");
+		dust(7, "dustPalladium");
+		dust(9, "ingotSamarium");
+		dust(10, "dustGadolinium");
+		// Дополнительные старые преобразования пула для радия и полония.
 		dust(1, "dustLead");
 		dust(2, "dustLead");
-		dust(7, "dustHardCarbon");
-		dust(9, "dustZirconium");
-		dust(10, "dustManganese");
 	}
 
 	/** Пыль деления (метаданные) -> стабильный материал. */

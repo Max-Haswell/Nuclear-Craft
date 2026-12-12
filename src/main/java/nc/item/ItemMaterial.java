@@ -11,7 +11,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ItemMaterial extends ItemMeta {
 	
 	public ItemMaterial() {
-		super("materials", "materials", 152);
+		super("materials", "materials", 153);
 	}
 	
 	@SuppressWarnings({ "rawtypes" })
@@ -191,6 +191,8 @@ public class ItemMaterial extends ItemMeta {
 	    case 149: return "rhodochrositeDust";
 	    case 150: return "Bk247";
 	    case 151: return "Cf252";
+	    // Пыль барита: материал для плавления в сульфид бария.
+	    case 152: return "bariteDust";
 	    default: return super.getUnlocalizedName(stack);
 	    }
 	}

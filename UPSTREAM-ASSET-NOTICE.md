@@ -18,6 +18,17 @@ The following pixel textures were adapted from the NuclearCraft 1.12.2o source r
 - `src/main/resources/assets/nc/textures/blocks/fertileIsotope/californium.png`
 - `src/main/resources/assets/nc/textures/items/materials/150.png`
 - `src/main/resources/assets/nc/textures/items/materials/151.png`
+- `src/main/resources/assets/nc/textures/items/materials/152.png` (barite dust)
+- `src/main/resources/assets/nc/textures/items/alloy/hastelloy.png`
+- `src/main/resources/assets/nc/textures/items/alloy/samarium.png`
+- `src/main/resources/assets/nc/textures/items/alloy/zirconiumMolybdenum.png`
+- `src/main/resources/assets/nc/textures/items/compound/ammoniumSulfate.png`
+- `src/main/resources/assets/nc/textures/items/compound/ammoniumBisulfate.png`
+- `src/main/resources/assets/nc/textures/items/compound/ammoniumPersulfate.png`
+- `src/main/resources/assets/nc/textures/items/compound/hydroquinone.png`
+- `src/main/resources/assets/nc/textures/items/compound/sodiumHydroquinone.png`
+- `src/main/resources/assets/nc/textures/items/compound/potassiumHydroquinone.png`
+- `src/main/resources/assets/nc/textures/items/compound/bariumSulfide.png`
 - `src/main/resources/assets/nc/textures/blocks/reactor/heavyWaterModerator.png`
 - `src/main/resources/assets/nc/textures/blocks/reactor/supercoldIce.png`
 - `src/main/resources/assets/nc/textures/entity/feral_ghoul.png`

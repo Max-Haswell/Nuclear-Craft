@@ -80,9 +80,9 @@ public class NCItems {
 	public static Item fuel;
 	public static Item material;
 	public static Item configurationBlueprint;
-	/** Сплавы корпуса и труб теплообменника: термопроводящий, карбид кремния, SiC-SiC. */
+	/** Дополнительные материалы 2.19d: сплавы теплообменника, солевого реактора и пула распада. */
 	public static Item alloy;
-	/** Соединения 2.19d: фториды, гидроксиды, смеси. */
+	/** Соединения 2.19d: технологические соли, гидрохиноны, кремнезём и смеси. */
 	public static Item compound;
 	public static Item radaway;
 	/** Радвей замедленного действия 2.19d. */

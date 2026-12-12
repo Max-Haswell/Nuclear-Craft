@@ -333,6 +333,9 @@ public final class NCRecipeRegistry {
 	GameRegistry.addSmelting(new ItemStack(NCItems.material, 1, 135), new ItemStack(NCItems.material, 1, 131), 0.7F);
 	// Восстановление кремния из silica dust (Silica Reduction в 2.19d).
 	GameRegistry.addSmelting(new ItemStack(NCItems.compound, 1, 12), new ItemStack(NCItems.material, 1, 141), 0F);
+	// Barite Refining и термическое разложение сульфата аммония (2.19d).
+	GameRegistry.addSmelting(new ItemStack(NCItems.material, 1, 152), new ItemStack(NCItems.compound, 1, 19), 0F);
+	GameRegistry.addSmelting(new ItemStack(NCItems.compound, 1, 13), new ItemStack(NCItems.compound, 1, 14), 0F);
 	// Пыль самоцветов: девять пылинок в порошок, порошок обратно в самоцвет.
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.material, 1, 136), true, new Object[] {"DDD", "DDD", "DDD", 'D', new ItemStack(NCItems.material, 1, 142)}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.material, 1, 137), true, new Object[] {"DDD", "DDD", "DDD", 'D', new ItemStack(NCItems.material, 1, 143)}));
@@ -481,6 +484,11 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.saltFissionGlass, 4), new Object[] {new ItemStack(Blocks.glass, 4), "ingotZircaloy"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionBeam, 4), true, new Object[] {"Z", "Z", "Z", 'Z', "ingotZircaloy"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionVessel, 1), true, new Object[] {"ZPZ", "P P", "ZPZ", 'Z', "ingotZircaloy", 'P', "plateElite"}));
+	// Варианты рецептов 2.19d: корпус контроллера и сосуд используют
+	// цирконий-молибден и стальную раму; старые рецепты выше оставлены
+	// доступными, чтобы не ломать уже привычный путь крафта.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionControllerIdle, 1), true, new Object[] {"PMP", "EFE", "PMP", 'P', "plateElite", 'M', "ingotZirconiumMolybdenum", 'E', "ingotExtreme", 'F', "steelFrame"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionVessel, 4), true, new Object[] {"PMP", "ZFZ", "PMP", 'P', "plateElite", 'M', "ingotZirconiumMolybdenum", 'Z', "ingotZircaloy", 'F', "steelFrame"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionModerator, 4), true, new Object[] {"ZGZ", "GGG", "ZGZ", 'Z', "ingotZircaloy", 'G', "ingotGraphite"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionHeater, 2), true, new Object[] {"PZP", "ZHZ", "PZP", 'P', "plateAdvanced", 'Z', "ingotZircaloy", 'H', "ingotHSLASteel"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionDistributor, 1), true, new Object[] {"ZPZ", "PMP", "ZPZ", 'Z', "ingotZircaloy", 'P', "plateAdvanced", 'M', "motor"}));

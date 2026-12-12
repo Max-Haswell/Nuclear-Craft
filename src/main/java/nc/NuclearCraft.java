@@ -1060,6 +1060,7 @@ public class NuclearCraft {
 		// Alias spelling used by older NuclearCraft and other mods.
 		OreDictionary.registerOre("dustEndstone", new ItemStack(NCItems.material, 1, 148));
 		OreDictionary.registerOre("dustRhodochrosite", new ItemStack(NCItems.material, 1, 149));
+		OreDictionary.registerOre("dustBarite", new ItemStack(NCItems.material, 1, 152));
 		// Пыль деления 2.19d (FissionDustType)
 		OreDictionary.registerOre("dustBismuth", new ItemStack(NCItems.fissionDust, 1, 0));
 		OreDictionary.registerOre("dustRadium", new ItemStack(NCItems.fissionDust, 1, 1));
@@ -1082,6 +1083,9 @@ public class NuclearCraft {
 		OreDictionary.registerOre("ingotExtreme", new ItemStack(NCItems.alloy, 1, 8));
 		OreDictionary.registerOre("ingotZircaloy", new ItemStack(NCItems.alloy, 1, 9));
 		OreDictionary.registerOre("ingotHSLASteel", new ItemStack(NCItems.alloy, 1, 10));
+		OreDictionary.registerOre("ingotZirconiumMolybdenum", new ItemStack(NCItems.alloy, 1, 11));
+		OreDictionary.registerOre("ingotHastelloy", new ItemStack(NCItems.alloy, 1, 12));
+		OreDictionary.registerOre("ingotSamarium", new ItemStack(NCItems.alloy, 1, 13));
 		// Соединения 2.19d
 		OreDictionary.registerOre("dustCalciumSulfate", new ItemStack(NCItems.compound, 1, 0));
 		OreDictionary.registerOre("dustCrystalBinder", new ItemStack(NCItems.compound, 1, 1));
@@ -1095,12 +1099,22 @@ public class NuclearCraft {
 		OreDictionary.registerOre("dustCMnBlend", new ItemStack(NCItems.compound, 1, 9));
 		OreDictionary.registerOre("dustAlugentum", new ItemStack(NCItems.compound, 1, 10));
 		OreDictionary.registerOre("dustIrradiatedBorax", new ItemStack(NCItems.compound, 1, 11));
+		// Семь соединений, перенесённых в конец массива метаданных.
+		OreDictionary.registerOre("dustAmmoniumSulfate", new ItemStack(NCItems.compound, 1, 13));
+		OreDictionary.registerOre("dustAmmoniumBisulfate", new ItemStack(NCItems.compound, 1, 14));
+		OreDictionary.registerOre("dustAmmoniumPersulfate", new ItemStack(NCItems.compound, 1, 15));
+		OreDictionary.registerOre("dustHydroquinone", new ItemStack(NCItems.compound, 1, 16));
+		OreDictionary.registerOre("dustSodiumHydroquinone", new ItemStack(NCItems.compound, 1, 17));
+		OreDictionary.registerOre("dustPotassiumHydroquinone", new ItemStack(NCItems.compound, 1, 18));
+		OreDictionary.registerOre("dustBariumSulfide", new ItemStack(NCItems.compound, 1, 19));
 		// Детали машин 2.19d
 		OreDictionary.registerOre("servo", new ItemStack(NCItems.parts, 1, 21));
 		OreDictionary.registerOre("motor", new ItemStack(NCItems.parts, 1, 22));
 		OreDictionary.registerOre("actuator", new ItemStack(NCItems.parts, 1, 23));
 		OreDictionary.registerOre("chassis", new ItemStack(NCItems.parts, 1, 24));
 		OreDictionary.registerOre("frameSteel", new ItemStack(NCItems.parts, 1, 25));
+		// Совместимость с именем словаря руд, используемым upstream-крафтами.
+		OreDictionary.registerOre("steelFrame", new ItemStack(NCItems.parts, 1, 25));
 		OreDictionary.registerOre("fiberSiliconCarbide", new ItemStack(NCItems.parts, 1, 26));
 		OreDictionary.registerOre("plateElite", new ItemStack(NCItems.parts, 1, 27));
 

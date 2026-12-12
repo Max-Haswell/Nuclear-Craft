@@ -79,6 +79,10 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 		ingot("ingotZirconium", 7, "ingotTin", 1, "ingotZircaloy", 8);
 		// HSLA-сталь: железо и углерод-марганцевая смесь.
 		ingot("ingotIron", 15, "dustCMnBlend", 1, "ingotHSLASteel", 16);
+		// Дополнительные сплавы 2.19d: цирконий-молибден для солевого
+		// реактора и Hastelloy при наличии внешнего слитка Nichrome.
+		ingot("ingotZirconium", 1, "dustMolybdenum", 15, "ingotZirconiumMolybdenum", 16);
+		ingot("ingotNichrome", 3, "dustMolybdenum", 1, "ingotHastelloy", 4);
 		// Ферробор и сталь нужны турбине: если в сборке нет готовой стали,
 		// её получают из железа и графита (рецепт выше уже это делает).
 	}

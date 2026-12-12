@@ -49,6 +49,10 @@ public class RockCrusherRecipes extends NCRecipeHelper {
 			"dustQuartz", 1, 0.35F, "dustCoal", 1, 0.05F);
 		crush(new ItemStack(Blocks.sand, 1), new ItemStack(Blocks.sand, 2),
 			"dustQuartz", 1, 0.50F, "dustDiamond", 1, 0.02F);
+		// Замена отсутствующего в 1.7.10 Soulless Sandstone из 2.19d:
+		// обычный песчаник даёт песок и редкие баритовые/кварцевые пыли.
+		crush(new ItemStack(Blocks.sandstone, 1), new ItemStack(Blocks.sand, 4),
+			"dustBarite", 1, 0.10F, "dustQuartz", 1, 0.10F);
 		crush(new ItemStack(Blocks.obsidian, 1), new ItemStack(Blocks.gravel, 2),
 			"dustObsidian", 1, 0.60F, "dustDiamond", 1, 0.10F);
 		

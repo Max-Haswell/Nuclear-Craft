@@ -14,15 +14,17 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * Соединения 2.19d — промежуточные химикаты: сульфат кальция, связующее,
- * энергетическая и пространственная смеси, фториды и гидроксиды натрия и
- * калия, бура, облучённая бура, кремнезём, углерод-марганцевая смесь и алугентум.
+ * Соединения NuclearCraft 2.19d: метаданные 0–12 сохраняют порядок
+ * существующих сохранений 1.7.10; семь соединений, отсутствовавших в порте,
+ * добавлены в конец (13–19), а не вставлены на upstream-индексы.
  */
 public class ItemCompound extends Item {
 
 	public static final String[] NAMES = {"calciumSulfate", "crystalBinder", "energeticBlend",
 		"sodiumFluoride", "potassiumFluoride", "sodiumHydroxide", "potassiumHydroxide",
-		"borax", "dimensionalBlend", "cMnBlend", "alugentum", "irradiatedBorax", "silica"};
+		"borax", "dimensionalBlend", "cMnBlend", "alugentum", "irradiatedBorax", "silica",
+		"ammoniumSulfate", "ammoniumBisulfate", "ammoniumPersulfate", "hydroquinone",
+		"sodiumHydroquinone", "potassiumHydroquinone", "bariumSulfide"};
 
 	@SideOnly(Side.CLIENT)
 	private IIcon[] icons;
