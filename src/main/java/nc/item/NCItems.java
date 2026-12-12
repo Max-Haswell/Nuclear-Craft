@@ -146,6 +146,9 @@ public class NCItems {
 	public static Item boiledEgg;
 	public static Item ricecake;
 	public static Item fishAndRicecake;
+	public static Item pikelet;
+	public static Item congressTart;
+	public static Item fishALaFred;
 	public static Item flour;
 	public static Item gelatin;
 	public static Item grahamCracker;

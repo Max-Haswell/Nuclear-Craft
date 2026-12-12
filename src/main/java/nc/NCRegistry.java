@@ -337,6 +337,7 @@ import net.minecraft.item.Item.ToolMaterial;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor.ArmorMaterial;
 import net.minecraft.item.ItemStack;
+import net.minecraft.potion.PotionEffect;
 import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidContainerRegistry;
@@ -1191,15 +1192,33 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.radX = new ItemRadX(), "radX");
 	GameRegistry.registerItem(NCItems.parts = new ItemPart(), "parts");
 	
-	NCItems.dominoes = new ItemDominos(16, 1.4F, false, "dominoes", "Paul's favourite - he'll follow anyone", "he sees carrying this in their hand...", "Restores 16 hunger.");
+	NCItems.dominoes = new ItemDominos(16, 1.4F, false, new PotionEffect[] {
+		new PotionEffect(1, 600, 1), new PotionEffect(3, 600, 1)
+	}, "dominoes", "Paul's favourite - he'll follow anyone", "he sees carrying this in their hand...", "Restores 16 hunger.", "nc.tooltip.food.dominoes_effects");
 	GameRegistry.registerItem(NCItems.dominoes, "dominoes");
 	NCItems.boiledEgg = new ItemFoodNC(5, 0.6F, false, "boiledEgg", "A tasty snack that restores 5 hunger.");
 	GameRegistry.registerItem(NCItems.boiledEgg, "boiledEgg");
 	
-	NCItems.ricecake = new ItemFoodNC(4, 0.4F, false, "ricecake", "A healthy meal, especially with fish. Restores 4 hunger.");
+	NCItems.ricecake = new ItemFoodNC(4, 0.4F, false, new PotionEffect[] {
+		new PotionEffect(11, 300, 0)
+	}, "ricecake", "A healthy meal, especially with fish. Restores 4 hunger.", "nc.tooltip.food.ricecake_effects");
 	GameRegistry.registerItem(NCItems.ricecake, "ricecake");
-	NCItems.fishAndRicecake = new ItemFoodNC(9, 1.0F, false, "fishAndRicecake", "At 8 in the morning he'll have fish and a ricecake, at 10 he'll have fish,", "at 12 he'll have fish and a ricecake, at 2 he'll have fish, at 4, just", "before he trains, he'll have fish and a ricecake, he'll train, he'll have", "his fish, he'll come home and have some more fish with a ricecake and then", "have some fish before he goes to bed.");
+	NCItems.fishAndRicecake = new ItemFoodNC(9, 1.0F, false, new PotionEffect[] {
+		new PotionEffect(5, 300, 1), new PotionEffect(10, 300, 1), new PotionEffect(11, 300, 1)
+	}, "fishAndRicecake", "At 8 in the morning he'll have fish and a ricecake, at 10 he'll have fish,", "at 12 he'll have fish and a ricecake, at 2 he'll have fish, at 4, just", "before he trains, he'll have fish and a ricecake, he'll train, he'll have", "his fish, he'll come home and have some more fish with a ricecake and then", "have some fish before he goes to bed.", "nc.tooltip.food.fish_and_ricecake_effects");
 	GameRegistry.registerItem(NCItems.fishAndRicecake, "fishAndRicecake");
+	NCItems.pikelet = new ItemFoodNC(6, 1.2F, false, new PotionEffect[] {
+		new PotionEffect(1, 300, 0), new PotionEffect(3, 300, 0), new PotionEffect(13, 300, 0)
+	}, "pikelet", "nc.tooltip.food.pikelet");
+	GameRegistry.registerItem(NCItems.pikelet, "pikelet");
+	NCItems.congressTart = new ItemFoodNC(8, 4.4F, false, new PotionEffect[] {
+		new PotionEffect(5, 300, 1), new PotionEffect(12, 300, 1), new PotionEffect(22, 300, 1)
+	}, "congressTart", "nc.tooltip.food.congress_tart");
+	GameRegistry.registerItem(NCItems.congressTart, "congressTart");
+	NCItems.fishALaFred = new ItemFoodNC(6, 0.8F, false, new PotionEffect[] {
+		new PotionEffect(13, 300, 1), new PotionEffect(16, 300, 1), new PotionEffect(17, 300, 1)
+	}, "fishALaFred", "nc.tooltip.food.fish_a_la_fred");
+	GameRegistry.registerItem(NCItems.fishALaFred, "fishALaFred");
 	// Выпечка и шоколад 2.19d: сначала ингредиенты, затем готовые блюда
 	NCItems.flour = new ItemFoodNC(2, 0.2F, false, "flour", "nc.tooltip.food.flour");
 	GameRegistry.registerItem(NCItems.flour, "flour");
@@ -1207,27 +1226,43 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.gelatin, "gelatin");
 	NCItems.grahamCracker = new ItemFoodNC(2, 0.3F, false, "grahamCracker", "nc.tooltip.food.graham_cracker");
 	GameRegistry.registerItem(NCItems.grahamCracker, "grahamCracker");
-	NCItems.marshmallow = new ItemFoodNC(2, 0.3F, false, "marshmallow", "nc.tooltip.food.marshmallow");
+	NCItems.marshmallow = new ItemFoodNC(2, 0.3F, false, new PotionEffect[] {
+		new PotionEffect(1, 300, 0)
+	}, "marshmallow", "nc.tooltip.food.marshmallow");
 	GameRegistry.registerItem(NCItems.marshmallow, "marshmallow");
-	NCItems.smore = new ItemFoodNC(6, 0.7F, false, "smore", "nc.tooltip.food.smore");
+	NCItems.smore = new ItemFoodNC(6, 0.7F, false, new PotionEffect[] {
+		new PotionEffect(1, 300, 1), new PotionEffect(3, 300, 1), new PotionEffect(22, 300, 1)
+	}, "smore", "nc.tooltip.food.smore");
 	GameRegistry.registerItem(NCItems.smore, "smore");
-	NCItems.moreSmore = new ItemFoodNC(9, 1.0F, false, "moreSmore", "nc.tooltip.food.more_smore");
+	NCItems.moreSmore = new ItemFoodNC(9, 1.0F, false, new PotionEffect[] {
+		new PotionEffect(1, 300, 2), new PotionEffect(3, 300, 2), new PotionEffect(22, 300, 2)
+	}, "moreSmore", "nc.tooltip.food.more_smore");
 	GameRegistry.registerItem(NCItems.moreSmore, "moreSmore");
-	NCItems.fourSmore = new ItemFoodNC(12, 1.4F, false, "fourSmore", "nc.tooltip.food.four_smore");
+	NCItems.fourSmore = new ItemFoodNC(12, 1.4F, false, new PotionEffect[] {
+		new PotionEffect(1, 300, 3), new PotionEffect(3, 300, 3), new PotionEffect(22, 300, 3)
+	}, "fourSmore", "nc.tooltip.food.four_smore");
 	GameRegistry.registerItem(NCItems.fourSmore, "fourSmore");
 	NCItems.cocoaSolids = new ItemFoodNC(1, 0.1F, false, "cocoaSolids", "nc.tooltip.food.cocoa_solids");
 	GameRegistry.registerItem(NCItems.cocoaSolids, "cocoaSolids");
-	NCItems.cocoaButter = new ItemFoodNC(1, 0.1F, false, "cocoaButter", "nc.tooltip.food.cocoa_butter");
+	NCItems.cocoaButter = new ItemFoodNC(1, 0.1F, false, new PotionEffect[] {
+		new PotionEffect(22, 300, 0)
+	}, "cocoaButter", "nc.tooltip.food.cocoa_butter");
 	GameRegistry.registerItem(NCItems.cocoaButter, "cocoaButter");
 	NCItems.groundCocoaNibs = new ItemFoodNC(1, 0.1F, false, "groundCocoaNibs", "nc.tooltip.food.ground_cocoa_nibs");
 	GameRegistry.registerItem(NCItems.groundCocoaNibs, "groundCocoaNibs");
 	NCItems.roastedCocoaBeans = new ItemFoodNC(1, 0.1F, false, "roastedCocoaBeans", "nc.tooltip.food.roasted_cocoa_beans");
 	GameRegistry.registerItem(NCItems.roastedCocoaBeans, "roastedCocoaBeans");
-	NCItems.unsweetenedChocolate = new ItemFoodNC(3, 0.3F, false, "unsweetenedChocolate", "nc.tooltip.food.unsweetened_chocolate");
+	NCItems.unsweetenedChocolate = new ItemFoodNC(3, 0.3F, false, new PotionEffect[] {
+		new PotionEffect(3, 300, 0)
+	}, "unsweetenedChocolate", "nc.tooltip.food.unsweetened_chocolate");
 	GameRegistry.registerItem(NCItems.unsweetenedChocolate, "unsweetenedChocolate");
-	NCItems.darkChocolate = new ItemFoodNC(5, 0.5F, false, "darkChocolate", "nc.tooltip.food.dark_chocolate");
+	NCItems.darkChocolate = new ItemFoodNC(5, 0.5F, false, new PotionEffect[] {
+		new PotionEffect(1, 300, 0), new PotionEffect(3, 300, 0)
+	}, "darkChocolate", "nc.tooltip.food.dark_chocolate");
 	GameRegistry.registerItem(NCItems.darkChocolate, "darkChocolate");
-	NCItems.milkChocolate = new ItemFoodNC(6, 0.7F, false, "milkChocolate", "nc.tooltip.food.milk_chocolate");
+	NCItems.milkChocolate = new ItemFoodNC(6, 0.7F, false, new PotionEffect[] {
+		new PotionEffect(1, 300, 0), new PotionEffect(3, 300, 0), new PotionEffect(22, 300, 0)
+	}, "milkChocolate", "nc.tooltip.food.milk_chocolate");
 	GameRegistry.registerItem(NCItems.milkChocolate, "milkChocolate");
 	
 	NCItems.upgradeSpeed = new ItemUpgrade("upgradeSpeed", "Used to increase the speed of machines.", "Stacked upgrades increase the speed exponentially.").setMaxStackSize(8);

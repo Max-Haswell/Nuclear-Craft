@@ -2,6 +2,7 @@ package nc.crafting.machine;
 
 import nc.crafting.NCRecipeHelper;
 import nc.item.NCItems;
+import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
@@ -43,6 +44,9 @@ public class CrystallizerRecipes extends NCRecipeHelper {
 		
 		// Кварц и родохрозит: мелкая пыль доводится до целого камня
 		addRecipe(new ItemStack(NCItems.material, 1, 13), new ItemStack(Items.quartz, 1));
+		// В 2.19d кремнезём кристаллизуется из ортокремниевой кислоты;
+		// в предметной модели 1.7.10 кварцевый блок служит её доступным заменителем.
+		addRecipe(new ItemStack(Blocks.quartz_block, 1), new ItemStack(NCItems.compound, 1, 12));
 		addRecipe(new ItemStack(NCItems.material, 1, 73), new ItemStack(NCItems.material, 1, 73));
 	}
 	
