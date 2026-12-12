@@ -20,6 +20,9 @@ The following pixel textures were adapted from the NuclearCraft 1.12.2o source r
 - `src/main/resources/assets/nc/textures/items/materials/151.png`
 - `src/main/resources/assets/nc/textures/blocks/reactor/heavyWaterModerator.png`
 - `src/main/resources/assets/nc/textures/blocks/reactor/supercoldIce.png`
+- `src/main/resources/assets/nc/textures/entity/feral_ghoul.png`
+- `src/main/resources/assets/nc/textures/entity/glowing_ghoul.png`
+- `src/main/resources/assets/nc/textures/entity/glowing_ghoul_glow.png`
 
 Source: https://github.com/tomdodd4598/NuclearCraft/tree/1.12.2o
 

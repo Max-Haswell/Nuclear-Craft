@@ -1,5 +1,8 @@
 itemGroup.tabNC=核电工艺
 
+nc.gui.modlist.version=版本：%s
+nc.gui.modlist.authors=作者：%s
+
 entity.NuclearMonster.name=核怪兽
 entity.Paul.name=Paul
 entity.NukePrimed.name=Nuke - RUN!

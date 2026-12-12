@@ -1,9 +1,9 @@
 package nc.render.entity;
 
-import nc.entity.EntityFeralGhoul;
 import nc.model.entity.ModelFeralGhoul;
 import net.minecraft.client.renderer.entity.RenderBiped;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
@@ -43,24 +43,42 @@ public class RenderFeralGhoul extends RenderBiped {
 		return texture;
 	}
 
+	/**
+	 * The inherited renderer calls this while the entity transform is still
+	 * active. Draw the glow here, rather than after doRender has popped its
+	 * matrix, so the overlay stays aligned with the moving ghoul.
+	 */
 	@Override
-	public void doRender(Entity entity, double x, double y, double z, float yaw, float partialTicks) {
-		super.doRender(entity, x, y, z, yaw, partialTicks);
-		if (glow == null || !(entity instanceof EntityFeralGhoul)) return;
-		// Аддитивный проход: текстура свечения накладывается поверх тела и
-		// светится в темноте, как в апстриме.
+	protected void renderModel(EntityLivingBase entity, float limbSwing, float limbSwingAmount,
+		float ageInTicks, float netHeadYaw, float headPitch, float scale) {
+		super.renderModel(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
+		if (glow == null) return;
+
 		bindTexture(glow);
 		GL11.glEnable(GL11.GL_BLEND);
 		GL11.glDisable(GL11.GL_ALPHA_TEST);
 		GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
 		GL11.glDepthMask(!entity.isInvisible());
-		// Полный свет: свечение не должно зависеть от освещения пещеры.
+
+		// Match NuclearCraft's packed full-bright value for the glow map.
+		int packedGlowLight = 61680;
 		net.minecraft.client.renderer.OpenGlHelper.setLightmapTextureCoords(
-			net.minecraft.client.renderer.OpenGlHelper.lightmapTexUnit, 61680F, 61680F);
+			net.minecraft.client.renderer.OpenGlHelper.lightmapTexUnit,
+			packedGlowLight % 65536, packedGlowLight / 65536);
+		GL11.glEnable(GL11.GL_LIGHTING);
 		GL11.glColor4f(1F, 1F, 1F, 1F);
-		ghoulModel.renderCurrentPose(0.0625F);
+		ghoulModel.render(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
+
+		int entityLight = entity.getBrightnessForRender(ageInTicks - entity.ticksExisted);
+		net.minecraft.client.renderer.OpenGlHelper.setLightmapTextureCoords(
+			net.minecraft.client.renderer.OpenGlHelper.lightmapTexUnit,
+			entityLight & 65535, entityLight >>> 16);
 		GL11.glDepthMask(true);
 		GL11.glDisable(GL11.GL_BLEND);
+		GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 		GL11.glEnable(GL11.GL_ALPHA_TEST);
+		GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
+		GL11.glColor4f(1F, 1F, 1F, 1F);
+		bindTexture(texture);
 	}
 }

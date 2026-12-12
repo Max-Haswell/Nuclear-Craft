@@ -1,5 +1,8 @@
 itemGroup.tabNC=NuclearCraft
 
+nc.gui.modlist.version=Versión: %s
+nc.gui.modlist.authors=Autor(es): %s
+
 entity.NuclearMonster.name=Monstruo Nuclear
 entity.Paul.name=Paul
 

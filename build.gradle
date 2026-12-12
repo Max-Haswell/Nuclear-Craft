@@ -180,3 +180,13 @@ tasks.withType(JavaCompile) { options.encoding = "UTF-8" }
 task sourcesJar(type: Jar, dependsOn: classes) { classifier = "sources"; from sourceSets.main.allSource }
 task devJar(type: Jar, dependsOn: classes) { classifier = "dev"; from sourceSets.main.output }
 artifacts { archives sourcesJar; archives devJar }
+
+// Патч мод-списка применяется только к GuiModList и упакован в основной JAR.
+jar {
+    manifest {
+        attributes(
+            'FMLCorePlugin': 'nc.core.ModListMetadataCorePlugin',
+            'FMLCorePluginContainsFMLMod': 'true'
+        )
+    }
+}

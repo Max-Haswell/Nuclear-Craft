@@ -57,17 +57,6 @@ public class ModelFeralGhoul extends ModelBiped {
 		this.bipedLeftArm.addBox(-1F, -2F, -2F, 4, 16, 4, -0.5F);
 	}
 
-	/** Рисует уже выставленную позу без повторного сброса углов — для glow-прохода. */
-	public void renderCurrentPose(float scale) {
-		this.bipedHead.render(scale);
-		this.bipedHeadwear.render(scale);
-		this.bipedBody.render(scale);
-		this.bipedRightArm.render(scale);
-		this.bipedLeftArm.render(scale);
-		this.bipedRightLeg.render(scale);
-		this.bipedLeftLeg.render(scale);
-	}
-
 	@Override
 	public void setRotationAngles(float limbSwing, float limbSwingAmount, float ageInTicks,
 		float netHeadYaw, float headPitch, float scale, Entity entity) {
