@@ -1,6 +1,11 @@
 itemGroup.tabNC=NuclearCraft
 
+nc.mod.description=Современная физика в Minecraft! Создавайте сложные ядерные реакторы деления и синтеза, ускорители частиц, уникальные машины и многое другое!
+nc.mod.credits=Оригинальные авторы NuclearCraft: turbodiesel4598, tomdodd4598. Спасибо всем участникам и авторам переводов.
+
 entity.NuclearMonster.name=Ядерный монстр
+entity.feralGhoul.name=Одичавший гуль
+entity.glowingGhoul.name=Светящийся гуль
 entity.Paul.name=Пол
 entity.Brian.name=Брайан
 entity.NukePrimed.name=Ядерная бомба — БЕГИ!
@@ -1281,13 +1286,13 @@ nc.tooltip.compound.dimensionalBlend=Смесь, связывающая обыч
 nc.tooltip.compound.cMnBlend=Углерод и марганец для HSLA-стали
 nc.tooltip.compound.alugentum=Алюминий с марганцем: лёгкий и прочный
 
-item.servo.name=Сервопривод
-item.motor.name=Мотор
-item.actuator.name=Актуатор
-item.chassis.name=Шасси
-item.steelFrame.name=Стальная рама
-item.sicFiber.name=Волокно карбида кремния
-item.plateElite.name=Пластина элитного сплава
+servo.name=Сервопривод
+motor.name=Мотор
+actuator.name=Актуатор
+chassis.name=Шасси
+steelFrame.name=Стальная рама
+sicFiber.name=Волокно карбида кремния
+plateElite.name=Пластина элитного сплава
 
 tile.turbineWall.name=Стена турбины
 tile.turbineGlass.name=Прозрачная стена турбины

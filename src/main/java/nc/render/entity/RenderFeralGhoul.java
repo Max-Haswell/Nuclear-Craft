@@ -4,7 +4,6 @@ import nc.entity.EntityFeralGhoul;
 import nc.model.entity.ModelFeralGhoul;
 import net.minecraft.client.renderer.entity.RenderBiped;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
@@ -25,11 +24,16 @@ public class RenderFeralGhoul extends RenderBiped {
 	private final ResourceLocation texture;
 	/** Текстура свечения; null у обычного гуля. */
 	private final ResourceLocation glow;
-	/** Отдельная модель для второго прохода, чтобы не пересоздавать её. */
-	private final ModelFeralGhoul glowModel = new ModelFeralGhoul();
+	/** Та же модель повторно рисуется со свечением, чтобы UV и поза совпадали. */
+	private final ModelFeralGhoul ghoulModel;
 
 	public RenderFeralGhoul(String texture, String glow) {
-		super(new ModelFeralGhoul(), 0.5F);
+		this(new ModelFeralGhoul(), texture, glow);
+	}
+
+	private RenderFeralGhoul(ModelFeralGhoul model, String texture, String glow) {
+		super(model, 0.5F);
+		this.ghoulModel = model;
 		this.texture = new ResourceLocation("nc:textures/entity/" + texture + ".png");
 		this.glow = glow == null ? null : new ResourceLocation("nc:textures/entity/" + glow + ".png");
 	}
@@ -54,7 +58,7 @@ public class RenderFeralGhoul extends RenderBiped {
 		net.minecraft.client.renderer.OpenGlHelper.setLightmapTextureCoords(
 			net.minecraft.client.renderer.OpenGlHelper.lightmapTexUnit, 61680F, 61680F);
 		GL11.glColor4f(1F, 1F, 1F, 1F);
-		glowModel.render((EntityLivingBase) entity, 0F, 0F, 0F, 0F, 0F, 0.0625F);
+		ghoulModel.renderCurrentPose(0.0625F);
 		GL11.glDepthMask(true);
 		GL11.glDisable(GL11.GL_BLEND);
 		GL11.glEnable(GL11.GL_ALPHA_TEST);

@@ -5,8 +5,8 @@
   "version": "${version}",
   "mcversion": "1.7.10",
   "url": "https://github.com/Max-Haswell/Nuclear-Craft",
-  "authorList": [ "turbodiesel4598" ],
-  "credits": "Thanks to all suggestors, bug reporters and modders whose APIs I have used!",
+  "authorList": [ "Max_Haswell" ],
+  "credits": "Original NuclearCraft authors: turbodiesel4598, tomdodd4598. Thanks to all contributors and translation authors.",
   "logoFile": "logo.jpg",
   "screenshots": [],
   "dependencies": []

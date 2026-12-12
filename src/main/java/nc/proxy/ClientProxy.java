@@ -43,11 +43,16 @@ import net.minecraft.client.renderer.entity.RenderSnowball;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
+import net.minecraft.util.StatCollector;
 import net.minecraftforge.client.MinecraftForgeClient;
+import net.minecraftforge.client.event.GuiOpenEvent;
+import net.minecraftforge.common.MinecraftForge;
 import nc.render.entity.RenderFeralGhoul;
 import nc.entity.EntityFeralGhoul;
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.ModContainer;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.network.FMLNetworkEvent;
@@ -58,6 +63,27 @@ public class ClientProxy extends CommonProxy {
 	@Override
 	public void registerUpdateHandler() {
 		FMLCommonHandler.instance().bus().register(this);
+		MinecraftForge.EVENT_BUS.register(this);
+	}
+
+	/** Refresh the mod-list description using the client language at display time. */
+	@SubscribeEvent
+	public void onGuiOpen(GuiOpenEvent event) {
+		ModContainer container = Loader.instance().getIndexedModList().get(nc.NuclearCraft.modid);
+		if (container == null || container.getMetadata() == null) return;
+		String key = "nc.mod.description";
+		String description = StatCollector.translateToLocal(key);
+		if (key.equals(description)) {
+			description = "Modern Physics Mod for Minecraft! Build Complex Nuclear Fission and Fusion Reactors, Particle Accelerators, loads of unique machines and much more!";
+		}
+		container.getMetadata().description = description;
+
+		String creditsKey = "nc.mod.credits";
+		String credits = StatCollector.translateToLocal(creditsKey);
+		if (creditsKey.equals(credits)) {
+			credits = "Original NuclearCraft authors: turbodiesel4598, tomdodd4598. Thanks to all contributors and translation authors.";
+		}
+		container.getMetadata().credits = credits;
 	}
 
 	/** Start the local check after connecting to a singleplayer or multiplayer world. */

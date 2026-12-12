@@ -1,6 +1,11 @@
 itemGroup.tabNC=NuclearCraft
 
+nc.mod.description=Modern Physics Mod for Minecraft! Build Complex Nuclear Fission and Fusion Reactors, Particle Accelerators, loads of unique machines and much more!
+nc.mod.credits=Original NuclearCraft authors: turbodiesel4598, tomdodd4598. Thanks to all contributors and translation authors.
+
 entity.NuclearMonster.name=Nuclear Monster
+entity.feralGhoul.name=Feral Ghoul
+entity.glowingGhoul.name=Glowing Feral Ghoul
 entity.Paul.name=Paul
 entity.Brian.name=Brian
 entity.NukePrimed.name=Nuke - RUN!
@@ -1276,13 +1281,13 @@ nc.tooltip.compound.dimensionalBlend=A blend that ties ordinary matter to the in
 nc.tooltip.compound.cMnBlend=Carbon and manganese for HSLA steel
 nc.tooltip.compound.alugentum=Aluminum with manganese: light and strong
 
-item.servo.name=Servo
-item.motor.name=Motor
-item.actuator.name=Actuator
-item.chassis.name=Chassis
-item.steelFrame.name=Steel Frame
-item.sicFiber.name=Silicon Carbide Fiber
-item.plateElite.name=Elite Alloy Plate
+servo.name=Servo
+motor.name=Motor
+actuator.name=Actuator
+chassis.name=Chassis
+steelFrame.name=Steel Frame
+sicFiber.name=Silicon Carbide Fiber
+plateElite.name=Elite Alloy Plate
 
 tile.turbineWall.name=Turbine Wall
 tile.turbineGlass.name=Transparent Turbine Wall

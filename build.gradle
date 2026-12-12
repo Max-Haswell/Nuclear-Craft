@@ -84,6 +84,31 @@ if (versionFile.exists()) {
 version = ncVersion + "--1.7.10"
 archivesBaseName = "NuclearCraft"
 
+// FML stores the @Mod version in the compiled class while mcmod.info is
+// expanded from the build version. Generate one compile-time constant for
+// both so the in-game mod list never shows a stale parenthesized version.
+def generatedVersionDir = file("$buildDir/generated/sources/ncVersion")
+def generatedVersionSource = file("$generatedVersionDir/nc/NCBuildVersion.java")
+sourceSets.main.java.srcDir generatedVersionDir
+
+task generateNCBuildVersion {
+    inputs.property "modVersion", ncVersion
+    outputs.file generatedVersionSource
+    doLast {
+        generatedVersionSource.parentFile.mkdirs()
+        generatedVersionSource.setText("""package nc;
+
+/** Generated from version.txt by Gradle; do not edit. */
+public final class NCBuildVersion {
+    public static final String VERSION = "${ncVersion}";
+
+    private NCBuildVersion() {}
+}
+""", "UTF-8")
+    }
+}
+compileJava.dependsOn generateNCBuildVersion
+
 minecraft {
     version = "1.7.10-10.13.4.1614-1.7.10"
 }
