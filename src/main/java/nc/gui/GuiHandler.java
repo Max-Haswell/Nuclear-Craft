@@ -45,6 +45,7 @@ import nc.container.machine.ContainerSaltMixer;
 import nc.container.machine.ContainerSeparator;
 import nc.container.machine.ContainerSupercoolerProcessor;
 import nc.container.multiblock.ContainerHeatExchanger;
+import nc.container.quantum.ContainerQuantumComputer;
 import nc.container.turbine.ContainerTurbine;
 import nc.gui.accelerator.GuiSynchrotron;
 import nc.gui.crafting.GuiNuclearWorkspace;
@@ -88,6 +89,7 @@ import nc.gui.machine.GuiSaltMixer;
 import nc.gui.machine.GuiSeparator;
 import nc.gui.machine.GuiSupercoolerProcessor;
 import nc.gui.multiblock.GuiHeatExchanger;
+import nc.gui.quantum.GuiQuantumComputer;
 import nc.gui.turbine.GuiTurbine;
 import nc.tile.accelerator.TileSynchrotron;
 import nc.tile.crafting.TileNuclearWorkspace;
@@ -132,6 +134,7 @@ import nc.tile.machine.TileSeparator;
 import nc.tile.machine.TileSupercoolerProcessor;
 import nc.tile.multiblock.TileHeatExchanger;
 import nc.tile.multiblock.TileSolidFission;
+import nc.tile.quantum.TileQuantumComputer;
 import nc.tile.turbine.TileTurbine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
@@ -221,6 +224,9 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 39:
 					if(entity instanceof TileSupercoolerProcessor) return new ContainerSupercoolerProcessor(player.inventory, (TileSupercoolerProcessor) entity);
+					return null;
+				case 51:
+					if(entity instanceof TileQuantumComputer) return new ContainerQuantumComputer((TileQuantumComputer) entity);
 					return null;
 				case 38:
 					if(entity instanceof TileSaltMixer) return new ContainerSaltMixer(player.inventory, (TileSaltMixer) entity);
@@ -512,6 +518,9 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 23:
 					if(entity instanceof TileRecycler) return new GuiRecycler(player.inventory, (TileRecycler) entity);
+					return null;
+				case 51:
+					if(entity instanceof TileQuantumComputer) return new GuiQuantumComputer((TileQuantumComputer) entity);
 					return null;
 			}
 		}

@@ -113,6 +113,10 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.electricFurnaceIdle, true, new Object[] {"PRP", "RCR", "PRP", 'P', "plateIron", 'R', new ItemStack(NCItems.parts, 1, 12), 'C', NCBlocks.furnaceIdle}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.electricCrusherIdle, true, new Object[] {"PRP", "RCR", "PRP", 'P', "plateIron", 'R', new ItemStack(NCItems.parts, 1, 12), 'C', NCBlocks.crusherIdle}));
 	
+	// Quantum computer controller from 1.12.2o, adapted to a single-block GUI in 1.7.10.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.quantumComputer, 1), true,
+		new Object[] {"EPE", "PFP", "EPE", 'E', "ingotExtreme", 'P', Items.ender_pearl, 'F', "steelFrame"}));
+
 	if (NuclearCraft.workspace) GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.nuclearWorkspace, true, new Object[] {"NNN", " T ", "TTT", 'N', "plateBasic", 'T', "ingotTough"}));
 	
 	GameRegistry.addRecipe(new ShapedOreRecipe(NCBlocks.graphiteBlock, true, new Object[] {"CDC", "DCD", "CDC", 'D', "dustCoal", 'C', Items.coal}));

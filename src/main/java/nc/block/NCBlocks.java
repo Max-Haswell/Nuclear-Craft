@@ -291,6 +291,8 @@ public class NCBlocks {
 	
 	public static Block simpleQuantumUp;
 	public static Block simpleQuantumDown;
+	/** Single-block quantum circuit controller ported from 1.12.2o. */
+	public static Block quantumComputer;
 	
 	public static Block blockHelium;
 	public static Block blockFusionPlasma;

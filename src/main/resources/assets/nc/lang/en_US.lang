@@ -1801,3 +1801,17 @@ blockCalifornium252.name=Californium-252 Block
 Bk247.name=Berkelium-247
 Cf252.name=Californium-252
 item.bucket_liquidHelium.name=Bucket of Liquid Helium
+
+tile.quantumComputer.name=Quantum Computer Controller
+gui.quantum.qubits=Qubits
+gui.quantum.selected=Selected qubit
+gui.quantum.probability=Measurement probability
+gui.quantum.measure=Measure
+gui.quantum.reset=Reset
+gui.quantum.not_measured=No measurement yet
+gui.quantum.last_measurement=Last result
+gui.quantum.control_hint=Next qubit controls; C-SWAP uses the next two
+gui.quantum.remove_hint=Q- removes the highest qubit only when it is |0>
+gui.quantum.angle=Rotation angle
+gui.quantum.angle_down=Angle -
+gui.quantum.angle_up=Angle +

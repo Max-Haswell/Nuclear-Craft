@@ -32,11 +32,24 @@ The following pixel textures were adapted from the NuclearCraft 1.12.2o source r
 - `src/main/resources/assets/nc/textures/blocks/distributor/buffer.png`
 - `src/main/resources/assets/nc/textures/blocks/distributor/inlet.png`
 - `src/main/resources/assets/nc/textures/blocks/distributor/outlet.png`
+- `src/main/resources/assets/nc/textures/blocks/quantum_computer/controller.png`
 - `src/main/resources/assets/nc/textures/blocks/reactor/heavyWaterModerator.png`
 - `src/main/resources/assets/nc/textures/blocks/reactor/supercoldIce.png`
 - `src/main/resources/assets/nc/textures/entity/feral_ghoul.png`
 - `src/main/resources/assets/nc/textures/entity/glowing_ghoul.png`
 - `src/main/resources/assets/nc/textures/entity/glowing_ghoul_glow.png`
+
+The following quantum-circuit components are adapted from the upstream NuclearCraft 1.12.2o simulator and use the same MIT license:
+
+- `src/main/java/nc/quantum/Consts.java`
+- `src/main/java/nc/quantum/Gate.java`
+- `src/main/java/nc/quantum/Helpers.java`
+- `src/main/java/nc/quantum/Matrix.java`
+- `src/main/java/nc/quantum/State.java`
+- `src/main/java/nc/quantum/operator/Operator.java`
+- `src/main/java/nc/quantum/operator/DenseOperator.java`
+- `src/main/java/nc/quantum/operator/DiagonalOperator.java`
+- `src/main/java/nc/quantum/operator/MonomialOperator.java`
 
 Source: https://github.com/tomdodd4598/NuclearCraft/tree/1.12.2o
 

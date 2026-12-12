@@ -1807,3 +1807,17 @@ blockCalifornium252.name=Блок калифорния-252
 Bk247.name=Беркелий-247
 Cf252.name=Калифорний-252
 item.bucket_liquidHelium.name=Ведро жидкого гелия
+
+tile.quantumComputer.name=Контроллер квантового компьютера
+gui.quantum.qubits=Кубиты
+gui.quantum.selected=Выбранный кубит
+gui.quantum.probability=Вероятность измерения
+gui.quantum.measure=Измерить
+gui.quantum.reset=Сбросить
+gui.quantum.not_measured=Измерений пока нет
+gui.quantum.last_measurement=Последний результат
+gui.quantum.control_hint=Управляющий — следующий кубит; C-SWAP берёт два
+gui.quantum.remove_hint=Q- удаляет старший кубит только в состоянии |0>
+gui.quantum.angle=Угол поворота
+gui.quantum.angle_down=Угол -
+gui.quantum.angle_up=Угол +

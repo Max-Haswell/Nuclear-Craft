@@ -129,6 +129,7 @@ import nc.block.nuke.BlockEMPExploding;
 import nc.block.nuke.BlockNuke;
 import nc.block.nuke.BlockNukeExploding;
 import nc.block.quantum.BlockSimpleQuantum;
+import nc.block.quantum.BlockQuantumComputer;
 import nc.block.reactor.BlockBlastBlock;
 import nc.block.reactor.BlockCellBlock;
 import nc.block.reactor.BlockCoolerBlock;
@@ -323,6 +324,7 @@ import nc.tile.machine.TileSupercoolerProcessor;
 import nc.tile.other.TileTubing1;
 import nc.tile.other.TileTubing2;
 import nc.tile.quantum.TileSimpleQuantum;
+import nc.tile.quantum.TileQuantumComputer;
 import nc.tile.storage.TileLithiumIonBattery;
 import nc.tile.storage.TileVoltaicPile;
 import nc.tile.generator.TileSolarPanelAdvanced;
@@ -580,6 +582,8 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.simpleQuantumUp, ItemBlockSimpleQuantum.class, "simpleQuantumUp");
 	NCBlocks.simpleQuantumDown = new BlockSimpleQuantum(false).setBlockName("simpleQuantumDown").setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(2.0F);
 	GameRegistry.registerBlock(NCBlocks.simpleQuantumDown, ItemBlockSimpleQuantum.class, "simpleQuantumDown");
+	NCBlocks.quantumComputer = new BlockQuantumComputer().setBlockName("quantumComputer");
+	GameRegistry.registerBlock(NCBlocks.quantumComputer, "quantumComputer");
 	
 	NCBlocks.graphiteBlock = new BlockGraphiteBlock().setBlockName("graphiteBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeStone).setResistance(5.0F).setHardness(2.0F);
 	GameRegistry.registerBlock(NCBlocks.graphiteBlock, ItemBlockGraphiteBlock.class, "graphiteBlock");
@@ -1121,6 +1125,7 @@ public final class NCRegistry {
 	GameRegistry.registerTileEntity(TileVoltaicPileElite.class, "voltaicPileEliteNC");
 	
 	GameRegistry.registerTileEntity(TileSimpleQuantum.class, "simpleQuantumNC");
+	GameRegistry.registerTileEntity(TileQuantumComputer.class, "quantumComputerNC");
 	GameRegistry.registerTileEntity(TileElectromagnetSupercooler.class, "electromagnetSupercoolerNC");
 	
 	// Item Registry
