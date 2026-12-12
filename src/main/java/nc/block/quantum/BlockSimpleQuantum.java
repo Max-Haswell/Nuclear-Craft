@@ -1,7 +1,5 @@
 package nc.block.quantum;
 
-import java.util.Random;
-
 import nc.block.NCBlocks;
 import nc.tile.quantum.TileSimpleQuantum;
 import nc.util.Complex;
@@ -51,16 +49,22 @@ public class BlockSimpleQuantum extends BlockContainer {
 	}
 	
 	public static void set(double a, boolean s, World worldObj, int x, int y, int z) {
+		TileEntity existing = worldObj.getTileEntity(x, y, z);
+		if (!(existing instanceof TileSimpleQuantum)) return;
+		TileSimpleQuantum tile = (TileSimpleQuantum) existing;
 		int meta = worldObj.getBlockMetadata(x, y, z);
-		TileSimpleQuantum tile = (TileSimpleQuantum) worldObj.getTileEntity(x, y, z);
-		if (s) worldObj.setBlock(x, y, z, NCBlocks.simpleQuantumUp);
-		else worldObj.setBlock(x, y, z, NCBlocks.simpleQuantumDown);
-		tile.angle = a;
-		worldObj.setBlockMetadataWithNotify(x, y, z, meta, 2);
-		if(tile != null) {
+		net.minecraft.block.Block target = s ? NCBlocks.simpleQuantumUp : NCBlocks.simpleQuantumDown;
+		if (worldObj.getBlock(x, y, z) != target) {
+			worldObj.setBlock(x, y, z, target);
+			worldObj.setBlockMetadataWithNotify(x, y, z, meta, 2);
 			tile.validate();
 			worldObj.setTileEntity(x, y, z, tile);
 		}
+		tile.angle = a;
+		tile.spin = s;
+		tile.spin1 = s;
+		tile.markDirty();
+		worldObj.markBlockForUpdate(x, y, z);
 	}
 	
 	public void s(World world, EntityLivingBase elb, String s) {
@@ -72,33 +76,18 @@ public class BlockSimpleQuantum extends BlockContainer {
 	}
 	
 	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ) {
-		if (!player.isSneaking()) {
-			TileSimpleQuantum t = (TileSimpleQuantum) world.getTileEntity(x, y, z);
-			double newAngle = (player.rotationYaw + 360D) % 360;
-			//double displayedAngle = (player.rotationYaw - t.angle + 360D) % 360 <= 180 ? (player.rotationYaw - t.angle + 360D) % 360 : 360 - ((player.rotationYaw - t.angle + 360D) % 360);
-			double p = Math.pow(Math.cos(((t.angle - newAngle)/2)*(Math.PI/180)), 2);
-			double rand = new Random().nextDouble();
-			boolean s = false;
-			if (player != null) {
-				if (!world.isRemote) {
-					if (p == 0) {
-						s = false;
-					} else if (p >= rand) {
-						s = true;
-					} else {
-						s = false;
-					}
-					//set(newAngle, s, world, x, y, z);
-					t.spin = s;
-				}
-				if (s == true) {
-					t.angle = newAngle;
-				} else {
-					t.angle = /*180 +*/ newAngle;
-				}
-			}
-			//if (world.isRemote) player.addChatMessage(new ChatComponentText(EnumChatFormatting.WHITE + ("Angle: " + Math.round(displayedAngle) + "�")));
-		}
+		if (player == null || player.isSneaking() || world.isRemote) return true;
+		TileEntity existing = world.getTileEntity(x, y, z);
+		if (!(existing instanceof TileSimpleQuantum)) return true;
+		TileSimpleQuantum tile = (TileSimpleQuantum) existing;
+		double newAngle = (player.rotationYaw + 360D) % 360;
+		// Born-rule probability for measuring spin along the player's direction.
+		double probability = Math.pow(Math.cos(((tile.angle - newAngle) / 2D) * (Math.PI / 180D)), 2D);
+		boolean spinUp = probability > 0D && probability >= world.rand.nextDouble();
+		tile.angle = newAngle;
+		tile.spin = spinUp;
+		tile.markDirty();
+		world.markBlockForUpdate(x, y, z);
 		return true;
 	}
 	

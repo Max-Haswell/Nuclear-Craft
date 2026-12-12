@@ -29,6 +29,9 @@ The following pixel textures were adapted from the NuclearCraft 1.12.2o source r
 - `src/main/resources/assets/nc/textures/items/compound/sodiumHydroquinone.png`
 - `src/main/resources/assets/nc/textures/items/compound/potassiumHydroquinone.png`
 - `src/main/resources/assets/nc/textures/items/compound/bariumSulfide.png`
+- `src/main/resources/assets/nc/textures/blocks/distributor/buffer.png`
+- `src/main/resources/assets/nc/textures/blocks/distributor/inlet.png`
+- `src/main/resources/assets/nc/textures/blocks/distributor/outlet.png`
 - `src/main/resources/assets/nc/textures/blocks/reactor/heavyWaterModerator.png`
 - `src/main/resources/assets/nc/textures/blocks/reactor/supercoldIce.png`
 - `src/main/resources/assets/nc/textures/entity/feral_ghoul.png`

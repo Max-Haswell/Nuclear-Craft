@@ -1,6 +1,7 @@
 package nc;
 
 import cpw.mods.fml.common.registry.GameRegistry;
+import nc.block.distributor.BlockDistributorPart;
 import nc.block.radiation.BlockGeigerBlock;
 import nc.block.radiation.BlockScrubber;
 import nc.block.decor.BlockDryEarth;
@@ -257,6 +258,9 @@ import nc.itemblock.reactor.ItemBlockSpeedBlock;
 import nc.itemblock.storage.ItemBlockLithiumIonBattery;
 import nc.itemblock.storage.ItemBlockVoltaicPile;
 import nc.tile.radiation.TileScrubber;
+import nc.tile.distributor.TileDistributorBuffer;
+import nc.tile.distributor.TileDistributorInlet;
+import nc.tile.distributor.TileDistributorOutlet;
 import nc.tile.generator.TilePassiveGenerator;
 import nc.tile.accelerator.TileSuperElectromagnet;
 import nc.tile.accelerator.TileSupercooler;
@@ -951,6 +955,14 @@ public final class NCRegistry {
 	NCBlocks.activeCooler = new BlockSimpleMachine("activeCooler", net.minecraft.block.material.Material.iron, TileActiveCooler.class).setBlockName("activeCooler");
 	GameRegistry.registerBlock(NCBlocks.activeCooler, ItemBlockSimpleMachine.ActiveCooler.class, "activeCooler");
 
+	// Connected 1.12.2o distributor network: input, output and capacity parts.
+	NCBlocks.distributorBuffer = new BlockDistributorPart("buffer", TileDistributorBuffer.class).setBlockName("distributorBuffer");
+	GameRegistry.registerBlock(NCBlocks.distributorBuffer, ItemBlockMultiblockPart.class, "distributorBuffer", "nc.tooltip.distributor_buffer");
+	NCBlocks.distributorInlet = new BlockDistributorPart("inlet", TileDistributorInlet.class).setBlockName("distributorInlet");
+	GameRegistry.registerBlock(NCBlocks.distributorInlet, ItemBlockMultiblockPart.class, "distributorInlet", "nc.tooltip.distributor_inlet");
+	NCBlocks.distributorOutlet = new BlockDistributorPart("outlet", TileDistributorOutlet.class).setBlockName("distributorOutlet");
+	GameRegistry.registerBlock(NCBlocks.distributorOutlet, ItemBlockMultiblockPart.class, "distributorOutlet", "nc.tooltip.distributor_outlet");
+
 	NCBlocks.steamGenerator = new BlockSteamGenerator().setBlockName("steamGenerator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.steamGenerator, ItemBlockSteamGenerator.class, "steamGenerator");
 	NCBlocks.steamDecompressor = new BlockSteamDecompressor().setBlockName("steamDecompressor").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(5.0F);
@@ -1072,6 +1084,9 @@ public final class NCRegistry {
 	GameRegistry.registerTileEntity(TileBin.class, "binNC");
 	GameRegistry.registerTileEntity(TileMachineInterface.class, "machineInterfaceNC");
 	GameRegistry.registerTileEntity(TileActiveCooler.class, "activeCoolerNC");
+	GameRegistry.registerTileEntity(TileDistributorBuffer.class, "distributorBufferNC");
+	GameRegistry.registerTileEntity(TileDistributorInlet.class, "distributorInletNC");
+	GameRegistry.registerTileEntity(TileDistributorOutlet.class, "distributorOutletNC");
 	GameRegistry.registerTileEntity(TileSteamDecompressor.class, "steamDecompressorNC");
 	GameRegistry.registerTileEntity(TileDenseSteamDecompressor.class, "denseSteamDecompressorNC");
 	GameRegistry.registerTileEntity(TileFusionReactorBlock.class, "fusionReactorBlockNC");

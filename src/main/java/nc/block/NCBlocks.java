@@ -371,6 +371,10 @@ public class NCBlocks {
 	public static Block bin;
 	public static Block machineInterface;
 	public static Block activeCooler;
+	/** Connected item/fluid/RF distributor network from NuclearCraft 1.12.2o. */
+	public static Block distributorBuffer;
+	public static Block distributorInlet;
+	public static Block distributorOutlet;
 	
 	public static Block ironCoolerBlock;
 	public static Block goldCoolerBlock;

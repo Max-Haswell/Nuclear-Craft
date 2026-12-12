@@ -1191,6 +1191,9 @@ public class NuclearCraft {
 		}
 		OreDictionary.registerOre("corium", new ItemStack(NCItems.bucketCorium));
 		OreDictionary.registerOre("solidifiedCorium", new ItemStack(NCBlocks.solidifiedCorium));
+		OreDictionary.registerOre("blockDistributorBuffer", new ItemStack(NCBlocks.distributorBuffer));
+		OreDictionary.registerOre("blockDistributorInlet", new ItemStack(NCBlocks.distributorInlet));
+		OreDictionary.registerOre("blockDistributorOutlet", new ItemStack(NCBlocks.distributorOutlet));
 		
 		// Parts Ore Dictionary
 		OreDictionary.registerOre("plateBasic", new ItemStack(NCItems.parts, 1, 0));
@@ -1201,6 +1204,8 @@ public class NuclearCraft {
 		OreDictionary.registerOre("plateDU", new ItemStack(NCItems.parts, 1, 8));
 		OreDictionary.registerOre("plateAdvanced", new ItemStack(NCItems.parts, 1, 9));
 		OreDictionary.registerOre("plateLead", new ItemStack(NCItems.parts, 1, 14));
+		// Copper wiring is the 1.7.10 equivalent of the upstream copper solenoid.
+		OreDictionary.registerOre("solenoidCopper", new ItemStack(NCItems.parts, 1, 12));
 		
 		// Fission Fuel Materials Ore Dictionary
 		OreDictionary.registerOre("U238", new ItemStack(NCItems.material, 1, 24));

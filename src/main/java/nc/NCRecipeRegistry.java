@@ -583,6 +583,11 @@ public final class NCRecipeRegistry {
 
 	// Одноблочные механизмы 2.19d
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.buffer, 1), true, new Object[] {"PSP", "BHB", "PSP", 'S', "plateTin", 'P', "plateBasic", 'H', Blocks.hopper, 'B', Items.bucket}));
+	// Connected distributor: the three ports convert shapelessly, as upstream.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.distributorBuffer, 8), true, new Object[] {"PSP", "BHB", "PSP", 'S', "solenoidCopper", 'P', "plateBasic", 'H', Blocks.hopper, 'B', Items.bucket}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.distributorBuffer, 1), NCBlocks.distributorOutlet));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.distributorInlet, 1), NCBlocks.distributorBuffer));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.distributorOutlet, 1), NCBlocks.distributorInlet));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.activeCooler, 1), true, new Object[] {"PSP", "BCB", "PSP", 'S', "ingotTin", 'P', "plateBasic", 'C', Items.cauldron, 'B', "ingotCopper"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.machineInterface, 1), true, new Object[] {"PSP", "PCP", "PSP", 'S', "plateTin", 'P', "plateBasic", 'C', Blocks.hopper}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.bin, 1), true, new Object[] {"PSP", "PCP", "PSP", 'S', "ingotTough", 'P', "plateBasic", 'C', Blocks.hopper}));

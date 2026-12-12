@@ -1092,6 +1092,13 @@ tile.machineInterface.name=Интерфейс машины
 nc.tooltip.machine_interface=Даёт автоматизации доступ к машине по соседству
 tile.activeCooler.name=Активный жидкостный охладитель
 nc.tooltip.active_cooler=Закачайте в него хладагент, чтобы охлаждать реакторы; работает вместо пассивного охладителя
+tile.distributorBuffer.name=Буфер распределителя
+nc.tooltip.distributor_buffer=Добавляет сети 64 предмета, 4 000 мБ жидкости и 16 000 RF ёмкости
+tile.distributorInlet.name=Впуск распределителя
+nc.tooltip.distributor_inlet=Принимает предметы, жидкости и RF в соединённую сеть распределителя
+tile.distributorOutlet.name=Выпуск распределителя
+nc.tooltip.distributor_outlet=Распределяет запасы между совместимыми соседними машинами
+
 tile.ironCoolerBlock.name=Железный реакторный охладитель
 tile.goldCoolerBlock.name=Золотой реакторный охладитель
 tile.lapisCoolerBlock.name=Реакторный охладитель из лазурита
