@@ -7,7 +7,9 @@ import nc.packet.PacketHandler;
 import nc.packet.PacketQuantumComputer;
 import nc.tile.quantum.TileQuantumComputer;
 import net.minecraft.client.gui.GuiButton;
+import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.StatCollector;
 
 /** Circuit editor for single-qubit, controlled, rotation and measurement gates. */
@@ -55,6 +57,8 @@ public class GuiQuantumComputer extends GuiContainer {
 		}
 		buttonList.add(new GuiButton(28, guiLeft + 8, guiTop + 246, 56, 20, "<"));
 		buttonList.add(new GuiButton(29, guiLeft + 256, guiTop + 246, 56, 20, ">"));
+		buttonList.add(new GuiButton(30, guiLeft + 100, guiTop + 246, 56, 20, "QASM"));
+		buttonList.add(new GuiButton(31, guiLeft + 164, guiTop + 246, 56, 20, "Qiskit"));
 		updateButtonState();
 	}
 
@@ -70,6 +74,7 @@ public class GuiQuantumComputer extends GuiContainer {
 			if (button.id == 23) button.enabled = angleDegrees < 360;
 			if (button.id == 26) button.enabled = tile.canRemoveQubit();
 			if (button.id == 27) button.enabled = qubits < TileQuantumComputer.MAX_QUBITS;
+			if (button.id == 30 || button.id == 31) button.enabled = tile.canExportCircuit();
 		}
 	}
 
@@ -78,6 +83,10 @@ public class GuiQuantumComputer extends GuiContainer {
 		updateButtonState();
 		if (!button.enabled) return;
 		int qubits = tile.getQubitCount();
+		if (button.id == 30 || button.id == 31) {
+			copyCircuitCode(button.id == 30);
+			return;
+		}
 		if (button.id == 28) {
 			selectedQubit = (selectedQubit + qubits - 1) % qubits;
 			return;
@@ -130,6 +139,19 @@ public class GuiQuantumComputer extends GuiContainer {
 		int parameter = isRotation(operation) ? angleDegrees : (qubits > 1 ? (selectedQubit + 1) % qubits : -1);
 		PacketHandler.INSTANCE.sendToServer(new PacketQuantumComputer(tile.xCoord, tile.yCoord, tile.zCoord,
 			operation, selectedQubit, parameter));
+	}
+
+	private void copyCircuitCode(boolean qasm) {
+		if (mc == null || mc.thePlayer == null) return;
+		if (!tile.canExportCircuit()) {
+			mc.thePlayer.addChatMessage(new ChatComponentTranslation("gui.quantum.export_incomplete"));
+			return;
+		}
+		String code = qasm ? tile.getQasmCode() : tile.getQiskitCode();
+		if (code == null) return;
+		GuiScreen.setClipboardString(code);
+		mc.thePlayer.addChatMessage(new ChatComponentTranslation(qasm
+				? "gui.quantum.export_qasm_copied" : "gui.quantum.export_qiskit_copied"));
 	}
 
 	private boolean isRotation(int operation) {

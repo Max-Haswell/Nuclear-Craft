@@ -1821,3 +1821,6 @@ gui.quantum.remove_hint=Q- удаляет старший кубит только
 gui.quantum.angle=Угол поворота
 gui.quantum.angle_down=Угол -
 gui.quantum.angle_up=Угол +
+gui.quantum.export_qasm_copied=Код OpenQASM скопирован в буфер обмена
+gui.quantum.export_qiskit_copied=Код Qiskit скопирован в буфер обмена
+gui.quantum.export_incomplete=Журнал операций неполный; экспорт отключён

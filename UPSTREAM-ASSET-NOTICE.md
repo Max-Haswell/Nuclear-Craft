@@ -39,12 +39,13 @@ The following pixel textures were adapted from the NuclearCraft 1.12.2o source r
 - `src/main/resources/assets/nc/textures/entity/glowing_ghoul.png`
 - `src/main/resources/assets/nc/textures/entity/glowing_ghoul_glow.png`
 
-The following quantum-circuit components are adapted from the upstream NuclearCraft 1.12.2o simulator and use the same MIT license:
+The following quantum-circuit and code-generation components are adapted from the upstream NuclearCraft 1.12.2o simulator and use the same MIT license:
 
 - `src/main/java/nc/quantum/Consts.java`
 - `src/main/java/nc/quantum/Gate.java`
 - `src/main/java/nc/quantum/Helpers.java`
 - `src/main/java/nc/quantum/Matrix.java`
+- `src/main/java/nc/quantum/QuantumCircuitCode.java`
 - `src/main/java/nc/quantum/State.java`
 - `src/main/java/nc/quantum/operator/Operator.java`
 - `src/main/java/nc/quantum/operator/DenseOperator.java`

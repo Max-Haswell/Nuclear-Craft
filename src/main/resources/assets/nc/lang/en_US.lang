@@ -1815,3 +1815,6 @@ gui.quantum.remove_hint=Q- removes the highest qubit only when it is |0>
 gui.quantum.angle=Rotation angle
 gui.quantum.angle_down=Angle -
 gui.quantum.angle_up=Angle +
+gui.quantum.export_qasm_copied=OpenQASM code copied to clipboard
+gui.quantum.export_qiskit_copied=Qiskit code copied to clipboard
+gui.quantum.export_incomplete=Operation history is incomplete; export is disabled
