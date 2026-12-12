@@ -23,7 +23,11 @@ url = "https://oss.sonatype.org/content/repositories/snapshots/"
 }
 dependencies
 {
-classpath "com.github.GTNewHorizons:ForgeGradle:1.2.11"
+classpath("com.github.GTNewHorizons:ForgeGradle:1.2.11") {
+    // ForgeGradle's dynamic 3.10.0+ JDT dependency queries the unreliable Sponge mirror.
+    exclude group: "org.eclipse.jdt", module: "org.eclipse.jdt.core"
+}
+classpath "org.eclipse.jdt:org.eclipse.jdt.core:3.10.0.v20140604-1726"
 }
 }
 
