@@ -1,3 +1,8 @@
+v1.9.208
+
+* Рецепт обшивки брони зарегистрирован в сортировщике Forge; убрано
+  предупреждение «Unknown recipe class»
+
 v1.9.207
 
 * Настройки взрывов и EventHelper объединены в config/Events/NuclearCraft.cfg;

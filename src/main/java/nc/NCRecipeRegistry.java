@@ -5,6 +5,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.oredict.RecipeSorter;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
@@ -24,6 +25,11 @@ public final class NCRecipeRegistry {
 	
 	/** Добавляет все крафты и переплавку мода. Вызывается из {@link NuclearCraft#preInit}. */
 	public static void addRecipes() {
+	// Этот пользовательский shapeless-рецепт нужно объявить сортировщику Forge,
+	// иначе при сортировке крафтов он пишет "Unknown recipe class".
+	RecipeSorter.register(NuclearCraft.modid + ":rad_armor", nc.radiation.RadArmorRecipe.class,
+		RecipeSorter.Category.SHAPELESS, "after:minecraft:shapeless");
+
 	// Block Crafting Recipes
 	b(0, "ingotCopper");
 	b(1, "ingotTin");
