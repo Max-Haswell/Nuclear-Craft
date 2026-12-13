@@ -1,6 +1,5 @@
 package nc.tile.multiblock;
 
-import nc.NuclearCraft;
 import nc.block.NCBlocks;
 import nc.crafting.multiblock.ElectrolyserMultiblockRecipes;
 import nc.multiblock.MultiblockCubeValidator;
@@ -10,7 +9,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidTank;
+import net.minecraftforge.fluids.FluidTankInfo;
 
 /**
  * Мультиблок-электролизёр — машина из 2.19d.
@@ -45,6 +46,13 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 	public int electrodeEfficiencyPercent = 100;
 	public int progress;
 	public int processTime = 160;
+	/** Второй входной бак upstream: раствор-электролит для выбранной группы рецепта. */
+	private final FluidTank electrolyteTank = new FluidTank(TANK_CAPACITY);
+	/** Четыре раздельных выхода позволяют не смешивать продукты электролиза. */
+	public final FluidTank[] fluidOutputTanks = new FluidTank[] {
+		new FluidTank(TANK_CAPACITY), new FluidTank(TANK_CAPACITY),
+		new FluidTank(TANK_CAPACITY), new FluidTank(TANK_CAPACITY)
+	};
 	/** Сколько энергии уходит за тик работы. */
 	public static final int ENERGY_PER_TICK = 120;
 
@@ -215,7 +223,10 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 	protected void tickMachine() {
 		if (!isComplete()) { progress = 0; return; }
 		ItemStack input = slots[SLOT_INPUT];
-		if (input == null) { progress = 0; return; }
+		if (input == null) {
+			tickFluid();
+			return;
+		}
 		ItemStack[] outputs = ElectrolyserMultiblockRecipes.instance().getOutput(input);
 		if (!hasRecipe(outputs) || !canStore(outputs)) { progress = 0; return; }
 		if (storage.extractEnergy(ENERGY_PER_TICK, true) < ENERGY_PER_TICK) { progress = 0; return; }
@@ -227,6 +238,77 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 			if (slots[SLOT_INPUT].stackSize <= 0) slots[SLOT_INPUT] = null;
 			store(electrolyse(outputs));
 		}
+	}
+
+	/** Process one of the exact upstream liquid recipes when the item slot is empty. */
+	private void tickFluid() {
+		ElectrolyserMultiblockRecipes recipes = ElectrolyserMultiblockRecipes.instance();
+		ElectrolyserMultiblockRecipes.FluidRecipe recipe = recipes.findFluidRecipe(tank.getFluid());
+		if (recipe == null) { progress = 0; return; }
+
+		double electrolyteEfficiency = recipes.electrolyteEfficiency(recipe.electrolyteGroup(), electrolyteTank.getFluid());
+		double electrolyteLevel = electrolyteTank.getFluidAmount() / (double) electrolyteTank.getCapacity();
+		double speedMultiplier = electrolyteEfficiency * electrolyteLevel;
+		if (speedMultiplier <= 0D) { progress = 0; return; }
+		FluidStack[] products = recipe.outputs();
+		int[] outputSlots = fluidOutputAssignments(products);
+		if (outputSlots == null) { progress = 0; return; }
+
+		// Upstream scales speed and power with reservoir fill, while the
+		// electrolyte itself is reusable and is not drained by each recipe.
+		int recipeTime = (int) Math.max(1D, Math.ceil(processTime * recipe.timeMultiplier() / speedMultiplier));
+		int energyPerTick = (int) Math.max(1D, Math.ceil(ENERGY_PER_TICK * recipe.powerMultiplier() * electrolyteLevel));
+		if (storage.extractEnergy(energyPerTick, true) < energyPerTick) { progress = 0; return; }
+		storage.extractEnergy(energyPerTick, false);
+		progress++;
+		if (progress >= recipeTime) {
+			progress = 0;
+			tank.drain(recipe.input().amount, true);
+			for (int i = 0; i < products.length; i++) {
+				if (products[i] != null && outputSlots[i] >= 0) fluidOutputTanks[outputSlots[i]].fill(products[i], true);
+			}
+			markFluidState();
+		}
+	}
+
+	/** Reserve enough non-mixing output capacity for every product before processing. */
+	private int[] fluidOutputAssignments(FluidStack[] products) {
+		if (products == null) return null;
+		int[] assignment = new int[products.length];
+		int[] reserved = new int[fluidOutputTanks.length];
+		Fluid[] reservedFluids = new Fluid[fluidOutputTanks.length];
+		for (int i = 0; i < assignment.length; i++) assignment[i] = -1;
+		for (int i = 0; i < fluidOutputTanks.length; i++) {
+			FluidStack present = fluidOutputTanks[i].getFluid();
+			if (present != null) reservedFluids[i] = present.getFluid();
+		}
+		for (int p = 0; p < products.length; p++) {
+			FluidStack product = products[p];
+			if (product == null) continue;
+			int target = findOutputTank(product, reserved, reservedFluids, true);
+			if (target < 0) target = findOutputTank(product, reserved, reservedFluids, false);
+			if (target < 0) return null;
+			assignment[p] = target;
+			reserved[target] += product.amount;
+			reservedFluids[target] = product.getFluid();
+		}
+		return assignment;
+	}
+
+	private int findOutputTank(FluidStack product, int[] reserved, Fluid[] reservedFluids, boolean matchingOnly) {
+		for (int i = 0; i < fluidOutputTanks.length; i++) {
+			FluidStack present = fluidOutputTanks[i].getFluid();
+			boolean empty = present == null && reservedFluids[i] == null;
+			boolean matching = reservedFluids[i] == product.getFluid();
+			if (matchingOnly ? !matching : !empty) continue;
+			if (fluidOutputTanks[i].getCapacity() - fluidOutputTanks[i].getFluidAmount() - reserved[i] >= product.amount) return i;
+		}
+		return -1;
+	}
+
+	private void markFluidState() {
+		markDirty();
+		if (worldObj != null && !worldObj.isRemote) worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
 	}
 
 	/**
@@ -274,14 +356,79 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		}
 	}
 
-	// --- жидкость: электролизёр только принимает воду -----------------------
+	// --- liquid inputs and separated fluid outputs --------------------------
 
+	@Override
 	public boolean canFill(ForgeDirection from, Fluid fluid) {
-		return fluid != null && fluid == FluidRegistry.WATER;
+		return ElectrolyserMultiblockRecipes.instance().acceptsMainFluid(fluid)
+			|| ElectrolyserMultiblockRecipes.instance().acceptsElectrolyte(fluid);
 	}
 
+	@Override
+	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
+		if (resource == null || resource.getFluid() == null) return 0;
+		int filled;
+		ElectrolyserMultiblockRecipes recipes = ElectrolyserMultiblockRecipes.instance();
+		if (recipes.acceptsElectrolyte(resource.getFluid())) {
+			filled = electrolyteTank.fill(resource, doFill);
+		} else if (recipes.acceptsMainFluid(resource.getFluid())) {
+			filled = tank.fill(resource, doFill);
+		} else {
+			return 0;
+		}
+		if (doFill && filled > 0) markFluidState();
+		return filled;
+	}
+
+	@Override
 	public boolean canDrain(ForgeDirection from, Fluid fluid) {
+		if (hasFluid(tank, fluid) || hasFluid(electrolyteTank, fluid)) return true;
+		for (int i = 0; i < fluidOutputTanks.length; i++) {
+			if (hasFluid(fluidOutputTanks[i], fluid)) return true;
+		}
 		return false;
+	}
+
+	private boolean hasFluid(FluidTank source, Fluid fluid) {
+		return source.getFluid() != null && (fluid == null || source.getFluid().getFluid() == fluid);
+	}
+
+	private FluidStack drainFluid(FluidTank source, Fluid fluid, int amount, boolean doDrain) {
+		return hasFluid(source, fluid) ? source.drain(amount, doDrain) : null;
+	}
+
+	@Override
+	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
+		if (resource == null || resource.getFluid() == null || resource.amount <= 0) return null;
+		FluidStack drained = null;
+		for (int i = 0; i < fluidOutputTanks.length && drained == null; i++) {
+			drained = drainFluid(fluidOutputTanks[i], resource.getFluid(), resource.amount, doDrain);
+		}
+		if (drained == null) drained = drainFluid(tank, resource.getFluid(), resource.amount, doDrain);
+		if (drained == null) drained = drainFluid(electrolyteTank, resource.getFluid(), resource.amount, doDrain);
+		if (doDrain && drained != null) markFluidState();
+		return drained;
+	}
+
+	@Override
+	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
+		FluidStack drained = null;
+		for (int i = 0; i < fluidOutputTanks.length && drained == null; i++) {
+			drained = drainFluid(fluidOutputTanks[i], null, maxDrain, doDrain);
+		}
+		if (drained == null) drained = drainFluid(tank, null, maxDrain, doDrain);
+		if (drained == null) drained = drainFluid(electrolyteTank, null, maxDrain, doDrain);
+		if (doDrain && drained != null) markFluidState();
+		return drained;
+	}
+
+	@Override
+	public FluidTankInfo[] getTankInfo(ForgeDirection from) {
+		FluidTankInfo[] info = new FluidTankInfo[2 + fluidOutputTanks.length];
+		info[0] = tank.getInfo();
+		info[1] = electrolyteTank.getInfo();
+		for (int i = 0; i < fluidOutputTanks.length; i++) info[2 + i] = fluidOutputTanks[i].getInfo();
+		return info;
 	}
 
 	/**
@@ -353,6 +500,11 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		cathodes = nbt.getInteger("cathodes");
 		anodes = nbt.getInteger("anodes");
 		processTime = nbt.getInteger("processTime");
+		if (nbt.hasKey("electrolyteTank")) electrolyteTank.readFromNBT(nbt.getCompoundTag("electrolyteTank"));
+		for (int i = 0; i < fluidOutputTanks.length; i++) {
+			String key = "electrolyserOutputTank" + i;
+			if (nbt.hasKey(key)) fluidOutputTanks[i].readFromNBT(nbt.getCompoundTag(key));
+		}
 		slots = new ItemStack[5];
 		net.minecraft.nbt.NBTTagList list = nbt.getTagList("Items", 10);
 		for (int i = 0; i < list.tagCount(); i++) {
@@ -371,6 +523,14 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		nbt.setInteger("cathodes", cathodes);
 		nbt.setInteger("anodes", anodes);
 		nbt.setInteger("processTime", processTime);
+		NBTTagCompound electrolyte = new NBTTagCompound();
+		electrolyteTank.writeToNBT(electrolyte);
+		nbt.setTag("electrolyteTank", electrolyte);
+		for (int i = 0; i < fluidOutputTanks.length; i++) {
+			NBTTagCompound output = new NBTTagCompound();
+			fluidOutputTanks[i].writeToNBT(output);
+			nbt.setTag("electrolyserOutputTank" + i, output);
+		}
 		net.minecraft.nbt.NBTTagList list = new net.minecraft.nbt.NBTTagList();
 		for (int i = 0; i < slots.length; i++) {
 			if (slots[i] == null) continue;

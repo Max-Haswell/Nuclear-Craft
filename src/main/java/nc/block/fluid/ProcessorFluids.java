@@ -38,9 +38,9 @@ public final class ProcessorFluids {
 		add("nitrogen", FluidLiquid.GAS, 0x7CC37B, -20, 300, 100);
 		add("diborane", FluidLiquid.GAS, 0xCC6E8C, -20, 300, 100);
 
-		// The Electrolyser's cryogenic products and coolant regeneration use
-		// upstream 2.19d fluid IDs and physical properties.
+		// Upstream 2.19d multiblock recipes use these exact fluid IDs and properties.
 		add("ice", FluidLiquid.LIQUID, 0xAFF1FF, 1000, 250, 2000);
+		add("preheated_water", FluidLiquid.LIQUID, 0x1D35F2, 1000, 400, 250);
 		add("emergency_coolant", FluidLiquid.LIQUID, 0x6DD0E7, 2000, 250, 2000);
 		add("emergency_coolant_heated", FluidLiquid.LIQUID, 0xCDBEE7, 2000, 400, 1500, 7);
 		add("ammonia", FluidLiquid.GAS, 0x7AC3A0, -20, 300, 100);

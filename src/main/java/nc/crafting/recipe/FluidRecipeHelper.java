@@ -55,6 +55,10 @@ public final class FluidRecipeHelper {
 			Fluid upstreamNamedHydrogenSulfide = FluidRegistry.getFluid(name);
 			return upstreamNamedHydrogenSulfide != null ? upstreamNamedHydrogenSulfide : NuclearCraft.hydrogenSulfide;
 		}
+		if ("depleted_hydrogen_sulfide".equals(name)) {
+			Fluid upstreamNamedDepletedHydrogenSulfide = FluidRegistry.getFluid(name);
+			return upstreamNamedDepletedHydrogenSulfide != null ? upstreamNamedDepletedHydrogenSulfide : NuclearCraft.depletedHydrogenSulfide;
+		}
 		if ("liquid_helium".equals(name)) return NuclearCraft.liquidHelium;
 		if ("liquidhelium".equals(name)) {
 			Fluid upstreamNamedHelium = FluidRegistry.getFluid(name);
