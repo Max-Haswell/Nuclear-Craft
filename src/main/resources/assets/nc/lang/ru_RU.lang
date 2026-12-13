@@ -70,6 +70,10 @@ tile.tubing2.name=Вертикальная укреплённая труба
 
 tile.liquidHeliumBlock.name=Жидкий гелий
 fluid.liquidHelium=Жидкий гелий
+fluid.helium=Гелий
+fluid.nitrogen=Азот
+fluid.water=Вода
+fluid.liquid_nitrogen=Жидкий азот
 tile.fusionPlasmaBlock.name=Плазма синтеза
 fluid.fusionPlasma=Плазма синтеза
 tile.plasmaFire.name=Огонь
@@ -1111,6 +1115,8 @@ tile.copperCoolerBlock.name=Медный реакторный охладител
 tile.tinCoolerBlock.name=Оловянный реакторный охладитель
 tile.magnesiumCoolerBlock.name=Магниевый реакторный охладитель
 tile.nitrogenBlock.name=Азот
+tile.heliumBlock.name=Гелий
+tile.liquidNitrogenBlock.name=Жидкий азот
 tile.blockIce.name=Ядерный лёд
 nc.tooltip.blockIce=Не тает и не пропускает мобов; сырьё для охлаждающих блоков
 tile.reactorTrapdoor.name=Люк реактора
@@ -1809,6 +1815,7 @@ blockCalifornium252.name=Блок калифорния-252
 Bk247.name=Беркелий-247
 Cf252.name=Калифорний-252
 item.bucket_liquidHelium.name=Ведро жидкого гелия
+item.bucket_liquidNitrogen.name=Ведро жидкого азота
 
 tile.quantumComputer.name=Контроллер квантового компьютера
 gui.quantum.qubits=Кубиты

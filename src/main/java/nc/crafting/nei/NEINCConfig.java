@@ -19,6 +19,7 @@ import nc.gui.machine.GuiElectrolyser;
 import nc.gui.machine.GuiFactory;
 import nc.gui.machine.GuiFurnace;
 import nc.gui.machine.GuiHastener;
+import nc.gui.machine.GuiSupercoolerProcessor;
 import nc.gui.machine.GuiMelter;
 import nc.gui.machine.GuiCrystallizer;
 import nc.gui.generator.GuiDecayGenerator;
@@ -150,6 +151,7 @@ public class NEINCConfig implements IConfigureNEI {
 		API.registerGuiOverlay(GuiElectricCrusher.class, "ecrushing");
 		API.registerGuiOverlay(GuiElectricFurnace.class, "esmelting");
 		API.registerGuiOverlay(GuiHastener.class, "hastening");
+		API.registerGuiOverlay(GuiSupercoolerProcessor.class, "supercooler");
 		API.registerGuiOverlay(GuiManufactory.class, "manufacturing");
 		API.registerGuiOverlay(GuiRockCrusher.class, "rockCrushing");
 		API.registerGuiOverlay(GuiAlloyFurnace.class, "alloying");

@@ -295,6 +295,9 @@ public class NCBlocks {
 	public static Block quantumComputer;
 	
 	public static Block blockHelium;
+	/** Блоки гелия-газ и жидкого азота, регистрируемые при отсутствии чужого fluid ID. */
+	public static Block blockHeliumGas;
+	public static Block blockLiquidNitrogen;
 	public static Block blockFusionPlasma;
 	public static Block blockSteam;
 	// Жидкости 2.19d

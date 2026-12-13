@@ -658,6 +658,9 @@ public class NuclearCraft {
 	public static int hazmatBootsID;
 	
 	public static Fluid liquidHelium;
+	/** Гелий-газ и жидкий азот 2.19d, используемые процессором суперохлаждения. */
+	public static Fluid helium;
+	public static Fluid liquidNitrogen;
 	public static Fluid fusionPlasma;
 	public static Fluid steam;
 	public static Fluid denseSteam;

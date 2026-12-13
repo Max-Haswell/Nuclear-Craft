@@ -70,6 +70,10 @@ tile.tubing2.name=Vertical Reinforced Tubing
 
 tile.liquidHeliumBlock.name=Liquid Helium
 fluid.liquidHelium=Liquid Helium
+fluid.helium=Helium
+fluid.nitrogen=Nitrogen
+fluid.water=Water
+fluid.liquid_nitrogen=Liquid Nitrogen
 tile.fusionPlasmaBlock.name=Fusion Plasma
 fluid.fusionPlasma=Fusion Plasma
 tile.plasmaFire.name=Fire
@@ -1105,6 +1109,8 @@ tile.copperCoolerBlock.name=Copper Reactor Cooler
 tile.tinCoolerBlock.name=Tin Reactor Cooler
 tile.magnesiumCoolerBlock.name=Magnesium Reactor Cooler
 tile.nitrogenBlock.name=Nitrogen
+tile.heliumBlock.name=Helium
+tile.liquidNitrogenBlock.name=Liquid Nitrogen
 tile.blockIce.name=Nuclear Ice
 nc.tooltip.blockIce=Does not melt and blocks mob spawning; base material for cooling blocks
 tile.reactorTrapdoor.name=Reactor Trapdoor
@@ -1803,6 +1809,7 @@ blockCalifornium252.name=Californium-252 Block
 Bk247.name=Berkelium-247
 Cf252.name=Californium-252
 item.bucket_liquidHelium.name=Bucket of Liquid Helium
+item.bucket_liquidNitrogen.name=Bucket of Liquid Nitrogen
 
 tile.quantumComputer.name=Quantum Computer Controller
 gui.quantum.qubits=Qubits

@@ -409,11 +409,38 @@ public final class NCRegistry {
 	NCBlocks.blockFusionPlasma = new BlockPlasma(NuclearCraft.fusionPlasma, NuclearCraft.fusionplasma.setReplaceable(), NuclearCraft.plasmaburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("fusionPlasmaBlock");
 	GameRegistry.registerBlock(NCBlocks.blockFusionPlasma, "fusionPlasmaBlock");
 	
-	// Азот: газ, который добывает сборщик азота (в 1.12.2 — FluidType.GAS)
-	NuclearCraft.nitrogen = new FluidNitrogen("nitrogen");
-	FluidRegistry.registerFluid(NuclearCraft.nitrogen);
-	NCBlocks.blockNitrogen = new BlockNitrogen(NuclearCraft.nitrogen, NuclearCraft.gasMaterial.setReplaceable()).setBlockName("nitrogenBlock");
-	GameRegistry.registerBlock(NCBlocks.blockNitrogen, "nitrogenBlock");
+	// Газы и криогенные жидкости 2.19d. Если другой мод уже зарегистрировал
+	// тот же Fluid ID, используем его, не пытаясь занять имя повторно.
+	NuclearCraft.nitrogen = FluidRegistry.getFluid("nitrogen");
+	if (NuclearCraft.nitrogen == null) {
+		Fluid nitrogen = new FluidNitrogen("nitrogen");
+		if (FluidRegistry.registerFluid(nitrogen)) NuclearCraft.nitrogen = nitrogen;
+		else NuclearCraft.nitrogen = FluidRegistry.getFluid("nitrogen");
+	}
+	if (NCBlocks.blockNitrogen == null && NuclearCraft.nitrogen instanceof FluidNitrogen) {
+		NCBlocks.blockNitrogen = new BlockNitrogen(NuclearCraft.nitrogen, NuclearCraft.gasMaterial.setReplaceable()).setBlockName("nitrogenBlock");
+		GameRegistry.registerBlock(NCBlocks.blockNitrogen, "nitrogenBlock");
+	}
+
+	NuclearCraft.helium = FluidRegistry.getFluid("helium");
+	if (NuclearCraft.helium == null) {
+		Fluid helium = new FluidLiquid("helium", FluidLiquid.GAS, 0xC57B81, -20, 300, 100);
+		if (FluidRegistry.registerFluid(helium)) {
+			NuclearCraft.helium = helium;
+			NCBlocks.blockHeliumGas = new BlockFluidGeneric(helium, NuclearCraft.gasMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("heliumBlock");
+			GameRegistry.registerBlock(NCBlocks.blockHeliumGas, "heliumBlock");
+		} else NuclearCraft.helium = FluidRegistry.getFluid("helium");
+	}
+
+	NuclearCraft.liquidNitrogen = FluidRegistry.getFluid("liquid_nitrogen");
+	if (NuclearCraft.liquidNitrogen == null) {
+		Fluid liquidNitrogen = new FluidLiquid("liquid_nitrogen", FluidLiquid.LIQUID, 0x31C23A, 810, 70, 170);
+		if (FluidRegistry.registerFluid(liquidNitrogen)) {
+			NuclearCraft.liquidNitrogen = liquidNitrogen;
+			NCBlocks.blockLiquidNitrogen = new BlockFluidGeneric(liquidNitrogen, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("liquidNitrogenBlock");
+			GameRegistry.registerBlock(NCBlocks.blockLiquidNitrogen, "liquidNitrogenBlock");
+		} else NuclearCraft.liquidNitrogen = FluidRegistry.getFluid("liquid_nitrogen");
+	}
 
 	// Аргон и неон: газы давления инфильтратора (список апстрима:
 	// nitrogen 0.8, argon 0.9, neon 0.9, helium 1.0). Тяжёлый инертный газ
@@ -1203,12 +1230,20 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.bucketNeon, "bucket_neon");
 	NCItems.bucketLiquidHelium = new ItemBucketNC(NCBlocks.blockHelium).setUnlocalizedName("bucket_liquidHelium").setCreativeTab(NuclearCraft.tabNC);
 	GameRegistry.registerItem(NCItems.bucketLiquidHelium, "bucket_liquidHelium");
+	if (NCBlocks.blockLiquidNitrogen != null) {
+		NCItems.bucketLiquidNitrogen = new ItemBucketNC(NCBlocks.blockLiquidNitrogen).setUnlocalizedName("bucket_liquidNitrogen").setCreativeTab(NuclearCraft.tabNC);
+		GameRegistry.registerItem(NCItems.bucketLiquidNitrogen, "bucket_liquidNitrogen");
+	}
 	FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.corium, FluidContainerRegistry.BUCKET_VOLUME),
 		new ItemStack(NCItems.bucketCorium), new ItemStack(Items.bucket));
 	FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.heavyWater, FluidContainerRegistry.BUCKET_VOLUME),
 		new ItemStack(NCItems.bucketHeavyWater), new ItemStack(Items.bucket));
 	FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.liquidHelium, FluidContainerRegistry.BUCKET_VOLUME),
 		new ItemStack(NCItems.bucketLiquidHelium), new ItemStack(Items.bucket));
+	if (NCItems.bucketLiquidNitrogen != null && NuclearCraft.liquidNitrogen != null) {
+		FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.liquidNitrogen, FluidContainerRegistry.BUCKET_VOLUME),
+			new ItemStack(NCItems.bucketLiquidNitrogen), new ItemStack(Items.bucket));
+	}
 	GameRegistry.registerItem(NCItems.lithiumIonCell = new ItemLithiumIonCell(), "lithiumIonCell");
 	GameRegistry.registerItem(NCItems.geiger = new ItemGeigerCounter(), "geiger");
 	GameRegistry.registerItem(NCItems.radX = new ItemRadX(), "radX");
