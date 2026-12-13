@@ -65,6 +65,11 @@ public class SaltMixerRecipes extends NCRecipeHelper {
 		addFuelIsotopeRecipes("eu", "uranium", 238, 233, 235);
 		addFuelIsotopeRecipes("en", "neptunium", 237, 236);
 		addFuelIsotopeRecipes("ep", "plutonium", 242, 239, 241);
+		// Upstream also blends fertile uranium with plutonium to produce mixed fuel.
+		fluid(new String[] {"uranium_238", "plutonium_239"}, new int[] {128, 16},
+			new String[] {"fuel_mix_239"}, new int[] {144}, 1D, 1D);
+		fluid(new String[] {"uranium_238", "plutonium_241"}, new int[] {128, 16},
+			new String[] {"fuel_mix_241"}, new int[] {144}, 1D, 1D);
 		addFuelIsotopeRecipes("ea", "americium", 243, 242);
 		addFuelIsotopeRecipes("ecm", "curium", 246, 243, 245, 247);
 		addFuelIsotopeRecipes("eb", "berkelium", 247, 248);

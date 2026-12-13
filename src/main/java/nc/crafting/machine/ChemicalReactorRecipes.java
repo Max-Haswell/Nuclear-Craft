@@ -11,9 +11,15 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
-/** Item compatibility recipes plus the upstream liquid chemistry chain. */
+/** Item compatibility recipes and the complete 2.19d/2o.9.7 liquid chemistry chain. */
 public class ChemicalReactorRecipes extends NCRecipeHelper {
+	// Initialize recipe units before the singleton builds its static recipe list.
+	private static final int BUCKET_VOLUME = 1000;
+	private static final int INGOT_VOLUME = 144;
+	private static final int GEM_VOLUME = 666;
+	private static final int COAL_DUST_VOLUME = 100;
 	private static final ChemicalReactorRecipes recipes = new ChemicalReactorRecipes();
+
 	private List<FluidProcessRecipe> liquidRecipes;
 
 	public ChemicalReactorRecipes() {
@@ -41,68 +47,166 @@ public class ChemicalReactorRecipes extends NCRecipeHelper {
 		addRecipe(oreStack("dustBoron", 1), oreStack("dustGraphite", 1),
 			oreStack("dustBoronCarbide", 1), oreStack("dustCoal", 1));
 
-		// Basic gas synthesis, acid production, fluorine chemistry and solvents.
-		fluid(new String[] {"boron", "hydrogen"}, new int[] {144, 3000},
-			new String[] {"diborane", null}, new int[] {1000, 0}, 1D, 1D);
-		fluid(new String[] {"diborane", "water"}, new int[] {500, 3000},
-			new String[] {"boric_acid", "hydrogen"}, new int[] {1000, 3000}, 0.5D, 0.5D);
-		fluid(new String[] {"nitrogen", "hydrogen"}, new int[] {1000, 3000},
-			new String[] {"ammonia", null}, new int[] {2000, 0}, 1D, 0.5D);
-		fluid(new String[] {"boric_acid", "ammonia"}, new int[] {1000, 1000},
-			new String[] {"boron_nitride_solution", "water"}, new int[] {666, 2000}, 1D, 0.5D);
-		fluid(new String[] {"lithium", "fluorine"}, new int[] {144, 500},
-			new String[] {"lif", null}, new int[] {144, 0}, 1D, 0.5D);
-		fluid(new String[] {"beryllium", "fluorine"}, new int[] {144, 1000},
-			new String[] {"bef2", null}, new int[] {144, 0}, 1D, 0.5D);
-		fluid(new String[] {"sulfur", "oxygen"}, new int[] {666, 1000},
-			new String[] {"sulfur_dioxide", null}, new int[] {1000, 0}, 1D, 0.5D);
-		fluid(new String[] {"sulfur_dioxide", "oxygen"}, new int[] {1000, 500},
-			new String[] {"sulfur_trioxide", null}, new int[] {1000, 0}, 0.5D, 0.5D);
-		fluid(new String[] {"sulfur_trioxide", "water"}, new int[] {1000, 1000},
-			new String[] {"sulfuric_acid", null}, new int[] {1000, 0}, 1D, 0.5D);
+		addLiquidChemistryRecipes();
+		addFissionFluorideRecipes();
+	}
 
-		// Salt solutions form acid and recover their useful co-products.
-		fluid(new String[] {"fluorite_water", "sulfuric_acid"}, new int[] {666, 1000},
-			new String[] {"hydrofluoric_acid", "calcium_sulfate_solution"}, new int[] {2000, 666}, 1.5D, 0.5D);
-		fluid(new String[] {"sodium_fluoride_solution", "water"}, new int[] {666, 1000},
-			new String[] {"sodium_hydroxide_solution", "hydrofluoric_acid"}, new int[] {666, 1000}, 1D, 1D);
-		fluid(new String[] {"potassium_fluoride_solution", "water"}, new int[] {666, 1000},
-			new String[] {"potassium_hydroxide_solution", "hydrofluoric_acid"}, new int[] {666, 1000}, 1D, 1D);
-		fluid(new String[] {"sodium_fluoride_solution", "boric_acid"}, new int[] {666, 2000},
-			new String[] {"borax_solution", "hydrofluoric_acid"}, new int[] {333, 1000}, 1.5D, 1D);
+	/**
+	 * Upstream Chemical Reactor recipe chain, including the hydroquinone,
+	 * fluoropolymer, barium and silane branches added after the original 2.19d
+	 * release. Names and quantities retain their upstream fluid units.
+	 */
+	private void addLiquidChemistryRecipes() {
+		chemical("boron", INGOT_VOLUME, "hydrogen", BUCKET_VOLUME * 3 / 2,
+			"diborane", BUCKET_VOLUME / 2, null, 0, 0.5D, 1D);
+		chemical("diborane", BUCKET_VOLUME / 4, "water", BUCKET_VOLUME * 3 / 2,
+			"boric_acid", BUCKET_VOLUME / 2, "hydrogen", BUCKET_VOLUME * 3 / 2, 0.5D, 0.5D);
+		chemical("nitrogen", BUCKET_VOLUME / 4, "hydrogen", BUCKET_VOLUME * 3 / 4,
+			"ammonia", BUCKET_VOLUME / 2, null, 0, 0.5D, 0.5D);
+		chemical("boric_acid", BUCKET_VOLUME / 2, "ammonia", BUCKET_VOLUME / 2,
+			"boron_nitride_solution", GEM_VOLUME / 2, "water", BUCKET_VOLUME, 0.5D, 0.5D);
 
-		// Fluoride gases and carbon chemistry.
-		fluid(new String[] {"oxygen_difluoride", "water"}, new int[] {1000, 1000},
-			new String[] {"oxygen", "hydrofluoric_acid"}, new int[] {1000, 2000}, 1D, 1D);
-		fluid(new String[] {"oxygen_difluoride", "sulfur_dioxide"}, new int[] {1000, 1000},
-			new String[] {"sulfur_trioxide", "fluorine"}, new int[] {1000, 1000}, 1D, 1D);
-		fluid(new String[] {"oxygen", "fluorine"}, new int[] {1000, 2000},
-			new String[] {"oxygen_difluoride", null}, new int[] {2000, 0}, 1.5D, 0.5D);
-		fluid(new String[] {"manganese_dioxide", "carbon"}, new int[] {144, 200},
-			new String[] {"manganese", "carbon_monoxide"}, new int[] {144, 2000}, 1D, 1D);
-		fluid(new String[] {"sugar", "water"}, new int[] {144, 1000},
-			new String[] {"ethanol", "carbon_dioxide"}, new int[] {4000, 4000}, 1.5D, 0.5D);
-		fluid(new String[] {"carbon_dioxide", "hydrogen"}, new int[] {1000, 1000},
-			new String[] {"carbon_monoxide", "water"}, new int[] {1000, 1000}, 1D, 0.5D);
-		fluid(new String[] {"carbon_monoxide", "hydrogen"}, new int[] {1000, 2000},
-			new String[] {"methanol", null}, new int[] {1000, 0}, 1D, 0.5D);
-		fluid(new String[] {"methanol", "hydrofluoric_acid"}, new int[] {1000, 1000},
-			new String[] {"fluoromethane", "water"}, new int[] {1000, 1000}, 1D, 1D);
-		fluid(new String[] {"fluoromethane", "naoh"}, new int[] {1000, 666},
-			new String[] {"ethene", "sodium_fluoride_solution"}, new int[] {500, 666}, 1D, 1D);
-		fluid(new String[] {"fluoromethane", "koh"}, new int[] {1000, 666},
-			new String[] {"ethene", "potassium_fluoride_solution"}, new int[] {500, 666}, 1D, 1D);
-		fluid(new String[] {"ethene", "sulfuric_acid"}, new int[] {1000, 1000},
-			new String[] {"ethanol", "sulfur_trioxide"}, new int[] {1000, 1000}, 1D, 1D);
-		fluid(new String[] {"hydrogen", "chlorine"}, new int[] {1000, 1000},
-			new String[] {"hydrogen_chloride", null}, new int[] {1000, 0}, 1D, 0.5D);
+		chemical("hydrogen", BUCKET_VOLUME / 2, "oxygen", BUCKET_VOLUME / 4,
+			"water", BUCKET_VOLUME / 2, null, 0, 0.5D, 0.5D);
+		chemical("deuterium", BUCKET_VOLUME / 2, "oxygen", BUCKET_VOLUME / 4,
+			"heavy_water", BUCKET_VOLUME / 2, null, 0, 0.5D, 0.5D);
+		chemical("hydrogen", BUCKET_VOLUME / 4, "chlorine", BUCKET_VOLUME / 4,
+			"hydrogen_chloride", BUCKET_VOLUME / 4, null, 0, 0.5D, 0.5D);
+		chemical("hydrogen", BUCKET_VOLUME / 4, "fluorine", BUCKET_VOLUME / 4,
+			"hydrofluoric_acid", BUCKET_VOLUME / 4, null, 0, 0.5D, 0.5D);
+		chemical("lithium", INGOT_VOLUME / 2, "fluorine", BUCKET_VOLUME / 4,
+			"lif", INGOT_VOLUME / 2, null, 0, 0.5D, 0.5D);
+		chemical("beryllium", INGOT_VOLUME / 2, "fluorine", BUCKET_VOLUME / 2,
+			"bef2", INGOT_VOLUME / 2, null, 0, 0.5D, 0.5D);
 
-		// Ore-liquid reactions and molten boron-arsenic synthesis.
-		fluid(new String[] {"boron", "arsenic"}, new int[] {144, 666},
-			new String[] {"bas", null}, new int[] {666, 0}, 1D, 1D);
-		fluid(new String[] {"alugentum", "oxygen"}, new int[] {72, 3000},
-			new String[] {"alumina", "silver"}, new int[] {144, 72}, 1D, 0.5D);
+		chemical("sulfur", GEM_VOLUME / 2, "oxygen", BUCKET_VOLUME / 2,
+			"sulfur_dioxide", BUCKET_VOLUME / 2, null, 0, 0.5D, 0.5D);
+		chemical("sulfur_dioxide", BUCKET_VOLUME / 2, "oxygen", BUCKET_VOLUME / 4,
+			"sulfur_trioxide", BUCKET_VOLUME / 2, null, 0, 0.5D, 0.5D);
+		chemical("sulfur_trioxide", BUCKET_VOLUME / 4, "water", BUCKET_VOLUME / 4,
+			"sulfuric_acid", BUCKET_VOLUME / 4, null, 0, 0.5D, 0.5D);
+		chemical("barium", INGOT_VOLUME / 2, "sulfur", GEM_VOLUME / 2,
+			"barium_sulfide", INGOT_VOLUME / 2, null, 0, 0.5D, 0.5D);
+		chemical("nickel", INGOT_VOLUME / 2, "sulfur", GEM_VOLUME / 2,
+			"nickel_sulfide", INGOT_VOLUME / 2, null, 0, 0.5D, 0.5D);
+		chemical("aluminum", INGOT_VOLUME, "sulfur", GEM_VOLUME * 3 / 2,
+			"aluminum_sulfide", INGOT_VOLUME / 2, null, 0, 1D, 0.5D);
+		chemical("barium", INGOT_VOLUME / 2, "oxygen", BUCKET_VOLUME / 4,
+			"barium_oxide", INGOT_VOLUME / 2, null, 0, 0.5D, 0.5D);
+		chemical("nickel", INGOT_VOLUME / 2, "oxygen", BUCKET_VOLUME / 4,
+			"nickel_oxide", INGOT_VOLUME / 2, null, 0, 0.5D, 0.5D);
+		chemical("aluminum", INGOT_VOLUME, "oxygen", BUCKET_VOLUME * 3 / 4,
+			"alumina", INGOT_VOLUME / 2, null, 0, 1D, 0.5D);
+		chemical("sulfur", GEM_VOLUME / 2, "hydrogen", BUCKET_VOLUME / 2,
+			"hydrogen_sulfide", BUCKET_VOLUME / 2, null, 0, 1D, 0.5D);
+		chemical("sulfur", GEM_VOLUME / 2, "fluorine", BUCKET_VOLUME * 3 / 2,
+			"sulfur_hexafluoride", BUCKET_VOLUME / 2, null, 0, 1D, 0.5D);
 
+		chemical("fluorite_water", GEM_VOLUME / 2, "sulfuric_acid", BUCKET_VOLUME / 2,
+			"hydrofluoric_acid", BUCKET_VOLUME, "calcium_sulfate_solution", GEM_VOLUME / 2, 1D, 0.5D);
+		chemical("sodium_fluoride_solution", GEM_VOLUME / 2, "water", BUCKET_VOLUME / 2,
+			"sodium_hydroxide_solution", GEM_VOLUME / 2, "hydrofluoric_acid", BUCKET_VOLUME / 2, 0.5D, 1D);
+		chemical("potassium_fluoride_solution", GEM_VOLUME / 2, "water", BUCKET_VOLUME / 2,
+			"potassium_hydroxide_solution", GEM_VOLUME / 2, "hydrofluoric_acid", BUCKET_VOLUME / 2, 0.5D, 1D);
+		chemical("sodium_fluoride_solution", GEM_VOLUME, "boric_acid", BUCKET_VOLUME * 2,
+			"borax_solution", GEM_VOLUME / 2, "hydrofluoric_acid", BUCKET_VOLUME, 1.5D, 1D);
+		chemical("ammonia", BUCKET_VOLUME, "sulfuric_acid", BUCKET_VOLUME / 2,
+			"ammonium_sulfate_solution", GEM_VOLUME / 2, null, 0, 1D, 1D);
+		chemical("ammonium_persulfate_solution", GEM_VOLUME / 2, "water", BUCKET_VOLUME,
+			"ammonium_bisulfate_solution", GEM_VOLUME, "hydrogen_peroxide", BUCKET_VOLUME, 0.5D, 1D);
+		chemical("sodium", INGOT_VOLUME, "sulfur", GEM_VOLUME / 2,
+			"sodium_sulfide", INGOT_VOLUME / 2, null, 0, 1D, 1D);
+		chemical("potassium", INGOT_VOLUME, "sulfur", GEM_VOLUME / 2,
+			"potassium_sulfide", INGOT_VOLUME / 2, null, 0, 1D, 1D);
+
+		chemical("oxygen_difluoride", BUCKET_VOLUME / 4, "water", BUCKET_VOLUME / 4,
+			"oxygen", BUCKET_VOLUME / 4, "hydrofluoric_acid", BUCKET_VOLUME / 2, 0.5D, 1D);
+		chemical("oxygen_difluoride", BUCKET_VOLUME / 4, "sulfur_dioxide", BUCKET_VOLUME / 4,
+			"sulfur_trioxide", BUCKET_VOLUME / 4, "fluorine", BUCKET_VOLUME / 4, 0.5D, 1D);
+		chemical("oxygen", BUCKET_VOLUME / 4, "fluorine", BUCKET_VOLUME / 2,
+			"oxygen_difluoride", BUCKET_VOLUME / 2, null, 0, 0.5D, 0.5D);
+		chemical("fso_vapor", BUCKET_VOLUME / 4, "water", BUCKET_VOLUME / 4,
+			"sulfuric_acid", BUCKET_VOLUME / 4, "oxygen_difluoride", BUCKET_VOLUME / 4, 1D, 1D);
+		chemical("manganese_dioxide", INGOT_VOLUME / 2, "carbon", COAL_DUST_VOLUME,
+			"manganese", INGOT_VOLUME / 2, "carbon_monoxide", BUCKET_VOLUME, 0.5D, 1D);
+		chemical("nickel_oxide", INGOT_VOLUME / 2, "carbon", COAL_DUST_VOLUME / 2,
+			"nickel", INGOT_VOLUME / 2, "carbon_monoxide", BUCKET_VOLUME / 2, 0.5D, 1D);
+
+		chemical("sugar", INGOT_VOLUME / 2, "water", BUCKET_VOLUME / 2,
+			"ethanol", BUCKET_VOLUME * 2, "carbon_dioxide", BUCKET_VOLUME * 2, 0.5D, 0.5D);
+		chemical("carbon_dioxide", BUCKET_VOLUME / 4, "hydrogen", BUCKET_VOLUME / 4,
+			"carbon_monoxide", BUCKET_VOLUME / 4, "water", BUCKET_VOLUME / 4, 0.5D, 0.5D);
+		chemical("carbon_monoxide", BUCKET_VOLUME / 4, "hydrogen", BUCKET_VOLUME / 2,
+			"methanol", BUCKET_VOLUME / 4, null, 0, 0.5D, 0.5D);
+		chemical("methanol", BUCKET_VOLUME / 4, "hydrogen", BUCKET_VOLUME / 4,
+			"methane", BUCKET_VOLUME / 4, "water", BUCKET_VOLUME / 4, 1D, 1D);
+		chemical("methanol", BUCKET_VOLUME / 4, "hydrofluoric_acid", BUCKET_VOLUME / 4,
+			"fluoromethane", BUCKET_VOLUME / 4, "water", BUCKET_VOLUME / 4, 0.5D, 1D);
+		chemical("fluoromethane", BUCKET_VOLUME / 2, "naoh", GEM_VOLUME / 2,
+			"ethene", BUCKET_VOLUME / 4, "sodium_fluoride_solution", GEM_VOLUME / 2, 1D, 1D);
+		chemical("fluoromethane", BUCKET_VOLUME / 2, "koh", GEM_VOLUME / 2,
+			"ethene", BUCKET_VOLUME / 4, "potassium_fluoride_solution", GEM_VOLUME / 2, 1D, 1D);
+		chemical("barium_sulfide", INGOT_VOLUME / 4, "naoh", GEM_VOLUME / 2,
+			"barium_oxide", INGOT_VOLUME / 4, "sodium_sulfide", INGOT_VOLUME / 4, 0.5D, 1D);
+		chemical("barium_sulfide", INGOT_VOLUME / 4, "koh", GEM_VOLUME / 2,
+			"barium_oxide", INGOT_VOLUME / 4, "potassium_sulfide", INGOT_VOLUME / 4, 0.5D, 1D);
+		chemical("ethene", BUCKET_VOLUME / 4, "sulfuric_acid", BUCKET_VOLUME / 4,
+			"ethanol", BUCKET_VOLUME / 4, "sulfur_trioxide", BUCKET_VOLUME / 4, 0.5D, 1D);
+		chemical("ethene", BUCKET_VOLUME / 2, "oxygen", BUCKET_VOLUME / 2,
+			"ethyne", BUCKET_VOLUME / 2, "water", BUCKET_VOLUME / 2, 1.5D, 2D);
+		chemical("ethene", BUCKET_VOLUME / 4, "ethyne", BUCKET_VOLUME / 2,
+			"benzene", BUCKET_VOLUME / 4, "hydrogen", BUCKET_VOLUME / 4, 1.5D, 2D);
+		chemical("benzene", BUCKET_VOLUME / 2, "oxygen_difluoride", BUCKET_VOLUME / 4,
+			"fluorobenzene", BUCKET_VOLUME / 2, "water", BUCKET_VOLUME / 4, 0.5D, 0.5D);
+		chemical("fluorobenzene", BUCKET_VOLUME, "sulfur_trioxide", BUCKET_VOLUME / 2,
+			"dfdps", GEM_VOLUME / 2, "water", BUCKET_VOLUME / 2, 1D, 1D);
+		chemical("benzene", BUCKET_VOLUME / 4, "fluorine", BUCKET_VOLUME / 2,
+			"difluorobenzene", BUCKET_VOLUME / 4, "hydrofluoric_acid", BUCKET_VOLUME / 2, 0.5D, 0.5D);
+		chemical("difluorobenzene", BUCKET_VOLUME / 4, "sodium_sulfide", INGOT_VOLUME / 4,
+			"polyphenylene_sulfide", INGOT_VOLUME / 4, "sodium_fluoride_solution", GEM_VOLUME / 2, 2D, 1D);
+		chemical("difluorobenzene", BUCKET_VOLUME / 4, "potassium_sulfide", INGOT_VOLUME / 4,
+			"polyphenylene_sulfide", INGOT_VOLUME / 4, "potassium_fluoride_solution", GEM_VOLUME / 2, 2D, 1D);
+		chemical("fluoromethane", BUCKET_VOLUME / 2, "silicon", INGOT_VOLUME / 4,
+			"dimethyldifluorosilane", BUCKET_VOLUME / 4, null, 0, 0.5D, 1D);
+		chemical("dimethyldifluorosilane", BUCKET_VOLUME / 4, "sodium", INGOT_VOLUME / 2,
+			"polydimethylsilylene", INGOT_VOLUME / 4, "sodium_fluoride_solution", GEM_VOLUME / 2, 2D, 1D);
+		chemical("dimethyldifluorosilane", BUCKET_VOLUME / 4, "potassium", INGOT_VOLUME / 2,
+			"polydimethylsilylene", INGOT_VOLUME / 4, "potassium_fluoride_solution", GEM_VOLUME / 2, 2D, 1D);
+		chemical("benzene", BUCKET_VOLUME / 2, "oxygen", BUCKET_VOLUME / 4,
+			"phenol", BUCKET_VOLUME / 2, null, 0, 1D, 1D);
+		chemical("phenol", BUCKET_VOLUME / 2, "hydrogen_peroxide", BUCKET_VOLUME / 2,
+			"hydroquinone_solution", GEM_VOLUME / 2, null, 0, 1D, 1D);
+		chemical("hydroquinone_solution", GEM_VOLUME / 2, "sodium_hydroxide_solution", GEM_VOLUME,
+			"sodium_hydroquinone_solution", GEM_VOLUME / 2, "water", BUCKET_VOLUME, 1D, 1D);
+		chemical("hydroquinone_solution", GEM_VOLUME / 2, "potassium_hydroxide_solution", GEM_VOLUME,
+			"potassium_hydroquinone_solution", GEM_VOLUME / 2, "water", BUCKET_VOLUME, 1D, 1D);
+		chemical("dfdps", GEM_VOLUME / 2, "sodium_hydroquinone_solution", GEM_VOLUME / 2,
+			"polyethersulfone", INGOT_VOLUME / 2, "sodium_fluoride_solution", GEM_VOLUME, 1D, 1D);
+		chemical("dfdps", GEM_VOLUME / 2, "potassium_hydroquinone_solution", GEM_VOLUME / 2,
+			"polyethersulfone", INGOT_VOLUME / 2, "potassium_fluoride_solution", GEM_VOLUME, 1D, 1D);
+		chemical("ethene", BUCKET_VOLUME / 4, "fluorine", BUCKET_VOLUME / 2,
+			"polytetrafluoroethene", INGOT_VOLUME / 4, "hydrogen", BUCKET_VOLUME / 2, 2D, 1D);
+		chemical("boron", INGOT_VOLUME / 2, "arsenic", GEM_VOLUME / 2,
+			"bas", GEM_VOLUME / 2, null, 0, 1D, 1D);
+		chemical("alugentum", INGOT_VOLUME / 2, "oxygen", BUCKET_VOLUME * 3,
+			"alumina", INGOT_VOLUME, "silver", INGOT_VOLUME / 2, 1D, 0.5D);
+		chemical("barium_oxide", INGOT_VOLUME * 3 / 4, "aluminum", INGOT_VOLUME / 2,
+			"barium", INGOT_VOLUME * 3 / 4, "alumina", INGOT_VOLUME / 4, 1D, 1D);
+		chemical("barium_sulfide", INGOT_VOLUME / 4, "nickel_oxide", INGOT_VOLUME / 4,
+			"barium_oxide", INGOT_VOLUME / 4, "nickel_sulfide", INGOT_VOLUME / 4, 0.5D, 1D);
+		chemical("nickel_sulfide", INGOT_VOLUME * 3 / 4, "aluminum", INGOT_VOLUME / 2,
+			"nickel", INGOT_VOLUME * 3 / 4, "alumina", INGOT_VOLUME / 4, 0.5D, 0.5D);
+		chemical("bacro", INGOT_VOLUME / 4, "aluminum", INGOT_VOLUME / 2,
+			"baalo", INGOT_VOLUME / 4, "chromium", INGOT_VOLUME / 2, 0.5D, 1D);
+		chemical("baalo", INGOT_VOLUME / 4, "aluminum_sulfide", INGOT_VOLUME / 4,
+			"barium_sulfide", INGOT_VOLUME / 4, "alumina", INGOT_VOLUME / 2, 0.5D, 1D);
+		chemical("dysprholminite_water", GEM_VOLUME / 2, "sulfuric_acid", BUCKET_VOLUME * 5 / 2,
+			"hodybeso_solution", GEM_VOLUME / 2, "orthosilicic_acid", BUCKET_VOLUME, 1D, 1D);
+		chemical("hodybeso_solution", GEM_VOLUME / 2, "fluorine", BUCKET_VOLUME * 11 / 2,
+			"hodybef_vapor", BUCKET_VOLUME / 2, "fso_vapor", BUCKET_VOLUME * 5 / 2, 2D, 1D);
+
+		// Retain the three element-fluoride inputs used by the existing 1.7.10
+		// Salt Mixer route; upstream also fluoridates every isotope/fuel fluid.
 		addElementFluorideRecipes("thorium", "uranium", "plutonium");
 		addIsotopeFluorideRecipes("thorium", 230);
 		addIsotopeFluorideRecipes("uranium", 233, 235, 238);
@@ -113,13 +217,13 @@ public class ChemicalReactorRecipes extends NCRecipeHelper {
 		addIsotopeFluorideRecipes("berkelium", 247, 248);
 		addIsotopeFluorideRecipes("californium", 249, 250, 251, 252);
 
-		fluid(new String[] {"fuel_tbu", "fluorine"}, new int[] {144, 1000},
-			new String[] {"fuel_tbu_fluoride", null}, new int[] {144, 0}, 1D, 0.5D);
-		fluid(new String[] {"depleted_fuel_tbu", "fluorine"}, new int[] {144, 1000},
-			new String[] {"depleted_fuel_tbu_fluoride", null}, new int[] {144, 0}, 1D, 0.5D);
+		addFissionFluidFluorideRecipe("fuel_tbu");
+		addFissionFluidFluorideRecipe("depleted_fuel_tbu");
 		addFissionFuelFluorideRecipes("eu", 233, 235);
 		addFissionFuelFluorideRecipes("en", 236);
 		addFissionFuelFluorideRecipes("ep", 239, 241);
+		addFissionFluidFluorideRecipe("fuel_mix_239");
+		addFissionFluidFluorideRecipe("fuel_mix_241");
 		addFissionFuelFluorideRecipes("ea", 242);
 		addFissionFuelFluorideRecipes("ecm", 243, 245, 247);
 		addFissionFuelFluorideRecipes("eb", 248);
@@ -128,16 +232,16 @@ public class ChemicalReactorRecipes extends NCRecipeHelper {
 
 	private void addElementFluorideRecipes(String... elements) {
 		for (String element : elements) {
-			fluid(new String[] {element, "fluorine"}, new int[] {144, 1000},
-				new String[] {element + "_fluoride", null}, new int[] {144, 0}, 0.5D, 1D);
+			chemical(element, INGOT_VOLUME / 2, "fluorine", BUCKET_VOLUME / 2,
+				element + "_fluoride", INGOT_VOLUME / 2, null, 0, 0.5D, 0.5D);
 		}
 	}
 
 	private void addIsotopeFluorideRecipes(String element, int... isotopes) {
 		for (int isotope : isotopes) {
 			String name = element + "_" + isotope;
-			fluid(new String[] {name, "fluorine"}, new int[] {144, 1000},
-				new String[] {name + "_fluoride", null}, new int[] {144, 0}, 1D, 0.5D);
+			chemical(name, INGOT_VOLUME / 2, "fluorine", BUCKET_VOLUME / 2,
+				name + "_fluoride", INGOT_VOLUME / 2, null, 0, 0.5D, 0.5D);
 		}
 	}
 
@@ -146,10 +250,23 @@ public class ChemicalReactorRecipes extends NCRecipeHelper {
 		for (int isotope : isotopes) {
 			for (String form : forms) {
 				String fuel = form + suffix + "_" + isotope;
-				fluid(new String[] {fuel, "fluorine"}, new int[] {144, 1000},
-					new String[] {fuel + "_fluoride", null}, new int[] {144, 0}, 1D, 0.5D);
+				addFissionFluidFluorideRecipe(fuel);
 			}
 		}
+	}
+
+	/** A port-local fluid name corresponding to an upstream FISSION_FLUID entry. */
+	private void addFissionFluidFluorideRecipe(String fuel) {
+		chemical(fuel, INGOT_VOLUME / 2, "fluorine", BUCKET_VOLUME / 2,
+			fuel + "_fluoride", INGOT_VOLUME / 2, null, 0, 0.5D, 0.5D);
+	}
+
+	private void chemical(String input1, int amount1, String input2, int amount2,
+			String output1, int outputAmount1, String output2, int outputAmount2,
+			double timeMultiplier, double powerMultiplier) {
+		fluid(new String[] {input1, input2}, new int[] {amount1, amount2},
+			new String[] {output1, output2}, new int[] {outputAmount1, outputAmount2},
+			timeMultiplier, powerMultiplier);
 	}
 
 	private void fluid(String[] inputs, int[] inputAmounts, String[] outputs, int[] outputAmounts,

@@ -65,6 +65,39 @@ public final class ProcessorFluids {
 		add("bef2", FluidLiquid.OPAQUE, 0xBEC6AA, 2500, 1200, 2000);
 		add("flibe", FluidLiquid.OPAQUE, 0xC1C8B0, 2200, 1000, 1800);
 
+		// Upstream 2o Chemical Reactor intermediates and products. These use
+		// the same snake_case registry names as the upstream recipes; the few
+		// older camelCase fluids are resolved through FluidRecipeHelper aliases.
+		add("methane", FluidLiquid.GAS, 0xD9AFB3, -20, 300, 100);
+		add("ethyne", FluidLiquid.GAS, 0xFFE442, -20, 300, 100);
+		add("sulfur_hexafluoride", FluidLiquid.GAS, 0xC6FC46, -20, 300, 100);
+		add("hydrogen_peroxide", FluidLiquid.LIQUID, 0xE3E7E2, 1000, 300, 1000);
+		add("benzene", FluidLiquid.LIQUID, 0x999999, 800, 300, 800);
+		add("phenol", FluidLiquid.LIQUID, 0xF2F2F2, 1100, 300, 1000);
+		add("fluorobenzene", FluidLiquid.LIQUID, 0xBAB58B, 900, 300, 900);
+		add("difluorobenzene", FluidLiquid.LIQUID, 0x8CB57B, 900, 300, 900);
+		add("dimethyldifluorosilane", FluidLiquid.LIQUID, 0xAEAF80, 900, 300, 900);
+		add("barium", FluidLiquid.OPAQUE, 0x4B4B4B, 5000, 1200, 8000);
+		add("barium_sulfide", FluidLiquid.OPAQUE, 0xBDA776, 5000, 1200, 8000);
+		add("nickel", FluidLiquid.OPAQUE, 0xA3A998, 5000, 1300, 8000);
+		add("nickel_oxide", FluidLiquid.OPAQUE, 0x435E49, 5000, 1200, 8000);
+		add("nickel_sulfide", FluidLiquid.OPAQUE, 0xCBD3AD, 5000, 1200, 8000);
+		add("aluminum_sulfide", FluidLiquid.OPAQUE, 0xBEFFA2, 5000, 1200, 8000);
+		add("sodium_sulfide", FluidLiquid.OPAQUE, 0x9A8B0B, 5000, 1200, 8000);
+		add("potassium_sulfide", FluidLiquid.OPAQUE, 0x917C34, 5000, 1200, 8000);
+		add("chromium", FluidLiquid.OPAQUE, 0xE7E7E7, 5000, 1300, 8000);
+		add("silicon", FluidLiquid.OPAQUE, 0x676767, 3000, 1400, 5000);
+		add("bacro", FluidLiquid.OPAQUE, 0x5E615E, 5000, 1200, 8000);
+		add("baalo", FluidLiquid.OPAQUE, 0x857958, 5000, 1200, 8000);
+		add("dfdps", FluidLiquid.OPAQUE, 0xB4B3A7, 5000, 1500, 8000);
+		add("polyphenylene_sulfide", FluidLiquid.OPAQUE, 0x3F3D3E, 5000, 1500, 8000);
+		add("polydimethylsilylene", FluidLiquid.OPAQUE, 0x774F60, 5000, 1500, 8000);
+		add("polyethersulfone", FluidLiquid.OPAQUE, 0xC9B8A6, 5000, 1500, 8000);
+		add("polytetrafluoroethene", FluidLiquid.OPAQUE, 0x7F9F4D, 5000, 1500, 8000);
+		add("hodybeso_solution", FluidLiquid.LIQUID, 0x7C7EA1, 1000, 300, 1000);
+		add("fso_vapor", FluidLiquid.GAS, 0x8C862E, 100, 1000, 200);
+		add("hodybef_vapor", FluidLiquid.GAS, 0xA18A72, 100, 1000, 200);
+
 		// Item/fluid chains used by the Salt Mixer.
 		add("coal", FluidLiquid.OPAQUE, 0x202020, 1800, 1500, 2000);
 		add("steel", FluidLiquid.OPAQUE, 0x7B7B7B, 7800, 1500, 5000);
@@ -143,6 +176,7 @@ public final class ProcessorFluids {
 		addFuel("len_236", 0x1B3132); addFuel("hen_236", 0x0D393B);
 		addFuel("lep_239", 0x949494); addFuel("hep_239", 0x8A8A8A);
 		addFuel("lep_241", 0x969696); addFuel("hep_241", 0x8C8C8C);
+		addFuel("mix_239", 0x485547); addFuel("mix_241", 0x404E3E);
 		addFuel("lea_242", 0x322C1B); addFuel("hea_242", 0x3B2F0D);
 		addFuel("lecm_243", 0x301B32); addFuel("hecm_243", 0x360D3B);
 		addFuel("lecm_245", 0x2D1A2D); addFuel("hecm_245", 0x340B2E);

@@ -49,6 +49,10 @@ public final class FluidRecipeHelper {
 		if ("hydrofluoric_acid".equals(name)) return NuclearCraft.hydrofluoricAcid;
 		if ("sulfur_dioxide".equals(name)) return NuclearCraft.sulfurDioxide;
 		if ("sulfur_trioxide".equals(name)) return NuclearCraft.sulfurTrioxide;
+		if ("hydrogen_sulfide".equals(name)) {
+			Fluid upstreamNamedHydrogenSulfide = FluidRegistry.getFluid(name);
+			return upstreamNamedHydrogenSulfide != null ? upstreamNamedHydrogenSulfide : NuclearCraft.hydrogenSulfide;
+		}
 		if ("liquid_helium".equals(name)) return NuclearCraft.liquidHelium;
 		if ("liquidhelium".equals(name)) {
 			Fluid upstreamNamedHelium = FluidRegistry.getFluid(name);
