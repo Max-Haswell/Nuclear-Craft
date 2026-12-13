@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.oredict.OreDictionary;
 
 /**
  * Один вход рецепта: набор допустимых предметов и количество.
@@ -61,7 +62,8 @@ public final class RecipeInput {
 		for (int i = 0; i < variants.length; i++) {
 			ItemStack v = variants[i];
 			if (v == null) continue;
-			if (v.getItem() == stack.getItem() && v.getItemDamage() == stack.getItemDamage()) return true;
+			if (v.getItem() == stack.getItem() && (v.getItemDamage() == OreDictionary.WILDCARD_VALUE
+					|| v.getItemDamage() == stack.getItemDamage())) return true;
 		}
 		return false;
 	}

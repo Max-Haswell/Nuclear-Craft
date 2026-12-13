@@ -1666,6 +1666,13 @@ public class NuclearCraft {
 		
 		TEHook = new TERecipes();
 		TEHook.hook();
+
+		// Ore Dictionary entries and crafting recipes from every mod are now
+		// available: catch up late ore processing, then import valid log recipes.
+		nc.crafting.machine.ManufactoryRecipes manufactory =
+			(nc.crafting.machine.ManufactoryRecipes) nc.crafting.machine.ManufactoryRecipes.instance();
+		manufactory.addLateOreDictionaryRecipes();
+		manufactory.addModdedLogRecipes();
 		
 		// Рецепты наборов машин создаются лениво, поэтому итог по пропущенным
 		// рецептам подводим здесь: одной строкой INFO вместо WARN на каждый рецепт.

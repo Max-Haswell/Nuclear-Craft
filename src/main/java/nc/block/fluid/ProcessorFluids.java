@@ -40,6 +40,7 @@ public final class ProcessorFluids {
 
 		// Upstream 2.19d multiblock recipes use these exact fluid IDs and properties.
 		add("ice", FluidLiquid.LIQUID, 0xAFF1FF, 1000, 250, 2000);
+		add("slurry_ice", FluidLiquid.LIQUID, 0x7EAEB7, 950, 270, 4000);
 		add("preheated_water", FluidLiquid.LIQUID, 0x1D35F2, 1000, 400, 250);
 		add("emergency_coolant", FluidLiquid.LIQUID, 0x6DD0E7, 2000, 250, 2000);
 		add("emergency_coolant_heated", FluidLiquid.LIQUID, 0xCDBEE7, 2000, 400, 1500, 7);

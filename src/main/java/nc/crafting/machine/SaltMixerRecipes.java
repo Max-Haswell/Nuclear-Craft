@@ -12,6 +12,11 @@ import net.minecraft.item.ItemStack;
 
 /** Item compatibility recipes plus the upstream fluid-mixing and alloy chains. */
 public class SaltMixerRecipes extends NCRecipeHelper {
+	private static final int INGOT_VOLUME = 144;
+	private static final int NUGGET_VOLUME = INGOT_VOLUME / 9;
+	private static final int BUCKET_VOLUME = 1000;
+	private static final int EUM_DUST_VOLUME = 250;
+
 	private static final SaltMixerRecipes recipes = new SaltMixerRecipes();
 	private List<FluidProcessRecipe> liquidRecipes;
 
@@ -34,17 +39,17 @@ public class SaltMixerRecipes extends NCRecipeHelper {
 		addRecipe(oreStack("ingotFerroboron", 1), oreStack("dustLithium", 1), oreStack("ingotTough", 1));
 		addRecipe(oreStack("dustSalt", 1), new ItemStack(Items.water_bucket, 1), oreStack("dustSaltSolution", 1));
 
-		fluid(new String[] {"lif", "bef2"}, new int[] {288, 144},
-			new String[] {"flibe"}, new int[] {144}, 1D, 1D);
+		fluid(new String[] {"lif", "bef2"}, new int[] {INGOT_VOLUME, INGOT_VOLUME / 2},
+			new String[] {"flibe"}, new int[] {INGOT_VOLUME / 2}, 0.5D, 1D);
 		fluid(new String[] {"sodium", "potassium"}, new int[] {72, 288},
 			new String[] {"nak"}, new int[] {144}, 1D, 1D);
-		fluid(new String[] {"boron11", "boron10"}, new int[] {144, 48},
-			new String[] {"boron"}, new int[] {144}, 1D, 1D);
-		fluid(new String[] {"lithium7", "lithium6"}, new int[] {144, 48},
-			new String[] {"lithium"}, new int[] {144}, 1D, 1D);
+		fluid(new String[] {"boron11", "boron10"}, new int[] {INGOT_VOLUME, NUGGET_VOLUME * 3},
+			new String[] {"boron"}, new int[] {NUGGET_VOLUME * 12}, 4D / 3D, 1D);
+		fluid(new String[] {"lithium7", "lithium6"}, new int[] {INGOT_VOLUME, NUGGET_VOLUME},
+			new String[] {"lithium"}, new int[] {NUGGET_VOLUME * 10}, 10D / 9D, 1D);
 
-		addAlloyRecipes("steel", 72, "ferroboron", 144, "boron", "boron10", "boron11");
-		addAlloyRecipes("ferroboron", 72, "tough", 144, "lithium", "lithium6", "lithium7");
+		addAlloyRecipes("steel", INGOT_VOLUME / 2, "ferroboron", INGOT_VOLUME, "boron");
+		addAlloyRecipes("ferroboron", INGOT_VOLUME / 2, "tough", INGOT_VOLUME, "lithium");
 		fluid(new String[] {"coal", "diamond"}, new int[] {100, 333},
 			new String[] {"hard_carbon"}, new int[] {144}, 1D, 1D);
 		fluid(new String[] {"nickel", "chromium"}, new int[] {72, 72},
@@ -58,16 +63,21 @@ public class SaltMixerRecipes extends NCRecipeHelper {
 		fluid(new String[] {"ethanol", "redstone"}, new int[] {250, 200},
 			new String[] {"redstone_ethanol"}, new int[] {250}, 1D, 0.5D);
 
-		fluid(new String[] {"chocolate_liquor", "cocoa_butter"}, new int[] {144, 144},
-			new String[] {"unsweetened_chocolate"}, new int[] {288}, 1D, 0.5D);
-		fluid(new String[] {"unsweetened_chocolate", "sugar"}, new int[] {144, 72},
-			new String[] {"dark_chocolate"}, new int[] {144}, 1D, 0.5D);
-		fluid(new String[] {"dark_chocolate", "milk"}, new int[] {144, 250},
-			new String[] {"milk_chocolate"}, new int[] {288}, 0.5D, 0.5D);
-		fluid(new String[] {"gelatin", "water"}, new int[] {144, 500},
-			new String[] {"hydrated_gelatin"}, new int[] {144}, 1D, 0.5D);
-		fluid(new String[] {"hydrated_gelatin", "sugar"}, new int[] {144, 72},
-			new String[] {"marshmallow"}, new int[] {144}, 1D, 0.5D);
+		fluid(new String[] {"ice", "ethanol"}, new int[] {BUCKET_VOLUME, BUCKET_VOLUME / 4},
+			new String[] {"slurry_ice"}, new int[] {BUCKET_VOLUME}, 1D, 1D);
+		fluid(new String[] {"slurry_ice", "cryotheum"}, new int[] {BUCKET_VOLUME, EUM_DUST_VOLUME},
+			new String[] {"emergency_coolant"}, new int[] {BUCKET_VOLUME}, 1D, 1D);
+
+		fluid(new String[] {"chocolate_liquor", "cocoa_butter"}, new int[] {INGOT_VOLUME / 2, INGOT_VOLUME / 2},
+			new String[] {"unsweetened_chocolate"}, new int[] {INGOT_VOLUME}, 0.5D, 0.5D);
+		fluid(new String[] {"unsweetened_chocolate", "sugar"}, new int[] {INGOT_VOLUME, INGOT_VOLUME / 2},
+			new String[] {"dark_chocolate"}, new int[] {INGOT_VOLUME}, 0.5D, 0.5D);
+		fluid(new String[] {"dark_chocolate", "milk"}, new int[] {INGOT_VOLUME, BUCKET_VOLUME / 4},
+			new String[] {"milk_chocolate"}, new int[] {INGOT_VOLUME * 2}, 0.5D, 0.5D);
+		fluid(new String[] {"gelatin", "water"}, new int[] {INGOT_VOLUME / 2, BUCKET_VOLUME / 4},
+			new String[] {"hydrated_gelatin"}, new int[] {INGOT_VOLUME / 2}, 0.5D, 0.5D);
+		fluid(new String[] {"hydrated_gelatin", "sugar"}, new int[] {INGOT_VOLUME, INGOT_VOLUME / 2},
+			new String[] {"marshmallow"}, new int[] {INGOT_VOLUME}, 1D, 0.5D);
 
 		addCoolantNAKRecipes();
 		addFuelIsotopeRecipes("eu", "uranium", 238, 233, 235);
@@ -100,10 +110,8 @@ public class SaltMixerRecipes extends NCRecipeHelper {
 		addIsotopeFLIBERecipes("berkelium", 247, 248);
 		addIsotopeFLIBERecipes("californium", 249, 250, 251, 252);
 
-		fluid(new String[] {"fuel_tbu_fluoride", "flibe"}, new int[] {144, 144},
-			new String[] {"fuel_tbu_fluoride_flibe"}, new int[] {288}, 1D, 1D);
-		fluid(new String[] {"depleted_fuel_tbu_fluoride", "flibe"}, new int[] {144, 144},
-			new String[] {"depleted_fuel_tbu_fluoride_flibe"}, new int[] {288}, 1D, 1D);
+		addFissionFluidFLIBERecipe("fuel_tbu");
+		addFissionFluidFLIBERecipe("depleted_fuel_tbu");
 		addFissionFuelFLIBERecipes("eu", 233, 235);
 		addFissionFuelFLIBERecipes("en", 236);
 		addFissionFuelFLIBERecipes("ep", 239, 241);
@@ -111,6 +119,10 @@ public class SaltMixerRecipes extends NCRecipeHelper {
 		addFissionFuelFLIBERecipes("ecm", 243, 245, 247);
 		addFissionFuelFLIBERecipes("eb", 248);
 		addFissionFuelFLIBERecipes("ecf", 249, 251);
+		addFissionFluidFLIBERecipe("fuel_mix_239");
+		addFissionFluidFLIBERecipe("depleted_fuel_mix_239");
+		addFissionFluidFLIBERecipe("fuel_mix_241");
+		addFissionFluidFLIBERecipe("depleted_fuel_mix_241");
 	}
 
 	private void addAlloyRecipes(String input1, int amount1, String output, int outputAmount, String... input2Fluids) {
@@ -170,15 +182,15 @@ public class SaltMixerRecipes extends NCRecipeHelper {
 	}
 
 	private void addFuelIsotopeRecipes(String suffix, String element, int fertile, int... fissiles) {
-		for (String type : new String[] {"", "_fluoride", "_fluoride_flibe"}) {
-			for (int fissile : fissiles) {
-				fluid(new String[] {element + "_" + fertile + type, element + "_" + fissile + type},
-					new int[] {128, 16}, new String[] {"fuel_l" + suffix + "_" + fissile + type},
-					new int[] {144}, 1D, 1D);
-				fluid(new String[] {"fuel_l" + suffix + "_" + fissile + type, element + "_" + fissile + type},
-					new int[] {80, 48}, new String[] {"fuel_h" + suffix + "_" + fissile + type},
-					new int[] {128}, 0.5D, 1D);
-			}
+		for (int fissile : fissiles) {
+			fluid(new String[] {element + "_" + fertile, element + "_" + fissile},
+				new int[] {INGOT_VOLUME * 8 / 9, NUGGET_VOLUME},
+				new String[] {"fuel_l" + suffix + "_" + fissile},
+				new int[] {INGOT_VOLUME}, 1D, 1D);
+			fluid(new String[] {"fuel_l" + suffix + "_" + fissile, element + "_" + fissile},
+				new int[] {NUGGET_VOLUME * 3, NUGGET_VOLUME},
+				new String[] {"fuel_h" + suffix + "_" + fissile},
+				new int[] {NUGGET_VOLUME * 4}, 0.5D, 1D);
 		}
 	}
 
@@ -191,9 +203,7 @@ public class SaltMixerRecipes extends NCRecipeHelper {
 
 	private void addIsotopeFLIBERecipes(String element, int... isotopes) {
 		for (int isotope : isotopes) {
-			String name = element + "_" + isotope;
-			fluid(new String[] {name + "_fluoride", "flibe"}, new int[] {144, 144},
-				new String[] {name + "_fluoride_flibe"}, new int[] {288}, 1D, 1D);
+			addFissionFluidFLIBERecipe(element + "_" + isotope);
 		}
 	}
 
@@ -201,11 +211,17 @@ public class SaltMixerRecipes extends NCRecipeHelper {
 		String[] forms = {"fuel_l", "fuel_h", "depleted_fuel_l", "depleted_fuel_h"};
 		for (int isotope : isotopes) {
 			for (String form : forms) {
-				String fuel = form + suffix + "_" + isotope;
-				fluid(new String[] {fuel + "_fluoride", "flibe"}, new int[] {144, 144},
-					new String[] {fuel + "_fluoride_flibe"}, new int[] {288}, 1D, 1D);
+				addFissionFluidFLIBERecipe(form + suffix + "_" + isotope);
 			}
 		}
+	}
+
+	/** Match upstream's half-ingot fluoride + half-ingot FLiBe conversion. */
+	private void addFissionFluidFLIBERecipe(String fluidName) {
+		fluid(new String[] {fluidName + "_fluoride", "flibe"},
+			new int[] {INGOT_VOLUME / 2, INGOT_VOLUME / 2},
+			new String[] {fluidName + "_fluoride_flibe"},
+			new int[] {INGOT_VOLUME / 2}, 0.5D, 1D);
 	}
 
 	private void fluid(String[] inputs, int[] inputAmounts, String[] outputs, int[] outputAmounts,

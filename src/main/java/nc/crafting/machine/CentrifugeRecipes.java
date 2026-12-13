@@ -12,6 +12,9 @@ import net.minecraft.item.ItemStack;
 
 /** Item compatibility recipes plus the upstream liquid centrifuging chains. */
 public class CentrifugeRecipes extends NCRecipeHelper {
+	private static final int INGOT_VOLUME = 144;
+	private static final int NUGGET_VOLUME = INGOT_VOLUME / 9;
+
 	private static final CentrifugeRecipes recipes = new CentrifugeRecipes();
 	private List<FluidProcessRecipe> liquidRecipes;
 
@@ -70,12 +73,23 @@ public class CentrifugeRecipes extends NCRecipeHelper {
 		addFuelIsotopeRecipes("eu", "uranium", 238, 233, 235);
 		addFuelIsotopeRecipes("en", "neptunium", 237, 236);
 		addFuelIsotopeRecipes("ep", "plutonium", 242, 239, 241);
+		// SaltMixerRecipes produces fuel_mix_* IDs in this 1.7.10 port;
+		// split them using the upstream MIX-239/MIX-241 isotope ratios.
+		for (int fissile : new int[] {239, 241}) {
+			fluid(new String[] {"fuel_mix_" + fissile}, new int[] {144},
+				new String[] {"uranium_238", "plutonium_" + fissile, null, null},
+				new int[] {128, 16, 0, 0}, 1D, 1D);
+		}
 		addFuelIsotopeRecipes("ea", "americium", 243, 242);
 		addFuelIsotopeRecipes("ecm", "curium", 246, 243, 245, 247);
 		addFuelIsotopeRecipes("eb", "berkelium", 247, 248);
 		addFuelIsotopeRecipes("ecf", "californium", 252, 249, 251);
 
-		addIsotopeMixRecipes("uranium", 238, 235);
+		// Upstream uranium isotope separation: 10 nugget-volumes yield 9 U-238 + 1 U-235.
+		fluid(new String[] {"uranium"}, new int[] {NUGGET_VOLUME * 10},
+			new String[] {"uranium_238", "uranium_235", null, null},
+			new int[] {INGOT_VOLUME, NUGGET_VOLUME, 0, 0}, 10D / 9D, 1D);
+		// Retain this additional 1.7.10 port recipe for the available plutonium fluid.
 		addIsotopeMixRecipes("plutonium", 239, 242);
 		addIsotopeFLIBERecipes("thorium", 230);
 		addIsotopeFLIBERecipes("uranium", 233, 235, 238);
@@ -86,10 +100,8 @@ public class CentrifugeRecipes extends NCRecipeHelper {
 		addIsotopeFLIBERecipes("berkelium", 247, 248);
 		addIsotopeFLIBERecipes("californium", 249, 250, 251, 252);
 
-		fluid(new String[] {"fuel_tbu_fluoride_flibe"}, new int[] {288},
-			new String[] {"fuel_tbu_fluoride", "flibe", null, null}, new int[] {144, 144, 0, 0}, 1D, 1D);
-		fluid(new String[] {"depleted_fuel_tbu_fluoride_flibe"}, new int[] {288},
-			new String[] {"depleted_fuel_tbu_fluoride", "flibe", null, null}, new int[] {144, 144, 0, 0}, 1D, 1D);
+		addFissionFluidFLIBERecipes("fuel_tbu");
+		addFissionFluidFLIBERecipes("depleted_fuel_tbu");
 		addFissionFuelFLIBERecipes("eu", 233, 235);
 		addFissionFuelFLIBERecipes("en", 236);
 		addFissionFuelFLIBERecipes("ep", 239, 241);
@@ -97,33 +109,39 @@ public class CentrifugeRecipes extends NCRecipeHelper {
 		addFissionFuelFLIBERecipes("ecm", 243, 245, 247);
 		addFissionFuelFLIBERecipes("eb", 248);
 		addFissionFuelFLIBERecipes("ecf", 249, 251);
+		addFissionFluidFLIBERecipes("fuel_mix_239");
+		addFissionFluidFLIBERecipes("depleted_fuel_mix_239");
+		addFissionFluidFLIBERecipes("fuel_mix_241");
+		addFissionFluidFLIBERecipes("depleted_fuel_mix_241");
 
-		// Depleted-fuel reprocessing into four actinide fractions.
-		addReprocessingRecipes("tbu", "uranium_233", 4, "uranium_235", 2, "neptunium_236", 2, "neptunium_237", 8);
-		addReprocessingRecipes("leu_235", "uranium_238", 10, "neptunium_237", 2, "plutonium_239", 2, "plutonium_241", 2);
-		addReprocessingRecipes("heu_235", "uranium_238", 5, "neptunium_237", 4, "plutonium_239", 1, "plutonium_242", 6);
-		addReprocessingRecipes("leu_233", "plutonium_239", 1, "plutonium_241", 1, "plutonium_242", 8, "americium_243", 6);
-		addReprocessingRecipes("heu_233", "neptunium_236", 8, "neptunium_237", 2, "plutonium_242", 4, "americium_243", 2);
-		addReprocessingRecipes("len_236", "neptunium_237", 1, "plutonium_242", 8, "americium_242", 2, "americium_243", 5);
-		addReprocessingRecipes("hen_236", "uranium_238", 4, "plutonium_238", 2, "plutonium_239", 2, "plutonium_242", 8);
-		addReprocessingRecipes("lep_239", "plutonium_239", 2, "plutonium_242", 6, "curium_243", 1, "curium_246", 7);
-		addReprocessingRecipes("hep_239", "americium_241", 2, "americium_242", 6, "curium_245", 2, "curium_246", 6);
-		addReprocessingRecipes("lep_241", "plutonium_242", 1, "americium_242", 1, "americium_243", 2, "curium_246", 12);
-		addReprocessingRecipes("hep_241", "americium_241", 2, "curium_245", 2, "curium_246", 6, "curium_247", 6);
-		addReprocessingRecipes("lea_242", "curium_243", 2, "curium_245", 2, "curium_246", 10, "curium_247", 2);
-		addReprocessingRecipes("hea_242", "curium_245", 4, "curium_246", 8, "curium_247", 2, "berkelium_247", 2);
-		addReprocessingRecipes("lecm_243", "curium_246", 8, "berkelium_247", 4, "berkelium_248", 2, "californium_249", 2);
-		addReprocessingRecipes("hecm_243", "curium_246", 6, "berkelium_247", 6, "berkelium_248", 2, "californium_249", 2);
-		addReprocessingRecipes("lecm_245", "berkelium_247", 10, "berkelium_248", 2, "californium_249", 1, "californium_252", 3);
-		addReprocessingRecipes("hecm_245", "berkelium_247", 12, "berkelium_248", 1, "californium_249", 1, "californium_251", 2);
-		addReprocessingRecipes("lecm_247", "berkelium_247", 5, "berkelium_248", 1, "californium_251", 2, "californium_252", 8);
-		addReprocessingRecipes("hecm_247", "berkelium_248", 2, "californium_249", 2, "californium_251", 6, "californium_252", 6);
-		addReprocessingRecipes("leb_248", "californium_249", 1, "californium_251", 1, "californium_252", 7, "californium_252", 7);
-		addReprocessingRecipes("heb_248", "californium_250", 2, "californium_251", 2, "californium_252", 6, "californium_252", 6);
-		addReprocessingRecipes("lecf_249", "californium_250", 4, "californium_251", 2, "californium_252", 5, "californium_252", 5);
-		addReprocessingRecipes("hecf_249", "californium_250", 8, "californium_251", 4, "californium_252", 2, "californium_252", 2);
-		addReprocessingRecipes("lecf_251", "californium_251", 1, "californium_252", 5, "californium_252", 5, "californium_252", 5);
-		addReprocessingRecipes("hecf_251", "californium_251", 4, "californium_252", 4, "californium_252", 4, "californium_252", 4);
+		// Depleted-fuel actinide fractions follow the upstream 2.19d isotope ratios.
+		addReprocessingRecipes("tbu", "uranium_233", 1, "uranium_238", 5, "neptunium_236", 1, "neptunium_237", 1);
+		addReprocessingRecipes("leu_233", "uranium_238", 5, "plutonium_241", 1, "plutonium_242", 1, "americium_243", 1);
+		addReprocessingRecipes("heu_233", "uranium_235", 1, "uranium_238", 2, "plutonium_242", 3, "americium_243", 1);
+		addReprocessingRecipes("leu_235", "uranium_238", 4, "plutonium_239", 1, "plutonium_242", 2, "americium_243", 1);
+		addReprocessingRecipes("heu_235", "uranium_238", 3, "neptunium_236", 1, "plutonium_242", 2, "americium_243", 1);
+		addReprocessingRecipes("len_236", "uranium_238", 4, "neptunium_237", 1, "plutonium_241", 1, "plutonium_242", 2);
+		addReprocessingRecipes("hen_236", "uranium_238", 4, "plutonium_238", 1, "plutonium_241", 1, "plutonium_242", 1);
+		addReprocessingRecipes("lep_239", "plutonium_242", 5, "americium_242", 1, "americium_243", 1, "curium_246", 1);
+		addReprocessingRecipes("hep_239", "plutonium_241", 1, "americium_242", 1, "americium_243", 4, "curium_243", 1);
+		addReprocessingRecipes("lep_241", "plutonium_242", 5, "americium_243", 1, "curium_246", 1, "berkelium_247", 1);
+		addReprocessingRecipes("hep_241", "americium_241", 1, "americium_242", 1, "americium_243", 3, "curium_246", 2);
+		addReprocessingRecipes("mix_239", "uranium_238", 4, "plutonium_241", 1, "plutonium_242", 2, "americium_243", 1);
+		addReprocessingRecipes("mix_241", "uranium_238", 3, "plutonium_241", 1, "plutonium_242", 3, "americium_243", 1);
+		addReprocessingRecipes("lea_242", "americium_243", 3, "curium_245", 1, "curium_246", 3, "berkelium_248", 1);
+		addReprocessingRecipes("hea_242", "americium_243", 3, "curium_243", 1, "curium_246", 2, "berkelium_247", 1);
+		addReprocessingRecipes("lecm_243", "curium_246", 4, "curium_247", 1, "berkelium_247", 2, "berkelium_248", 1);
+		addReprocessingRecipes("hecm_243", "curium_245", 1, "curium_246", 3, "berkelium_247", 2, "berkelium_248", 1);
+		addReprocessingRecipes("lecm_245", "curium_246", 4, "curium_247", 1, "berkelium_247", 2, "californium_249", 1);
+		addReprocessingRecipes("hecm_245", "curium_246", 3, "curium_247", 1, "berkelium_247", 2, "californium_249", 1);
+		addReprocessingRecipes("lecm_247", "curium_246", 5, "berkelium_247", 1, "berkelium_248", 1, "californium_249", 1);
+		addReprocessingRecipes("hecm_247", "berkelium_247", 4, "berkelium_248", 1, "californium_249", 1, "californium_251", 1);
+		addReprocessingRecipes("leb_248", "berkelium_247", 5, "berkelium_248", 1, "californium_249", 1, "californium_251", 1);
+		addReprocessingRecipes("heb_248", "berkelium_248", 1, "californium_249", 1, "californium_251", 2, "californium_252", 3);
+		addReprocessingRecipes("lecf_249", "californium_252", 2, "californium_252", 2, "californium_252", 2, "californium_252", 2);
+		addReprocessingRecipes("hecf_249", "californium_250", 1, "californium_252", 2, "californium_252", 2, "californium_252", 2);
+		addReprocessingRecipes("lecf_251", "californium_252", 2, "californium_252", 2, "californium_252", 2, "californium_252", 2);
+		addReprocessingRecipes("hecf_251", "californium_252", 2, "californium_252", 2, "californium_252", 2, "californium_252", 1);
 	}
 
 	private void addCoolantNAKRecipes() {
@@ -183,24 +201,22 @@ public class CentrifugeRecipes extends NCRecipeHelper {
 					new int[] {128, 16, 0, 0}, 1D, 1D);
 				fluid(new String[] {"fuel_h" + suffix + "_" + fissile + type}, new int[] {144},
 					new String[] {element + "_" + fertile + type, element + "_" + fissile + type, null, null},
-					new int[] {80, 64, 0, 0}, 1D, 1D);
+					new int[] {NUGGET_VOLUME * 6, NUGGET_VOLUME * 3, 0, 0}, 1D, 1D);
 			}
 		}
 	}
 
 	private void addIsotopeMixRecipes(String element, int major, int minor) {
 		for (String type : new String[] {"", "_fluoride", "_fluoride_flibe"}) {
-			fluid(new String[] {element + type}, new int[] {144},
+			fluid(new String[] {element + type}, new int[] {NUGGET_VOLUME * 10},
 				new String[] {element + "_" + major + type, element + "_" + minor + type, null, null},
-				new int[] {144, 16, 0, 0}, 1D, 1D);
+				new int[] {INGOT_VOLUME, NUGGET_VOLUME, 0, 0}, 10D / 9D, 1D);
 		}
 	}
 
 	private void addIsotopeFLIBERecipes(String element, int... isotopes) {
 		for (int isotope : isotopes) {
-			String name = element + "_" + isotope;
-			fluid(new String[] {name + "_fluoride_flibe"}, new int[] {288},
-				new String[] {name + "_fluoride", "flibe", null, null}, new int[] {144, 144, 0, 0}, 1D, 1D);
+			addFissionFluidFLIBERecipes(element + "_" + isotope);
 		}
 	}
 
@@ -208,17 +224,24 @@ public class CentrifugeRecipes extends NCRecipeHelper {
 		String[] forms = {"fuel_l", "fuel_h", "depleted_fuel_l", "depleted_fuel_h"};
 		for (int isotope : isotopes) {
 			for (String form : forms) {
-				String fuel = form + suffix + "_" + isotope;
-				fluid(new String[] {fuel + "_fluoride_flibe"}, new int[] {288},
-					new String[] {fuel + "_fluoride", "flibe", null, null}, new int[] {144, 144, 0, 0}, 1D, 1D);
+				addFissionFluidFLIBERecipes(form + suffix + "_" + isotope);
 			}
 		}
 	}
 
 	private void addReprocessingRecipes(String fuel, String out1, int n1, String out2, int n2,
 			String out3, int n3, String out4, int n4) {
-		fluid(new String[] {"depleted_fuel_" + fuel}, new int[] {324},
-			new String[] {out1, out2, out3, out4}, new int[] {16 * n1, 16 * n2, 16 * n3, 16 * n4}, 0.5D, 0.5D);
+		// Upstream consumes one ingot-volume (144 mB) and uses normal process
+		// multipliers. This port has four output tanks, so it retains the four
+		// actinide fractions but cannot expose upstream's two chance-waste streams.
+		fluid(new String[] {"depleted_fuel_" + fuel}, new int[] {144},
+			new String[] {out1, out2, out3, out4}, new int[] {16 * n1, 16 * n2, 16 * n3, 16 * n4}, 1D, 1D);
+	}
+
+	private void addFissionFluidFLIBERecipes(String fuel) {
+		fluid(new String[] {fuel + "_fluoride_flibe"}, new int[] {INGOT_VOLUME / 2},
+			new String[] {fuel + "_fluoride", "flibe", null, null},
+			new int[] {INGOT_VOLUME / 2, INGOT_VOLUME / 2, 0, 0}, 0.5D, 1D);
 	}
 
 	private void fluid(String[] inputs, int[] inputAmounts, String[] outputs, int[] outputAmounts,

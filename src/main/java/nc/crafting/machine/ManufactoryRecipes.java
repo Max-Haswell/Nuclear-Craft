@@ -5,9 +5,14 @@ import java.util.ArrayList;
 import nc.NuclearCraft;
 import nc.crafting.NCRecipeHelper;
 import nc.item.NCItems;
+import net.minecraft.block.Block;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.CraftingManager;
 import net.minecraftforge.oredict.OreDictionary;
 
 /**
@@ -134,6 +139,79 @@ public class ManufactoryRecipes extends NCRecipeHelper {
 		if (!OreDictionary.getOres(enderDust).isEmpty()) {
 			addRecipe(new ItemStack(Items.ender_pearl, 1), oreStack(enderDust, 2));
 		}
+		addOreProcessingWithoutIngots();
+	}
+
+	/**
+	 * Добавляет преобразование моддед-бревна в доски по реальному рецепту
+	 * верстака. У некоторых блоков Ore Dictionary содержит wildcard metadata;
+	 * для них проверяются все 16 допустимых метаданных блока.
+	 */
+	public void addModdedLogRecipes() {
+		if (NuclearCraft.manufactoryLogPlanks <= 0) return;
+		ArrayList<ItemStack> logs = OreDictionary.getOres("logWood");
+		ArrayList<ItemStack> planks = OreDictionary.getOres("plankWood");
+		if (logs.isEmpty() || planks.isEmpty()) return;
+
+		Container recipeContainer = new Container() {
+			@Override
+			public boolean canInteractWith(EntityPlayer player) {
+				return false;
+			}
+		};
+		InventoryCrafting fakeGrid = new InventoryCrafting(recipeContainer, 3, 3);
+		ArrayList<ItemStack> processedLogs = new ArrayList<ItemStack>();
+
+		for (int i = 0; i < logs.size(); i++) {
+			ItemStack log = logs.get(i);
+			if (log == null || log.getItem() == null) continue;
+			Block block = Block.getBlockFromItem(log.getItem());
+			// Like upstream, exact-metadata Ore Dictionary entries may be item-backed;
+			// the crafting lookup is the authority on whether they yield planks.
+			if (block == Blocks.log || block == Blocks.log2) continue;
+
+			if (log.getItemDamage() == OreDictionary.WILDCARD_VALUE) {
+				for (int metadata = 0; metadata < 16; metadata++) {
+					addModdedLogRecipe(new ItemStack(log.getItem(), 1, metadata), fakeGrid, planks, processedLogs);
+				}
+			} else {
+				addModdedLogRecipe(log, fakeGrid, planks, processedLogs);
+			}
+		}
+	}
+
+	private void addModdedLogRecipe(ItemStack log, InventoryCrafting fakeGrid,
+			ArrayList<ItemStack> planks, ArrayList<ItemStack> processedLogs) {
+		ItemStack input = log.copy();
+		input.stackSize = 1;
+		for (int i = 0; i < processedLogs.size(); i++) {
+			ItemStack previous = processedLogs.get(i);
+			if (previous.getItem() == input.getItem() && previous.getItemDamage() == input.getItemDamage()) return;
+		}
+		processedLogs.add(input.copy());
+
+		ItemStack result;
+		try {
+			fakeGrid.setInventorySlotContents(0, input.copy());
+			result = CraftingManager.getInstance().findMatchingRecipe(fakeGrid, null);
+		} catch (RuntimeException exception) {
+			// An optional mod may have a custom recipe that expects a live world;
+			// skip that wood rather than preventing all machine recipes loading.
+			return;
+		}
+		if (result == null || result.getItem() == null || !isWoodPlank(result, planks)) return;
+
+		ItemStack output = result.copy();
+		output.stackSize = NuclearCraft.manufactoryLogPlanks;
+		addRecipe(input, output);
+	}
+
+	private boolean isWoodPlank(ItemStack result, ArrayList<ItemStack> planks) {
+		for (int i = 0; i < planks.size(); i++) {
+			ItemStack plank = planks.get(i);
+			if (plank != null && OreDictionary.itemMatches(plank, result, false)) return true;
+		}
+		return false;
 	}
 
 	/** Пара «вход -> выход» по именам в словаре руд; если чего-то нет — пропуск. */
@@ -171,6 +249,87 @@ public class ManufactoryRecipes extends NCRecipeHelper {
 				}
 			}
 		}
+
+	}
+
+	/**
+	 * Catch up recipes for Ore Dictionary entries registered during another
+	 * mod's init. NC's machine tables are built in init; postInit is the first
+	 * point where every mod has completed its normal registration lifecycle.
+	 */
+	public void addLateOreDictionaryRecipes() {
+		String[] oreNames = OreDictionary.getOreNames();
+		ArrayList<String> processedMetals = new ArrayList<String>();
+		for (int i = 0; i < oreNames.length; i++) {
+			String ingot = oreNames[i];
+			if (!ingot.startsWith("ingot")) continue;
+			String metal = ingot.substring("ingot".length());
+			if (processedMetals.contains(metal)) continue;
+			processedMetals.add(metal);
+			if ("Silicon".equals(metal)) continue;
+			String dustName = "dust" + metal;
+			if (OreDictionary.getOres(dustName).isEmpty()) continue;
+
+			addLateOreRecipes(OreDictionary.getOres(ingot), dustName, 1);
+			if (NuclearCraft.manufactoryOreProcessing) {
+				for (int p = 0; p < ORE_PREFIXES.length; p++) {
+					addLateOreRecipes(OreDictionary.getOres(ORE_PREFIXES[p] + metal), dustName, 2);
+				}
+			}
+		}
+		addOreProcessingWithoutIngots();
+	}
+
+	private void addLateOreRecipes(ArrayList<ItemStack> inputs, String dustName, int amount) {
+		for (int i = 0; i < inputs.size(); i++) {
+			ItemStack input = inputs.get(i);
+			if (input == null || input.getItem() == null) continue;
+			if (input.getItemDamage() == OreDictionary.WILDCARD_VALUE) {
+				// Block metadata in 1.7.10 is four bits; check variants separately
+				// so an explicit recipe for one does not suppress the remaining ones.
+				for (int metadata = 0; metadata < 16; metadata++) {
+					addLateOreRecipe(new ItemStack(input.getItem(), 1, metadata), dustName, amount);
+				}
+			} else {
+				addLateOreRecipe(input, dustName, amount);
+			}
+		}
+	}
+
+	private void addLateOreRecipe(ItemStack input, String dustName, int amount) {
+		if (input == null || validInput(input)) return;
+		ItemStack singleInput = input.copy();
+		singleInput.stackSize = 1;
+		addRecipe(singleInput, oreStack(dustName, amount));
+	}
+
+	private void addOreProcessingWithoutIngots() {
+		if (!NuclearCraft.manufactoryOreProcessing) return;
+		String[] oreNames = OreDictionary.getOreNames();
+		for (int i = 0; i < oreNames.length; i++) {
+			String oreName = oreNames[i];
+			String prefix = longestOrePrefix(oreName);
+			if (prefix == null || oreName.length() == prefix.length()) continue;
+			String metal = oreName.substring(prefix.length());
+			if (!OreDictionary.getOres("ingot" + metal).isEmpty()) continue;
+			String dustName = "dust" + metal;
+			if (OreDictionary.getOres(dustName).isEmpty()) continue;
+
+			// Preserve explicit recipes (for example, AE2 ore -> crystal) and
+			// add only unhandled variants of each Ore Dictionary entry.
+			addLateOreRecipes(OreDictionary.getOres(oreName), dustName, 2);
+		}
+	}
+
+	private String longestOrePrefix(String oreName) {
+		String longest = null;
+		for (int i = 0; i < ORE_PREFIXES.length; i++) {
+			String prefix = ORE_PREFIXES[i];
+			if (oreName.startsWith(prefix) && (longest == null || prefix.length() > longest.length())) {
+				longest = prefix;
+			}
+		}
+		return longest;
 	}
 
 	private boolean markRecipePair(String inputName, String outputName, int outputAmount,

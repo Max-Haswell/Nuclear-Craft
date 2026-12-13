@@ -381,7 +381,7 @@ public abstract class NCRecipeHelper {
 		java.util.List<MachineRecipe> candidates = null;
 		for (int i = 0; i < input.length; i++) {
 			if (input[i] == null) continue;
-			java.util.List<MachineRecipe> list = byInput.get(keyOf(input[i]));
+			java.util.List<MachineRecipe> list = indexedRecipesFor(input[i]);
 			if (list == null) return null;
 			if (candidates == null) {
 				candidates = list;
@@ -397,6 +397,23 @@ public abstract class NCRecipeHelper {
 			if (r.matches(input)) return r;
 		}
 		return null;
+	}
+
+	/** Include wildcard-metadata recipe keys in the fast lookup for a concrete item. */
+	private java.util.List<MachineRecipe> indexedRecipesFor(ItemStack stack) {
+		ItemStack key = keyOf(stack);
+		java.util.List<MachineRecipe> exact = byInput.get(key);
+		ItemStack wildcardKey = key.copy();
+		wildcardKey.setItemDamage(OreDictionary.WILDCARD_VALUE);
+		java.util.List<MachineRecipe> wildcard = byInput.get(wildcardKey);
+		if (exact == null) return wildcard;
+		if (wildcard == null || wildcard == exact) return exact;
+
+		java.util.List<MachineRecipe> combined = new java.util.ArrayList<MachineRecipe>(exact);
+		for (MachineRecipe recipe : wildcard) {
+			if (!combined.contains(recipe)) combined.add(recipe);
+		}
+		return combined;
 	}
 	
 	/**
@@ -726,7 +743,8 @@ public abstract class NCRecipeHelper {
 	private boolean equalStack(ItemStack stack, ItemStack key, boolean checkSize) {
 		//System.out.print(stack.stackSize >= stack.stackSize);
 		return stack.getItem() == key.getItem()
-				&& (stack.getItemDamage() == key.getItemDamage())
+				&& (key.getItemDamage() == OreDictionary.WILDCARD_VALUE
+					|| stack.getItemDamage() == key.getItemDamage())
 				&& (!checkSize || key.stackSize <= stack.stackSize);
 	}
 

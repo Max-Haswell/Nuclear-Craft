@@ -222,7 +222,9 @@ public class ChemicalReactorRecipes extends NCRecipeHelper {
 		addFissionFuelFluorideRecipes("en", 236);
 		addFissionFuelFluorideRecipes("ep", 239, 241);
 		addFissionFluidFluorideRecipe("fuel_mix_239");
+		addFissionFluidFluorideRecipe("depleted_fuel_mix_239");
 		addFissionFluidFluorideRecipe("fuel_mix_241");
+		addFissionFluidFluorideRecipe("depleted_fuel_mix_241");
 		addFissionFuelFluorideRecipes("ea", 242);
 		addFissionFuelFluorideRecipes("ecm", 243, 245, 247);
 		addFissionFuelFluorideRecipes("eb", 248);

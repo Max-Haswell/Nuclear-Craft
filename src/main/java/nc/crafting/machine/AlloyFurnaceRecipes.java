@@ -52,26 +52,13 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 		ingot("ingotHardCarbon", 1, "ingotBoron", 1, "ingotThermoconducting", 1);
 		// Silicon may be registered under different 1.7.10 Ore Dictionary names;
 		// expose the upstream combination only when a silicon form is available.
-		addOptionalAlloy(1, new String[] {"itemSilicon", "ingotSilicon", "dustSilicon"},
+		addOptionalAlloy(1, new String[] {"itemSilicon", "ingotSilicon"},
 			1, new String[] {"ingotGraphite", "dustGraphite"}, new String[] {"ingotSiliconCarbide"}, 2);
 
-		// Add available dust-form variants for local alloys while retaining the
-		// existing ingot recipes and their original outputs.
-		ingot("dustCopper", 3, "dustTin", 1, "ingotBronze", 4);
-		ingot("dustLithium", 1, "dustManganeseDioxide", 1, "ingotLithiumManganeseDioxide", 2);
-		ingot("dustMagnesium", 1, "dustBoron", 2, "ingotMagnesiumDiboride", 3);
-		ingot("dustGraphite", 2, "gemDiamond", 1, "ingotHardCarbon", 2);
-		ingot("dustGraphite", 2, "dustDiamond", 1, "ingotHardCarbon", 2);
-		ingot("ingotGraphite", 2, "dustDiamond", 1, "ingotHardCarbon", 2);
-		ingot("dustHardCarbon", 1, "dustBoron", 1, "ingotThermoconducting", 1);
-		ingot("ingotHardCarbon", 1, "dustBoron", 1, "ingotThermoconducting", 1);
-		ingot("dustTough", 1, "dustHardCarbon", 1, "ingotExtreme", 1);
-		ingot("dustZirconium", 7, "dustTin", 1, "ingotZircaloy", 8);
-		ingot("dustIron", 15, "dustCMnBlend", 1, "ingotHSLASteel", 16);
-		ingot("dustCopper", 3, "dustSilver", 1, "ingotShibuichi", 4);
-		ingot("dustTin", 3, "dustSilver", 1, "ingotTinSilver", 4);
-		ingot("ingotSteel", 1, "dustBoron", 1, "ingotFerroboron", 2);
-		ingot("ingotFerroboron", 1, "dustLithium", 1, "ingotTough", 2);
+		// Standard alloy recipes below also accept matching dust forms, and
+		// create nugget/tiny-dust and block recipes when those Ore Dictionary
+		// forms exist. This mirrors the upstream volume tiers without assuming
+		// that optional mods provide every form.
 
 		// --- сплавы с чужими металлами: только если металл есть в сборке ---
 		ingot("ingotGold", 1, "ingotSilver", 1, "ingotElectrum", 2);
@@ -88,21 +75,13 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 		boolean hasCoke = !OreDictionary.getOres("dustCoke").isEmpty()
 			|| !OreDictionary.getOres("fuelCoke").isEmpty();
 		int steelCarbonAmount = hasCoke ? 4 : 2;
-		addOptionalAlloy(1, new String[] {"ingotIron"}, steelCarbonAmount,
+		addOptionalIngotIngotAlloy(1, new String[] {"ingotIron"}, steelCarbonAmount,
 			new String[] {"ingotGraphite"}, new String[] {"ingotSteel"}, 1);
-		addOptionalAlloy(1, new String[] {"ingotIron"}, steelCarbonAmount,
-			new String[] {"coal", "dustCoal"}, new String[] {"ingotSteel"}, 1);
+		addOptionalIngotCoalAlloy(1, new String[] {"ingotIron"}, steelCarbonAmount,
+			new String[] {"coal"}, new String[] {"ingotSteel"}, 1);
 		if (hasCoke) {
-			addOptionalAlloy(1, new String[] {"ingotIron"}, 1,
-				new String[] {"fuelCoke", "dustCoke"}, new String[] {"ingotSteel"}, 1);
-		}
-		addOptionalAlloy(1, new String[] {"dustIron"}, steelCarbonAmount,
-			new String[] {"ingotGraphite", "dustGraphite"}, new String[] {"ingotSteel"}, 1);
-		addOptionalAlloy(1, new String[] {"dustIron"}, steelCarbonAmount,
-			new String[] {"coal", "dustCoal"}, new String[] {"ingotSteel"}, 1);
-		if (hasCoke) {
-			addOptionalAlloy(1, new String[] {"dustIron"}, 1,
-				new String[] {"fuelCoke", "dustCoke"}, new String[] {"ingotSteel"}, 1);
+			addOptionalIngotFuelAlloy(1, new String[] {"ingotIron"}, 1,
+				new String[] {"fuelCoke"}, new String[] {"ingotSteel"}, 1);
 		}
 		ingot("ingotSteel", 1, "ingotBoron", 1, "ingotFerroboron", 2);
 		ingot("ingotFerroboron", 1, "ingotLithium", 1, "ingotTough", 2);
@@ -116,7 +95,9 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 		ingot("ingotTough", 1, "ingotHardCarbon", 1, "ingotExtreme", 1);
 		ingot("ingotZirconium", 7, "ingotTin", 1, "ingotZircaloy", 8);
 		// HSLA-сталь: железо и углерод-марганцевая смесь.
-		ingot("ingotIron", 15, "dustCMnBlend", 1, "ingotHSLASteel", 16);
+		ingotAny(new String[] {"ingotIron"}, 15,
+			new String[] {"ingotCarbonManganese", "dustCarbonManganese", "dustCMnBlend"},
+			1, "ingotHSLASteel", 16);
 		// Дополнительные сплавы 2.19d: цирконий-молибден для солевого
 		// реактора и Hastelloy при наличии внешнего слитка Nichrome.
 		ingot("ingotZirconium", 1, "dustMolybdenum", 15, "ingotZirconiumMolybdenum", 16);
@@ -129,21 +110,21 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 		addOptionalAlloy(1, new String[] {"ingotGold", "dustGold"},
 			2, new String[] {"dustEnergetic"}, new String[] {"ingotEnergeticAlloy"}, 1);
 		addOptionalAlloy(1, new String[] {"ingotEnergeticAlloy", "dustEnergeticAlloy"},
-			1, new String[] {"dustEnder"}, new ItemStack[] {new ItemStack(Items.ender_pearl)},
+			1, new String[] {"dustEnder", "dustEnderPearl"}, new ItemStack[] {new ItemStack(Items.ender_pearl)},
 			new String[] {"ingotVibrantAlloy"}, 1);
 		addOptionalAlloy(1, new String[] {"itemSilicon", "ingotSilicon"},
 			1, new String[] {"dustRedstone"}, new String[] {"ingotRedstoneAlloy"}, 1);
 		addOptionalAlloy(1, new String[] {"ingotIron", "dustIron"},
 			1, new String[] {"dustRedstone"}, new String[] {"ingotConductiveIron"}, 1);
 		addOptionalAlloy(1, new String[] {"ingotIron", "dustIron"},
-			1, new String[] {"dustEnder"}, new ItemStack[] {new ItemStack(Items.ender_pearl)},
+			1, new String[] {"dustEnder", "dustEnderPearl"}, new ItemStack[] {new ItemStack(Items.ender_pearl)},
 			new String[] {"ingotPulsatingIron"}, 1);
 		addOptionalAlloy(1, new String[] {"ingotSteel", "dustSteel"},
 			1, new String[] {"obsidian"}, new String[] {"ingotDarkSteel", "ingotObsidianSteel"}, 1);
 		addOptionalAlloy(1, new String[] {"ingotGold", "dustGold"},
 			1, new String[0], new ItemStack[] {new ItemStack(Blocks.soul_sand)},
 			new String[] {"ingotSoularium"}, 1);
-		addOptionalAlloy(1, new String[] {"ingotDarkSteel"},
+		addOptionalAlloy(1, new String[] {"ingotDarkSteel", "ingotObsidianSteel"},
 			2, new String[] {"dustDimensional"}, new String[] {"ingotEndSteel"}, 1);
 		addOptionalAlloy(2, new String[] {"ingotLead", "dustLead"},
 			1, new String[] {"ingotIron", "dustIron"}, new String[] {"ingotConstructionAlloy"}, 3);
@@ -151,19 +132,19 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 			8, new String[] {"nuggetPulsatingIron"}, new String[] {"itemPulsatingCrystal"}, 1);
 		addOptionalAlloy(1, new String[] {"gemEmerald", "dustEmerald"},
 			8, new String[] {"nuggetVibrantAlloy"}, new String[] {"itemVibrantCrystal"}, 1);
-		addOptionalAlloy(1, new String[] {"ingotCobalt"},
+		addOptionalIngotIngotAlloy(1, new String[] {"ingotCobalt"},
 			1, new String[] {"ingotArdite"}, new String[] {"ingotManyullyn"}, 1);
-		addOptionalAlloy(1, new String[] {"ingotExtreme"},
+		addOptionalIngotGemAlloy(1, new String[] {"ingotExtreme"},
 			1, new String[] {"gemBoronArsenide"}, new String[] {"ingotThermoconducting"}, 2);
-		addOptionalAlloy(7, new String[] {"ingotAluminum", "ingotAluminium"},
+		addOptionalIngotIngotAlloy(7, new String[] {"ingotAluminum", "ingotAluminium"},
 			3, new String[] {"ingotTitanium"}, new String[] {"ingotTitaniumAluminide"}, 3);
-		addOptionalAlloy(1, new String[] {"ingotTitanium"},
+		addOptionalIngotIngotAlloy(1, new String[] {"ingotTitanium"},
 			1, new String[] {"ingotIridium"}, new String[] {"ingotTitaniumIridium"}, 2);
 		if (!Loader.isModLoaded("qmd")) {
-			addOptionalAlloy(1, new String[] {"ingotNickel"},
+			addOptionalIngotIngotAlloy(1, new String[] {"ingotNickel"},
 				1, new String[] {"ingotChromium"}, new String[] {"ingotNichrome"}, 2);
 		}
-		addOptionalAlloy(1, new String[] {"ingotGold"},
+		addOptionalIngotDustAlloy(1, new String[] {"ingotGold"},
 			2, new String[] {"dustRedstone"}, new String[] {"ingotRedmetal"}, 1);
 
 		// Endergy recipes from 2.19d, conditional on available 1.7.10 entries.
@@ -176,7 +157,7 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 		addOptionalAlloy(1, new String[] {"ingotSilver", "dustSilver"},
 			2, new String[] {"dustEnergetic"}, new String[] {"ingotEnergeticSilver"}, 1);
 		addOptionalAlloy(1, new String[] {"ingotEnergeticSilver", "dustEnergeticSilver"},
-			1, new String[] {"dustEnder"}, new ItemStack[] {new ItemStack(Items.ender_pearl)},
+			1, new String[] {"dustEnder", "dustEnderPearl"}, new ItemStack[] {new ItemStack(Items.ender_pearl)},
 			new String[] {"ingotVividAlloy"}, 1);
 		// Melodic Alloy's chorus-fruit recipe has no 1.7.10 equivalent.
 
@@ -193,6 +174,68 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 			int input2Amount, String[] input2Ores, String[] outputOres, int outputAmount) {
 		addOptionalAlloy(oreVariants(input1Amount, input1Ores),
 			oreVariants(input2Amount, input2Ores), outputOres, outputAmount);
+	}
+
+	/** Exact upstream volume tiers for an ingot + ingot alloy recipe. */
+	private void addOptionalIngotIngotAlloy(int input1Amount, String[] input1Ores,
+			int input2Amount, String[] input2Ores, String[] outputOres, int outputAmount) {
+		addAlloyTiers(input1Amount, input1Ores, input2Amount, input2Ores, outputOres, outputAmount,
+			new String[] {"ingot", "dust"}, new String[] {"ingot", "dust"},
+			new String[] {"nugget", "tinyDust"}, new String[] {"nugget", "tinyDust"},
+			new String[] {"block"}, new String[] {"block"});
+	}
+
+	/** The gem side uses gem/dust for ingot output and tinyDust for nugget output. */
+	private void addOptionalIngotGemAlloy(int input1Amount, String[] input1Ores,
+			int input2Amount, String[] input2Ores, String[] outputOres, int outputAmount) {
+		addAlloyTiers(input1Amount, input1Ores, input2Amount, input2Ores, outputOres, outputAmount,
+			new String[] {"ingot", "dust"}, new String[] {"gem", "dust"},
+			new String[] {"nugget", "tinyDust"}, new String[] {"tinyDust"},
+			new String[] {"block"}, new String[] {"block"});
+	}
+
+	/** The dust side follows upstream's dust -> tinyDust -> block volume types. */
+	private void addOptionalIngotDustAlloy(int input1Amount, String[] input1Ores,
+			int input2Amount, String[] input2Ores, String[] outputOres, int outputAmount) {
+		addAlloyTiers(input1Amount, input1Ores, input2Amount, input2Ores, outputOres, outputAmount,
+			new String[] {"ingot", "dust"}, new String[] {"dust"},
+			new String[] {"nugget", "tinyDust"}, new String[] {"tinyDust"},
+			new String[] {"block"}, new String[] {"block"});
+	}
+
+	/** Coke is a fuel form, not an ingot: upstream uses fuel/dust, tinyDust, block/blockFuel. */
+	private void addOptionalIngotFuelAlloy(int input1Amount, String[] input1Ores,
+			int input2Amount, String[] input2Ores, String[] outputOres, int outputAmount) {
+		addAlloyTiers(input1Amount, input1Ores, input2Amount, input2Ores, outputOres, outputAmount,
+			new String[] {"ingot", "dust"}, new String[] {"fuel", "dust"},
+			new String[] {"nugget", "tinyDust"}, new String[] {"tinyDust"},
+			new String[] {"block"}, new String[] {"block", "blockFuel"});
+	}
+
+	/** Coal is exposed as coal/dustCoal, tinyDustCoal and blockCoal upstream. */
+	private void addOptionalIngotCoalAlloy(int input1Amount, String[] input1Ores,
+			int input2Amount, String[] input2Ores, String[] outputOres, int outputAmount) {
+		addAlloyTiers(input1Amount, input1Ores, input2Amount, input2Ores, outputOres, outputAmount,
+			new String[] {"ingot", "dust"}, new String[] {"ingot", "dust"},
+			new String[] {"nugget", "tinyDust"}, new String[] {"tinyDust"},
+			new String[] {"block"}, new String[] {"block"});
+	}
+
+	/**
+	 * Keep the declared stack counts at every tier, as upstream does in
+	 * addAlloyRecipes; only Ore Dictionary form and output prefix change.
+	 */
+	private void addAlloyTiers(int input1Amount, String[] input1Ores,
+			int input2Amount, String[] input2Ores, String[] outputOres, int outputAmount,
+			String[] input1IngotForms, String[] input2IngotForms,
+			String[] input1NuggetForms, String[] input2NuggetForms,
+			String[] input1BlockForms, String[] input2BlockForms) {
+		addAlloyVolumeRecipes(input1Ores, input1Amount, input1IngotForms,
+			input2Ores, input2Amount, input2IngotForms, outputOres, outputAmount, "ingot");
+		addAlloyVolumeRecipes(input1Ores, input1Amount, input1NuggetForms,
+			input2Ores, input2Amount, input2NuggetForms, outputOres, outputAmount, "nugget");
+		addAlloyVolumeRecipes(input1Ores, input1Amount, input1BlockForms,
+			input2Ores, input2Amount, input2BlockForms, outputOres, outputAmount, "block");
 	}
 
 	/** Upstream recipe with a vanilla ItemStack and optional ore-dictionary forms. */
@@ -269,28 +312,117 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 	}
 	
 	/**
-	 * То же самое, но у каждого входа допускается несколько имён в словаре руд:
-	 * берётся первое, которое вообще есть в сборке. Так один рецепт покрывает
-	 * и «Aluminum», и «Aluminium», и слиток, и пыль диоксида марганца.
+	 * Создать все доступные объёмные варианты сплава: слитки/пыль, самородки/
+	 * tiny dust и блоки. Каждый вход остаётся одним слотом, а Ore Dictionary
+	 * предоставляет набор допустимых форм для этого уровня объёма.
 	 */
 	private void ingotAny(String[] in1, int size1, String[] in2, int size2, String out, int sizeOut) {
-		String first = firstPresent(in1);
-		String second = firstPresent(in2);
-		ArrayList<ItemStack> result = OreDictionary.getOres(out);
-		if (first == null || second == null || result.isEmpty()) return;
-		
-		ItemStack output = result.get(0).copy();
-		output.stackSize = sizeOut;
-		// Слоты машины упорядочены, поэтому добавляем оба порядка загрузки:
-		// игрок вправе положить олово в первый слот, а медь во второй.
-		addRecipe(oreStack(first, size1), oreStack(second, size2), output);
-		addRecipe(oreStack(second, size2), oreStack(first, size1), output);
+		String[] outputs = new String[] {out};
+		addAlloyTiers(size1, in1, size2, in2, outputs, sizeOut,
+			alloyStandardForms(in1), alloyStandardForms(in2),
+			alloySmallForms(in1), alloySmallForms(in2),
+			alloyBlockForms(in1), alloyBlockForms(in2));
 	}
-	
-	/** Первое из имён, которое зарегистрировано в словаре руд. */
-	private String firstPresent(String[] names) {
-		for (int i = 0; i < names.length; i++) {
-			if (!OreDictionary.getOres(names[i]).isEmpty()) return names[i];
+
+	private String[] alloyStandardForms(String[] oreNames) {
+		if (hasOrePrefix(oreNames, "gem")) return new String[] {"gem", "dust"};
+		if (hasOrePrefix(oreNames, "fuel")) return new String[] {"fuel", "dust"};
+		return new String[] {"ingot", "dust"};
+	}
+
+	private String[] alloySmallForms(String[] oreNames) {
+		if (hasOrePrefix(oreNames, "gem") || hasOrePrefix(oreNames, "fuel")
+				|| hasCoal(oreNames)) return new String[] {"tinyDust"};
+		return new String[] {"nugget", "tinyDust"};
+	}
+
+	private String[] alloyBlockForms(String[] oreNames) {
+		if (hasOrePrefix(oreNames, "fuel")) return new String[] {"block", "blockFuel"};
+		return new String[] {"block"};
+	}
+
+	private boolean hasOrePrefix(String[] oreNames, String prefix) {
+		for (int i = 0; i < oreNames.length; i++) {
+			if (prefix.equals(alloyMaterialPrefix(oreNames[i]))) return true;
+		}
+		return false;
+	}
+
+	private boolean hasCoal(String[] oreNames) {
+		for (int i = 0; i < oreNames.length; i++) {
+			if ("coal".equals(oreNames[i])) return true;
+		}
+		return false;
+	}
+
+	private void addAlloyVolumeRecipes(String[] input1Ores, int input1Amount, String[] input1Forms,
+			String[] input2Ores, int input2Amount, String[] input2Forms,
+			String[] outputOres, int outputAmount, String outputForm) {
+		ItemStack[] input1 = alloyInputVariants(input1Ores, input1Forms, input1Amount);
+		ItemStack[] input2 = alloyInputVariants(input2Ores, input2Forms, input2Amount);
+		if (input1.length == 0 || input2.length == 0) return;
+		ItemStack output = alloyOutput(outputOres, outputForm, outputAmount);
+		if (output == null) return;
+
+		addRecipe((Object) input1, (Object) input2, output);
+		addRecipe((Object) input2, (Object) input1, output.copy());
+	}
+
+	private ItemStack[] alloyInputVariants(String[] oreNames, String[] forms, int amount) {
+		ArrayList<ItemStack> variants = new ArrayList<ItemStack>();
+		for (int i = 0; i < oreNames.length; i++) {
+			String oreName = oreNames[i];
+			if (oreName == null) continue;
+			if ("coal".equals(oreName)) {
+				if ("ingot".equals(forms[0])) {
+					addOreVariants(variants, "coal", amount);
+					addOreVariants(variants, "dustCoal", amount);
+				} else if ("nugget".equals(forms[0]) || "tinyDust".equals(forms[0])) {
+					addOreVariants(variants, "tinyDustCoal", amount);
+				} else if ("block".equals(forms[0])) {
+					addOreVariants(variants, "blockCoal", amount);
+				}
+				continue;
+			}
+
+			String material = alloyMaterialType(oreName);
+			if (material == null) continue;
+			for (int form = 0; form < forms.length; form++) {
+				addOreVariants(variants, forms[form] + material, amount);
+			}
+		}
+		return variants.toArray(new ItemStack[variants.size()]);
+	}
+
+	private void addOreVariants(ArrayList<ItemStack> variants, String oreName, int amount) {
+		ArrayList<ItemStack> ores = OreDictionary.getOres(oreName);
+		for (int i = 0; i < ores.size(); i++) {
+			addVariant(variants, ores.get(i), amount);
+		}
+	}
+
+	private ItemStack alloyOutput(String[] outputOres, String outputForm, int amount) {
+		for (int i = 0; i < outputOres.length; i++) {
+			String material = alloyMaterialType(outputOres[i]);
+			if (material == null) continue;
+			ItemStack output = firstOreStack(new String[] {outputForm + material}, amount);
+			if (output != null) return output;
+		}
+		return null;
+	}
+
+	private String alloyMaterialType(String oreName) {
+		String prefix = alloyMaterialPrefix(oreName);
+		return prefix == null ? null : oreName.substring(prefix.length());
+	}
+
+	private String alloyMaterialPrefix(String oreName) {
+		if (oreName == null) return null;
+		String[] prefixes = {"tinyDust", "ingot", "nugget", "block", "fuel", "dust", "gem"};
+		for (int i = 0; i < prefixes.length; i++) {
+			if (oreName.startsWith(prefixes[i]) && oreName.length() > prefixes[i].length()) {
+				return prefixes[i];
+			}
 		}
 		return null;
 	}
