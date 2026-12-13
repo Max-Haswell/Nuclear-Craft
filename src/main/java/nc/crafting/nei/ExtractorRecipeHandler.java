@@ -10,7 +10,7 @@ import nc.crafting.machine.ExtractorRecipes;
 import nc.crafting.machine.ExtractorRecipes.FluidOutputRecipe;
 import nc.gui.machine.GuiExtractor;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.FontRenderer;
+import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;

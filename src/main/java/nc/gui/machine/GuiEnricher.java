@@ -78,7 +78,7 @@ public class GuiEnricher extends GuiContainer {
 			List<String> tooltip = new ArrayList<String>();
 			tooltip.add(hovered.getFluid().getLocalizedName());
 			tooltip.add(amount + " mB");
-			drawHoveringText(tooltip, mouseX, mouseY);
+			drawHoveringText(tooltip, mouseX, mouseY, fontRendererObj);
 		}
 	}
 

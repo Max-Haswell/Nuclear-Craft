@@ -45,7 +45,7 @@ public class GuiInfuser extends GuiContainer {
 				List<String> tooltip = new ArrayList<String>();
 				tooltip.add(stored.getFluid().getLocalizedName());
 				tooltip.add(infuser.fluid + " mB");
-				drawHoveringText(tooltip, mouseX, mouseY);
+				drawHoveringText(tooltip, mouseX, mouseY, fontRendererObj);
 			}
 		}
 	}

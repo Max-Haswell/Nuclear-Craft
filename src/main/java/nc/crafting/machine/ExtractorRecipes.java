@@ -31,7 +31,7 @@ public class ExtractorRecipes extends NCRecipeHelper {
 		super(1, 1);
 	}
 
-	public static final NCRecipeHelper instance() {
+	public static final ExtractorRecipes instance() {
 		return recipes;
 	}
 
