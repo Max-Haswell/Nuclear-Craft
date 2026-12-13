@@ -83,8 +83,6 @@ public class PressurizerRecipes extends NCRecipeHelper {
 		}
 	}
 
-	private static final String[] PLATE_BLACKLIST = {"Graphite"};
-
 	private void addPlatePressingRecipes() {
 		ArrayList<ItemStack> seenInputs = new ArrayList<ItemStack>();
 		ArrayList<ItemStack> seenOutputs = new ArrayList<ItemStack>();
@@ -124,10 +122,9 @@ public class PressurizerRecipes extends NCRecipeHelper {
 	}
 
 	private boolean isPlateBlacklisted(String material) {
-		for (int i = 0; i < PLATE_BLACKLIST.length; i++) {
-			if (PLATE_BLACKLIST[i].equals(material)) return true;
-		}
-		return false;
+		// Keep this as a compile-time constant check: addRecipes() is invoked
+		// from the superclass constructor while this class is initializing.
+		return "Graphite".equals(material);
 	}
 
 	private ItemStack[] oreVariants(String[] oreNames, int amount) {
