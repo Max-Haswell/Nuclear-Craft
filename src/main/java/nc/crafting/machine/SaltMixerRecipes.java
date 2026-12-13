@@ -1,46 +1,180 @@
 package nc.crafting.machine;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import nc.crafting.NCRecipeHelper;
+import nc.crafting.recipe.FluidProcessRecipe;
+import nc.crafting.recipe.FluidRecipeHelper;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
-/**
- * Рецепты солевого смесителя (Salt Mixer) из 2.19d.
- *
- * В апстриме смеситель соединяет соли: LiF + BeF2 -> FLiBe, Na + K -> NaK,
- * а изотопы бора и лития обратно в «природный» металл. Здесь та же идея на
- * предметах: два компонента дают сплав или соль.
- *
- * В чём отличие от химического реактора: смеситель не меняет химию, а
- * смешивает — поэтому его рецепты симметричны и без побочных продуктов.
- */
+/** Item compatibility recipes plus the upstream fluid-mixing and alloy chains. */
 public class SaltMixerRecipes extends NCRecipeHelper {
-	
 	private static final SaltMixerRecipes recipes = new SaltMixerRecipes();
-	
+	private List<FluidProcessRecipe> liquidRecipes;
+
 	public SaltMixerRecipes() {
 		super(2, 1);
 	}
-	
-	public static final NCRecipeHelper instance() {
+
+	public static final SaltMixerRecipes instance() {
 		return recipes;
 	}
-	
+
+	@Override
 	public void addRecipes() {
-		// NaK — сплав натрия и калия; в 1.7.10 их нет как руд, берём пыли
-		addRecipe(oreStack("dustSodium", 1), oreStack("dustPotassium", 1),
-			oreStack("dustNaK", 1));
-		// FLiBe: фторид лития + фторид бериллия
-		addRecipe(oreStack("dustLithium", 1), oreStack("dustBeryllium", 1),
-			oreStack("dustFLiBe", 1));
-		// Сталь + бор -> ферробор
-		addRecipe(oreStack("ingotSteel", 1), oreStack("dustBoron", 1),
-			oreStack("ingotFerroboron", 1));
-		// Ферробор + литий -> прочный сплав
-		addRecipe(oreStack("ingotFerroboron", 1), oreStack("dustLithium", 1),
-			oreStack("ingotTough", 1));
-		// Соль + вода -> раствор соли (в виде ведра)
-		addRecipe(oreStack("dustSalt", 1), new ItemStack(Items.water_bucket, 1),
-			oreStack("dustSaltSolution", 1));
+		liquidRecipes = new ArrayList<FluidProcessRecipe>();
+
+		// Legacy item recipes remain available for existing 1.7.10 worlds.
+		addRecipe(oreStack("dustSodium", 1), oreStack("dustPotassium", 1), oreStack("dustNaK", 1));
+		addRecipe(oreStack("dustLithium", 1), oreStack("dustBeryllium", 1), oreStack("dustFLiBe", 1));
+		addRecipe(oreStack("ingotSteel", 1), oreStack("dustBoron", 1), oreStack("ingotFerroboron", 1));
+		addRecipe(oreStack("ingotFerroboron", 1), oreStack("dustLithium", 1), oreStack("ingotTough", 1));
+		addRecipe(oreStack("dustSalt", 1), new ItemStack(Items.water_bucket, 1), oreStack("dustSaltSolution", 1));
+
+		fluid(new String[] {"lif", "bef2"}, new int[] {288, 144},
+			new String[] {"flibe"}, new int[] {144}, 1D, 1D);
+		fluid(new String[] {"sodium", "potassium"}, new int[] {72, 288},
+			new String[] {"nak"}, new int[] {144}, 1D, 1D);
+		fluid(new String[] {"boron11", "boron10"}, new int[] {144, 48},
+			new String[] {"boron"}, new int[] {144}, 1D, 1D);
+		fluid(new String[] {"lithium7", "lithium6"}, new int[] {144, 48},
+			new String[] {"lithium"}, new int[] {144}, 1D, 1D);
+
+		addAlloyRecipes("steel", 72, "ferroboron", 144, "boron", "boron10", "boron11");
+		addAlloyRecipes("ferroboron", 72, "tough", 144, "lithium", "lithium6", "lithium7");
+		fluid(new String[] {"coal", "diamond"}, new int[] {100, 333},
+			new String[] {"hard_carbon"}, new int[] {144}, 1D, 1D);
+		fluid(new String[] {"radaway", "redstone"}, new int[] {250, 200},
+			new String[] {"radaway_slow"}, new int[] {250}, 1D, 0.5D);
+
+		fluid(new String[] {"chocolate_liquor", "cocoa_butter"}, new int[] {144, 144},
+			new String[] {"unsweetened_chocolate"}, new int[] {288}, 1D, 0.5D);
+		fluid(new String[] {"unsweetened_chocolate", "sugar"}, new int[] {144, 72},
+			new String[] {"dark_chocolate"}, new int[] {144}, 1D, 0.5D);
+		fluid(new String[] {"dark_chocolate", "milk"}, new int[] {144, 250},
+			new String[] {"milk_chocolate"}, new int[] {288}, 0.5D, 0.5D);
+		fluid(new String[] {"gelatin", "water"}, new int[] {144, 500},
+			new String[] {"hydrated_gelatin"}, new int[] {144}, 1D, 0.5D);
+		fluid(new String[] {"hydrated_gelatin", "sugar"}, new int[] {144, 72},
+			new String[] {"marshmallow"}, new int[] {144}, 1D, 0.5D);
+
+		addCoolantNAKRecipes();
+		addFuelIsotopeRecipes("eu", "uranium", 238, 233, 235);
+		addFuelIsotopeRecipes("en", "neptunium", 237, 236);
+		addFuelIsotopeRecipes("ep", "plutonium", 242, 239, 241);
+		addFuelIsotopeRecipes("ea", "americium", 243, 242);
+		addFuelIsotopeRecipes("ecm", "curium", 246, 243, 245, 247);
+		addFuelIsotopeRecipes("eb", "berkelium", 247, 248);
+		addFuelIsotopeRecipes("ecf", "californium", 252, 249, 251);
+
+		addElementFLIBERecipes("thorium", "uranium", "plutonium");
+		fluid(new String[] {"fuel_tbu", "thorium_230"}, new int[] {144, 16},
+			new String[] {"thorium"}, new int[] {144}, 1D, 1D);
+		fluid(new String[] {"fuel_tbu_fluoride", "thorium_230_fluoride"}, new int[] {144, 16},
+			new String[] {"thorium_fluoride"}, new int[] {144}, 1D, 1D);
+		fluid(new String[] {"fuel_tbu_fluoride_flibe", "thorium_230_fluoride_flibe"}, new int[] {144, 16},
+			new String[] {"thorium_fluoride_flibe"}, new int[] {144}, 1D, 1D);
+
+		addIsotopeFLIBERecipes("thorium", 230);
+		addIsotopeFLIBERecipes("uranium", 233, 235, 238);
+		addIsotopeFLIBERecipes("neptunium", 236, 237);
+		addIsotopeFLIBERecipes("plutonium", 238, 239, 241, 242);
+		addIsotopeFLIBERecipes("americium", 241, 242, 243);
+		addIsotopeFLIBERecipes("curium", 243, 245, 246, 247);
+		addIsotopeFLIBERecipes("berkelium", 247, 248);
+		addIsotopeFLIBERecipes("californium", 249, 250, 251, 252);
+
+		fluid(new String[] {"fuel_tbu_fluoride", "flibe"}, new int[] {144, 144},
+			new String[] {"fuel_tbu_fluoride_flibe"}, new int[] {288}, 1D, 1D);
+		fluid(new String[] {"depleted_fuel_tbu_fluoride", "flibe"}, new int[] {144, 144},
+			new String[] {"depleted_fuel_tbu_fluoride_flibe"}, new int[] {288}, 1D, 1D);
+		addFissionFuelFLIBERecipes("eu", 233, 235);
+		addFissionFuelFLIBERecipes("en", 236);
+		addFissionFuelFLIBERecipes("ep", 239, 241);
+		addFissionFuelFLIBERecipes("ea", 242);
+		addFissionFuelFLIBERecipes("ecm", 243, 245, 247);
+		addFissionFuelFLIBERecipes("eb", 248);
+		addFissionFuelFLIBERecipes("ecf", 249, 251);
+	}
+
+	private void addAlloyRecipes(String input1, int amount1, String output, int outputAmount, String... input2Fluids) {
+		for (String input2 : input2Fluids) {
+			fluid(new String[] {input1, input2}, new int[] {amount1, 72},
+				new String[] {output}, new int[] {outputAmount}, 1D, 1D);
+		}
+	}
+
+	private void addCoolantNAKRecipes() {
+		coolant("redstone", 1000);
+		coolant("quartz", 4662);
+		coolant("gold", 576);
+		coolant("glowstone", 1750);
+		coolant("lapis", 5994);
+		coolant("diamond", 2664);
+		coolant("liquidhelium", 500);
+		coolant("ender", 1000);
+		coolant("cryotheum", 1000);
+		coolant("iron", 576);
+		coolant("emerald", 1998);
+		coolant("copper", 576);
+		coolant("tin", 576);
+		coolant("magnesium", 576);
+	}
+
+	private void coolant(String name, int amount) {
+		fluid(new String[] {name, "nak"}, new int[] {amount, 576},
+			new String[] {name + "_nak"}, new int[] {576}, 1.5D, 1.5D);
+	}
+
+	private void addFuelIsotopeRecipes(String suffix, String element, int fertile, int... fissiles) {
+		for (String type : new String[] {"", "_fluoride", "_fluoride_flibe"}) {
+			for (int fissile : fissiles) {
+				fluid(new String[] {element + "_" + fertile + type, element + "_" + fissile + type},
+					new int[] {128, 16}, new String[] {"fuel_l" + suffix + "_" + fissile + type},
+					new int[] {144}, 1D, 1D);
+				fluid(new String[] {"fuel_l" + suffix + "_" + fissile + type, element + "_" + fissile + type},
+					new int[] {80, 48}, new String[] {"fuel_h" + suffix + "_" + fissile + type},
+					new int[] {128}, 0.5D, 1D);
+			}
+		}
+	}
+
+	private void addElementFLIBERecipes(String... elements) {
+		for (String element : elements) {
+			fluid(new String[] {element + "_fluoride", "flibe"}, new int[] {144, 144},
+				new String[] {element + "_fluoride_flibe"}, new int[] {288}, 1D, 1D);
+		}
+	}
+
+	private void addIsotopeFLIBERecipes(String element, int... isotopes) {
+		for (int isotope : isotopes) {
+			String name = element + "_" + isotope;
+			fluid(new String[] {name + "_fluoride", "flibe"}, new int[] {144, 144},
+				new String[] {name + "_fluoride_flibe"}, new int[] {288}, 1D, 1D);
+		}
+	}
+
+	private void addFissionFuelFLIBERecipes(String suffix, int... isotopes) {
+		String[] forms = {"fuel_l", "fuel_h", "depleted_fuel_l", "depleted_fuel_h"};
+		for (int isotope : isotopes) {
+			for (String form : forms) {
+				String fuel = form + suffix + "_" + isotope;
+				fluid(new String[] {fuel + "_fluoride", "flibe"}, new int[] {144, 144},
+					new String[] {fuel + "_fluoride_flibe"}, new int[] {288}, 1D, 1D);
+			}
+		}
+	}
+
+	private void fluid(String[] inputs, int[] inputAmounts, String[] outputs, int[] outputAmounts,
+			double timeMultiplier, double powerMultiplier) {
+		FluidRecipeHelper.add(liquidRecipes, inputs, inputAmounts, outputs, outputAmounts,
+			timeMultiplier, powerMultiplier);
+	}
+
+	public List<FluidProcessRecipe> fluidRecipes() {
+		return Collections.unmodifiableList(liquidRecipes);
 	}
 }

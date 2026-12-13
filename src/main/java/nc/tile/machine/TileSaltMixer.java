@@ -5,29 +5,25 @@ import nc.block.machine.BlockSaltMixer;
 import nc.crafting.machine.SaltMixerRecipes;
 import nc.util.NCDirty;
 
-/**
- * Процессор saltMixer из NuclearCraft 2.19d.
- *
- * Построен на общем {@link TileMachineBase}: RF-питание, апгрейды скорости и
- * энергии, поиск рецепта по входу. Машина отличается только набором рецептов
- * и раскладкой слотов, поэтому собственного кода почти нет.
- */
-public class TileSaltMixer extends TileMachineBase {
-	
+/** Salt mixer with the original item recipes and a two-fluid mixing mode. */
+public class TileSaltMixer extends TileMachineFluidProcessor {
+	protected long[] dirtyState;
+
 	public TileSaltMixer() {
 		super("saltMixer", 250000, 2, 1, true, true, 200, 8000,
-			NuclearCraft.saltMixerSpeed, NuclearCraft.saltMixerEfficiency, SaltMixerRecipes.instance());
+			NuclearCraft.saltMixerSpeed, NuclearCraft.saltMixerEfficiency,
+			SaltMixerRecipes.instance(), 2, 1, DEFAULT_TANK_CAPACITY,
+			SaltMixerRecipes.instance().fluidRecipes());
 	}
-	
-	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
-	protected long[] dirtyState;
-	
+
+	@Override
 	public void updateEntity() {
 		super.updateEntity();
 		if (flag != flag1) {
 			flag1 = flag;
 			BlockSaltMixer.updateBlockState(flag, worldObj, xCoord, yCoord, zCoord);
 		}
-		dirtyState = NCDirty.update(this, dirtyState, energyStorage.getEnergyStored(), cookTime);
+		dirtyState = NCDirty.update(this, dirtyState, energyStorage.getEnergyStored(), cookTime,
+			inputFluid[0], inputFluid[1], outputFluid[0]);
 	}
 }

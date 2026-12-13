@@ -2,14 +2,15 @@ package nc.crafting.nei;
 
 import java.awt.Rectangle;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
 import nc.crafting.machine.ChemicalReactorRecipes;
+import nc.crafting.recipe.FluidProcessRecipe;
 import nc.gui.machine.GuiChemicalReactor;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.FluidStack;
 import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.TemplateRecipeHandler;
 
@@ -24,26 +25,52 @@ public class ChemicalReactorRecipeHandler extends TemplateRecipeHandler {
 			super();
 			inputs = new PositionedStack[in.length];
 			for (int i = 0; i < in.length; i++) {
-				inputs[i] = new PositionedStack(in[i], 41 + i * 20, 43);
+				if (in[i] != null) inputs[i] = new PositionedStack(in[i], 41 + i * 20, 43);
 			}
 			outputs = new PositionedStack[out.length];
 			int[][] pos = { { 130, 33 }, { 150, 33 }, { 130, 53 }, { 150, 53 } };
+			for (int i = 0; i < out.length && i < pos.length; i++) {
+				if (out[i] != null) outputs[i] = new PositionedStack(out[i], pos[i][0], pos[i][1]);
+			}
+		}
+
+		public Pair(FluidProcessRecipe recipe) {
+			super();
+			FluidStack[] in = recipe.inputs();
+			inputs = new PositionedStack[in.length];
+			for (int i = 0; i < in.length; i++) {
+				ItemStack stack = FluidNEIHelper.displayStack(in[i]);
+				if (stack != null) inputs[i] = new PositionedStack(stack, 41 + i * 20, 43);
+			}
+			FluidStack[] out = recipe.outputs();
+			outputs = new PositionedStack[out.length];
+			int[][] pos = { { 130, 33 }, { 150, 33 }, { 130, 53 }, { 150, 53 } };
 			for (int i = 0; i < out.length; i++) {
-				outputs[i] = new PositionedStack(out[i], pos[i][0], pos[i][1]);
+				ItemStack stack = FluidNEIHelper.displayStack(out[i]);
+				if (stack != null) outputs[i] = new PositionedStack(stack, pos[i][0], pos[i][1]);
 			}
 		}
 		
 		public List<PositionedStack> getIngredients() {
-			return getCycledIngredients(ChemicalReactorRecipeHandler.this.cycleticks / 24, Arrays.asList(inputs));
+			List<PositionedStack> ingredients = new ArrayList<PositionedStack>();
+			for (PositionedStack input : inputs) if (input != null) ingredients.add(input);
+			return getCycledIngredients(ChemicalReactorRecipeHandler.this.cycleticks / 24, ingredients);
 		}
 		
 		public PositionedStack getResult() {
-			return outputs[0];
+			for (PositionedStack output : outputs) if (output != null) return output;
+			return null;
 		}
 		
 		public List<PositionedStack> getOtherStacks() {
 			List<PositionedStack> list = new ArrayList<PositionedStack>();
-			for (int i = 1; i < outputs.length; i++) list.add(outputs[i]);
+			PositionedStack result = getResult();
+			boolean skippedResult = false;
+			for (PositionedStack output : outputs) {
+				if (output == null) continue;
+				if (!skippedResult && output == result) skippedResult = true;
+				else list.add(output);
+			}
 			return list;
 		}
 	}
@@ -66,6 +93,9 @@ public class ChemicalReactorRecipeHandler extends TemplateRecipeHandler {
 			for (Map.Entry<Object[], Object[]> recipe : recipes.entrySet()) {
 				this.arecipes.add(new Pair(recipe.getKey(), recipe.getValue()));
 			}
+			for (FluidProcessRecipe recipe : ChemicalReactorRecipes.instance().fluidRecipes()) {
+				this.arecipes.add(new Pair(recipe));
+			}
 		} else {
 			super.loadCraftingRecipes(outputId, results);
 		}
@@ -76,6 +106,14 @@ public class ChemicalReactorRecipeHandler extends TemplateRecipeHandler {
 		for (Map.Entry<Object[], Object[]> recipe : recipes.entrySet()) {
 			if (ChemicalReactorRecipes.instance().containsStack(result, recipe.getValue(), false) == -1) continue;
 			this.arecipes.add(new Pair(recipe.getKey(), recipe.getValue()));
+		}
+		for (FluidProcessRecipe recipe : ChemicalReactorRecipes.instance().fluidRecipes()) {
+			for (FluidStack output : recipe.outputs()) {
+				if (FluidNEIHelper.matches(result, output)) {
+					this.arecipes.add(new Pair(recipe));
+					break;
+				}
+			}
 		}
 	}
 	
@@ -92,6 +130,14 @@ public class ChemicalReactorRecipeHandler extends TemplateRecipeHandler {
 		for (Map.Entry<Object[], Object[]> recipe : recipes.entrySet()) {
 			if (ChemicalReactorRecipes.instance().containsStack(ingredient, recipe.getKey(), false) == -1) continue;
 			this.arecipes.add(new Pair(recipe.getKey(), recipe.getValue()));
+		}
+		for (FluidProcessRecipe recipe : ChemicalReactorRecipes.instance().fluidRecipes()) {
+			for (FluidStack input : recipe.inputs()) {
+				if (FluidNEIHelper.matches(ingredient, input)) {
+					this.arecipes.add(new Pair(recipe));
+					break;
+				}
+			}
 		}
 	}
 	

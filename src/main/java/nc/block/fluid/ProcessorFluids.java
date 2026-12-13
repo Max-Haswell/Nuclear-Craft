@@ -1,0 +1,226 @@
+package nc.block.fluid;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import cpw.mods.fml.common.registry.GameRegistry;
+import nc.NuclearCraft;
+import nc.itemblock.fluid.ItemBucketNC;
+import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemBucket;
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidContainerRegistry;
+import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
+
+/** Fluids needed by the upstream chemical, electrolysis, salt-mixing and separation chains. */
+public final class ProcessorFluids {
+	private static final List<Fluid> BUCKET_FLUIDS = new ArrayList<Fluid>();
+	private static boolean registered;
+	private static boolean bucketsRegistered;
+
+	private ProcessorFluids() {}
+
+	public static void register() {
+		if (registered) return;
+		registered = true;
+
+		// Common gases and chemical intermediates used by Chemical Reactor and Electrolyser.
+		add("hydrogen", FluidLiquid.GAS, 0xB37AC4, -20, 300, 100);
+		add("oxygen", FluidLiquid.GAS, 0x7E8CC8, -20, 300, 100);
+		add("deuterium", FluidLiquid.GAS, 0x9E6FEF, -20, 300, 100);
+		add("tritium", FluidLiquid.GAS, 0x5DBBD6, -20, 300, 100);
+		add("fluorine", FluidLiquid.GAS, 0xD3C75D, -20, 300, 100);
+		add("chlorine", FluidLiquid.GAS, 0xB4C45A, -20, 300, 100);
+		add("nitrogen", FluidLiquid.GAS, 0x7CC37B, -20, 300, 100);
+		add("diborane", FluidLiquid.GAS, 0xCC6E8C, -20, 300, 100);
+		add("ammonia", FluidLiquid.GAS, 0x7AC3A0, -20, 300, 100);
+		add("carbon_dioxide", FluidLiquid.GAS, 0x5C635A, -20, 300, 100);
+		add("carbon_monoxide", FluidLiquid.GAS, 0x4C5649, -20, 300, 100);
+		add("oxygen_difluoride", FluidLiquid.GAS, 0xEA1B01, -20, 300, 100);
+		add("fluoromethane", FluidLiquid.GAS, 0x424C05, -20, 300, 100);
+		add("ethene", FluidLiquid.GAS, 0xFFE4A3, -20, 300, 100);
+		add("hydrogen_chloride", FluidLiquid.GAS, 0xB9C99A, -20, 300, 100);
+		add("boric_acid", FluidLiquid.LIQUID, 0x696939, 1100, 300, 1000);
+		add("methanol", FluidLiquid.LIQUID, 0x71524C, 800, 300, 800);
+		add("beryllium", FluidLiquid.OPAQUE, 0xD4DBC2, 2500, 1300, 1800);
+		add("sulfur", FluidLiquid.OPAQUE, 0xDEDE7A, 1800, 400, 1800);
+		add("carbon", FluidLiquid.OPAQUE, 0x202020, 1800, 1500, 2000);
+		add("manganese", FluidLiquid.OPAQUE, 0x7284CC, 2500, 1400, 2000);
+		add("manganese_dioxide", FluidLiquid.OPAQUE, 0x28211E, 3000, 1500, 2500);
+		add("arsenic", FluidLiquid.OPAQUE, 0x818475, 2500, 900, 1800);
+		add("bas", FluidLiquid.OPAQUE, 0x9B9B89, 3000, 1400, 2500);
+		add("alugentum", FluidLiquid.OPAQUE, 0xB5C9CB, 3000, 1400, 2500);
+		add("alumina", FluidLiquid.OPAQUE, 0x919880, 3000, 1500, 2500);
+		add("aluminum", FluidLiquid.OPAQUE, 0xB5ECD5, 2500, 1300, 1800);
+		add("silver", FluidLiquid.OPAQUE, 0xE2DAF6, 2500, 1300, 1800);
+		add("sodium", FluidLiquid.OPAQUE, 0xC1898C, 900, 400, 500);
+		add("potassium", FluidLiquid.OPAQUE, 0xB8C503, 850, 400, 500);
+		add("naoh", FluidLiquid.OPAQUE, 0xC2B7BB, 1500, 800, 1500);
+		add("koh", FluidLiquid.OPAQUE, 0xB8C6B0, 1500, 800, 1500);
+		add("lif", FluidLiquid.OPAQUE, 0xCDCDCB, 2500, 1200, 2000);
+		add("bef2", FluidLiquid.OPAQUE, 0xBEC6AA, 2500, 1200, 2000);
+		add("flibe", FluidLiquid.OPAQUE, 0xC1C8B0, 2200, 1000, 1800);
+
+		// Item/fluid chains used by the Salt Mixer.
+		add("coal", FluidLiquid.OPAQUE, 0x202020, 1800, 1500, 2000);
+		add("steel", FluidLiquid.OPAQUE, 0x7B7B7B, 7800, 1500, 5000);
+		add("ferroboron", FluidLiquid.OPAQUE, 0x4A4A4A, 7000, 1500, 5000);
+		add("tough", FluidLiquid.OPAQUE, 0x150F21, 7000, 1600, 5000);
+		add("hard_carbon", FluidLiquid.OPAQUE, 0x195970, 1800, 1400, 2000);
+		add("chocolate_liquor", FluidLiquid.OPAQUE, 0x41241C, 1300, 320, 2800);
+		add("unsweetened_chocolate", FluidLiquid.OPAQUE, 0x2C0A08, 1300, 320, 2800);
+		add("dark_chocolate", FluidLiquid.OPAQUE, 0x2C0B06, 1300, 320, 2800);
+		add("milk_chocolate", FluidLiquid.OPAQUE, 0x884121, 1300, 320, 2800);
+		add("milk", FluidLiquid.LIQUID, 0xDEDBCF, 1100, 300, 1000);
+		add("gelatin", FluidLiquid.OPAQUE, 0xDDD09C, 1200, 320, 2000);
+		add("hydrated_gelatin", FluidLiquid.OPAQUE, 0xC9C1A1, 1100, 320, 1500);
+		add("marshmallow", FluidLiquid.OPAQUE, 0xE1E1E3, 1200, 320, 2500);
+
+		// Molten element/isotope fluids and their fluoride/FLIBE forms.
+		addFissionElement("boron", 0x7D7D7D);
+		addFissionIsotope("boron10", 0x7D7D7D);
+		addFissionIsotope("boron11", 0x7D7D7D);
+		addFissionElement("lithium", 0xEFEFEF);
+		addFissionIsotope("lithium6", 0xEFEFEF);
+		addFissionIsotope("lithium7", 0xEFEFEF);
+		addFissionElement("thorium", 0x242424);
+		addFissionElement("uranium", 0x375437);
+		addFissionElement("neptunium", 0x293E40);
+		addFissionElement("plutonium", 0xDBDBDB);
+		addFissionElement("americium", 0x393725);
+		addFissionElement("curium", 0x311137);
+		addFissionElement("berkelium", 0x5A2301);
+		addFissionElement("californium", 0x460D12);
+		addFissionIsotope("thorium_230", 0x383838);
+		addFissionIsotope("uranium_233", 0x212E20);
+		addFissionIsotope("uranium_235", 0x102D10);
+		addFissionIsotope("uranium_238", 0x333E32);
+		addFissionIsotope("neptunium_236", 0x293E40);
+		addFissionIsotope("neptunium_237", 0x2E3A42);
+		addFissionIsotope("plutonium_238", 0x999999);
+		addFissionIsotope("plutonium_239", 0x9E9E9E);
+		addFissionIsotope("plutonium_241", 0x909090);
+		addFissionIsotope("plutonium_242", 0xABABAB);
+		addFissionIsotope("americium_241", 0x393725);
+		addFissionIsotope("americium_242", 0x332D1A);
+		addFissionIsotope("americium_243", 0x2C280C);
+		addFissionIsotope("curium_243", 0x311137);
+		addFissionIsotope("curium_245", 0x2D102D);
+		addFissionIsotope("curium_246", 0x3F2442);
+		addFissionIsotope("curium_247", 0x321635);
+		addFissionIsotope("berkelium_247", 0x5A2301);
+		addFissionIsotope("berkelium_248", 0x602502);
+		addFissionIsotope("californium_249", 0x460D12);
+		addFissionIsotope("californium_250", 0x3E0C14);
+		addFissionIsotope("californium_251", 0x3B0B16);
+		addFissionIsotope("californium_252", 0x430B0E);
+
+		// Coolant/NAK pairs consumed by the upstream Centrifuge and Salt Mixer.
+		add("nak", FluidLiquid.LIQUID, 0xFFE5BC, 850, 400, 500);
+		addCoolant("redstone", 0xAB1C09);
+		addCoolant("quartz", 0xECE9E2);
+		addCoolant("gold", 0xE6DA3C);
+		addCoolant("glowstone", 0xA38037);
+		addCoolant("lapis", 0x27438A);
+		addCoolant("diamond", 0x6FDFDA);
+		addCoolant("liquidhelium", 0xF3433D);
+		addCoolant("ender", 0x14584D);
+		addCoolant("cryotheum", 0x0099C1);
+		addCoolant("iron", 0x8D1515);
+		addCoolant("emerald", 0x51D975);
+		addCoolant("copper", 0x5C2F1A);
+		addCoolant("tin", 0xD9DDF0);
+		addCoolant("magnesium", 0xEED5E1);
+
+		// Fuel fluids used by the upstream isotope-centrifuging and reprocessing recipes.
+		addFuel("tbu", 0x272727);
+		addFuel("leu_233", 0x1D321B); addFuel("heu_233", 0x123B0D);
+		addFuel("leu_235", 0x1D321B); addFuel("heu_235", 0x123B0D);
+		addFuel("len_236", 0x1B3132); addFuel("hen_236", 0x0D393B);
+		addFuel("lep_239", 0x949494); addFuel("hep_239", 0x8A8A8A);
+		addFuel("lep_241", 0x969696); addFuel("hep_241", 0x8C8C8C);
+		addFuel("lea_242", 0x322C1B); addFuel("hea_242", 0x3B2F0D);
+		addFuel("lecm_243", 0x301B32); addFuel("hecm_243", 0x360D3B);
+		addFuel("lecm_245", 0x2D1A2D); addFuel("hecm_245", 0x340B2E);
+		addFuel("lecm_247", 0x331F35); addFuel("hecm_247", 0x39103E);
+		addFuel("leb_248", 0x4A1B04); addFuel("heb_248", 0x571B00);
+		addFuel("lecf_249", 0x3D0310); addFuel("hecf_249", 0x4A0212);
+		addFuel("lecf_251", 0x3A0313); addFuel("hecf_251", 0x460215);
+	}
+
+	private static void addFissionElement(String name, int color) {
+		addFissionVariant(name, color);
+	}
+
+	private static void addFissionIsotope(String name, int color) {
+		addFissionVariant(name, color);
+	}
+
+	private static void addFissionVariant(String name, int color) {
+		add(name, FluidLiquid.OPAQUE, color, 2500, 1200, 1800);
+		add(name + "_fluoride", FluidLiquid.OPAQUE, lighten(color, 20), 2500, 1200, 1800);
+		add(name + "_fluoride_flibe", FluidLiquid.OPAQUE, lighten(color, 35), 2200, 1000, 1800);
+	}
+
+	private static void addFuel(String name, int color) {
+		addFuelVariant("fuel_" + name, color);
+		addFuelVariant("depleted_fuel_" + name, lighten(color, 25));
+	}
+
+	private static void addFuelVariant(String name, int color) {
+		add(name, FluidLiquid.OPAQUE, color, 2500, 1200, 1800);
+		add(name + "_fluoride", FluidLiquid.OPAQUE, lighten(color, 20), 2500, 1200, 1800);
+		add(name + "_fluoride_flibe", FluidLiquid.OPAQUE, lighten(color, 35), 2200, 1000, 1800);
+	}
+
+	private static void addCoolant(String name, int color) {
+		add(name, FluidLiquid.OPAQUE, color, 2500, 1300, 2500);
+		add(name + "_nak", FluidLiquid.LIQUID, lighten(color, 25), 1000, 500, 900);
+	}
+
+	private static int lighten(int color, int amount) {
+		int red = Math.min(255, ((color >> 16) & 0xFF) + amount);
+		int green = Math.min(255, ((color >> 8) & 0xFF) + amount);
+		int blue = Math.min(255, (color & 0xFF) + amount);
+		return (red << 16) | (green << 8) | blue;
+	}
+
+	/** Only register blocks and buckets for fluids we own; foreign registry entries are reused as-is. */
+	private static Fluid add(String name, int kind, int color, int density, int temperature, int viscosity) {
+		Fluid fluid = FluidRegistry.getFluid(name);
+		if (fluid != null) return fluid;
+
+		FluidLiquid candidate = new FluidLiquid(name, kind, color, density, temperature, viscosity);
+		if (!FluidRegistry.registerFluid(candidate)) return FluidRegistry.getFluid(name);
+		Material material = kind == FluidLiquid.GAS
+			? NuclearCraft.gasMaterial.setReplaceable()
+			: NuclearCraft.steamMaterial.setReplaceable();
+		BlockFluidGeneric block = new BlockFluidGeneric(candidate, material,
+			candidate.stillTexture(), candidate.flowingTexture());
+		block.setBlockName(name + "Block");
+		GameRegistry.registerBlock(block, name + "Block");
+		BUCKET_FLUIDS.add(candidate);
+		return candidate;
+	}
+
+	public static void registerBuckets() {
+		if (bucketsRegistered) return;
+		bucketsRegistered = true;
+		for (int i = 0; i < BUCKET_FLUIDS.size(); i++) {
+			Fluid fluid = BUCKET_FLUIDS.get(i);
+			Block block = fluid == null ? null : fluid.getBlock();
+			if (block == null) continue;
+			String itemName = "bucket_" + fluid.getName();
+			ItemBucket bucket = new ItemBucketNC(block);
+			bucket.setUnlocalizedName(itemName);
+			bucket.setCreativeTab(NuclearCraft.tabNC);
+			GameRegistry.registerItem(bucket, itemName);
+			FluidContainerRegistry.registerFluidContainer(new FluidStack(fluid, FluidContainerRegistry.BUCKET_VOLUME),
+				new ItemStack(bucket), new ItemStack(Items.bucket));
+		}
+	}
+}

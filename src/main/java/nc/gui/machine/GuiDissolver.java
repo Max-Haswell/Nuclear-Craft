@@ -29,6 +29,8 @@ public class GuiDissolver extends GuiContainer {
 		this.fontRendererObj.drawString(name, this.xSize / 2 - this.fontRendererObj.getStringWidth(name) / 2, 6, 4210752);
 		this.fontRendererObj.drawString(dissolver.energy + " RF", 28, this.ySize - 94, 4210752);
 		this.fontRendererObj.drawString(dissolver.fluid + " mB", 149 - this.fontRendererObj.getStringWidth(dissolver.fluid + " mB"), this.ySize - 94, 4210752);
+		this.fontRendererObj.drawString(StatCollector.translateToLocal("nc.gui.fluid_solution") + ": "
+			+ dissolver.outputFluid + " mB", 6, 72, 4210752);
 	}
 	
 	public void drawGuiContainerBackgroundLayer(float f, int i, int j) {

@@ -5,6 +5,7 @@ import nc.tile.machine.TileDissolver;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.inventory.SlotFurnace;
+import net.minecraft.item.ItemStack;
 
 public class ContainerDissolver extends ContainerMachineFluidIn {
 	
@@ -21,5 +22,10 @@ public class ContainerDissolver extends ContainerMachineFluidIn {
 		for (int i = 0; i < 9; i++) {
 			addSlotToContainer(new Slot(inventory, i, 8 + i * 18, 142));
 		}
+	}
+
+	@Override
+	protected boolean validMachineInput(ItemStack stack) {
+		return super.validMachineInput(stack) || DissolverRecipes.instance().isFluidItemInput(stack);
 	}
 }

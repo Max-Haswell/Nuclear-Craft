@@ -29,6 +29,11 @@ public class GuiChemicalReactor extends GuiContainer {
 		String name = StatCollector.translateToLocal("tile.chemicalReactorIdle.name");
 		this.fontRendererObj.drawString(name, this.xSize / 2 - this.fontRendererObj.getStringWidth(name) / 2, 6, 4210752);
 		this.fontRendererObj.drawString(tile.energy + " RF", 28, this.ySize - 94, 4210752);
+		String input = StatCollector.translateToLocal("nc.gui.fluid_in");
+		String output = StatCollector.translateToLocal("nc.gui.fluid_out");
+		String fluids = input + " " + tile.inputFluid[0] + "/" + tile.inputFluid[1] + "  " + output + " "
+			+ tile.outputFluid[0] + "/" + tile.outputFluid[1] + " mB";
+		this.fontRendererObj.drawString(fluids, 4, 76, 4210752);
 	}
 	
 	public void drawGuiContainerBackgroundLayer(float f, int i, int j) {

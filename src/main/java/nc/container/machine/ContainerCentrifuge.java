@@ -15,9 +15,7 @@ public class ContainerCentrifuge extends ContainerMachineBase {
 		addSlotToContainer(new SlotFurnace(inventory.player, tileentity, 2, 150, 33));
 		addSlotToContainer(new SlotFurnace(inventory.player, tileentity, 3, 130, 53));
 		addSlotToContainer(new SlotFurnace(inventory.player, tileentity, 4, 150, 53));
-		addSlotToContainer(new Slot(tileentity, 5, 31, 20));
-		addSlotToContainer(new Slot(tileentity, 6, 51, 20));
-		addUpgradeSlots(tileentity, 51, 40);
+		addUpgradeSlots(tileentity, 31, 20);
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++) {
 				addSlotToContainer(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 92 + i * 18));

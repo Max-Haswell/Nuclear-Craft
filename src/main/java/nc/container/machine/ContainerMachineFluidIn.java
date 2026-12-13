@@ -173,7 +173,7 @@ public abstract class ContainerMachineFluidIn extends Container {
 					}
 				}
 				
-				else if (recipes.validInput(itemstack1)) {
+				else if (validMachineInput(itemstack1)) {
 					if (!mergeItemStack(itemstack1, 0, entity.inputSize, false)) {
 						return null;
 					}

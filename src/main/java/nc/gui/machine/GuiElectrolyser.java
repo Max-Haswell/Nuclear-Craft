@@ -28,6 +28,10 @@ import org.lwjgl.opengl.GL11;
 		String name = StatCollector.translateToLocal("tile.electrolyserIdle.name");
 		this.fontRendererObj.drawString(name, this.xSize / 2 - this.fontRendererObj.getStringWidth(name) / 2, 6, 4210752);
 		this.fontRendererObj.drawString(electrolyser.energy + " RF", 28, this.ySize - 94, 4210752);
+		String output = StatCollector.translateToLocal("nc.gui.fluid_out");
+		String products = output + ": " + electrolyser.outputFluid[0] + "/" + electrolyser.outputFluid[1]
+			+ "/" + electrolyser.outputFluid[2] + "/" + electrolyser.outputFluid[3] + " mB";
+		this.fontRendererObj.drawString(products, 4, 76, 4210752);
 	}
 	
 	protected void drawGuiContainerBackgroundLayer(float var1, int var2, int var3) {

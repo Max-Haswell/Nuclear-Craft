@@ -53,6 +53,7 @@ import nc.block.fluid.BlockFluidCorium;
 import nc.block.fluid.BlockSolidifiedCorium;
 import nc.block.fluid.FluidLiquid;
 import nc.block.fluid.EnricherFluids;
+import nc.block.fluid.ProcessorFluids;
 import nc.block.fluid.FluidSteam;
 import nc.block.fluid.FluidSuperdenseSteam;
 import nc.block.generator.BlockAmRTG;
@@ -603,6 +604,7 @@ public final class NCRegistry {
 
 	// Fluids used by the new item/fluid processor recipes.
 	EnricherFluids.register();
+	ProcessorFluids.register();
 	
 	// Ore Registry
 	GameRegistry.registerBlock(NCBlocks.blockOre = new BlockOre("blockOre", Material.rock), ItemBlockOre.class, "blockOre");
@@ -1259,6 +1261,7 @@ public final class NCRegistry {
 			new ItemStack(NCItems.bucketLiquidNitrogen), new ItemStack(Items.bucket));
 	}
 	EnricherFluids.registerBuckets();
+	ProcessorFluids.registerBuckets();
 	GameRegistry.registerItem(NCItems.lithiumIonCell = new ItemLithiumIonCell(), "lithiumIonCell");
 	GameRegistry.registerItem(NCItems.geiger = new ItemGeigerCounter(), "geiger");
 	GameRegistry.registerItem(NCItems.radX = new ItemRadX(), "radX");
