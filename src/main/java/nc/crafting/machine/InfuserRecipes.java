@@ -27,6 +27,10 @@ import net.minecraftforge.oredict.OreDictionary;
 public class InfuserRecipes extends NCRecipeHelper {
 
 	private static final int BUCKET_VOLUME = FluidContainerRegistry.BUCKET_VOLUME;
+	private static final String[] FISSION_ISOTOPE_ORES = new String[] {
+		"U238", "U235", "U233", "Pu238", "Pu239", "Pu242", "Pu241", "Th232", "Th230",
+		"Np236", "Np237", "Am241", "Am242", "Am243", "Cm243", "Cm245", "Cm246", "Cm247", "Cf250"
+	};
 	private static final int REDSTONE_DUST_VOLUME = 100;
 	private static final int EUM_DUST_VOLUME = 250;
 	private static final InfuserRecipes recipes = new InfuserRecipes();
@@ -78,8 +82,12 @@ public class InfuserRecipes extends NCRecipeHelper {
 		}, ender, EUM_DUST_VOLUME, new ItemStack(Blocks.end_stone), 1D, 1D);
 
 		addOxidationRecipes();
+		addFissionOxidationRecipes();
 		addAlloyInfusionRecipes();
 		addTreatedWoodRecipe();
+		addRadiationMedicineRecipes();
+		addPassiveGeneratorRecipes();
+		addTritiumLampRecipe();
 	}
 
 	/** Кислородная ветка 2.19d; рецепты без нужной руды пропускаются. */
@@ -108,6 +116,21 @@ public class InfuserRecipes extends NCRecipeHelper {
 		addOreFluidRecipe(inputOre, oxygen, BUCKET_VOLUME, inputOre + "Oxide", 1D, 1D);
 	}
 
+	/**
+	 * 1.7.10 stores fission isotopes as Base/Oxide ore-dictionary entries,
+	 * rather than the later ingot names used upstream. Add the compatible
+	 * oxygen infusion for every isotope whose matching oxide exists locally.
+	 */
+	private void addFissionOxidationRecipes() {
+		Fluid oxygen = FluidRegistry.getFluid("oxygen");
+		if (oxygen == null) return;
+		for (int i = 0; i < FISSION_ISOTOPE_ORES.length; i++) {
+			String isotope = FISSION_ISOTOPE_ORES[i];
+			addOreFluidRecipe(isotope + "Base", oxygen, BUCKET_VOLUME,
+				isotope + "Oxide", 1D, 1D);
+		}
+	}
+
 	/** Redstone Arsenal / Thermal Foundation инфузии из upstream. */
 	private void addAlloyInfusionRecipes() {
 		addIngotInfusionRecipes("Electrum", "redstone", REDSTONE_DUST_VOLUME * 2, "ElectrumFlux");
@@ -131,6 +154,53 @@ public class InfuserRecipes extends NCRecipeHelper {
 			addFluidRecipe(oreVariants("plankWood"), creosote, 125,
 				new ItemStack(treatedWood), 0.25D, 0.5D);
 		}
+	}
+
+	/** Upstream RadAway recipes; bioplastic and redstone are optional inputs. */
+	private void addRadiationMedicineRecipes() {
+		Fluid radaway = FluidRegistry.getFluid("radaway");
+		Fluid slowRadaway = FluidRegistry.getFluid("radaway_slow");
+		addOreInputFluidRecipe("bioplastic", radaway, BUCKET_VOLUME / 4,
+			new ItemStack(NCItems.radaway), 1D, 0.5D);
+		addOreInputFluidRecipe("bioplastic", slowRadaway, BUCKET_VOLUME / 4,
+			new ItemStack(NCItems.radawaySlow), 1D, 0.5D);
+		addFluidRecipe(new ItemStack(NCItems.radaway), FluidRegistry.getFluid("redstone"),
+			REDSTONE_DUST_VOLUME * 2, new ItemStack(NCItems.radawaySlow), 1D, 0.5D);
+	}
+
+	/** Upstream water-source, cobblestone-generator and heavy-water recipes. */
+	private void addPassiveGeneratorRecipes() {
+		if (NCBlocks.waterSource != null) {
+			addOreInputFluidRecipe("emptyFrame", FluidRegistry.WATER, BUCKET_VOLUME * 2,
+				new ItemStack(NCBlocks.waterSource), 1D, 1D);
+			if (NCBlocks.cobblestoneGenerator != null) {
+				addFluidRecipe(new ItemStack(NCBlocks.waterSource), FluidRegistry.LAVA, BUCKET_VOLUME,
+					new ItemStack(NCBlocks.cobblestoneGenerator), 1D, 1D);
+			}
+		}
+		Fluid heavyWater = NuclearCraft.heavyWater;
+		if (heavyWater == null) heavyWater = FluidRegistry.getFluid("heavywater");
+		if (heavyWater == null) heavyWater = FluidRegistry.getFluid("heavy_water");
+		if (NCBlocks.heavyWaterModerator != null) {
+			addOreInputFluidRecipe("emptyFrame", heavyWater, BUCKET_VOLUME,
+				new ItemStack(NCBlocks.heavyWaterModerator), 1D, 1D);
+		}
+	}
+
+	/** Upstream toughened-glass + tritium recipe, when a fluid provider exists. */
+	private void addTritiumLampRecipe() {
+		Fluid tritium = FluidRegistry.getFluid("tritium");
+		if (tritium == null || NCBlocks.tritiumLamp == null) return;
+		String glassOre = OreDictionary.getOres("blockGlassHardened").isEmpty()
+			? "blockGlass" : "blockGlassHardened";
+		addOreInputFluidRecipe(glassOre, tritium, BUCKET_VOLUME,
+			new ItemStack(NCBlocks.tritiumLamp), 1D, 1D);
+	}
+
+	private void addOreInputFluidRecipe(String inputOre, Fluid fluid, int amount,
+			ItemStack output, double timeMultiplier, double powerMultiplier) {
+		if (fluid == null || output == null) return;
+		addFluidRecipe(oreVariants(inputOre), fluid, amount, output, timeMultiplier, powerMultiplier);
 	}
 
 	private void addOreFluidRecipe(String inputOre, Fluid fluid, int amount,
