@@ -25,7 +25,7 @@ public class GuiSynchrotron extends GuiContainer {
     public void drawGuiContainerForegroundLayer(int par1, int par2) {
     	double eff = this.entity.efficiency*0.000001;
         String name1 = (this.entity.length+2) + "x" + (this.entity.length+2) + " " + StatCollector.translateToLocal("gui.synchrotron");
-        String name2 = this.entity.problem;
+        String name2 = problemText();
         this.fontRendererObj.drawString((this.entity.complete == 1 ? name1 : name2), 47, 5, (this.entity.complete == 1 ? -1 : 15597568));
         String power = this.entity.energy + " RF";
         this.fontRendererObj.drawString(power, 47, 16, (this.entity.complete == 1 ? -1 : 15597568));
@@ -43,6 +43,23 @@ public class GuiSynchrotron extends GuiContainer {
         
         String anti = StatCollector.translateToLocal("gui.antimatterProgress") + ": " + (int) ((this.entity.antimatter)/64) + " ppm";
         this.fontRendererObj.drawString(anti, 47, 82, (this.entity.complete == 1 ? -1 : 15597568));
+    }
+
+    /** Localize problem keys on the client; also migrate old saved English labels. */
+    private String problemText() {
+        String problem = this.entity.problem;
+        if (problem == null || problem.length() == 0 || "Ring Incomplete".equals(problem)) {
+            problem = "gui.ringIncomplete";
+        } else if ("Tube Incomplete".equals(problem)) {
+            problem = "gui.tubeIncomplete";
+        } else if ("Corner Incomplete".equals(problem)) {
+            problem = "gui.cornerIncomplete";
+        } else if ("Multiple Controllers".equals(problem)) {
+            problem = "gui.multipleControllers";
+        } else if ("Ring Too Small".equals(problem)) {
+            problem = "gui.ringNotBigEnough";
+        }
+        return StatCollector.translateToLocal(problem);
     }
 
     protected void drawGuiContainerBackgroundLayer(float var1, int var2, int var3) {

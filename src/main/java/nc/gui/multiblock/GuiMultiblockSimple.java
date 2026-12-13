@@ -25,7 +25,7 @@ import net.minecraft.util.StatCollector;
  */
 public class GuiMultiblockSimple extends GuiContainer {
 
-	private static final ResourceLocation TEXTURE = new ResourceLocation("nc:textures/gui/heatExchanger.png");
+	private static final ResourceLocation TEXTURE = new ResourceLocation("nc:textures/gui/multiblockPanel.png");
 
 	private final TileEntity tile;
 
@@ -68,18 +68,18 @@ public class GuiMultiblockSimple extends GuiContainer {
 			line(StatCollector.translateToLocal("gui.heaters") + ": " + reactor.heaters
 				+ " (" + reactor.heaterCooling + ")", 28, color);
 			line(StatCollector.translateToLocal("gui.steamOutput") + ": " + reactor.steamOutput + " mB/t", 40, color);
-			line(StatCollector.translateToLocal("gui.steam") + ": " + reactor.tank.getFluidAmount() + " mB", 52, color);
+			line(StatCollector.translateToLocal("gui.steamStored") + ": " + reactor.tank.getFluidAmount() + " mB", 52, color);
 			heatLine(reactor, 64);
 			line(reactor.storage.getEnergyStored() + " RF", 76, color);
 		} else if (tile instanceof TileTurbine) {
 			TileTurbine turbine = (TileTurbine) tile;
 			line(turbine.generation + " RF/t, " + turbine.rpm + " " + StatCollector.translateToLocal("gui.rpm"), 20, color);
 			line(StatCollector.translateToLocal("gui.rotor") + ": " + turbine.rotorParts(), 32, color);
-			line(StatCollector.translateToLocal("gui.steam") + ": " + turbine.tank.getFluidAmount() + " mB", 44, color);
+			line(StatCollector.translateToLocal("gui.steamStored") + ": " + turbine.tank.getFluidAmount() + " mB", 44, color);
 			heatLine(turbine, 56);
 		} else if (tile instanceof TileCondenser) {
 			TileCondenser condenser = (TileCondenser) tile;
-			line(StatCollector.translateToLocal("gui.steam") + ": " + condenser.tank.getFluidAmount() + " mB", 20, color);
+			line(StatCollector.translateToLocal("gui.steamStored") + ": " + condenser.tank.getFluidAmount() + " mB", 20, color);
 			line(StatCollector.translateToLocal("gui.tubes") + ": " + condenser.tubes, 32, color);
 			heatLine(condenser, 44);
 			line(StatCollector.translateToLocal("gui.condensate") + ": " + condenser.waterTank.getFluidAmount() + " mB", 56, color);

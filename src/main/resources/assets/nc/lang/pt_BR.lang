@@ -705,3 +705,11 @@ gui.solid_fission.tank=Tanque
 # Solid Fuel Fission - additional labels
 gui.solid_fission.moderators=Moderadores
 gui.solid_fission.steam_output=Vapor
+
+# Multiblock and GUI labels
+gui.condensate=Condensado
+gui.heatExchanger=Trocador de calor
+nc.multiblock.problem.casing=A carcaça não está fechada
+nc.multiblock.problem.multiple_controllers=Há mais de um controlador dentro da estrutura
+nc.multiblock.problem.controller_in_interior=O controlador deve ficar na parede, não no interior
+nc.multiblock.problem.invalid=Formato ou tamanho inválido da estrutura

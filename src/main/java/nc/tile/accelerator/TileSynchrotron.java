@@ -20,7 +20,6 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
-import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 public class TileSynchrotron extends TileInventory implements IEnergyHandler, IEnergyReceiver, ISidedInventory {
@@ -44,7 +43,8 @@ public class TileSynchrotron extends TileInventory implements IEnergyHandler, IE
 	private static double c = 2.99792458; // 10^8
 	private static double e = 1.60217662; // 10^-19
 	private static double m = 9.10938356; // 10^-31
-	public String problem = StatCollector.translateToLocal("gui.ringIncomplete");
+	/** Localization key; translate on each client instead of on the server. */
+	public String problem = "gui.ringIncomplete";
 	private static final int[] slots1 = new int[] {0, 1, 2};
 	private int soundCount = 0;
 	private int checkCount = 0;
@@ -383,38 +383,38 @@ public class TileSynchrotron extends TileInventory implements IEnergyHandler, IE
 			orientation = 0;
 			l = lengthl();
 			if (l < 1) {
-				this.problem = StatCollector.translateToLocal("gui.ringNotBigEnough"); flag = false; complete = 0; return false;
+				this.problem = "gui.ringNotBigEnough"; flag = false; complete = 0; return false;
 			}
 			if (l > 2) for (int i = 0; i < l-2; i++) {
 				if(!tubef(2+i,0,0) || !tuber(l+1,0,2+i) || !tubef(2+i,0,l+1) || !tuber(0,0,2+i)) {
-					this.problem = StatCollector.translateToLocal("gui.tubeIncomplete"); flag = false; complete = 0; return false;
+					this.problem = "gui.tubeIncomplete"; flag = false; complete = 0; return false;
 				}
 			}
 			if(!cornerbl(0,0,0) || !cornertl(1+l,0,0) || !cornertr(1+l,0,1+l) || !cornerbr(0,0,1+l)) {
-				this.problem = StatCollector.translateToLocal("gui.cornerIncomplete"); flag = false; complete = 0; return false;
+				this.problem = "gui.cornerIncomplete"; flag = false; complete = 0; return false;
 			}
 			if(find(s,ss,0,0,-2) || find(s,ss,l+1,0,-2) || find(s,ss,l+3,0,0) || find(s,ss,l+3,0,l+1) || find(s,ss,l+1,0,l+3) || find(s,ss,0,0,l+3) || find(s,ss,-2,0,l+1)) {
-				this.problem = StatCollector.translateToLocal("gui.multipleControllers"); flag = false; complete = 0; return false;
+				this.problem = "gui.multipleControllers"; flag = false; complete = 0; return false;
 			}
 		} else if (cornerbr(0,0,0)) {
 			orientation = 1;
 			l = lengthr();
 			if (l < 1) {
-				this.problem = StatCollector.translateToLocal("gui.ringNotBigEnough"); flag = false; complete = 0; return false;
+				this.problem = "gui.ringNotBigEnough"; flag = false; complete = 0; return false;
 			}
 			if (l > 2) for (int i = 0; i < l-2; i++) {
 				if(!tubef(2+i,0,0) || !tuber(l+1,0,-(2+i)) || !tubef(2+i,0,-(l+1)) || !tuber(0,0,-(2+i))) {
-					this.problem = StatCollector.translateToLocal("gui.tubeIncomplete"); flag = false; complete = 0; return false;
+					this.problem = "gui.tubeIncomplete"; flag = false; complete = 0; return false;
 				}
 			}
 			if(!cornerbr(0,0,0) || !cornertr(1+l,0,0) || !cornertl(1+l,0,-(1+l)) || !cornerbl(0,0,-(1+l))) {
-				this.problem = StatCollector.translateToLocal("gui.cornerIncomplete"); flag = false; complete = 0; return false;
+				this.problem = "gui.cornerIncomplete"; flag = false; complete = 0; return false;
 			}
 			if(find(s,ss,0,0,-(-2)) || find(s,ss,l+1,0,-(-2)) || find(s,ss,l+3,0,0) || find(s,ss,l+3,0,-(l+1)) || find(s,ss,l+1,0,-(l+3)) || find(s,ss,0,0,-(l+3)) || find(s,ss,-2,0,-(l+1))) {
-				this.problem = StatCollector.translateToLocal("gui.multipleControllers"); flag = false; complete = 0; return false;
+				this.problem = "gui.multipleControllers"; flag = false; complete = 0; return false;
 			}
 		} else {
-			this.problem = StatCollector.translateToLocal("gui.ringIncomplete"); flag = false; complete = 0; return false;
+			this.problem = "gui.ringIncomplete"; flag = false; complete = 0; return false;
 		}
 		flag = true; complete = 1; return true;
     }

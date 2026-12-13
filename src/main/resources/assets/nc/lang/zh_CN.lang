@@ -701,3 +701,11 @@ gui.solid_fission.tank=储量
 # Solid Fuel Fission - additional labels
 gui.solid_fission.moderators=慢化剂
 gui.solid_fission.steam_output=蒸汽
+
+# Multiblock and GUI labels
+gui.condensate=冷凝水
+gui.heatExchanger=热交换器
+nc.multiblock.problem.casing=外壳未闭合
+nc.multiblock.problem.multiple_controllers=结构内有多个控制器
+nc.multiblock.problem.controller_in_interior=控制器必须放在墙壁上，而不是内部
+nc.multiblock.problem.invalid=结构形状或尺寸无效

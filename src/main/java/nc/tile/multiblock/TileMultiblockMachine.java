@@ -41,7 +41,7 @@ public abstract class TileMultiblockMachine extends TileEntity implements IEnerg
 	
 	/** Признак сборки структуры: 1 — собрана. */
 	public int complete;
-	/** Текст проблемы сборки для интерфейса. */
+	/** Ключ локализации ошибки сборки; перевод выполняется на клиенте. */
 	public String problem = "";
 	/** Границы структуры в мировых координатах. */
 	public int x0, y0, z0, x1, y1, z1;

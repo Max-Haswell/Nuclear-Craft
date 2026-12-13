@@ -106,7 +106,8 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 		}
 		boolean built = host.validate();
 		complete = built ? 1 : 0;
-		problem = built ? "" : net.minecraft.util.StatCollector.translateToLocal(host.problem());
+		// Persist the localization key, not the server's locale-specific text.
+		problem = built ? "" : host.problem();
 		if (built) {
 			x0 = host.x0(); y0 = host.y0(); z0 = host.z0();
 			x1 = host.x1(); y1 = host.y1(); z1 = host.z1();

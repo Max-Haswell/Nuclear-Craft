@@ -10,57 +10,80 @@ import net.minecraft.util.StatCollector;
 
 import org.lwjgl.opengl.GL11;
 
-/**
- * Экран теплообменника.
- *
- * Как у реактора: пока структура не собрана, вместо размеров показывается
- * причина, а полоски энергии и пара гаснут. Когда корпус собран, видно
- * размер полости, запас пара и выработку.
- */
+/** Экран теплообменника с раздельными показателями и свободным местом под текст. */
 public class GuiHeatExchanger extends GuiContainer {
-	
-	public static final ResourceLocation bground = new ResourceLocation("nc:textures/gui/heatExchanger.png");
-	
-	public TileHeatExchanger entity;
-	
+
+	private static final ResourceLocation BACKGROUND = new ResourceLocation("nc:textures/gui/multiblockPanel.png");
+
+	private final TileHeatExchanger entity;
+
 	public GuiHeatExchanger(InventoryPlayer inventoryPlayer, TileHeatExchanger entity) {
 		super(new ContainerHeatExchanger(inventoryPlayer, entity));
 		this.entity = entity;
 		this.xSize = 176;
 		this.ySize = 166;
 	}
-	
-	public void drawGuiContainerForegroundLayer(int par1, int par2) {
-		boolean built = this.entity.complete == 1;
+
+	protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
+		boolean built = entity.complete == 1;
+		int statusColor = built ? -1 : 15597568;
 		String title = built
-			? (this.entity.x1 - this.entity.x0 - 1) + "x" + (this.entity.y1 - this.entity.y0 - 1) + "x" + (this.entity.z1 - this.entity.z0 - 1) + " " + StatCollector.translateToLocal("gui.heatExchanger")
-			: this.entity.problem;
-		this.fontRendererObj.drawString(title, 8, 6, built ? -1 : 15597568);
-		String power = this.entity.generation + " RF/t";
-		this.fontRendererObj.drawString(power, 8, 20, built ? -1 : 15597568);
-		String steam = this.entity.tank.getFluidAmount() + " / " + TileHeatExchanger.TANK_CAPACITY + " mB";
-		this.fontRendererObj.drawString(steam, 8, 32, built ? -1 : 15597568);
-		String energy = this.entity.storage.getEnergyStored() + " RF";
-		this.fontRendererObj.drawString(energy, 8, 44, built ? -1 : 15597568);
-		String water = StatCollector.translateToLocal("gui.condensate") + ": " + this.entity.waterTank.getFluidAmount() + " mB";
-		this.fontRendererObj.drawString(water, 8, 56, built ? -1 : 15597568);
-		// Нагрев контура: с ним связан КПД, поэтому строка важнее запаса пара.
-		String heat = StatCollector.translateToLocal("gui.heat") + ": " + this.entity.heatPercent() + "%"
-			+ " (" + StatCollector.translateToLocal("gui.efficiency") + " " + this.entity.efficiencyPercent() + "%)";
-		this.fontRendererObj.drawString(heat, 8, 68, built ? 0xFFAA00 : 15597568);
+			? (entity.x1 - entity.x0 - 1) + "x" + (entity.y1 - entity.y0 - 1) + "x" + (entity.z1 - entity.z0 - 1)
+				+ " " + StatCollector.translateToLocal("gui.heatExchanger")
+			: problemText(entity.problem);
+		fontRendererObj.drawString(title, 8, 6, statusColor);
+
+		// Keep paired values on one row so neither the text nor the gauges cover one another.
+		fontRendererObj.drawString(entity.generation + " RF/t", 8, 20, statusColor);
+		drawRightAligned(StatCollector.translateToLocal("gui.steamStored") + ": " + entity.tank.getFluidAmount()
+			+ " / " + TileHeatExchanger.TANK_CAPACITY + " mB", 148, 20, statusColor);
+
+		fontRendererObj.drawString(entity.storage.getEnergyStored() + " RF", 8, 36, statusColor);
+		drawRightAligned(StatCollector.translateToLocal("gui.condensate") + ": " + entity.waterTank.getFluidAmount()
+			+ " mB", 148, 36, statusColor);
+
+		int heatColor = built ? 0xFFAA00 : statusColor;
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.heat") + ": " + entity.heatPercent() + "%",
+			8, 52, heatColor);
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.efficiency") + ": " + entity.efficiencyPercent() + "%",
+			8, 64, heatColor);
+		fontRendererObj.drawString(StatCollector.translateToLocal("container.inventory"), 8, 72, 0x404040);
 	}
-	
-	protected void drawGuiContainerBackgroundLayer(float var1, int var2, int var3) {
+
+	private void drawRightAligned(String text, int rightX, int y, int color) {
+		int x = Math.max(8, rightX - fontRendererObj.getStringWidth(text));
+		fontRendererObj.drawString(text, x, y, color);
+	}
+
+	/** Legacy worlds saved a translated English message instead of its key. */
+	private String problemText(String problem) {
+		if (problem == null || problem.length() == 0 || "Casing Incomplete".equals(problem)) {
+			problem = "gui.casingIncomplete";
+		} else if ("The casing is not closed".equals(problem)) {
+			problem = "nc.multiblock.problem.casing";
+		}
+		return StatCollector.translateToLocal(problem);
+	}
+
+	protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
 		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-		Minecraft.getMinecraft().getTextureManager().bindTexture(bground);
-		this.drawTexturedModalRect(this.guiLeft, this.guiTop, 0, 0, this.xSize, this.ySize);
-		// Полоски гаснут, пока корпус не собран: так видно, что прогресса нет.
-		int dim = this.entity.completeBoolean() ? 0 : 60;
-		int steam = this.entity.tank.getFluidAmount() * 60 / TileHeatExchanger.TANK_CAPACITY;
-		if (!this.entity.completeBoolean()) steam = 0;
-		this.drawTexturedModalRect(this.guiLeft + 8, this.guiTop + 6 + 60 - steam, 176, 3 + 60 - steam + dim, 16, steam);
-		int energy = this.entity.storage.getEnergyStored() * 60 / TileHeatExchanger.CAPACITY;
-		if (!this.entity.completeBoolean()) energy = 0;
-		this.drawTexturedModalRect(this.guiLeft + 176 - 24, this.guiTop + 6 + 60 - energy, 176, 3 + 60 - energy + dim, 16, energy);
+		Minecraft.getMinecraft().getTextureManager().bindTexture(BACKGROUND);
+		drawTexturedModalRect(guiLeft, guiTop, 0, 0, xSize, ySize);
+		drawMeter(154, 20, 7, 44, entity.tank.getFluidAmount(), TileHeatExchanger.TANK_CAPACITY, 0xFF579AD3);
+		drawMeter(164, 20, 7, 44, entity.storage.getEnergyStored(), TileHeatExchanger.CAPACITY, 0xFFFFC04D);
+	}
+
+	/** Draw a small vertical fill gauge without relying on unrelated machine-slot artwork. */
+	private void drawMeter(int x, int y, int width, int height, int value, int capacity, int fillColor) {
+		int left = guiLeft + x;
+		int top = guiTop + y;
+		drawRect(left, top, left + width, top + height, 0xFF373737);
+		drawRect(left + 1, top + 1, left + width - 1, top + height - 1, 0xFF9B9B9B);
+		int innerHeight = height - 2;
+		int fill = capacity <= 0 ? 0 : (int) Math.min(innerHeight,
+			(long) innerHeight * Math.max(0, value) / capacity);
+		if (fill > 0) {
+			drawRect(left + 2, top + height - 1 - fill, left + width - 2, top + height - 1, fillColor);
+		}
 	}
 }
