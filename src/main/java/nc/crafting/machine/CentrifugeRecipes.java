@@ -57,10 +57,13 @@ public class CentrifugeRecipes extends NCRecipeHelper {
 			new String[] {"nickel_oxide", "bacro", null, null}, new int[] {72, 72, 0, 0}, 0.5D, 0.5D);
 
 		// Isotope separation, NAK coolant recovery and TBU conversion.
-		fluid(new String[] {"boron"}, new int[] {144},
-			new String[] {"boron11", "boron10", null, null}, new int[] {144, 48, 0, 0}, 1D, 1D);
-		fluid(new String[] {"lithium"}, new int[] {144},
-			new String[] {"lithium7", "lithium6", null, null}, new int[] {144, 48, 0, 0}, 1D, 1D);
+		// Upstream ratios use 12 boron nuggets and 10 lithium nuggets per batch.
+		fluid(new String[] {"boron"}, new int[] {NUGGET_VOLUME * 12},
+			new String[] {"boron11", "boron10", null, null},
+			new int[] {INGOT_VOLUME, NUGGET_VOLUME * 3, 0, 0}, 4D / 3D, 1D);
+		fluid(new String[] {"lithium"}, new int[] {NUGGET_VOLUME * 10},
+			new String[] {"lithium7", "lithium6", null, null},
+			new int[] {INGOT_VOLUME, NUGGET_VOLUME, 0, 0}, 10D / 9D, 1D);
 		addCoolantNAKRecipes();
 
 		fluid(new String[] {"thorium"}, new int[] {144},

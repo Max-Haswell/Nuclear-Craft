@@ -39,18 +39,25 @@ public class DecayPoolRecipes extends NCRecipeHelper {
 		decay("blockLithium", "blockBoron");
 		decay("blockBoron", "blockGraphite");
 
-		// Источники тепла пула распада (DecayPoolHeatSourceRecipes 2.19d):
-		// Sr-90 -> Zr, Pa-233 -> U-233, Ru-106 -> Pd, Pm-147 -> Sm,
-		// Eu-155 -> Gd. Палладий и гадолиний остаются необязательными
-		// выходами: рецепты появятся только если их добавит другая модификация.
-		dust(5, "dustZirconium");
+		// Item sources from DecayPoolHeatSourceRecipes (2.19d): Sr-90 -> Zr,
+		// Ru-106 -> Pd, Cs-137 -> Ba, Pm-147 -> Sm and Eu-155 -> Gd. The
+		// port falls back from dust to ingot exactly as the upstream handler.
+		decayDust(5, "Zirconium");
+		decayDust(7, "Palladium");
+		decayDust(8, "Barium");
+		decayDust(9, "Samarium");
+		decayDust(10, "Gadolinium");
+		// Keep the legacy Pa-233 conversion and radium/polonium decay recipes.
 		dust(4, "U233Base");
-		dust(7, "dustPalladium");
-		dust(9, "ingotSamarium");
-		dust(10, "dustGadolinium");
-		// Дополнительные старые преобразования пула для радия и полония.
 		dust(1, "dustLead");
 		dust(2, "dustLead");
+	}
+
+	/** Choose dust when available, otherwise the upstream ingot fallback. */
+	private void decayDust(int meta, String product) {
+		String output = "dust" + product;
+		if (net.minecraftforge.oredict.OreDictionary.getOres(output).isEmpty()) output = "ingot" + product;
+		dust(meta, output);
 	}
 
 	/** Пыль деления (метаданные) -> стабильный материал. */

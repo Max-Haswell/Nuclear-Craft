@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cpw.mods.fml.common.Loader;
+import nc.NuclearCraft;
 import nc.crafting.NCRecipeHelper;
 import nc.crafting.recipe.MachineRecipe;
 import nc.crafting.recipe.RecipeInput;
@@ -57,16 +58,26 @@ public class RockCrusherRecipes extends NCRecipeHelper {
 		ore("Magnesium");
 
 		// 2.19d stone recipes. In 1.7.10 these rock types are mod-provided.
-		addChanceOnlyRecipe(new String[] {"stoneGranite", "stoneGranitePolished"},
-			new String[] {"dustRhodochrosite", "dustRhodochrosite", "dustVilliaumite"},
-			new int[] {2, 2, 1}, new float[] {0.20F, 0.20F, 0.35F});
+		// The alternate flag changes granite/andesite only; QMD's coal
+		// substitution is specific to Soulless Sandstone in upstream.
+		if (NuclearCraft.rockCrusherAlternate) {
+			addChanceOnlyRecipe(new String[] {"stoneGranite", "stoneGranitePolished"},
+				new String[] {"dustRhodochrosite", "dustRhodochrosite", "dustVilliaumite"},
+				new int[] {2, 2, 1}, new float[] {0.20F, 0.20F, 0.35F});
+			addChanceOnlyRecipe(new String[] {"stoneAndesite", "stoneAndesitePolished"},
+				new String[] {"dustBeryllium", "dustBeryllium", "dustArsenic"},
+				new int[] {2, 2, 1}, new float[] {0.20F, 0.20F, 0.30F});
+		} else {
+			addChanceOnlyRecipe(new String[] {"stoneGranite", "stoneGranitePolished"},
+				new String[] {"dustRhodochrosite", "dustSulfur", "dustVilliaumite"},
+				new int[] {2, 2, 1}, new float[] {0.40F, 0.30F, 0.35F});
+			addChanceOnlyRecipe(new String[] {"stoneAndesite", "stoneAndesitePolished"},
+				new String[] {"dustBeryllium", "dustAlugentum", "dustArsenic"},
+				new int[] {2, 2, 1}, new float[] {0.40F, 0.30F, 0.30F});
+		}
 		addChanceOnlyRecipe(new String[] {"stoneDiorite", "stoneDioritePolished"},
 			new String[] {"dustZirconium", "dustFluorite", "dustCarobbiite"},
 			new int[] {2, 2, 1}, new float[] {0.50F, 0.45F, 0.70F});
-		String andesiteSecondary = Loader.isModLoaded("qmd") ? "dustCoal" : "dustAlugentum";
-		addChanceOnlyRecipe(new String[] {"stoneAndesite", "stoneAndesitePolished"},
-			new String[] {"dustBeryllium", andesiteSecondary, "dustArsenic"},
-			new int[] {2, 2, 1}, new float[] {0.40F, 0.30F, 0.30F});
 		String soullessSecondary = Loader.isModLoaded("qmd") ? "dustCoal" : "dustNichromite";
 		addChanceOnlyRecipe(new String[] {"blockSoullessSandstone", "blockSoullessSand"},
 			new String[] {"dustBarite", soullessSecondary, "dustDysprholminite"},

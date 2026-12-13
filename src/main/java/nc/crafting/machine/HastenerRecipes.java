@@ -17,25 +17,20 @@ public class HastenerRecipes extends NCRecipeHelper {
 	}
 
 	public void addRecipes() {
-		// Цепочка распада пыли деления (DecayHastenerRecipes в 2.19d):
-		// обогащённый протактинием торий даёт торий-уран, протактиний-233 —
-		// уран-233, продукты деления — стабильные металлы.
-		addRecipe(new ItemStack(NCItems.fissionDust, 1, 3), new ItemStack(NCItems.material, 1, 27));
-		addRecipe(new ItemStack(NCItems.fissionDust, 1, 4), new ItemStack(NCItems.material, 1, 28));
-		addRecipe(new ItemStack(NCItems.fissionDust, 1, 5), oreStack("dustZirconium", 1));
-		addRecipe(new ItemStack(NCItems.fissionDust, 1, 1), oreStack("dustLead", 1));
-		addRecipe(new ItemStack(NCItems.fissionDust, 1, 2), oreStack("dustLead", 1));
-		addRecipe(new ItemStack(NCItems.fissionDust, 1, 0), oreStack("dustLead", 1));
-		// Цезий-137 распадается в барий, а стронций-90 — в цирконий; бариевой
-		// пыли в порте нет, поэтому осадок у цезия — свинец, как у остальных
-		// тяжёлых продуктов деления.
-		addRecipe(new ItemStack(NCItems.fissionDust, 1, 8), oreStack("dustLead", 1));
-		// Additional decay products available in the 1.7.10 material registry.
-		if (OreDictionary.getOres("dustSamarium").isEmpty()) {
-			addRecipe("dustPromethium147", "ingotSamarium");
-		} else {
-			addRecipe("dustPromethium147", "dustSamarium");
-		}
+		// DecayHastenerRecipes from 2.19d. The fission-dust metadata follows
+		// the upstream decay products; optional stable metals are registered
+		// only when a matching 1.7.10 Ore Dictionary output exists.
+		addRecipe(new ItemStack(NCItems.fissionDust, 1, 3), new ItemStack(NCItems.fuel, 1, 5)); // TBP -> TBU
+		addRecipe(new ItemStack(NCItems.fissionDust, 1, 4), new ItemStack(NCItems.material, 1, 28)); // Pa-233 -> U-233
+		addFissionDustDecay(0, "Thallium");
+		addFissionDustDecay(1, "Lead");
+		addFissionDustDecay(2, "Lead");
+		addFissionDustDecay(5, "Zirconium");
+		addFissionDustDecay(7, "Palladium");
+		addFissionDustDecay(8, "Barium");
+		addFissionDustDecay(9, "Samarium");
+		addFissionDustDecay(10, "Gadolinium");
+
 		addRecipe("Bk247Base", "Am243Base");
 		addRecipe("Cf252Base", "dustThorium");
 
@@ -125,5 +120,13 @@ public class HastenerRecipes extends NCRecipeHelper {
     	
     	addRecipe(new ItemStack(NCItems.fuel, 1, 38), new ItemStack(NCItems.fuel, 1, 39));
     	addRecipe(new ItemStack(NCItems.fuel, 1, 47), new ItemStack(NCItems.fuel, 1, 49));
+	}
+
+	private void addFissionDustDecay(int inputMeta, String product) {
+		String outputOre = "dust" + product;
+		if (OreDictionary.getOres(outputOre).isEmpty()) outputOre = "ingot" + product;
+		if (!OreDictionary.getOres(outputOre).isEmpty()) {
+			addRecipe(new ItemStack(NCItems.fissionDust, 1, inputMeta), outputOre);
+		}
 	}
 }

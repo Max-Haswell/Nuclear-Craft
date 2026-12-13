@@ -270,6 +270,7 @@ public class NuclearCraft {
 	public static int manufactoryLogPlanks;
 	public static int manufactoryPlankSticks;
 	public static int rockCrusherSpeed;
+	public static boolean rockCrusherAlternate;
 	public static int centrifugeSpeed;
 	public static int centrifugeEfficiency;
 	public static int chemicalReactorSpeed;

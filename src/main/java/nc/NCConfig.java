@@ -118,6 +118,8 @@ public final class NCConfig {
 	// Rock Crusher (дробилка камня)
 	NuclearCraft.rockCrusherSpeed = config.getInt("Rock Crusher Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.rockCrusherEfficiency = config.getInt("Rock Crusher Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.rockCrusherAlternate = config.getBoolean("Rock Crusher Alternate Recipes", "1.0: RF Machines", false,
+		"Использовать альтернативные рецепты гранита и андезита из upstream NuclearCraft.");
 	NuclearCraft.centrifugeSpeed = config.getInt("Centrifuge Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.centrifugeEfficiency = config.getInt("Centrifuge Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.chemicalReactorSpeed = config.getInt("Chemical Reactor Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");

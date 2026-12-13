@@ -161,8 +161,35 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 			new String[] {"ingotVividAlloy"}, 1);
 		// Melodic Alloy's chorus-fruit recipe has no 1.7.10 equivalent.
 
+		// Upstream also offers Zirconium and Graphite compounds for fission
+		// materials. Most 1.7.10 packs do not expose those ingot/dust/result
+		// Ore Dictionary names, so these recipes are added only when all forms
+		// are genuinely provided by another mod.
+		addFissionAlloyRecipes();
+
 		// Ферробор и сталь нужны турбине; сталь теперь получается из графита,
 		// угля или кокса в количествах, совпадающих с upstream-рецептами.
+	}
+
+	private void addFissionAlloyRecipes() {
+		String[] fissionMaterials = {
+			"Uranium233", "Uranium235", "Uranium238", "Neptunium236", "Neptunium237",
+			"Plutonium238", "Plutonium239", "Plutonium241", "Plutonium242",
+			"Americium241", "Americium242", "Americium243", "Curium243", "Curium245",
+			"Curium246", "Curium247", "Berkelium247", "Berkelium248", "Californium249",
+			"Californium250", "Californium251", "Californium252", "TBU", "LEU233", "HEU233",
+			"LEU235", "HEU235", "LEN236", "HEN236", "LEP239", "HEP239", "LEP241",
+			"HEP241", "MIX239", "MIX241", "LEA242", "HEA242", "LECm243", "HECm243",
+			"LECm245", "HECm245", "LECm247", "HECm247", "LEB248", "HEB248", "LECf249",
+			"HECf249", "LECf251", "HECf251"
+		};
+		for (int i = 0; i < fissionMaterials.length; i++) {
+			String material = fissionMaterials[i];
+			addOptionalIngotIngotAlloy(1, new String[] {"ingot" + material},
+				1, new String[] {"ingotZirconium"}, new String[] {"ingot" + material + "ZA"}, 1);
+			addOptionalIngotIngotAlloy(1, new String[] {"ingot" + material},
+				1, new String[] {"ingotGraphite"}, new String[] {"ingot" + material + "Carbide"}, 1);
+		}
 	}
 	
 	/**
