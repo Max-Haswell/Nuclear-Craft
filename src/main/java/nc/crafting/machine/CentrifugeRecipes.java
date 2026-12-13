@@ -121,25 +121,52 @@ public class CentrifugeRecipes extends NCRecipeHelper {
 	}
 
 	private void addCoolantNAKRecipes() {
-		coolant("redstone", 1000);
-		coolant("quartz", 4662);
-		coolant("gold", 576);
-		coolant("glowstone", 1750);
-		coolant("lapis", 5994);
-		coolant("diamond", 2664);
+		// Retain the 1.7.10-only fluid IDs for existing saves and integrations.
 		coolant("liquidhelium", 500);
 		coolant("ender", 1000);
-		coolant("cryotheum", 1000);
-		coolant("iron", 576);
-		coolant("emerald", 1998);
-		coolant("copper", 576);
-		coolant("tin", 576);
-		coolant("magnesium", 576);
+
+		// Full 2.19d coolant list with upstream volumes and process multipliers.
+		coolantUpstream("iron", 144);
+		coolantUpstream("redstone", 200);
+		coolantUpstream("quartz", 1332);
+		coolantUpstream("obsidian", 360);
+		coolantUpstream("nether_brick", 360);
+		coolantUpstream("glowstone", 500);
+		coolantUpstream("lapis", 1332);
+		coolantUpstream("gold", 144);
+		coolantUpstream("prismarine", 144);
+		coolantUpstream("slime", 288);
+		coolantUpstream("end_stone", 360);
+		coolantUpstream("purpur", 360);
+		coolantUpstream("diamond", 666);
+		coolantUpstream("emerald", 666);
+		coolantUpstream("copper", 144);
+		coolantUpstream("tin", 144);
+		coolantUpstream("lead", 144);
+		coolantUpstream("boron", 144);
+		coolantUpstream("lithium", 144);
+		coolantUpstream("magnesium", 144);
+		coolantUpstream("manganese", 144);
+		coolantUpstream("aluminum", 144);
+		coolantUpstream("silver", 144);
+		coolantUpstream("fluorite", 1332);
+		coolantUpstream("villiaumite", 1332);
+		coolantUpstream("carobbiite", 1332);
+		coolantUpstream("arsenic", 1332);
+		coolantUpstream("liquid_nitrogen", 250);
+		coolantUpstream("liquid_helium", 250);
+		coolantUpstream("enderium", 144);
+		coolantUpstream("cryotheum", 250);
 	}
 
 	private void coolant(String name, int productAmount) {
 		fluid(new String[] {name + "_nak"}, new int[] {576},
 			new String[] {name, "nak", null, null}, new int[] {productAmount, 576, 0, 0}, 2D, 1D);
+	}
+
+	private void coolantUpstream(String name, int productAmount) {
+		fluid(new String[] {name + "_nak"}, new int[] {144},
+			new String[] {name, "nak", null, null}, new int[] {productAmount, 144, 0, 0}, 0.5D, 1D);
 	}
 
 	private void addFuelIsotopeRecipes(String suffix, String element, int fertile, int... fissiles) {

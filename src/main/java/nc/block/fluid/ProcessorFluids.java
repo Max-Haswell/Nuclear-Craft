@@ -86,6 +86,10 @@ public final class ProcessorFluids {
 		add("sodium_sulfide", FluidLiquid.OPAQUE, 0x9A8B0B, 5000, 1200, 8000);
 		add("potassium_sulfide", FluidLiquid.OPAQUE, 0x917C34, 5000, 1200, 8000);
 		add("chromium", FluidLiquid.OPAQUE, 0xE7E7E7, 5000, 1300, 8000);
+		add("nichrome", FluidLiquid.OPAQUE, 0x5F6958, 5000, 1300, 8000);
+		add("molybdenum", FluidLiquid.OPAQUE, 0xBCC5E4, 5000, 1300, 8000);
+		add("hastelloy", FluidLiquid.OPAQUE, 0x8F9C9D, 5000, 1300, 8000);
+		add("lead_platinum", FluidLiquid.OPAQUE, 0x415B60, 5000, 1300, 8000);
 		add("silicon", FluidLiquid.OPAQUE, 0x676767, 3000, 1400, 5000);
 		add("bacro", FluidLiquid.OPAQUE, 0x5E615E, 5000, 1200, 8000);
 		add("baalo", FluidLiquid.OPAQUE, 0x857958, 5000, 1200, 8000);
@@ -169,6 +173,30 @@ public final class ProcessorFluids {
 		addCoolant("tin", 0xD9DDF0);
 		addCoolant("magnesium", 0xEED5E1);
 
+		// Remaining upstream 2.19d pairs. The legacy "liquidhelium" and
+		// "ender" IDs above stay registered for existing 1.7.10 worlds.
+		addCoolant("obsidian", 0x1C1828);
+		addCoolant("nether_brick", 0x271317);
+		addCoolant("prismarine", 0x70A695);
+		addCoolant("slime", 0x79C865);
+		addCoolant("end_stone", 0xE7E9B3);
+		addCoolant("purpur", 0xA979A9);
+		addCoolant("lead", 0x3F4C4C);
+		addCoolant("boron", 0x7D7D7D);
+		addCoolant("lithium", 0xEFEFEF);
+		addCoolant("manganese", 0x99A1CA);
+		addCoolant("aluminum", 0xB5ECD5);
+		addCoolant("silver", 0xE2DAF6);
+		addCoolant("fluorite", 0x8AB492);
+		addCoolant("villiaumite", 0xB06C56);
+		addCoolant("carobbiite", 0x95A251);
+		addCoolant("arsenic", 0x818475);
+		addCoolant("liquid_nitrogen", 0x31C23A);
+		// In 1.7.10 the canonical upstream liquid_helium input resolves to
+		// NuclearCraft.liquidHelium; only its new NaK product needs registering.
+		addCoolantNAKOnly("liquid_helium", 0xF3433D);
+		addCoolant("enderium", 0x0B5B5C);
+
 		// Fuel fluids used by the upstream isotope-centrifuging and reprocessing recipes.
 		addFuel("tbu", 0x272727);
 		addFuel("leu_233", 0x1D321B); addFuel("heu_233", 0x123B0D);
@@ -213,6 +241,10 @@ public final class ProcessorFluids {
 
 	private static void addCoolant(String name, int color) {
 		add(name, FluidLiquid.OPAQUE, color, 2500, 1300, 2500);
+		addCoolantNAKOnly(name, color);
+	}
+
+	private static void addCoolantNAKOnly(String name, int color) {
 		add(name + "_nak", FluidLiquid.LIQUID, lighten(color, 25), 1000, 500, 900);
 	}
 
