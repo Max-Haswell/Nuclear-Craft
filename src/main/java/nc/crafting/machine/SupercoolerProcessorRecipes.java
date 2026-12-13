@@ -46,16 +46,18 @@ public class SupercoolerProcessorRecipes extends NCRecipeHelper {
 		// liquidhelium отображается на существующий ID 1.7.10 NuclearCraft.liquidHelium.
 		addFluidRecipe(NuclearCraft.helium, bucket * 8, NuclearCraft.liquidHelium, 25, 1D, 1D);
 		addFluidRecipe(NuclearCraft.nitrogen, bucket * 8, NuclearCraft.liquidNitrogen, 25, 0.5D, 0.5D);
+		addFluidRecipe(FluidRegistry.getFluid("emergency_coolant_heated"), bucket / 4,
+			FluidRegistry.getFluid("emergency_coolant"), bucket / 4, 0.25D, 1D);
 
 		Fluid water = FluidRegistry.getFluid("water");
 		Fluid ice = FluidRegistry.getFluid("ice");
 		if (water != null) {
 			if (ice != null) {
-				addFluidRecipe(water, bucket, ice, bucket, 0.25D, 0.5D);
+				addFluidRecipe(water, bucket / 4, ice, bucket / 4, 0.25D, 0.5D);
 			} else {
-				// В Forge 1.7.10 нет стандартного fluid ID для льда. Сохраняем
-				// преобразование воды в лёд как предметный выход этого fluid-процесса.
-				fluidRecipes.add(new FluidRecipe(new FluidStack(water, bucket), null,
+				// Если другой мод блокирует регистрацию fluid ID "ice", сохраним
+				// преобразование upstream в обычный блок льда.
+				fluidRecipes.add(new FluidRecipe(new FluidStack(water, bucket / 4), null,
 					new ItemStack(Blocks.ice, 1), 0.25D, 0.5D));
 			}
 		}

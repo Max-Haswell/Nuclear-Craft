@@ -37,6 +37,12 @@ public final class ProcessorFluids {
 		add("chlorine", FluidLiquid.GAS, 0xB4C45A, -20, 300, 100);
 		add("nitrogen", FluidLiquid.GAS, 0x7CC37B, -20, 300, 100);
 		add("diborane", FluidLiquid.GAS, 0xCC6E8C, -20, 300, 100);
+
+		// The Electrolyser's cryogenic products and coolant regeneration use
+		// upstream 2.19d fluid IDs and physical properties.
+		add("ice", FluidLiquid.LIQUID, 0xAFF1FF, 1000, 250, 2000);
+		add("emergency_coolant", FluidLiquid.LIQUID, 0x6DD0E7, 2000, 250, 2000);
+		add("emergency_coolant_heated", FluidLiquid.LIQUID, 0xCDBEE7, 2000, 400, 1500, 7);
 		add("ammonia", FluidLiquid.GAS, 0x7AC3A0, -20, 300, 100);
 		add("carbon_dioxide", FluidLiquid.GAS, 0x5C635A, -20, 300, 100);
 		add("carbon_monoxide", FluidLiquid.GAS, 0x4C5649, -20, 300, 100);
@@ -47,6 +53,9 @@ public final class ProcessorFluids {
 		add("boric_acid", FluidLiquid.LIQUID, 0x696939, 1100, 300, 1000);
 		add("methanol", FluidLiquid.LIQUID, 0x71524C, 800, 300, 800);
 		add("beryllium", FluidLiquid.OPAQUE, 0xD4DBC2, 2500, 1300, 1800);
+		// Molten rare-earth products from the upstream hodybef_vapor electrolyser recipe.
+		add("holmium", FluidLiquid.OPAQUE, 0xDCB49C, 5000, 1200, 8000, 10);
+		add("dysprosium", FluidLiquid.OPAQUE, 0xC381E4, 5000, 1200, 8000, 10);
 		add("sulfur", FluidLiquid.OPAQUE, 0xDEDE7A, 1800, 400, 1800);
 		add("carbon", FluidLiquid.OPAQUE, 0x202020, 1800, 1500, 2000);
 		add("manganese", FluidLiquid.OPAQUE, 0x7284CC, 2500, 1400, 2000);
@@ -257,10 +266,16 @@ public final class ProcessorFluids {
 
 	/** Only register blocks and buckets for fluids we own; foreign registry entries are reused as-is. */
 	private static Fluid add(String name, int kind, int color, int density, int temperature, int viscosity) {
+		return add(name, kind, color, density, temperature, viscosity, 0);
+	}
+
+	private static Fluid add(String name, int kind, int color, int density, int temperature,
+			int viscosity, int luminosity) {
 		Fluid fluid = FluidRegistry.getFluid(name);
 		if (fluid != null) return fluid;
 
 		FluidLiquid candidate = new FluidLiquid(name, kind, color, density, temperature, viscosity);
+		candidate.setLuminosity(luminosity);
 		if (!FluidRegistry.registerFluid(candidate)) return FluidRegistry.getFluid(name);
 		Material material = kind == FluidLiquid.GAS
 			? NuclearCraft.gasMaterial.setReplaceable()

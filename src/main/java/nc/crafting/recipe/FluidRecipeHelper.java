@@ -44,6 +44,8 @@ public final class FluidRecipeHelper {
 	public static Fluid fluid(String name) {
 		if (name == null) return null;
 		if ("water".equals(name)) return FluidRegistry.WATER != null ? FluidRegistry.WATER : FluidRegistry.getFluid("water");
+		if ("le_water".equals(name)) return NuclearCraft.lightWater;
+		if ("he_water".equals(name)) return NuclearCraft.semiHeavyWater;
 		if ("heavywater".equals(name) || "heavy_water".equals(name)) return NuclearCraft.heavyWater;
 		if ("sulfuric_acid".equals(name)) return NuclearCraft.sulfuricAcid;
 		if ("hydrofluoric_acid".equals(name)) return NuclearCraft.hydrofluoricAcid;

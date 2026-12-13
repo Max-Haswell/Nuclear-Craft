@@ -12,6 +12,10 @@ import net.minecraft.item.ItemStack;
 
 /** Item compatibility recipe and upstream liquid electrolysis recipes. */
 public class ElectrolyserRecipes extends NCRecipeHelper {
+	private static final int BUCKET_VOLUME = 1000;
+	private static final int INGOT_VOLUME = 144;
+	private static final int GEM_VOLUME = 666;
+
 	private static final ElectrolyserRecipes recipes = new ElectrolyserRecipes();
 	private List<FluidProcessRecipe> liquidRecipes;
 
@@ -31,18 +35,38 @@ public class ElectrolyserRecipes extends NCRecipeHelper {
 		addRecipe(new ItemStack(NCItems.fuel, 12, 45), new ItemStack(NCItems.fuel, 4, 35),
 			new ItemStack(NCItems.fuel, 4, 36), new ItemStack(NCItems.fuel, 3, 36), new ItemStack(NCItems.fuel, 1, 37));
 
-		fluid(new String[] {"water"}, new int[] {1000},
-			new String[] {"hydrogen", "deuterium", "oxygen", null}, new int[] {950, 50, 500, 0}, 1.5D, 1D);
-		fluid(new String[] {"hydrofluoric_acid"}, new int[] {1000},
-			new String[] {"hydrogen", "fluorine", null, null}, new int[] {500, 500, 0, 0}, 1D, 0.5D);
-		fluid(new String[] {"naoh"}, new int[] {666},
-			new String[] {"sodium", "water", "oxygen", null}, new int[] {144, 1000, 500, 0}, 1.5D, 1.5D);
-		fluid(new String[] {"koh"}, new int[] {666},
-			new String[] {"potassium", "water", "oxygen", null}, new int[] {144, 1000, 500, 0}, 1.5D, 1.5D);
-		fluid(new String[] {"alumina"}, new int[] {144},
-			new String[] {"aluminum", "oxygen", null, null}, new int[] {288, 3000, 0, 0}, 2D, 1D);
-		fluid(new String[] {"heavywater"}, new int[] {1000},
-			new String[] {"deuterium", "tritium", "oxygen", null}, new int[] {950, 50, 500, 0}, 1.5D, 1D);
+		// Ten compatible processor recipes from upstream 2.19d. The upstream
+		// le/he/heavy-water IDs map to this port's light/semi-heavy/heavy fluids.
+		fluid(new String[] {"water"}, new int[] {BUCKET_VOLUME / 2},
+			new String[] {"hydrogen", "oxygen", null, null},
+			new int[] {BUCKET_VOLUME / 2, BUCKET_VOLUME / 4, 0, 0}, 1D, 1D);
+		fluid(new String[] {"le_water"}, new int[] {BUCKET_VOLUME / 2},
+			new String[] {"hydrogen", "deuterium", "oxygen", null},
+			new int[] {3 * BUCKET_VOLUME / 8, BUCKET_VOLUME / 8, BUCKET_VOLUME / 4, 0}, 1D, 1D);
+		fluid(new String[] {"he_water"}, new int[] {BUCKET_VOLUME / 2},
+			new String[] {"hydrogen", "deuterium", "oxygen", null},
+			new int[] {BUCKET_VOLUME / 4, BUCKET_VOLUME / 4, BUCKET_VOLUME / 4, 0}, 1D, 1D);
+		fluid(new String[] {"heavy_water"}, new int[] {BUCKET_VOLUME / 2},
+			new String[] {"deuterium", "oxygen", null, null},
+			new int[] {BUCKET_VOLUME / 2, BUCKET_VOLUME / 4, 0, 0}, 1D, 1D);
+		fluid(new String[] {"hydrofluoric_acid"}, new int[] {BUCKET_VOLUME / 4},
+			new String[] {"hydrogen", "fluorine", null, null},
+			new int[] {BUCKET_VOLUME / 4, BUCKET_VOLUME / 4, 0, 0}, 1D, 1D);
+		fluid(new String[] {"naoh"}, new int[] {GEM_VOLUME / 2},
+			new String[] {"sodium", "water", "oxygen", null},
+			new int[] {INGOT_VOLUME / 2, BUCKET_VOLUME / 4, BUCKET_VOLUME / 8, 0}, 1D, 1D);
+		fluid(new String[] {"koh"}, new int[] {GEM_VOLUME / 2},
+			new String[] {"potassium", "water", "oxygen", null},
+			new int[] {INGOT_VOLUME / 2, BUCKET_VOLUME / 4, BUCKET_VOLUME / 8, 0}, 1D, 1D);
+		fluid(new String[] {"alumina"}, new int[] {INGOT_VOLUME / 2},
+			new String[] {"aluminum", "oxygen", null, null},
+			new int[] {INGOT_VOLUME, BUCKET_VOLUME * 3 / 4, 0, 0}, 2D, 1D);
+		fluid(new String[] {"ammonium_bisulfate_solution"}, new int[] {GEM_VOLUME},
+			new String[] {"ammonium_persulfate_solution", "hydrogen", null, null},
+			new int[] {GEM_VOLUME / 2, BUCKET_VOLUME / 2, 0, 0}, 1D, 1D);
+		fluid(new String[] {"hodybef_vapor"}, new int[] {BUCKET_VOLUME / 4},
+			new String[] {"holmium", "dysprosium", "beryllium", "fluorine"},
+			new int[] {INGOT_VOLUME / 4, INGOT_VOLUME / 4, INGOT_VOLUME / 2, BUCKET_VOLUME * 3 / 2}, 2D, 1D);
 
 		addElementFluorideRecipes("thorium", "uranium", "plutonium");
 		addIsotopeFluorideRecipes("thorium", 230);
@@ -54,13 +78,16 @@ public class ElectrolyserRecipes extends NCRecipeHelper {
 		addIsotopeFluorideRecipes("berkelium", 247, 248);
 		addIsotopeFluorideRecipes("californium", 249, 250, 251, 252);
 
-		fluid(new String[] {"fuel_tbu_fluoride"}, new int[] {144},
-			new String[] {"fuel_tbu", "fluorine", null, null}, new int[] {144, 1000, 0, 0}, 0.5D, 1D);
-		fluid(new String[] {"depleted_fuel_tbu_fluoride"}, new int[] {144},
-			new String[] {"depleted_fuel_tbu", "fluorine", null, null}, new int[] {144, 1000, 0, 0}, 0.5D, 1D);
+		fluid(new String[] {"fuel_tbu_fluoride"}, new int[] {INGOT_VOLUME / 2},
+			new String[] {"fuel_tbu", "fluorine", null, null},
+			new int[] {INGOT_VOLUME / 2, BUCKET_VOLUME / 2, 0, 0}, 0.5D, 1D);
+		fluid(new String[] {"depleted_fuel_tbu_fluoride"}, new int[] {INGOT_VOLUME / 2},
+			new String[] {"depleted_fuel_tbu", "fluorine", null, null},
+			new int[] {INGOT_VOLUME / 2, BUCKET_VOLUME / 2, 0, 0}, 0.5D, 1D);
 		addFissionFuelFluorideRecipes("eu", 233, 235);
 		addFissionFuelFluorideRecipes("en", 236);
 		addFissionFuelFluorideRecipes("ep", 239, 241);
+		addFissionMixFluorideRecipes(239, 241);
 		addFissionFuelFluorideRecipes("ea", 242);
 		addFissionFuelFluorideRecipes("ecm", 243, 245, 247);
 		addFissionFuelFluorideRecipes("eb", 248);
@@ -69,16 +96,18 @@ public class ElectrolyserRecipes extends NCRecipeHelper {
 
 	private void addElementFluorideRecipes(String... elements) {
 		for (String element : elements) {
-			fluid(new String[] {element + "_fluoride"}, new int[] {144},
-				new String[] {element, "fluorine", null, null}, new int[] {144, 1000, 0, 0}, 0.5D, 1D);
+			fluid(new String[] {element + "_fluoride"}, new int[] {INGOT_VOLUME / 2},
+				new String[] {element, "fluorine", null, null},
+				new int[] {INGOT_VOLUME / 2, BUCKET_VOLUME / 2, 0, 0}, 0.5D, 1D);
 		}
 	}
 
 	private void addIsotopeFluorideRecipes(String element, int... isotopes) {
 		for (int isotope : isotopes) {
 			String name = element + "_" + isotope;
-			fluid(new String[] {name + "_fluoride"}, new int[] {144},
-				new String[] {name, "fluorine", null, null}, new int[] {144, 1000, 0, 0}, 0.5D, 1D);
+			fluid(new String[] {name + "_fluoride"}, new int[] {INGOT_VOLUME / 2},
+				new String[] {name, "fluorine", null, null},
+				new int[] {INGOT_VOLUME / 2, BUCKET_VOLUME / 2, 0, 0}, 0.5D, 1D);
 		}
 	}
 
@@ -87,10 +116,25 @@ public class ElectrolyserRecipes extends NCRecipeHelper {
 		for (int isotope : isotopes) {
 			for (String form : forms) {
 				String fuel = form + suffix + "_" + isotope;
-				fluid(new String[] {fuel + "_fluoride"}, new int[] {144},
-					new String[] {fuel, "fluorine", null, null}, new int[] {144, 1000, 0, 0}, 0.5D, 1D);
+				fluid(new String[] {fuel + "_fluoride"}, new int[] {INGOT_VOLUME / 2},
+					new String[] {fuel, "fluorine", null, null},
+					new int[] {INGOT_VOLUME / 2, BUCKET_VOLUME / 2, 0, 0}, 0.5D, 1D);
 			}
 		}
+	}
+
+	private void addFissionMixFluorideRecipes(int... isotopes) {
+		for (int isotope : isotopes) {
+			String fuel = "fuel_mix_" + isotope;
+			addFuelFluorideRecipe(fuel);
+			addFuelFluorideRecipe("depleted_" + fuel);
+		}
+	}
+
+	private void addFuelFluorideRecipe(String fuel) {
+		fluid(new String[] {fuel + "_fluoride"}, new int[] {INGOT_VOLUME / 2},
+			new String[] {fuel, "fluorine", null, null},
+			new int[] {INGOT_VOLUME / 2, BUCKET_VOLUME / 2, 0, 0}, 0.5D, 1D);
 	}
 
 	private void fluid(String[] inputs, int[] inputAmounts, String[] outputs, int[] outputAmounts,

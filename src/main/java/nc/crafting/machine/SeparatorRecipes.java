@@ -34,8 +34,15 @@ public class SeparatorRecipes extends NCRecipeHelper {
 		fuel("C245", "Cm246", "Cm245");
 		fuel("C247", "Cm246", "Cm247");
 		
-		recipe("ingotUranium", "U238Base", 2, "tinyU235Base", 2);
-		recipe("dustUranium", "U238Base", 2, "tinyU235Base", 2);
+		// Natural isotope separation uses the exact 2.19d input/output ratios.
+		isotopeRecipe("ingotUranium", 10, "U238Base", 9, "U235Base", 1);
+		isotopeRecipe("dustUranium", 10, "U238Base", 9, "U235Base", 1);
+		isotopeRecipe("ingotUraniumOxide", 10, "U238Oxide", 9, "U235Oxide", 1);
+		isotopeRecipe("dustUraniumOxide", 10, "U238Oxide", 9, "U235Oxide", 1);
+		isotopeRecipe("ingotLithium", 10, "Li7", 9, "Li6", 1);
+		isotopeRecipe("dustLithium", 10, "Li7", 9, "Li6", 1);
+		isotopeRecipe("ingotBoron", 12, "B11", 9, "B10", 3);
+		isotopeRecipe("dustBoron", 12, "B11", 9, "B10", 3);
 		
 		recipe("ingotYellorium", "U238Base", "tinyU235Base");
 		recipe("dustYellorium", "U238Base", "tinyU235Base");
@@ -45,17 +52,8 @@ public class SeparatorRecipes extends NCRecipeHelper {
 		recipe("ingotThorium", "Th232Base", 2, "tinyTh230Base", 2);
 		recipe("dustThorium", "Th232Base", 2, "tinyTh230Base", 2);
 		
-		recipe("ingotUraniumOxide", "U238Oxide", 2, "tinyU235Oxide", 2);
-		recipe("dustUraniumOxide", "U238Oxide", 2, "tinyU235Oxide", 2);
-		
 		recipe("ingotThoriumOxide", "Th232Oxide", 2, "tinyTh230Oxide", 2);
 		recipe("dustThoriumOxide", "Th232Oxide", 2, "tinyTh230Oxide", 2);
-		
-		recipe("ingotLithium", "Li7", "tinyLi6", 2);
-		recipe("dustLithium", "Li7", "tinyLi6", 2);
-		
-		recipe("ingotBoron", "B11", "tinyB10", 3);
-		recipe("dustBoron", "B11", "tinyB10", 3);
 	}
 	
 	public void recipe(String in, String out1, int num1, String out2, int num2) {
@@ -73,16 +71,22 @@ public class SeparatorRecipes extends NCRecipeHelper {
 	public void recipe(String in, String out1, String out2) {
 		addRecipe(in, out1, out2);
 	}
+
+	/** Add an isotope-separation recipe with the upstream-sized input stack. */
+	private void isotopeRecipe(String in, int inputAmount, String out1, int amount1,
+			String out2, int amount2) {
+		addRecipe(oreStack(in, inputAmount), oreStack(out1, amount1), oreStack(out2, amount2));
+	}
 	
 	public void fuel(String fuel, String fertile, String fissile) {
 		recipe("LE" + fuel, fertile + "Base", 8, fissile + "Base", 1);
-		recipe("HE" + fuel, fertile + "Base", 5, fissile + "Base", 4);
+		recipe("HE" + fuel, fertile + "Base", 6, fissile + "Base", 3);
 		recipe("LE" + fuel + "Cell", fertile + "Base", 8, fissile + "Base", 1);
-		recipe("HE" + fuel + "Cell", fertile + "Base", 5, fissile + "Base", 4);
+		recipe("HE" + fuel + "Cell", fertile + "Base", 6, fissile + "Base", 3);
 		
 		recipe("LE" + fuel + "Oxide", fertile + "Oxide", 8, fissile + "Oxide", 1);
-		recipe("HE" + fuel + "Oxide", fertile + "Oxide", 5, fissile + "Oxide", 4);
+		recipe("HE" + fuel + "Oxide", fertile + "Oxide", 6, fissile + "Oxide", 3);
 		recipe("LE" + fuel + "CellOxide", fertile + "Oxide", 8, fissile + "Oxide", 1);
-		recipe("HE" + fuel + "CellOxide", fertile + "Oxide", 5, fissile + "Oxide", 4);
+		recipe("HE" + fuel + "CellOxide", fertile + "Oxide", 6, fissile + "Oxide", 3);
 	}
 }
