@@ -3,6 +3,7 @@ package nc.crafting.machine;
 import nc.crafting.NCRecipeHelper;
 import nc.item.NCItems;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.oredict.OreDictionary;
 
 public class HastenerRecipes extends NCRecipeHelper {
 
@@ -29,10 +30,19 @@ public class HastenerRecipes extends NCRecipeHelper {
 		// пыли в порте нет, поэтому осадок у цезия — свинец, как у остальных
 		// тяжёлых продуктов деления.
 		addRecipe(new ItemStack(NCItems.fissionDust, 1, 8), oreStack("dustLead", 1));
-		addRecipe("U238Base", "Th230Base");
+		// Additional decay products available in the 1.7.10 material registry.
+		if (OreDictionary.getOres("dustSamarium").isEmpty()) {
+			addRecipe("dustPromethium147", "ingotSamarium");
+		} else {
+			addRecipe("dustPromethium147", "dustSamarium");
+		}
+		addRecipe("Bk247Base", "Am243Base");
+		addRecipe("Cf252Base", "dustThorium");
+
+		addRecipe("U238Base", "dustRadium");
 		addRecipe("U235Base", "dustLead");
-		addRecipe("U233Base", "dustLead");
-		addRecipe("Pu238Base", "Th230Base");
+		addRecipe("U233Base", "dustBismuth");
+		addRecipe("Pu238Base", "dustLead");
 		addRecipe("Pu239Base", "U235Base");
 		addRecipe("Pu242Base", "U238Base");
 		addRecipe("Pu241Base", "Np237Base");
@@ -49,10 +59,10 @@ public class HastenerRecipes extends NCRecipeHelper {
 		addRecipe("tinyTh232Base", "dustTinyLead");
 		addRecipe("tinyTh230Base", "dustTinyLead");
 		
-		addRecipe("U238Oxide", "Th230Oxide");
+		addRecipe("U238Oxide", "dustRadium");
 		addRecipe("U235Oxide", "dustLead");
-		addRecipe("U233Oxide", "dustLead");
-		addRecipe("Pu238Oxide", "Th230Oxide");
+		addRecipe("U233Oxide", "dustBismuth");
+		addRecipe("Pu238Oxide", "dustLead");
 		addRecipe("Pu239Oxide", "U235Oxide");
 		addRecipe("Pu242Oxide", "U238Oxide");
 		addRecipe("Pu241Oxide", "Np237Oxide");
@@ -69,10 +79,10 @@ public class HastenerRecipes extends NCRecipeHelper {
 		addRecipe("tinyTh232Oxide", "dustTinyLead");
 		addRecipe("tinyTh230Oxide", "dustTinyLead");
     	
-		addRecipe("Np236Base", "dustLead");
+		addRecipe("Np236Base", "dustThorium");
 		addRecipe("Np237Base", "U233Base");
 		addRecipe("Am241Base", "Np237Base");
-		addRecipe("Am242Base", "Th230Base");
+		addRecipe("Am242Base", "dustLead");
 		addRecipe("Am243Base", "Pu239Base");
 		addRecipe("Cm243Base", "Pu239Base");
 		addRecipe("Cm245Base", "Pu241Base");
@@ -91,10 +101,10 @@ public class HastenerRecipes extends NCRecipeHelper {
 		addRecipe("tinyCm247Base", "tinyAm243Base");
 		addRecipe("tinyCf250Base", "tinyCm246Base");
 		
-		addRecipe("Np236Oxide", "dustLead");
+		addRecipe("Np236Oxide", "dustThorium");
 		addRecipe("Np237Oxide", "U233Oxide");
 		addRecipe("Am241Oxide", "Np237Oxide");
-		addRecipe("Am242Oxide", "Th230Oxide");
+		addRecipe("Am242Oxide", "dustLead");
 		addRecipe("Am243Oxide", "Pu239Oxide");
 		addRecipe("Cm243Oxide", "Pu239Oxide");
 		addRecipe("Cm245Oxide", "Pu241Oxide");
