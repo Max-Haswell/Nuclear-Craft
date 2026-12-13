@@ -35,7 +35,7 @@ public class CrystallizerRecipes extends NCRecipeHelper {
 		super(1, 1);
 	}
 
-	public static final NCRecipeHelper instance() {
+	public static final CrystallizerRecipes instance() {
 		return recipes;
 	}
 
