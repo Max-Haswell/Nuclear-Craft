@@ -51,6 +51,10 @@ public final class EnricherFluids {
 		addFluid("dysprholminite_water", waterBlend(0x454215, 0.5F), FluidLiquid.LIQUID, 1000, 300, 1000);
 		// Upstream makes hodybeso_solution in ChemicalReactorRecipes, not in the Enricher.
 
+		// Additional crystallizer inputs used by the silicon-carbide chain.
+		addFluid("orthosilicic_acid", 0xB8B8B8, FluidLiquid.LIQUID, 1300, 300, 1000);
+		addFluid("sic_vapor", 0x78746A, FluidLiquid.GAS, 100, 1500, 200);
+
 		// Additional products used by the Extractor processor recipes.
 		addFluid("helium_3", 0xCBBB67, FluidLiquid.GAS, -20, 300, 100);
 		addFluid("cocoa_butter", 0xF6EEBF, FluidLiquid.LIQUID, 1200, 320, 3000);

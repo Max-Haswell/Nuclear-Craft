@@ -43,7 +43,8 @@ public class ManufactoryRecipes extends NCRecipeHelper {
 		// --- уголь и графит ---
 		addRecipe(new ItemStack(Items.coal, 1, 0), oreStack("dustCoal", 1));
 		addRecipe(oreStack("dustCoal", 1), oreStack("dustGraphite", 1));
-		addRecipe(new ItemStack(Items.coal, 1, 1), oreStack("dustCoal", 1));
+		String charcoalDust = OreDictionary.getOres("dustCharcoal").isEmpty() ? "dustCoal" : "dustCharcoal";
+		addRecipe(new ItemStack(Items.coal, 1, 1), oreStack(charcoalDust, 1));
 		
 		// --- самоцветы в пыль ---
 		dust("gemDiamond", "dustDiamond");
@@ -52,6 +53,7 @@ public class ManufactoryRecipes extends NCRecipeHelper {
 		dust("gemLapis", "dustLapis");
 		dust("gemRhodochrosite", "dustRhodochrosite");
 		dust("gemCoal", "dustCoal");
+		dust("gemPrismarine", "dustPrismarine");
 		dust("gemBoronNitride", "dustBoronNitride");
 		dust("gemFluorite", "dustFluorite");
 		dust("gemVilliaumite", "dustVilliaumite");
@@ -72,6 +74,14 @@ public class ManufactoryRecipes extends NCRecipeHelper {
 			addRecipe(new ItemStack(Blocks.sand, 1), new ItemStack(NCItems.material, 1, 141));
 		}
 		addRecipe(new ItemStack(Blocks.obsidian, 1), oreStack("dustObsidian", 4));
+		dust("sinteredSteel", "dustSteel");
+		dust("sinteredZirconia", "dustZirconia");
+		if (OreDictionary.getOres("ingotMolybdenum").isEmpty()) {
+			dust("blockMolybdenum", "dustMolybdenum", 9);
+		}
+		if (OreDictionary.getOres("ingotCopperOxide").isEmpty()) {
+			dust("blockCopperOxide", "dustCopperOxide", 9);
+		}
 		addRecipe(new ItemStack(Blocks.cobblestone, 1), new ItemStack(Blocks.sand, 1));
 		addRecipe(new ItemStack(Blocks.gravel, 1), new ItemStack(Items.flint, 1));
 		addRecipe(new ItemStack(Blocks.sand, 1), new ItemStack(Blocks.sand, 1));
@@ -132,19 +142,48 @@ public class ManufactoryRecipes extends NCRecipeHelper {
 
 	/** Все подходящие пары ingotX/dustX, в том числе из других модов. */
 	private void addIngotDustRecipes() {
+		ArrayList<ItemStack> seenInputs = new ArrayList<ItemStack>();
+		ArrayList<ItemStack> seenOutputs = new ArrayList<ItemStack>();
+		ArrayList<Integer> seenAmounts = new ArrayList<Integer>();
 		for (String ingot : OreDictionary.getOreNames()) {
 			if (!ingot.startsWith("ingot")) continue;
 			String metal = ingot.substring("ingot".length());
 			// Кремний обрабатывается отдельной веткой ниже: песок -> silicon.
 			if ("Silicon".equals(metal)) continue;
 			String dustName = "dust" + metal;
-			dust(ingot, dustName);
+			if (markRecipePair(ingot, dustName, 1, seenInputs, seenOutputs, seenAmounts)) {
+				dust(ingot, dustName);
+			}
 			if (NuclearCraft.manufactoryOreProcessing) {
 				for (int p = 0; p < ORE_PREFIXES.length; p++) {
-					dust(ORE_PREFIXES[p] + metal, dustName, 2);
+					String oreInput = ORE_PREFIXES[p] + metal;
+					if (markRecipePair(oreInput, dustName, 2, seenInputs, seenOutputs, seenAmounts)) {
+						dust(oreInput, dustName, 2);
+					}
 				}
 			}
 		}
+	}
+
+	private boolean markRecipePair(String inputName, String outputName, int outputAmount,
+			ArrayList<ItemStack> inputs, ArrayList<ItemStack> outputs, ArrayList<Integer> amounts) {
+		ArrayList<ItemStack> input = OreDictionary.getOres(inputName);
+		ArrayList<ItemStack> output = OreDictionary.getOres(outputName);
+		if (input.isEmpty() || output.isEmpty()) return false;
+		ItemStack inputStack = input.get(0);
+		ItemStack outputStack = output.get(0);
+		for (int i = 0; i < inputs.size(); i++) {
+			if (sameType(inputs.get(i), inputStack) && sameType(outputs.get(i), outputStack)
+					&& amounts.get(i).intValue() == outputAmount) return false;
+		}
+		inputs.add(inputStack.copy());
+		outputs.add(outputStack.copy());
+		amounts.add(Integer.valueOf(outputAmount));
+		return true;
+	}
+
+	private boolean sameType(ItemStack first, ItemStack second) {
+		return first.getItem() == second.getItem() && first.getItemDamage() == second.getItemDamage();
 	}
 
 }

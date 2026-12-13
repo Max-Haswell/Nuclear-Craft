@@ -160,9 +160,10 @@ public class InfuserRecipes extends NCRecipeHelper {
 	private void addRadiationMedicineRecipes() {
 		Fluid radaway = FluidRegistry.getFluid("radaway");
 		Fluid slowRadaway = FluidRegistry.getFluid("radaway_slow");
-		addOreInputFluidRecipe("bioplastic", radaway, BUCKET_VOLUME / 4,
+		// Upstream consumes two bioplastic per RadAway dose.
+		addOreInputFluidRecipe("bioplastic", 2, radaway, BUCKET_VOLUME / 4,
 			new ItemStack(NCItems.radaway), 1D, 0.5D);
-		addOreInputFluidRecipe("bioplastic", slowRadaway, BUCKET_VOLUME / 4,
+		addOreInputFluidRecipe("bioplastic", 2, slowRadaway, BUCKET_VOLUME / 4,
 			new ItemStack(NCItems.radawaySlow), 1D, 0.5D);
 		addFluidRecipe(new ItemStack(NCItems.radaway), FluidRegistry.getFluid("redstone"),
 			REDSTONE_DUST_VOLUME * 2, new ItemStack(NCItems.radawaySlow), 1D, 0.5D);
@@ -199,8 +200,15 @@ public class InfuserRecipes extends NCRecipeHelper {
 
 	private void addOreInputFluidRecipe(String inputOre, Fluid fluid, int amount,
 			ItemStack output, double timeMultiplier, double powerMultiplier) {
-		if (fluid == null || output == null) return;
-		addFluidRecipe(oreVariants(inputOre), fluid, amount, output, timeMultiplier, powerMultiplier);
+		addOreInputFluidRecipe(inputOre, 1, fluid, amount, output, timeMultiplier, powerMultiplier);
+	}
+
+	private void addOreInputFluidRecipe(String inputOre, int itemAmount, Fluid fluid, int amount,
+			ItemStack output, double timeMultiplier, double powerMultiplier) {
+		if (fluid == null || output == null || itemAmount <= 0) return;
+		ItemStack[] inputs = oreVariants(inputOre);
+		for (int i = 0; i < inputs.length; i++) inputs[i].stackSize = itemAmount;
+		addFluidRecipe(inputs, fluid, amount, output, timeMultiplier, powerMultiplier);
 	}
 
 	private void addOreFluidRecipe(String inputOre, Fluid fluid, int amount,

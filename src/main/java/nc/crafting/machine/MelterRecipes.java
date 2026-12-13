@@ -1,6 +1,9 @@
 package nc.crafting.machine;
 
+import java.util.ArrayList;
+
 import nc.crafting.NCRecipeHelper;
+import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
 /**
@@ -27,32 +30,61 @@ public class MelterRecipes extends NCRecipeHelper {
 	}
 	
 	public void addRecipes() {
-		// Пыль -> слиток
-		dustToIngot("Iron");
-		dustToIngot("Gold");
-		dustToIngot("Copper");
-		dustToIngot("Tin");
-		dustToIngot("Lead");
-		dustToIngot("Silver");
-		dustToIngot("Bronze");
-		dustToIngot("Uranium");
-		dustToIngot("Thorium");
-		dustToIngot("Boron");
-		dustToIngot("Lithium");
-		dustToIngot("Magnesium");
+		// Пыль -> слиток для всех материалов, у которых оба префикса
+		// зарегистрированы в Ore Dictionary (включая металлы из других модов).
+		addMetalDustSmeltingRecipes();
 		
-		// Руда -> два слитка: плавильня плавит руду целиком, без дробилки
-		oreToIngot("Copper");
-		oreToIngot("Tin");
-		oreToIngot("Lead");
-		oreToIngot("Silver");
-		oreToIngot("Uranium");
-		oreToIngot("Thorium");
-		oreToIngot("Boron");
-		oreToIngot("Lithium");
-		oreToIngot("Magnesium");
+		// Руда -> два слитка для всех пар oreX/ingotX из Ore Dictionary;
+		// включая железо, золото и совместимые руды других модов.
+		addMetalOreSmeltingRecipes();
 	}
 	
+	private void addMetalDustSmeltingRecipes() {
+		ArrayList<ItemStack> seenInputs = new ArrayList<ItemStack>();
+		ArrayList<ItemStack> seenOutputs = new ArrayList<ItemStack>();
+		for (String oreName : OreDictionary.getOreNames()) {
+			if (!oreName.startsWith("ingot") || oreName.length() <= "ingot".length()) continue;
+			String metal = oreName.substring("ingot".length());
+			String dustName = "dust" + metal;
+			ArrayList<ItemStack> dust = OreDictionary.getOres(dustName);
+			ArrayList<ItemStack> ingot = OreDictionary.getOres(oreName);
+			if (dust.isEmpty() || ingot.isEmpty()) continue;
+			if (seenPair(dust.get(0), ingot.get(0), seenInputs, seenOutputs)) continue;
+			seenInputs.add(dust.get(0).copy());
+			seenOutputs.add(ingot.get(0).copy());
+			dustToIngot(metal);
+		}
+	}
+
+	private void addMetalOreSmeltingRecipes() {
+		ArrayList<ItemStack> seenInputs = new ArrayList<ItemStack>();
+		ArrayList<ItemStack> seenOutputs = new ArrayList<ItemStack>();
+		for (String oreName : OreDictionary.getOreNames()) {
+			if (!oreName.startsWith("ore") || oreName.length() <= "ore".length()) continue;
+			String metal = oreName.substring("ore".length());
+			String ingotName = "ingot" + metal;
+			ArrayList<ItemStack> ore = OreDictionary.getOres(oreName);
+			ArrayList<ItemStack> ingot = OreDictionary.getOres(ingotName);
+			if (ore.isEmpty() || ingot.isEmpty()) continue;
+			if (seenPair(ore.get(0), ingot.get(0), seenInputs, seenOutputs)) continue;
+			seenInputs.add(ore.get(0).copy());
+			seenOutputs.add(ingot.get(0).copy());
+			oreToIngot(metal);
+		}
+	}
+
+	private boolean seenPair(ItemStack input, ItemStack output, ArrayList<ItemStack> inputs,
+			ArrayList<ItemStack> outputs) {
+		for (int i = 0; i < inputs.size(); i++) {
+			if (sameType(inputs.get(i), input) && sameType(outputs.get(i), output)) return true;
+		}
+		return false;
+	}
+
+	private boolean sameType(ItemStack first, ItemStack second) {
+		return first.getItem() == second.getItem() && first.getItemDamage() == second.getItemDamage();
+	}
+
 	/** Пыль металла плавится в один слиток. */
 	private void dustToIngot(String type) {
 		addRecipe(oreStack("dust" + type, 1), oreStack("ingot" + type, 1));
