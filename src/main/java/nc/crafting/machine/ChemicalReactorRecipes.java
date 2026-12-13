@@ -48,7 +48,6 @@ public class ChemicalReactorRecipes extends NCRecipeHelper {
 			oreStack("dustBoronCarbide", 1), oreStack("dustCoal", 1));
 
 		addLiquidChemistryRecipes();
-		addFissionFluorideRecipes();
 	}
 
 	/**
