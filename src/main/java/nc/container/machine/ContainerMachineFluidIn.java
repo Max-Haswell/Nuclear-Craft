@@ -21,6 +21,10 @@ public abstract class ContainerMachineFluidIn extends Container {
 	public double lastSU;
 	public int lastGetSpeed;
 	public int lastReqEnergy;
+
+	protected boolean validMachineInput(ItemStack stack) {
+		return recipes != null && recipes.validInput(stack);
+	}
 	
 	/** Слоты апгрейдов: та же пара, что у обычных машин (см. базу). */
 	protected void addUpgradeSlots(nc.tile.machine.TileMachineFluidIn tile, int x, int y) {
