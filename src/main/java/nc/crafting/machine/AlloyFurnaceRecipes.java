@@ -2,7 +2,10 @@ package nc.crafting.machine;
 
 import java.util.ArrayList;
 
+import cpw.mods.fml.common.Loader;
 import nc.crafting.NCRecipeHelper;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
@@ -62,10 +65,20 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 		ingotAny(new String[] { "ingotAluminum", "ingotAluminium" }, 3, new String[] { "ingotCopper" }, 1,
 			"ingotAluminumBrass", 4);
 		
-		// --- сплавы, которым нужны слитки, отсутствующие в 1.7.10 ---
-		// Сталь (железо + графит) появится, если её добавит другой мод:
-		// тогда заработает и цепочка «сталь -> ферробор -> сплав Tough».
-		ingot("ingotIron", 1, "ingotGraphite", 1, "ingotSteel", 1);
+		// --- цепочка сталь -> ферробор -> Tough ---
+		// Повторяем upstream-варианты топлива и количество углерода; доступные
+		// формы угля/кокса добавляются только по наличию в Ore Dictionary.
+		boolean hasCoke = !OreDictionary.getOres("dustCoke").isEmpty()
+			|| !OreDictionary.getOres("fuelCoke").isEmpty();
+		int steelCarbonAmount = hasCoke ? 4 : 2;
+		addOptionalAlloy(1, new String[] {"ingotIron"}, steelCarbonAmount,
+			new String[] {"ingotGraphite"}, new String[] {"ingotSteel"}, 1);
+		addOptionalAlloy(1, new String[] {"ingotIron"}, steelCarbonAmount,
+			new String[] {"coal", "dustCoal"}, new String[] {"ingotSteel"}, 1);
+		if (hasCoke) {
+			addOptionalAlloy(1, new String[] {"ingotIron"}, 1,
+				new String[] {"fuelCoke", "dustCoke"}, new String[] {"ingotSteel"}, 1);
+		}
 		ingot("ingotSteel", 1, "ingotBoron", 1, "ingotFerroboron", 2);
 		ingot("ingotFerroboron", 1, "ingotLithium", 1, "ingotTough", 2);
 
@@ -83,10 +96,128 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 		// реактора и Hastelloy при наличии внешнего слитка Nichrome.
 		ingot("ingotZirconium", 1, "dustMolybdenum", 15, "ingotZirconiumMolybdenum", 16);
 		ingot("ingotNichrome", 3, "dustMolybdenum", 1, "ingotHastelloy", 4);
-		// Ферробор и сталь нужны турбине: если в сборке нет готовой стали,
-		// её получают из железа и графита (рецепт выше уже это делает).
+
+		// Дополнительные совместимые рецепты из upstream 2.19d. Необязательные
+		// интеграции включаются только при наличии всех ore-dictionary ключей.
+		addOptionalAlloy(1, new String[] {"ingotSteel", "dustSteel"},
+			1, new String[] {"itemSilicon", "ingotSilicon"}, new String[] {"ingotElectricalSteel"}, 1);
+		addOptionalAlloy(1, new String[] {"ingotGold", "dustGold"},
+			2, new String[] {"dustEnergetic"}, new String[] {"ingotEnergeticAlloy"}, 1);
+		addOptionalAlloy(1, new String[] {"ingotEnergeticAlloy", "dustEnergeticAlloy"},
+			1, new String[] {"dustEnder"}, new ItemStack[] {new ItemStack(Items.ender_pearl)},
+			new String[] {"ingotVibrantAlloy"}, 1);
+		addOptionalAlloy(1, new String[] {"itemSilicon", "ingotSilicon"},
+			1, new String[] {"dustRedstone"}, new String[] {"ingotRedstoneAlloy"}, 1);
+		addOptionalAlloy(1, new String[] {"ingotIron", "dustIron"},
+			1, new String[] {"dustRedstone"}, new String[] {"ingotConductiveIron"}, 1);
+		addOptionalAlloy(1, new String[] {"ingotIron", "dustIron"},
+			1, new String[] {"dustEnder"}, new ItemStack[] {new ItemStack(Items.ender_pearl)},
+			new String[] {"ingotPulsatingIron"}, 1);
+		addOptionalAlloy(1, new String[] {"ingotSteel", "dustSteel"},
+			1, new String[] {"obsidian"}, new String[] {"ingotDarkSteel", "ingotObsidianSteel"}, 1);
+		addOptionalAlloy(1, new String[] {"ingotGold", "dustGold"},
+			1, new String[0], new ItemStack[] {new ItemStack(Blocks.soul_sand)},
+			new String[] {"ingotSoularium"}, 1);
+		addOptionalAlloy(1, new String[] {"ingotDarkSteel"},
+			2, new String[] {"dustDimensional"}, new String[] {"ingotEndSteel"}, 1);
+		addOptionalAlloy(2, new String[] {"ingotLead", "dustLead"},
+			1, new String[] {"ingotIron", "dustIron"}, new String[] {"ingotConstructionAlloy"}, 3);
+		addOptionalAlloy(1, new String[] {"gemDiamond", "dustDiamond"},
+			8, new String[] {"nuggetPulsatingIron"}, new String[] {"itemPulsatingCrystal"}, 1);
+		addOptionalAlloy(1, new String[] {"gemEmerald", "dustEmerald"},
+			8, new String[] {"nuggetVibrantAlloy"}, new String[] {"itemVibrantCrystal"}, 1);
+		addOptionalAlloy(1, new String[] {"ingotCobalt"},
+			1, new String[] {"ingotArdite"}, new String[] {"ingotManyullyn"}, 1);
+		addOptionalAlloy(1, new String[] {"ingotExtreme"},
+			1, new String[] {"gemBoronArsenide"}, new String[] {"ingotThermoconducting"}, 2);
+		addOptionalAlloy(7, new String[] {"ingotAluminum", "ingotAluminium"},
+			3, new String[] {"ingotTitanium"}, new String[] {"ingotTitaniumAluminide"}, 3);
+		addOptionalAlloy(1, new String[] {"ingotTitanium"},
+			1, new String[] {"ingotIridium"}, new String[] {"ingotTitaniumIridium"}, 2);
+		if (!Loader.isModLoaded("qmd")) {
+			addOptionalAlloy(1, new String[] {"ingotNickel"},
+				1, new String[] {"ingotChromium"}, new String[] {"ingotNichrome"}, 2);
+		}
+		addOptionalAlloy(1, new String[] {"ingotGold"},
+			2, new String[] {"dustRedstone"}, new String[] {"ingotRedmetal"}, 1);
+		// Ферробор и сталь нужны турбине; сталь теперь получается из графита,
+		// угля или кокса в количествах, совпадающих с upstream-рецептами.
 	}
 	
+	/**
+	 * Добавить рецепт upstream только тогда, когда доступны оба входа и выход.
+	 * Списки имён объединяются в варианты одного входа (например, ingot/dust),
+	 * а обратный порядок слотов добавляется отдельно для машины 1.7.10.
+	 */
+	private void addOptionalAlloy(int input1Amount, String[] input1Ores,
+			int input2Amount, String[] input2Ores, String[] outputOres, int outputAmount) {
+		addOptionalAlloy(oreVariants(input1Amount, input1Ores),
+			oreVariants(input2Amount, input2Ores), outputOres, outputAmount);
+	}
+
+	/** Upstream recipe with a vanilla ItemStack and optional ore-dictionary forms. */
+	private void addOptionalAlloy(int input1Amount, String[] input1Ores,
+			int input2Amount, String[] input2Ores, ItemStack[] fixedInput2,
+			String[] outputOres, int outputAmount) {
+		addOptionalAlloy(oreVariants(input1Amount, input1Ores),
+			ingredientVariants(input2Amount, input2Ores, fixedInput2), outputOres, outputAmount);
+	}
+
+	private void addOptionalAlloy(ItemStack[] input1, ItemStack[] input2,
+			String[] outputOres, int outputAmount) {
+		if (input1.length == 0 || input2.length == 0) return;
+		ItemStack output = firstOreStack(outputOres, outputAmount);
+		if (output == null) return;
+
+		addRecipe((Object) input1, (Object) input2, output);
+		addRecipe((Object) input2, (Object) input1, output.copy());
+	}
+
+	private ItemStack[] oreVariants(int amount, String[] oreNames) {
+		return ingredientVariants(amount, oreNames, new ItemStack[0]);
+	}
+
+	private ItemStack[] ingredientVariants(int amount, String[] oreNames, ItemStack[] fixedItems) {
+		ArrayList<ItemStack> variants = new ArrayList<ItemStack>();
+		for (int i = 0; i < fixedItems.length; i++) {
+			addVariant(variants, fixedItems[i], amount);
+		}
+		for (int i = 0; i < oreNames.length; i++) {
+			ArrayList<ItemStack> ores = OreDictionary.getOres(oreNames[i]);
+			for (int j = 0; j < ores.size(); j++) {
+				addVariant(variants, ores.get(j), amount);
+			}
+		}
+		return variants.toArray(new ItemStack[variants.size()]);
+	}
+
+	private void addVariant(ArrayList<ItemStack> variants, ItemStack candidate, int amount) {
+		if (candidate == null || candidate.getItem() == null) return;
+		for (int i = 0; i < variants.size(); i++) {
+			if (sameType(variants.get(i), candidate)) return;
+		}
+		ItemStack copy = candidate.copy();
+		copy.stackSize = amount;
+		variants.add(copy);
+	}
+
+	private ItemStack firstOreStack(String[] oreNames, int amount) {
+		for (int i = 0; i < oreNames.length; i++) {
+			ArrayList<ItemStack> ores = OreDictionary.getOres(oreNames[i]);
+			if (ores != null && !ores.isEmpty() && ores.get(0) != null) {
+				ItemStack output = ores.get(0).copy();
+				output.stackSize = amount;
+				return output;
+			}
+		}
+		return null;
+	}
+
+	private boolean sameType(ItemStack first, ItemStack second) {
+		return first != null && second != null && first.getItem() == second.getItem()
+			&& first.getItemDamage() == second.getItemDamage();
+	}
+
 	/**
 	 * Сплавление слитков: {@code in1 x size1 + in2 x size2 -> out x sizeOut}.
 	 *
