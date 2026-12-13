@@ -72,6 +72,8 @@ public class NuclearWorkspaceCraftingManager {
 	    	this.addRecipe(new NuclearWorkspaceShapedOreRecipe(new ItemStack(NCBlocks.factoryIdle, 1), true, new Object[] {"TNNNT", "NUUUN", "NUMUN", "NUUUN", "TNNNT", 'T', "ingotTough", 'N', "plateBasic", 'U', "plateIron", 'M', Blocks.piston}));
 	    	this.addRecipe(new NuclearWorkspaceShapedOreRecipe(new ItemStack(NCBlocks.assemblerIdle, 1), true, new Object[] {"TNNNT", "NUUUN", "NUMUN", "NUUUN", "TNNNT", 'T', "ingotTough", 'N', "plateIron", 'U', "plateBasic", 'M', Blocks.piston}));
 	    	this.addRecipe(new NuclearWorkspaceShapedOreRecipe(new ItemStack(NCBlocks.heliumExtractorIdle, 1), true, new Object[] {"TNNNT", "NUUUN", "NUMUN", "NUUUN", "TNNNT", 'T', new ItemStack(NCItems.parts, 1, 5), 'N', "plateReinforced", 'U', "plateTin", 'M', NCBlocks.machineBlock}));
+		// Workspace mode has its own recipe list, so mirror the 3x3 Enricher craft here.
+		this.addRecipe(new NuclearWorkspaceShapedOreRecipe(new ItemStack(NCBlocks.enricherIdle, 1), true, new Object[] {"P   P", " PHP ", " LCL ", " PMP ", "P   P", 'P', "plateAdvanced", 'H', Blocks.hopper, 'L', "gemLapis", 'C', "chassis", 'M', "motor"}));
 	    	this.addRecipe(new NuclearWorkspaceShapedOreRecipe(new ItemStack(NCBlocks.recyclerIdle, 1), true, new Object[] {"TNNNT", "NUUUN", "NUMUN", "NUUUN", "TNNNT", 'N', "plateLead", 'T', "ingotHardCarbon", 'U', "ingotTough", 'M', NCBlocks.machineBlock}));
 	    	
 	    	this.addRecipe(new NuclearWorkspaceShapedOreRecipe(new ItemStack(NCBlocks.electromagnetIdle, 1), true, new Object[] {"AAAAA", "NNNNN", "MMMMM", "NNNNN", "AAAAA", 'A', new ItemStack (NCItems.parts, 1, 0), 'N', new ItemStack(NCItems.parts, 1, 12), 'M', "ingotIron"}));

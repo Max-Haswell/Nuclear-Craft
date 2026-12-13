@@ -3,6 +3,12 @@
 The following pixel textures were adapted from the NuclearCraft 1.12.2o source repository:
 
 - `src/main/resources/assets/nc/textures/blocks/corium/solidifiedCorium.png`
+- `src/main/resources/assets/nc/textures/blocks/machine/enricher/frontIdle.png` (adapted from upstream `enricher_front_off.png`)
+- `src/main/resources/assets/nc/textures/blocks/machine/enricher/frontActive.png` (adapted from upstream `enricher_front_on.png`)
+- `src/main/resources/assets/nc/textures/blocks/soullessSand.png` (soulless sand)
+- `src/main/resources/assets/nc/textures/gui/enricher.png`
+- `src/main/resources/assets/nc/textures/items/materials/153.png` (nichromite dust)
+- `src/main/resources/assets/nc/textures/items/materials/154.png` (dysprholminite dust)
 - `src/main/resources/assets/nc/textures/blocks/decor/glowingMushroomBlockInside.png`
 - `src/main/resources/assets/nc/textures/blocks/decor/glowingMushroomBlockSkin.png`
 - `src/main/resources/assets/nc/textures/blocks/decor/glowingMushroomBlockStem.png`

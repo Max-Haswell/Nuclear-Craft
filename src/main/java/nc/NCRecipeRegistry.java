@@ -620,6 +620,9 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.chemicalReactorIdle, 1), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateSteel", 'B', "blockGlass", 'C', new ItemStack(NCItems.parts, 1, 6)}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltMixerIdle, 1), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateLead", 'B', "dustSalt", 'C', new ItemStack(NCItems.parts, 1, 6)}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.supercoolerProcessorIdle, 1), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateTin", 'B', new ItemStack(Blocks.ice, 1), 'C', new ItemStack(NCItems.parts, 1, 6)}));
+	// Enricher recipe adapted from the 1.12.2o crafting recipe.
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.enricherIdle, 1), true,
+		new Object[] {"PHP", "LCL", "PMP", 'C', "chassis", 'P', "plateAdvanced", 'L', "gemLapis", 'M', "motor", 'H', Blocks.hopper}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.ingotFormerIdle, 1), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateSteel", 'B', "ingotGraphite", 'C', new ItemStack(NCItems.parts, 1, 6)}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.scrubber, 1), true, new Object[] {"ABA", "BCB", "ABA", 'A', "plateSteel", 'B', "dustCoal", 'C', new ItemStack(NCItems.geiger, 1)}));
 	

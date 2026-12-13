@@ -11,7 +11,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ItemMaterial extends ItemMeta {
 	
 	public ItemMaterial() {
-		super("materials", "materials", 153);
+		// Metadata 153-154 add the two gem-dust inputs used by the Enricher.
+		super("materials", "materials", 155);
 	}
 	
 	@SuppressWarnings({ "rawtypes" })
@@ -193,6 +194,8 @@ public class ItemMaterial extends ItemMeta {
 	    case 151: return "Cf252";
 	    // Пыль барита: материал для плавления в сульфид бария.
 	    case 152: return "bariteDust";
+	    case 153: return "nichromiteDust";
+	    case 154: return "dysprholminiteDust";
 	    default: return super.getUnlocalizedName(stack);
 	    }
 	}

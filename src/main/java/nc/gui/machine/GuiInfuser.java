@@ -1,5 +1,8 @@
 package nc.gui.machine;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import nc.container.machine.ContainerInfuser;
 import nc.tile.machine.TileInfuser;
 import net.minecraft.client.Minecraft;
@@ -7,6 +10,7 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
+import net.minecraftforge.fluids.FluidStack;
 
 import org.lwjgl.opengl.GL11;
 
@@ -31,6 +35,21 @@ public class GuiInfuser extends GuiContainer {
 		this.fontRendererObj.drawString(infuser.fluid + " mB", 149 - this.fontRendererObj.getStringWidth(infuser.fluid + " mB"), this.ySize - 94, 4210752);
 	}
 	
+	public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+		super.drawScreen(mouseX, mouseY, partialTicks);
+		int x = mouseX - guiLeft;
+		int y = mouseY - guiTop;
+		if (x >= 151 && x < 168 && y >= 6 && y < 81) {
+			FluidStack stored = infuser.tank.getFluid();
+			if (stored != null) {
+				List<String> tooltip = new ArrayList<String>();
+				tooltip.add(stored.getFluid().getLocalizedName());
+				tooltip.add(infuser.fluid + " mB");
+				drawHoveringText(tooltip, mouseX, mouseY);
+			}
+		}
+	}
+
 	public void drawGuiContainerBackgroundLayer(float f, int i, int j) {
 		GL11.glColor4f(1F, 1F, 1F, 1F);
 		Minecraft.getMinecraft().getTextureManager().bindTexture(texture);

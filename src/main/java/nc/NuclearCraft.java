@@ -182,6 +182,7 @@ public class NuclearCraft {
 	public static final int guiIdDecayPoolMultiblock = 49;
 	public static final int guiIdInfiltrator = 50;
 	public static final int guiIdQuantumComputer = 51;
+	public static final int guiIdEnricher = 52;
 	
 	// Config File
 	public static boolean workspace;
@@ -281,6 +282,11 @@ public class NuclearCraft {
 	public static int extractorEfficiency;
 	public static int supercoolerProcessorSpeed;
 	public static int supercoolerProcessorEfficiency;
+	public static int enricherSpeed;
+	public static int enricherEfficiency;
+	public static boolean defaultProcessorRecipesGlobal;
+	public static boolean defaultEnricherRecipes;
+	public static boolean defaultExtractorRecipes;
 	public static int ingotFormerSpeed;
 	public static int ingotFormerEfficiency;
 	public static int rockCrusherEfficiency;
@@ -1066,6 +1072,8 @@ public class NuclearCraft {
 		OreDictionary.registerOre("dustEndstone", new ItemStack(NCItems.material, 1, 148));
 		OreDictionary.registerOre("dustRhodochrosite", new ItemStack(NCItems.material, 1, 149));
 		OreDictionary.registerOre("dustBarite", new ItemStack(NCItems.material, 1, 152));
+		OreDictionary.registerOre("dustNichromite", new ItemStack(NCItems.material, 1, 153));
+		OreDictionary.registerOre("dustDysprholminite", new ItemStack(NCItems.material, 1, 154));
 		// Пыль деления 2.19d (FissionDustType)
 		OreDictionary.registerOre("dustBismuth", new ItemStack(NCItems.fissionDust, 1, 0));
 		OreDictionary.registerOre("dustRadium", new ItemStack(NCItems.fissionDust, 1, 1));
@@ -1101,6 +1109,8 @@ public class NuclearCraft {
 		OreDictionary.registerOre("dustPotassiumHydroxide", new ItemStack(NCItems.compound, 1, 6));
 		OreDictionary.registerOre("dustBorax", new ItemStack(NCItems.compound, 1, 7));
 		OreDictionary.registerOre("dustDimensionalBlend", new ItemStack(NCItems.compound, 1, 8));
+		// Name used by the 1.12.2 Enricher recipe.
+		OreDictionary.registerOre("dustDimensional", new ItemStack(NCItems.compound, 1, 8));
 		OreDictionary.registerOre("dustCMnBlend", new ItemStack(NCItems.compound, 1, 9));
 		OreDictionary.registerOre("dustAlugentum", new ItemStack(NCItems.compound, 1, 10));
 		OreDictionary.registerOre("dustIrradiatedBorax", new ItemStack(NCItems.compound, 1, 11));

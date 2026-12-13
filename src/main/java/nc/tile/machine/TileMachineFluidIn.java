@@ -63,7 +63,9 @@ public abstract class TileMachineFluidIn extends TileMachineBase implements IFlu
 				return false;
 			}
 		}
-		if (tank.getFluidAmount() < fluidAmount) {
+		FluidStack storedFluid = tank.getFluid();
+		if (storedFluid == null || fluidType == null || storedFluid.getFluid() != fluidType
+				|| storedFluid.amount < fluidAmount) {
 			flag = false;
 			return false;
 		}
@@ -159,19 +161,26 @@ public abstract class TileMachineFluidIn extends TileMachineBase implements IFlu
 	}
 	
 	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
-		return tank.fill(resource, doFill);
+		if (resource == null || !canFill(from, resource.getFluid())) return 0;
+		int accepted = tank.fill(resource, doFill);
+		if (doFill && accepted > 0) {
+			fluid = tank.getFluidAmount();
+			markDirty();
+			if (worldObj != null && !worldObj.isRemote) worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
+		}
+		return accepted;
 	}
 
 	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
-		return tank.drain(resource.amount, doDrain);
+		return null;
 	}
 
 	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
-		return tank.drain(maxDrain, doDrain);
+		return null;
 	}
 
 	public boolean canFill(ForgeDirection from, Fluid fluid) {
-		return fluid == fluidType || fluid == FluidRegistry.getFluid(fluidType.getID());
+		return fluid != null && fluidType != null && fluid == fluidType;
 	}
 
 	public boolean canDrain(ForgeDirection from, Fluid fluid) {

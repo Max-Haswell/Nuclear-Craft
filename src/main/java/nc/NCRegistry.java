@@ -25,6 +25,7 @@ import nc.tile.accelerator.TileElectromagnetSupercooler;
 import nc.block.accelerator.BlockSupercooler;
 import nc.block.accelerator.BlockSynchrotron;
 import nc.block.basic.BlockBlock;
+import nc.block.basic.BlockSoullessSand;
 import nc.block.basic.BlockFertileIsotope;
 import nc.block.basic.BlockDepletedFuel;
 import nc.block.reactor.BlockIce;
@@ -51,6 +52,7 @@ import nc.block.fluid.BlockFluidGeneric;
 import nc.block.fluid.BlockFluidCorium;
 import nc.block.fluid.BlockSolidifiedCorium;
 import nc.block.fluid.FluidLiquid;
+import nc.block.fluid.EnricherFluids;
 import nc.block.fluid.FluidSteam;
 import nc.block.fluid.FluidSuperdenseSteam;
 import nc.block.generator.BlockAmRTG;
@@ -90,6 +92,7 @@ import nc.block.machine.BlockRockCrusher;
 import nc.block.machine.BlockCrystallizer;
 import nc.block.generator.BlockDecayGenerator;
 import nc.block.machine.BlockDissolver;
+import nc.block.machine.BlockEnricher;
 import nc.block.turbine.BlockTurbine;
 import nc.block.turbine.BlockTurbineBlade;
 import nc.block.multiblock.BlockHeatExchanger;
@@ -304,6 +307,7 @@ import nc.tile.machine.TileRockCrusher;
 import nc.tile.machine.TileCrystallizer;
 import nc.tile.generator.TileDecayGenerator;
 import nc.tile.machine.TileDissolver;
+import nc.tile.machine.TileEnricher;
 import nc.tile.machine.TileFluidExtractor;
 import nc.tile.machine.TileFuelReprocessor;
 import nc.tile.machine.TileExtractor;
@@ -596,12 +600,17 @@ public final class NCRegistry {
 	FluidRegistry.registerFluid(NuclearCraft.potassiumSulfate);
 	NCBlocks.blockPotassiumSulfate = new BlockFluidGeneric(NuclearCraft.potassiumSulfate, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("potassiumSulfateBlock");
 	GameRegistry.registerBlock(NCBlocks.blockPotassiumSulfate, "potassiumSulfateBlock");
+
+	// Fluids used by the new item/fluid processor recipes.
+	EnricherFluids.register();
 	
 	// Ore Registry
 	GameRegistry.registerBlock(NCBlocks.blockOre = new BlockOre("blockOre", Material.rock), ItemBlockOre.class, "blockOre");
 	
 	// Block Registry
 	GameRegistry.registerBlock(NCBlocks.blockBlock = new BlockBlock("blockBlock", Material.iron), ItemBlockBlock.class, "blockBlock");
+	NCBlocks.soullessSandBlock = new BlockSoullessSand();
+	GameRegistry.registerBlock(NCBlocks.soullessSandBlock, "soullessSandBlock");
 	NCBlocks.fertileIsotope = new BlockFertileIsotope();
 	GameRegistry.registerBlock(NCBlocks.fertileIsotope, ItemBlockFertileIsotope.class, "fertileIsotope");
 	
@@ -852,6 +861,10 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.dissolverIdle, ItemBlockDissolver.class, "dissolverIdle");
 	NCBlocks.dissolverActive = new BlockDissolver(true).setBlockName("dissolverActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.dissolverActive, ItemBlockDissolver.class, "dissolverActive");
+	NCBlocks.enricherIdle = new BlockEnricher(false).setBlockName("enricherIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.enricherIdle, "enricherIdle");
+	NCBlocks.enricherActive = new BlockEnricher(true).setBlockName("enricherActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	GameRegistry.registerBlock(NCBlocks.enricherActive, "enricherActive");
 	NCBlocks.turbineIdle = new BlockTurbineMulti(false).setBlockName("turbineIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.turbineIdle, ItemBlockTurbineMulti.class, "turbineIdle");
 	NCBlocks.turbineActive = new BlockTurbineMulti(true).setBlockName("turbineActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
@@ -1087,6 +1100,7 @@ public final class NCRegistry {
 	GameRegistry.registerTileEntity(TileDecayGenerator.class, "decayGeneratorNC");
 	GameRegistry.registerTileEntity(TileFluidExtractor.class, "fluidExtractorNC");
 	GameRegistry.registerTileEntity(TileDissolver.class, "dissolverNC");
+	GameRegistry.registerTileEntity(TileEnricher.class, "enricherNC");
 	GameRegistry.registerTileEntity(TileHeatExchanger.class, "heatExchangerNC");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileTurbine.class, "turbineMultiblockNC");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileSaltFission.class, "saltFissionNC");
@@ -1244,6 +1258,7 @@ public final class NCRegistry {
 		FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.liquidNitrogen, FluidContainerRegistry.BUCKET_VOLUME),
 			new ItemStack(NCItems.bucketLiquidNitrogen), new ItemStack(Items.bucket));
 	}
+	EnricherFluids.registerBuckets();
 	GameRegistry.registerItem(NCItems.lithiumIonCell = new ItemLithiumIonCell(), "lithiumIonCell");
 	GameRegistry.registerItem(NCItems.geiger = new ItemGeigerCounter(), "geiger");
 	GameRegistry.registerItem(NCItems.radX = new ItemRadX(), "radX");
@@ -1542,6 +1557,7 @@ public final class NCRegistry {
 	OreDictionary.registerOre("ingotChocolate", new ItemStack(NCItems.milkChocolate, 1));
 	OreDictionary.registerOre("ingotMarshmallow", new ItemStack(NCItems.marshmallow, 1));
 	OreDictionary.registerOre("dustSilica", new ItemStack(NCItems.compound, 1, 12));
+	OreDictionary.registerOre("blockSoullessSand", new ItemStack(NCBlocks.soullessSandBlock, 1));
 	for (int i = 0; i < 6; i++) {
 		OreDictionary.registerOre("plankWood", new ItemStack(Blocks.planks, 1, i));
 	}

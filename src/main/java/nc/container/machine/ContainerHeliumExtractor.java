@@ -10,8 +10,8 @@ public class ContainerHeliumExtractor extends ContainerMachineFluidOut {
 	public ContainerHeliumExtractor(InventoryPlayer inventory, TileHeliumExtractor tileentity) {
 		super(inventory, tileentity, HeliumExtractorRecipes.instance());
 		addSlotToContainer(new Slot(tileentity, 0, 53, 35));
-		addUpgradeSlots(tileentity, 108, 55);
 		addSlotToContainer(new SlotFurnace(inventory.player, tileentity, 1, 108, 35));
+		addUpgradeSlots(tileentity, 108, 55);
 		for(int i = 0; i < 3; i++) {
 			for(int j = 0; j < 9; j++) {
 				addSlotToContainer(new Slot(inventory, j + i*9 + 9, 8 + j*18, 84 + i*18));

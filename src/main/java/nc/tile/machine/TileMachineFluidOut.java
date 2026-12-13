@@ -162,6 +162,7 @@ public abstract class TileMachineFluidOut extends TileMachineBase implements IFl
 	}
 
 	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
+		if (resource == null || tank.getFluid() == null || !tank.getFluid().isFluidEqual(resource)) return null;
 		return tank.drain(resource.amount, doDrain);
 	}
 
@@ -174,7 +175,7 @@ public abstract class TileMachineFluidOut extends TileMachineBase implements IFl
 	}
 
 	public boolean canDrain(ForgeDirection from, Fluid fluid) {
-		return true;
+		return fluid != null && tank.getFluid() != null && tank.getFluid().getFluid() == fluid;
 	}
 
 	public FluidTankInfo[] getTankInfo(ForgeDirection from) {

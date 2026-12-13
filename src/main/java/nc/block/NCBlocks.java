@@ -6,6 +6,7 @@ public class NCBlocks {
 	
 	public static Block blockOre;
 	public static Block blockBlock;
+	public static Block soullessSandBlock;
 	public static Block fertileIsotope;
 	public static Block nuclearFurnaceIdle;
 	public static Block nuclearFurnaceActive;
@@ -51,6 +52,8 @@ public class NCBlocks {
 	public static Block decayGeneratorActive;
 	public static Block fluidExtractorIdle;
 	public static Block fluidExtractorActive;
+	public static Block enricherIdle;
+	public static Block enricherActive;
 	public static Block dissolverIdle;
 	public static Block dissolverActive;
 	public static Block turbineIdle;

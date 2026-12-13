@@ -20,6 +20,7 @@ import nc.container.machine.ContainerCooler;
 import nc.container.machine.ContainerCrusher;
 import nc.container.machine.ContainerCrystallizer;
 import nc.container.machine.ContainerDissolver;
+import nc.container.machine.ContainerEnricher;
 import nc.container.machine.ContainerElectricCrusher;
 import nc.container.machine.ContainerElectricFurnace;
 import nc.container.machine.ContainerElectrolyser;
@@ -64,6 +65,7 @@ import nc.gui.machine.GuiCooler;
 import nc.gui.machine.GuiCrusher;
 import nc.gui.machine.GuiCrystallizer;
 import nc.gui.machine.GuiDissolver;
+import nc.gui.machine.GuiEnricher;
 import nc.gui.machine.GuiElectricCrusher;
 import nc.gui.machine.GuiElectricFurnace;
 import nc.gui.machine.GuiElectrolyser;
@@ -108,6 +110,7 @@ import nc.tile.machine.TileCooler;
 import nc.tile.machine.TileCrusher;
 import nc.tile.machine.TileCrystallizer;
 import nc.tile.machine.TileDissolver;
+import nc.tile.machine.TileEnricher;
 import nc.tile.machine.TileElectricCrusher;
 import nc.tile.machine.TileElectricFurnace;
 import nc.tile.machine.TileElectrolyser;
@@ -227,6 +230,9 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 51:
 					if(entity instanceof TileQuantumComputer) return new ContainerQuantumComputer((TileQuantumComputer) entity);
+					return null;
+				case 52:
+					if(entity instanceof TileEnricher) return new ContainerEnricher(player.inventory, (TileEnricher) entity);
 					return null;
 				case 38:
 					if(entity instanceof TileSaltMixer) return new ContainerSaltMixer(player.inventory, (TileSaltMixer) entity);
@@ -521,6 +527,9 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 51:
 					if(entity instanceof TileQuantumComputer) return new GuiQuantumComputer((TileQuantumComputer) entity);
+					return null;
+				case 52:
+					if(entity instanceof TileEnricher) return new GuiEnricher(player.inventory, (TileEnricher) entity);
 					return null;
 			}
 		}

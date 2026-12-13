@@ -126,6 +126,15 @@ public final class NCConfig {
 	NuclearCraft.saltMixerEfficiency = config.getInt("Salt Mixer Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.supercoolerProcessorSpeed = config.getInt("Supercooler Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.supercoolerProcessorEfficiency = config.getInt("Supercooler Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.enricherSpeed = config.getInt("Enricher Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	NuclearCraft.enricherEfficiency = config.getInt("Enricher Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	// Mirrors upstream default_processor_recipes_global and recipe toggles [15]/[16].
+	NuclearCraft.defaultProcessorRecipesGlobal = config.getBoolean("Default Processor Recipes Global", "1.0: RF Machines", true,
+		"Global switch for default recipes; currently gates Enricher and new 2.19d Extractor defaults.");
+	NuclearCraft.defaultEnricherRecipes = config.getBoolean("Enricher Default Recipes", "1.0: RF Machines", true,
+		"Register the built-in Enricher recipes (upstream default_processor_recipes[15]).");
+	NuclearCraft.defaultExtractorRecipes = config.getBoolean("Extractor Default Recipes", "1.0: RF Machines", true,
+		"Register the built-in Extractor recipes (upstream default_processor_recipes[16]).");
 	NuclearCraft.fuelReprocessorSpeed = config.getInt("Fuel Reprocessor Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.fuelReprocessorEfficiency = config.getInt("Fuel Reprocessor Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.extractorSpeed = config.getInt("Extractor Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");

@@ -147,6 +147,7 @@ public abstract class NCRecipeHelper {
 		nc.crafting.machine.CrystallizerRecipes.instance();
 		nc.crafting.machine.DecayGeneratorRecipes.instance();
 		nc.crafting.machine.DissolverRecipes.instance();
+		nc.crafting.machine.EnricherRecipes.instance();
 		nc.crafting.machine.ElectrolyserRecipes.instance();
 		nc.crafting.machine.FactoryRecipes.instance();
 		nc.crafting.machine.FissionRecipes.instance();
