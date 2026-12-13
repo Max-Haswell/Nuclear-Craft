@@ -50,11 +50,28 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 		
 		// Термопроводящая керамика теплообменника: твёрдый углерод + бор
 		ingot("ingotHardCarbon", 1, "ingotBoron", 1, "ingotThermoconducting", 1);
-		// Кремний в 1.7.10 дают разные моды под разными именами, поэтому
-		// перебираем все известные варианты, а без кремния карбид просто
-		// выплавляется из песка и графита (рецепт в NCRecipeRegistry).
-		ingotAny(new String[] { "itemSilicon", "ingotSilicon", "dustSilicon" }, 1,
-			new String[] { "ingotGraphite" }, 1, "ingotSiliconCarbide", 1);
+		// Silicon may be registered under different 1.7.10 Ore Dictionary names;
+		// expose the upstream combination only when a silicon form is available.
+		addOptionalAlloy(1, new String[] {"itemSilicon", "ingotSilicon", "dustSilicon"},
+			1, new String[] {"ingotGraphite", "dustGraphite"}, new String[] {"ingotSiliconCarbide"}, 2);
+
+		// Add available dust-form variants for local alloys while retaining the
+		// existing ingot recipes and their original outputs.
+		ingot("dustCopper", 3, "dustTin", 1, "ingotBronze", 4);
+		ingot("dustLithium", 1, "dustManganeseDioxide", 1, "ingotLithiumManganeseDioxide", 2);
+		ingot("dustMagnesium", 1, "dustBoron", 2, "ingotMagnesiumDiboride", 3);
+		ingot("dustGraphite", 2, "gemDiamond", 1, "ingotHardCarbon", 2);
+		ingot("dustGraphite", 2, "dustDiamond", 1, "ingotHardCarbon", 2);
+		ingot("ingotGraphite", 2, "dustDiamond", 1, "ingotHardCarbon", 2);
+		ingot("dustHardCarbon", 1, "dustBoron", 1, "ingotThermoconducting", 1);
+		ingot("ingotHardCarbon", 1, "dustBoron", 1, "ingotThermoconducting", 1);
+		ingot("dustTough", 1, "dustHardCarbon", 1, "ingotExtreme", 1);
+		ingot("dustZirconium", 7, "dustTin", 1, "ingotZircaloy", 8);
+		ingot("dustIron", 15, "dustCMnBlend", 1, "ingotHSLASteel", 16);
+		ingot("dustCopper", 3, "dustSilver", 1, "ingotShibuichi", 4);
+		ingot("dustTin", 3, "dustSilver", 1, "ingotTinSilver", 4);
+		ingot("ingotSteel", 1, "dustBoron", 1, "ingotFerroboron", 2);
+		ingot("ingotFerroboron", 1, "dustLithium", 1, "ingotTough", 2);
 
 		// --- сплавы с чужими металлами: только если металл есть в сборке ---
 		ingot("ingotGold", 1, "ingotSilver", 1, "ingotElectrum", 2);
@@ -77,6 +94,14 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 			new String[] {"coal", "dustCoal"}, new String[] {"ingotSteel"}, 1);
 		if (hasCoke) {
 			addOptionalAlloy(1, new String[] {"ingotIron"}, 1,
+				new String[] {"fuelCoke", "dustCoke"}, new String[] {"ingotSteel"}, 1);
+		}
+		addOptionalAlloy(1, new String[] {"dustIron"}, steelCarbonAmount,
+			new String[] {"ingotGraphite", "dustGraphite"}, new String[] {"ingotSteel"}, 1);
+		addOptionalAlloy(1, new String[] {"dustIron"}, steelCarbonAmount,
+			new String[] {"coal", "dustCoal"}, new String[] {"ingotSteel"}, 1);
+		if (hasCoke) {
+			addOptionalAlloy(1, new String[] {"dustIron"}, 1,
 				new String[] {"fuelCoke", "dustCoke"}, new String[] {"ingotSteel"}, 1);
 		}
 		ingot("ingotSteel", 1, "ingotBoron", 1, "ingotFerroboron", 2);
@@ -140,6 +165,21 @@ public class AlloyFurnaceRecipes extends NCRecipeHelper {
 		}
 		addOptionalAlloy(1, new String[] {"ingotGold"},
 			2, new String[] {"dustRedstone"}, new String[] {"ingotRedmetal"}, 1);
+
+		// Endergy recipes from 2.19d, conditional on available 1.7.10 entries.
+		addOptionalAlloy(1, new String[] {"itemClay"}, 1, new String[0],
+			new ItemStack[] {new ItemStack(Blocks.gravel)}, new String[] {"ingotCrudeSteel"}, 1);
+		addOptionalAlloy(1, new String[] {"ingotGold"}, 1,
+			new String[] {"itemPulsatingPowder"}, new String[] {"ingotCrystallineAlloy"}, 1);
+		addOptionalAlloy(1, new String[] {"ingotMelodicAlloy"}, 1, new String[0],
+			new ItemStack[] {new ItemStack(Items.nether_star)}, new String[] {"ingotStellarAlloy"}, 2);
+		addOptionalAlloy(1, new String[] {"ingotSilver", "dustSilver"},
+			2, new String[] {"dustEnergetic"}, new String[] {"ingotEnergeticSilver"}, 1);
+		addOptionalAlloy(1, new String[] {"ingotEnergeticSilver", "dustEnergeticSilver"},
+			1, new String[] {"dustEnder"}, new ItemStack[] {new ItemStack(Items.ender_pearl)},
+			new String[] {"ingotVividAlloy"}, 1);
+		// Melodic Alloy's chorus-fruit recipe has no 1.7.10 equivalent.
+
 		// Ферробор и сталь нужны турбине; сталь теперь получается из графита,
 		// угля или кокса в количествах, совпадающих с upstream-рецептами.
 	}

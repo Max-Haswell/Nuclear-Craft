@@ -88,7 +88,13 @@ public class ManufactoryRecipes extends NCRecipeHelper {
 		addRecipe(new ItemStack(Items.blaze_rod, 1), new ItemStack(Items.blaze_powder, 4));
 		addRecipe(new ItemStack(Items.rotten_flesh, 4), new ItemStack(Items.leather, 1));
 		addRecipe(new ItemStack(Items.bone, 1), new ItemStack(Items.dye, 6, 15));
-		addRecipe(new ItemStack(Items.reeds, 2), new ItemStack(Items.paper, 3));
+		// Prefer upstream's bioplastic output when an integration supplies it;
+		// otherwise preserve the local paper recipe (this machine has one output).
+		if (!OreDictionary.getOres("bioplastic").isEmpty()) {
+			addRecipe(new ItemStack(Items.reeds, 2), oreStack("bioplastic", 1));
+		} else {
+			addRecipe(new ItemStack(Items.reeds, 2), new ItemStack(Items.paper, 3));
+		}
 		addRecipe(new ItemStack(Blocks.soul_sand, 1), new ItemStack(Items.glowstone_dust, 2));
 		addRecipe(new ItemStack(Blocks.end_stone, 1), oreStack("dustEndstone", 4));
 		// Все шесть ванильных видов бревна; количество досок задаётся в конфиге.
@@ -122,6 +128,8 @@ public class ManufactoryRecipes extends NCRecipeHelper {
 		if (!OreDictionary.getOres("oreCertusQuartz").isEmpty()) {
 			dust("oreCertusQuartz", "crystalCertusQuartz", 2);
 		}
+		// AE2's charged ore is distinct from ordinary Certus Quartz ore.
+		dust("oreChargedCertusQuartz", "crystalCertusQuartzCharged", 2);
 		String enderDust = !OreDictionary.getOres("dustEnder").isEmpty() ? "dustEnder" : "dustEnderPearl";
 		if (!OreDictionary.getOres(enderDust).isEmpty()) {
 			addRecipe(new ItemStack(Items.ender_pearl, 1), oreStack(enderDust, 2));

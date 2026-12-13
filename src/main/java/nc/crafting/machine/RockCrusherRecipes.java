@@ -1,46 +1,37 @@
 package nc.crafting.machine;
 
 import java.util.ArrayList;
+import java.util.List;
 
+import cpw.mods.fml.common.Loader;
 import nc.crafting.NCRecipeHelper;
+import nc.crafting.recipe.MachineRecipe;
+import nc.crafting.recipe.RecipeInput;
+import nc.crafting.recipe.RecipeOutput;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
 /**
- * Рецепты дробилки камня (Rock Crusher) из NuclearCraft 2.19d.
- *
- * В 2.19d она дробит гранит, диорит и андезит в пыль редких металлов —
- * родиохрозит, флюорит, бериллий — бросая шанс на каждый побочный выход.
- * Половины этих элементов в 1.7.10 нет, да и самих пород в ванильном мире
- * тоже нет.
- *
- * Поэтому принцип сохранён (камень дробится в основной продукт плюс два
- * побочных с шансом), а выходы взяты из того, что в 1.7.10 существует:
- *  - камень -> булыжник, иногда пыль родиохрозита (этот минерал в моде есть);
- *  - булыжник -> гравий, иногда кварц и обсидиан;
- *  - гравий -> песок, иногда кварц и уголь;
- *  - песок -> два песка, часто кварц и совсем редко алмаз;
- *  - обсидиан -> гравий, часто пыль обсидиана.
- *
- * Руды мода дробятся иначе, чем в обычной дробилке: две пыли сразу и шанс
- * на самородок. Так у машины есть своя роль — она не заменяет дробилку,
- * а дополняет её.
+ * Recipes for the Rock Crusher. Native 1.7.10 recipes retain their guaranteed
+ * output and optional by-products; compatible 2.19d stone recipes use three
+ * independent chance outputs and are registered only when their Ore Dictionary
+ * input blocks exist in the modpack.
  */
 public class RockCrusherRecipes extends NCRecipeHelper {
-	
+
 	private static final RockCrusherRecipes recipes = new RockCrusherRecipes();
-	
+
 	public RockCrusherRecipes() {
 		super(1, 3);
 	}
-	
+
 	public static final NCRecipeHelper instance() {
 		return recipes;
 	}
-	
+
 	public void addRecipes() {
-		// --- обычные породы ---
+		// --- ordinary 1.7.10 rocks ---
 		crush(new ItemStack(Blocks.stone, 1), new ItemStack(Blocks.cobblestone, 1),
 			"dustRhodochrosite", 1, 0.30F, "dustQuartz", 1, 0.15F);
 		crush(new ItemStack(Blocks.cobblestone, 1), new ItemStack(Blocks.gravel, 1),
@@ -49,14 +40,12 @@ public class RockCrusherRecipes extends NCRecipeHelper {
 			"dustQuartz", 1, 0.35F, "dustCoal", 1, 0.05F);
 		crush(new ItemStack(Blocks.sand, 1), new ItemStack(Blocks.sand, 2),
 			"dustQuartz", 1, 0.50F, "dustDiamond", 1, 0.02F);
-		// Замена отсутствующего в 1.7.10 Soulless Sandstone из 2.19d:
-		// обычный песчаник даёт песок и редкие баритовые/кварцевые пыли.
 		crush(new ItemStack(Blocks.sandstone, 1), new ItemStack(Blocks.sand, 4),
 			"dustBarite", 1, 0.10F, "dustQuartz", 1, 0.10F);
 		crush(new ItemStack(Blocks.obsidian, 1), new ItemStack(Blocks.gravel, 2),
 			"dustObsidian", 1, 0.60F, "dustDiamond", 1, 0.10F);
-		
-		// --- руды мода: две пыли сразу и шанс на третью ---
+
+		// --- NC ores: guaranteed two dust, with a 50% bonus dust ---
 		ore("Copper");
 		ore("Tin");
 		ore("Lead");
@@ -66,49 +55,128 @@ public class RockCrusherRecipes extends NCRecipeHelper {
 		ore("Boron");
 		ore("Lithium");
 		ore("Magnesium");
+
+		// 2.19d stone recipes. In 1.7.10 these rock types are mod-provided.
+		addChanceOnlyRecipe(new String[] {"stoneGranite", "stoneGranitePolished"},
+			new String[] {"dustRhodochrosite", "dustRhodochrosite", "dustVilliaumite"},
+			new int[] {2, 2, 1}, new float[] {0.20F, 0.20F, 0.35F});
+		addChanceOnlyRecipe(new String[] {"stoneDiorite", "stoneDioritePolished"},
+			new String[] {"dustZirconium", "dustFluorite", "dustCarobbiite"},
+			new int[] {2, 2, 1}, new float[] {0.50F, 0.45F, 0.70F});
+		String andesiteSecondary = Loader.isModLoaded("qmd") ? "dustCoal" : "dustAlugentum";
+		addChanceOnlyRecipe(new String[] {"stoneAndesite", "stoneAndesitePolished"},
+			new String[] {"dustBeryllium", andesiteSecondary, "dustArsenic"},
+			new int[] {2, 2, 1}, new float[] {0.40F, 0.30F, 0.30F});
+		String soullessSecondary = Loader.isModLoaded("qmd") ? "dustCoal" : "dustNichromite";
+		addChanceOnlyRecipe(new String[] {"blockSoullessSandstone", "blockSoullessSand"},
+			new String[] {"dustBarite", soullessSecondary, "dustDysprholminite"},
+			new int[] {1, 1, 1}, new float[] {0.80F, 0.60F, 0.40F});
 	}
-	
-	/**
-	 * Один рецепт с двумя шансовыми побочными выходами.
-	 *
-	 * Гарантированный выход и вероятности разнесены намеренно: машина сначала
-	 * проверяет, поместится ли основной результат, и только потом бросает
-	 * шансы. Иначе неудачный бросок мог бы «съесть» основной крафт.
-	 */
+
+	/** One guaranteed output plus zero or more independent chance by-products. */
 	private void crush(ItemStack input, ItemStack output, String bonus1, int amount1, float chance1,
 			String bonus2, int amount2, float chance2) {
-		addRecipe(input, output);
-		addBonus(chance1, input, bonus1, amount1);
-		addBonus(chance2, input, bonus2, amount2);
+		List<RecipeInput> inputs = new ArrayList<RecipeInput>();
+		inputs.add(RecipeInput.of(input.copy()));
+		List<RecipeOutput> outputs = new ArrayList<RecipeOutput>();
+		outputs.add(RecipeOutput.of(output.copy()));
+		addChanceOutput(outputs, bonus1, amount1, chance1);
+		addChanceOutput(outputs, bonus2, amount2, chance2);
+		addRecipe(new MachineRecipe(inputs, outputs, 0));
 	}
-	
-	/** Шансовый побочный продукт; если такой пыли в сборке нет — пропускаем. */
-	private void addBonus(float chance, ItemStack input, String ore, int amount) {
-		ItemStack bonus = oreItem(ore, amount);
-		if (bonus == null) return;
-		addChanceRecipe(chance, new Object[] {input}, new Object[] {bonus});
+
+	/** Register an upstream recipe whose three outputs are all chance-based. */
+	private void addChanceOnlyRecipe(String[] inputOreNames, String[] outputOreNames,
+			int[] amounts, float[] chances) {
+		if (inputOreNames == null || outputOreNames == null || amounts == null || chances == null
+				|| outputOreNames.length != amounts.length || amounts.length != chances.length) return;
+
+		ItemStack[] inputVariants = oreVariants(inputOreNames);
+		if (inputVariants.length == 0) return;
+
+		List<RecipeInput> inputs = new ArrayList<RecipeInput>();
+		inputs.add(RecipeInput.of(inputVariants));
+		List<RecipeOutput> outputs = new ArrayList<RecipeOutput>();
+		for (int i = 0; i < outputOreNames.length; i++) {
+			if (amounts[i] < 1 || chances[i] <= 0F || chances[i] > 1F) return;
+			ItemStack output = firstOreStack(outputOreNames[i]);
+			if (output == null) return;
+			outputs.add(RecipeOutput.chance(output, amounts[i], chances[i]));
+		}
+		if (!outputs.isEmpty()) addRecipe(new MachineRecipe(inputs, outputs, 0));
 	}
-	
-	/** Руда мода: гарантированно две пыли, с шансом 50% — ещё одна. */
+
+	/** Add a bonus only if its output material is registered. */
+	private void addChanceOutput(List<RecipeOutput> outputs, String ore, int amount, float chance) {
+		ItemStack bonus = firstOreStack(ore);
+		if (bonus != null) outputs.add(RecipeOutput.chance(bonus, amount, chance));
+	}
+
+	/** NC ore: two guaranteed dust and one 50% bonus dust. */
 	private void ore(String type) {
 		ArrayList<ItemStack> ores = OreDictionary.getOres("ore" + type);
-		ArrayList<ItemStack> dust = OreDictionary.getOres("dust" + type);
-		if (ores.isEmpty() || dust.isEmpty()) return;
+		ArrayList<ItemStack> dusts = OreDictionary.getOres("dust" + type);
+		if (ores.isEmpty() || dusts.isEmpty()) return;
 		ItemStack input = ores.get(0).copy();
-		ItemStack first = dust.get(0).copy();
-		first.stackSize = 2;
-		addRecipe(input, first);
-		ItemStack second = dust.get(0).copy();
-		second.stackSize = 1;
-		addChanceRecipe(0.5F, new Object[] {input}, new Object[] {second});
+		ItemStack guaranteed = dusts.get(0).copy();
+		guaranteed.stackSize = 2;
+		ItemStack bonus = dusts.get(0).copy();
+		bonus.stackSize = 1;
+
+		List<RecipeInput> inputs = new ArrayList<RecipeInput>();
+		inputs.add(RecipeInput.of(input));
+		List<RecipeOutput> outputs = new ArrayList<RecipeOutput>();
+		outputs.add(RecipeOutput.of(guaranteed));
+		outputs.add(RecipeOutput.chance(bonus, 1, 0.50F));
+		addRecipe(new MachineRecipe(inputs, outputs, 0));
 	}
-	
-	/** Предмет по имени в словаре руд; если его нет — null. */
-	private ItemStack oreItem(String ore, int amount) {
-		ArrayList<ItemStack> ores = OreDictionary.getOres(ore);
-		if (ores.isEmpty()) return null;
+
+	/** Alternative modded block items accepted for a stone Ore Dictionary group. */
+	private ItemStack[] oreVariants(String[] oreNames) {
+		ArrayList<ItemStack> variants = new ArrayList<ItemStack>();
+		for (int i = 0; i < oreNames.length; i++) {
+			ArrayList<ItemStack> ores = OreDictionary.getOres(oreNames[i]);
+			for (int j = 0; j < ores.size(); j++) {
+				ItemStack candidate = ores.get(j);
+				if (candidate == null || candidate.getItem() == null || isExistingRockInput(candidate)) continue;
+				boolean duplicate = false;
+				for (int k = 0; k < variants.size(); k++) {
+					if (sameType(variants.get(k), candidate)) {
+						duplicate = true;
+						break;
+					}
+				}
+				if (duplicate) continue;
+				ItemStack copy = candidate.copy();
+				copy.stackSize = 1;
+				variants.add(copy);
+			}
+		}
+		return variants.toArray(new ItemStack[variants.size()]);
+	}
+
+	/** Do not shadow the existing recipes for vanilla stone and its products. */
+	private boolean isExistingRockInput(ItemStack candidate) {
+		return sameType(candidate, new ItemStack(Blocks.stone))
+			|| sameType(candidate, new ItemStack(Blocks.cobblestone))
+			|| sameType(candidate, new ItemStack(Blocks.gravel))
+			|| sameType(candidate, new ItemStack(Blocks.sand))
+			|| sameType(candidate, new ItemStack(Blocks.sandstone))
+			|| sameType(candidate, new ItemStack(Blocks.obsidian));
+	}
+
+	/** First item in an ore-dictionary entry, or {@code null} if it is absent. */
+	private ItemStack firstOreStack(String oreName) {
+		if (oreName == null) return null;
+		ArrayList<ItemStack> ores = OreDictionary.getOres(oreName);
+		if (ores.isEmpty() || ores.get(0) == null) return null;
 		ItemStack stack = ores.get(0).copy();
-		stack.stackSize = amount;
+		stack.stackSize = 1;
 		return stack;
+	}
+
+	private boolean sameType(ItemStack first, ItemStack second) {
+		return first != null && second != null && first.getItem() == second.getItem()
+			&& first.getItemDamage() == second.getItemDamage();
 	}
 }

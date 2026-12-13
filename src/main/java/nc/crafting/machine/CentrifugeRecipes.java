@@ -47,6 +47,12 @@ public class CentrifugeRecipes extends NCRecipeHelper {
 		addRecipe(oreStack("gemDiamond", 1), oreStack("gemDiamond", 1),
 			oreStack("dustGraphite", 1), oreStack("dustObsidian", 1), oreStack("dustQuartz", 1));
 
+		// Upstream 2.19d fluid separations.
+		fluid(new String[] {"redstone_ethanol"}, new int[] {500},
+			new String[] {"ethanol", "redstone", null, null}, new int[] {500, 400, 0, 0}, 1D, 0.5D);
+		fluid(new String[] {"bacro_nio"}, new int[] {72},
+			new String[] {"nickel_oxide", "bacro", null, null}, new int[] {72, 72, 0, 0}, 0.5D, 0.5D);
+
 		// Isotope separation, NAK coolant recovery and TBU conversion.
 		fluid(new String[] {"boron"}, new int[] {144},
 			new String[] {"boron11", "boron10", null, null}, new int[] {144, 48, 0, 0}, 1D, 1D);

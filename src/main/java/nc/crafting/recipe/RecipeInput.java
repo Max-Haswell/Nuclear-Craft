@@ -76,7 +76,7 @@ public final class RecipeInput {
 	 * Для шансовых входов результат случаен.
 	 */
 	public int consume(float roll) {
-		return roll <= chance ? amount : 0;
+		return roll < chance ? amount : 0;
 	}
 	
 	public List<ItemStack> display() {

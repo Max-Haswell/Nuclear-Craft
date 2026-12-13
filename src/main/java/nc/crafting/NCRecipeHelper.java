@@ -35,10 +35,9 @@ public abstract class NCRecipeHelper {
 	private final java.util.List<MachineRecipe> recipes = new java.util.ArrayList<MachineRecipe>();
 
 	/**
-	 * Только рецепты с шансовыми выходами. Хранятся отдельно, потому что
-	 * основной поиск (старая карта) должен оставаться детерминированным:
-	 * машина сначала проверяет, поместится ли гарантированный результат,
-	 * и лишь потом добавляет то, что выпало по шансу.
+	 * Legacy bonus-only recipes created by addChanceRecipe(). New recipes with
+	 * mixed guaranteed/chance outputs keep all outputs together in MachineRecipe
+	 * and are rolled by their MachineRecipe-aware machine implementation.
 	 */
 	private final java.util.List<MachineRecipe> chanceRecipes = new java.util.ArrayList<MachineRecipe>();
 	
@@ -444,6 +443,34 @@ public abstract class NCRecipeHelper {
 	 * (пустые позиции, шансы) и выходами.
 	 */
 	public void addRecipe(MachineRecipe recipe) {
+		if (recipe == null) return;
+		// Keep the legacy recipe map usable by containers/integrations that query
+		// validInput() or getRecipes(). Chance outputs are not representable there,
+		// so only guaranteed outputs are mirrored; chance-aware machines use the
+		// MachineRecipe directly.
+		Object[] legacyInputs = new Object[inputSize];
+		for (int i = 0; i < recipe.inputs().size() && i < inputSize; i++) {
+			RecipeInput input = recipe.inputs().get(i);
+			if (input.isEmpty()) continue;
+			ItemStack[] variants = input.variants();
+			ItemStack[] copies = new ItemStack[variants.length];
+			for (int j = 0; j < variants.length; j++) {
+				if (variants[j] == null) continue;
+				copies[j] = variants[j].copy();
+				copies[j].stackSize = input.amount();
+			}
+			legacyInputs[i] = copies;
+		}
+		Object[] legacyOutputs = new Object[outputSize];
+		for (int i = 0; i < recipe.outputs().size() && i < outputSize; i++) {
+			RecipeOutput output = recipe.outputs().get(i);
+			if (output.chance() < 1F) continue;
+			ItemStack stack = output.stack();
+			if (stack == null) continue;
+			stack.stackSize = output.amount();
+			legacyOutputs[i] = stack;
+		}
+		recipeList.put(legacyInputs, legacyOutputs);
 		recipes.add(recipe);
 		indexRecipe(recipe);
 	}

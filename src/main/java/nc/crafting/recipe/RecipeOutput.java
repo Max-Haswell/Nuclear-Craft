@@ -40,7 +40,7 @@ public final class RecipeOutput {
 	
 	/** Выдать результат или null, если шанс не выпал. */
 	public ItemStack roll(float roll) {
-		if (stack == null || roll > chance) return null;
+		if (stack == null || chance <= 0F || roll >= chance) return null;
 		ItemStack out = stack.copy();
 		out.stackSize = amount;
 		return out;

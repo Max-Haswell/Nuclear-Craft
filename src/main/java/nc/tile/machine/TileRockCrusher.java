@@ -12,22 +12,20 @@ import nc.util.NCDirty;
 import net.minecraft.item.ItemStack;
 
 /**
- * Дробилка камня (Rock Crusher) из NuclearCraft 2.19d.
- *
- * Один вход, три выхода: основной продукт и два побочных, каждый со своим
- * шансом. Шансы бросаются после гарантированного результата — так же, как у
- * плавильни, иначе неудачный бросок мог бы «съесть» основной крафт.
+ * Rock Crusher with a single item input and up to three item outputs.
+ * Recipes can combine a guaranteed product with chance by-products or consist
+ * entirely of independent chance outputs, as in the upstream stone recipes.
  */
 public class TileRockCrusher extends TileMachineBase {
-	
+
 	public TileRockCrusher() {
 		super("rockCrusher", 250000, 1, 3, true, true, 300, 12000,
 			NuclearCraft.rockCrusherSpeed, NuclearCraft.rockCrusherEfficiency, RockCrusherRecipes.instance());
 	}
-	
+
 	/** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
 	protected long[] dirtyState;
-	
+
 	public void updateEntity() {
 		super.updateEntity();
 		if (flag != flag1) {
@@ -37,13 +35,10 @@ public class TileRockCrusher extends TileMachineBase {
 		// Помечаем изменённым только при реальном изменении данных
 		dirtyState = NCDirty.update(this, dirtyState, energyStorage.getEnergyStored(), cookTime);
 	}
-	
+
 	/**
-	 * Проверка «можно ли работать» с учётом необязательных выходов.
-	 *
-	 * Базовый метод требует, чтобы у рецепта были заполнены все выходные
-	 * позиции. Здесь выходов три, а рецепт часто даёт один гарантированный
-	 * предмет и два шансовых — поэтому проверку делаем сами.
+	 * Check output capacity without requiring every optional chance product to
+	 * fit. A chance-only recipe can run when at least one possible output fits.
 	 */
 	public boolean canCook() {
 		for (int i = 0; i < inputSize; i++) {
@@ -65,20 +60,33 @@ public class TileRockCrusher extends TileMachineBase {
 			flag = false;
 			return false;
 		}
-		// Основной продукт обязан поместиться целиком, для шансовых достаточно
-		// свободного места — если его нет, побочный продукт просто не выпадет.
+
+		// Guaranteed products must fit. Upstream granite/diorite/andesite
+		// recipes have only chance outputs, so any one possible result is enough
+		// free space to run; products that do not fit are simply discarded.
 		ItemStack main = mainResult(recipe);
-		if (main == null) {
-			flag = false;
-			return false;
+		if (main != null) {
+			flag = canFitAnywhere(main);
+			return flag;
 		}
-		flag = canFitAnywhere(main);
-		return flag;
+		for (int i = 0; i < recipe.outputs().size(); i++) {
+			RecipeOutput possible = recipe.outputs().get(i);
+			if (possible.chance() <= 0F) continue;
+			ItemStack stack = possible.stack();
+			if (stack == null) continue;
+			stack.stackSize = possible.amount();
+			if (canFitAnywhere(stack)) {
+				flag = true;
+				return true;
+			}
+		}
+		flag = false;
+		return false;
 	}
-	
+
 	/**
-	 * Раскладка результата: гарантированный продукт плюс всё, что выпало по
-	 * шансу. Вход запоминаем до списания — рецепт ищется по содержимому слотов.
+	 * Roll and insert every possible result before consuming the input; a recipe
+	 * may have a guaranteed output, chance-only outputs, or both.
 	 */
 	public void cookItem() {
 		MachineRecipe recipe = recipes.findRecipe(inputs());
@@ -103,7 +111,7 @@ public class TileRockCrusher extends TileMachineBase {
 			if (slots[i].stackSize <= 0) slots[i] = null;
 		}
 	}
-	
+
 	/** Первый гарантированный выход рецепта (шанс 100%). */
 	private ItemStack mainResult(MachineRecipe recipe) {
 		for (int i = 0; i < recipe.outputs().size(); i++) {
@@ -116,7 +124,7 @@ public class TileRockCrusher extends TileMachineBase {
 		}
 		return null;
 	}
-	
+
 	/** Есть ли в выходных слотах место под этот предмет. */
 	private boolean canFitAnywhere(ItemStack stack) {
 		for (int j = 0; j < outputSize; j++) {
@@ -126,7 +134,7 @@ public class TileRockCrusher extends TileMachineBase {
 		}
 		return false;
 	}
-	
+
 	/** Положить предмет в подходящий выходной слот; если места нет — пропустить. */
 	private void insert(ItemStack stack) {
 		for (int j = 0; j < outputSize; j++) {
