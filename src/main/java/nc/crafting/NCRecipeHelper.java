@@ -165,6 +165,7 @@ public abstract class NCRecipeHelper {
 		// рецептов оставались пустыми до первого открытия интерфейса.
 		nc.crafting.multiblock.DistillerRecipes.instance();
 		nc.crafting.multiblock.SolidFissionRecipes.instance();
+		nc.crafting.multiblock.PebbleFissionRecipes.instance();
 		nc.crafting.multiblock.ElectrolyserMultiblockRecipes.instance();
 		nc.crafting.multiblock.AssemblerMultiblockRecipes.instance();
 		nc.crafting.multiblock.DecayPoolRecipes.instance();

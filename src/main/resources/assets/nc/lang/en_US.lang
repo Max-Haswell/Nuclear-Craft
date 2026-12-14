@@ -1829,6 +1829,24 @@ nc.tooltip.solid_fission.decay_factor=Decay factor
 nc.tooltip.solid_fission.self_priming=Self-priming
 nc.tooltip.solid_fission.yes=Yes
 nc.tooltip.solid_fission.no=No
+
+# Pebble Fission multiblock
+tile.pebbleFissionControllerIdle.name=Pebble Fission Controller
+tile.pebbleFissionControllerActive.name=Pebble Fission Controller
+tile.pebbleFissionChamber.name=Pebble Fission Fuel Chamber
+tile.pebbleFissionCooler.name=Pebble Fission Gas Cooler
+nc.tooltip.pebble_fission_controller=Controller for the Pebble Fission multiblock. Reuses Solid Fission casing and neutron parts.
+nc.tooltip.pebble_fission_chamber=Load loose Bk/Cf TRISO fuel here and place the chamber inside a Pebble Fission reactor.
+nc.tooltip.pebble_fission_cooler=Place inside a Pebble Fission reactor. Coolant is routed through the controller and converted to hot gas.
+container.pebble_fission_chamber=Pebble Fission Fuel Chamber
+gui.pebble_fission_chamber.fuel=TRISO fuel
+gui.pebble_fission.chambers=Fuel chambers
+gui.pebble_fission.critical=Critical
+gui.pebble_fission.flux=Neutron flux
+gui.pebble_fission.temperature=Temperature
+gui.pebble_fission.burn=Fuel burn
+gui.pebble_fission.heat_output=Thermal output
+
 gui.solid_fission.cells=Cells
 gui.solid_fission.critical=Critical
 gui.solid_fission.flux=Neutron flux

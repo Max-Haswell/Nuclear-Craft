@@ -322,6 +322,28 @@ public final class NCConfig {
 	NuclearCraft.solidFissionNeutronReach = fissionConfig.getInt("Solid Fission Neutron Reach", "6: Solid Fuel Fission", 4, 1, 32, "");
 	NuclearCraft.solidFissionDecayMechanics = fissionConfig.getBoolean("Solid Fission Decay Mechanics", "6: Solid Fuel Fission", false, "");
 	NuclearCraft.solidFissionDecayBuildUpTime = fissionConfig.getInt("Solid Fission Decay Build-up Time (ticks)", "6: Solid Fuel Fission", 24000, 1, Integer.MAX_VALUE, "");
+	NuclearCraft.pebbleFissionMaxLength = fissionConfig.getInt("Pebble Fission Maximum Structure Edge Length", "8: Pebble Fuel Fission", 32, 3, 32, "");
+	NuclearCraft.pebbleFissionFuelTime = partIntArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Burn Times",
+		new int[] {2166, 2166, 1066, 1066, 2000, 2000}, 1, Integer.MAX_VALUE,
+		"Fuel burn time for LEB248, HEB248, LECf249, HECf249, LECf251 and HECf251 TRISO.");
+	NuclearCraft.pebbleFissionFuelHeat = partIntArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Heat Generation",
+		new int[] {266, 798, 540, 1620, 288, 864}, 0, 32767,
+		"Heat per tick for the six Bk/Cf TRISO fuels in fuel-item order.");
+	NuclearCraft.pebbleFissionFuelEfficiency = partDoubleArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Efficiencies",
+		new double[] {1.65D, 1.70D, 1.75D, 1.80D, 1.80D, 1.85D}, 0D, 32767D,
+		"Fuel efficiency for the six Bk/Cf TRISO fuels in fuel-item order.");
+	NuclearCraft.pebbleFissionFuelCriticality = partIntArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Criticality",
+		new int[] {62, 31, 51, 25, 60, 30}, 1, 32767,
+		"Criticality thresholds for the six Bk/Cf TRISO fuels in fuel-item order.");
+	NuclearCraft.pebbleFissionFuelIntrinsicFlux = partIntArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Intrinsic Flux",
+		new int[] {10, 10, 10, 10, 10, 10}, 0, 32767,
+		"Intrinsic neutron flux for the six Bk/Cf TRISO fuels in fuel-item order.");
+	NuclearCraft.pebbleFissionFuelDecayFactor = partDoubleArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Decay Factors",
+		new double[] {0.09D, 0.09D, 0.10D, 0.10D, 0.10D, 0.10D}, 0D, 1D,
+		"Decay factor for the six Bk/Cf TRISO fuels in fuel-item order.");
+	NuclearCraft.pebbleFissionCoolerCoolingRates = partIntArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Gas Cooler Cooling Rates",
+		new int[] {60, 110, 125, 115, 75, 100, 120, 105, 85, 80, 65, 95, 70, 50, 55, 90}, 0, 32767,
+		"Maximum coolant processing rate (mB/t) per Pebble gas cooler for oxygen, hydrogen, helium, nitrogen, fluorine, methane, carbon dioxide, carbon monoxide, ethene, ethyne, fluoromethane, ammonia, diborane, sulfur dioxide, sulfur trioxide and sulfur hexafluoride.");
 	nc.util.MachineParts.FISSION_MODERATOR_FLUX = partIntArray(fissionConfig, "6: Solid Fuel Fission",
 		"Solid Fission Moderator Flux Factors", nc.util.MachineParts.DEFAULT_FISSION_MODERATOR_FLUX, 0, 32767,
 		"Flux contribution by moderator: graphite, beryllium, heavy water.");

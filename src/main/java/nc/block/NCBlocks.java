@@ -101,6 +101,10 @@ public class NCBlocks {
 	/** Solid Fuel Fission controller and casing blocks. */
 	public static Block solidFissionControllerIdle;
 	public static Block solidFissionControllerActive;
+	public static Block pebbleFissionControllerIdle;
+	public static Block pebbleFissionControllerActive;
+	public static Block pebbleFissionChamber;
+	public static Block pebbleFissionCooler;
 	public static Block solidFissionFrame;
 	public static Block solidFissionWall;
 	public static Block solidFissionGlass;

@@ -44,4 +44,11 @@ public class ItemBlockSimpleMachine extends ItemBlockNC {
 			super(block, "nc.tooltip.active_cooler");
 		}
 	}
+
+	/** Pebble Fission gas cooler and hot-gas generator. */
+	public static class PebbleFissionCooler extends ItemBlockSimpleMachine {
+		public PebbleFissionCooler(Block block) {
+			super(block, "nc.tooltip.pebble_fission_cooler");
+		}
+	}
 }

@@ -1835,6 +1835,24 @@ nc.tooltip.solid_fission.decay_factor=Коэффициент распада
 nc.tooltip.solid_fission.self_priming=Самозапуск
 nc.tooltip.solid_fission.yes=Да
 nc.tooltip.solid_fission.no=Нет
+
+# Pebble Fission multiblock
+tile.pebbleFissionControllerIdle.name=Контроллер Pebble Fission
+tile.pebbleFissionControllerActive.name=Контроллер Pebble Fission
+tile.pebbleFissionChamber.name=Топливная камера Pebble Fission
+tile.pebbleFissionCooler.name=Газовый охладитель Pebble Fission
+nc.tooltip.pebble_fission_controller=Контроллер Pebble Fission. Использует корпус и нейтронные компоненты твёрдотопливного реактора.
+nc.tooltip.pebble_fission_chamber=Загрузите сюда рассыпное Bk/Cf TRISO-топливо и установите камеру внутри реактора Pebble Fission.
+nc.tooltip.pebble_fission_cooler=Устанавливается внутри реактора Pebble Fission. Теплоноситель подаётся через контроллер и превращается в горячий газ.
+container.pebble_fission_chamber=Топливная камера Pebble Fission
+gui.pebble_fission_chamber.fuel=TRISO-топливо
+gui.pebble_fission.chambers=Топливные камеры
+gui.pebble_fission.critical=Критичные
+gui.pebble_fission.flux=Поток нейтронов
+gui.pebble_fission.temperature=Температура
+gui.pebble_fission.burn=Выгорание топлива
+gui.pebble_fission.heat_output=Тепловая мощность
+
 gui.solid_fission.cells=Ячейки
 gui.solid_fission.critical=Крит.
 gui.solid_fission.flux=Поток нейтронов

@@ -3,6 +3,7 @@ package nc.gui.multiblock;
 import nc.container.multiblock.ContainerMultiblockSimple;
 import nc.tile.multiblock.TileCondenser;
 import nc.tile.multiblock.TileMultiblockMachine;
+import nc.tile.multiblock.TilePebbleFission;
 import nc.tile.multiblock.TileSaltFission;
 import nc.tile.multiblock.TileSolidFission;
 import nc.tile.multiblock.TileTurbine;
@@ -57,7 +58,17 @@ public class GuiMultiblockSimple extends GuiContainer {
 			: (built ? sizeString() + " " : "") + tile.getBlockType().getLocalizedName();
 		fontRendererObj.drawString(title, 8, 6, color);
 
-		if (tile instanceof TileSolidFission) {
+		if (tile instanceof TilePebbleFission) {
+			TilePebbleFission reactor = (TilePebbleFission) tile;
+			line(StatCollector.translateToLocal("gui.pebble_fission.chambers") + ": " + reactor.cells, 8, 20, color);
+			line(StatCollector.translateToLocal("gui.pebble_fission.critical") + ": " + reactor.criticalFuelCells, 95, 20, color);
+			line(StatCollector.translateToLocal("gui.pebble_fission.flux") + ": " + reactor.totalNeutronFlux, 8, 29, color);
+			line(StatCollector.translateToLocal("gui.pebble_fission.temperature") + ": " + reactor.heatPercent() + "%", 95, 29, color);
+			line(StatCollector.translateToLocal("gui.pebble_fission.burn") + ": " + reactor.fuelBurnPercent + "%", 8, 38, color);
+			line(StatCollector.translateToLocal("gui.pebble_fission.heat_output") + ": " + reactor.heatPerTick + " H/t", 8, 47, color);
+			fluidLine("gui.input", container.inputFluid(), container.inputAmount(), 56, color);
+			fluidLine("gui.output", container.outputFluid(), container.outputAmount(), 65, color);
+		} else if (tile instanceof TileSolidFission) {
 			TileSolidFission reactor = (TileSolidFission) tile;
 			line(StatCollector.translateToLocal("gui.solid_fission.cells") + ": " + reactor.cells, 8, 20, color);
 			line(StatCollector.translateToLocal("gui.solid_fission.critical") + ": " + reactor.criticalFuelCells, 95, 20, color);

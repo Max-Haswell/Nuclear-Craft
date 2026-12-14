@@ -78,12 +78,12 @@ public class TileSolidFission extends TileMultiblockMachine {
 		double iodine;
 		double poison;
 
-		void update(double factor, boolean processing) {
-			if (!NuclearCraft.solidFissionDecayMechanics || factor <= 0D) {
+		void update(double factor, boolean processing, boolean decayEnabled, int buildUpTime) {
+			if (!decayEnabled || factor <= 0D) {
 				decayHeat = iodine = poison = 0D;
 				return;
 			}
-			double buildup = Math.max(1, NuclearCraft.solidFissionDecayBuildUpTime);
+			double buildup = Math.max(1, buildUpTime);
 			if (processing) {
 				decayHeat = approach(decayHeat, factor, buildup);
 				iodine = approach(iodine, 5D * factor, buildup);
@@ -136,6 +136,57 @@ public class TileSolidFission extends TileMultiblockMachine {
 		super(CAPACITY, 10000, TANK_CAPACITY, HEAT_CAPACITY);
 	}
 
+	/** Hooks used by related fission controllers that share the neutron and heat model. */
+	protected Block idleControllerBlock() { return NCBlocks.solidFissionControllerIdle; }
+	protected Block activeControllerBlock() { return NCBlocks.solidFissionControllerActive; }
+	protected boolean isControllerBlock(Block block) {
+		return block == idleControllerBlock() || block == activeControllerBlock();
+	}
+	protected void updateControllerBlockState(boolean active, int x, int y, int z) {
+		BlockSolidFissionController.updateBlockState(active, worldObj, x, y, z);
+	}
+	protected int maximumStructureLength() { return Math.max(3, NuclearCraft.solidFissionMaxLength); }
+	protected int neutronReach() { return NuclearCraft.solidFissionNeutronReach; }
+	protected int fuelCodeCount() { return SolidFissionRecipes.cellVariantCount(); }
+	protected SolidFissionRecipes.FuelInfo fuelInfo(int code) { return SolidFissionRecipes.fuelInfo(code); }
+	protected int fuelCellCodeAt(int x, int y, int z, Block block, int meta) {
+		return block instanceof BlockSolidFissionCell ? ((BlockSolidFissionCell) block).fuelCode(meta) : -1;
+	}
+	protected boolean decayMechanicsEnabled() { return NuclearCraft.solidFissionDecayMechanics; }
+	protected int decayBuildUpTime() { return NuclearCraft.solidFissionDecayBuildUpTime; }
+	protected int moderatorHeatMultiplier() { return NuclearCraft.solidFissionModeratorHeatMultiplier; }
+	protected int activeModeratorFluxMultiplier() { return NuclearCraft.solidFissionActiveModeratorFluxMultiplier; }
+	protected int activeModeratorEfficiencyBonus() { return NuclearCraft.solidFissionActiveModeratorEfficiencyBonus; }
+	protected int energyProductionMultiplier() { return NuclearCraft.solidFissionRFMultiplier; }
+	protected int steamProductionMultiplier() { return NuclearCraft.solidFissionSteamMultiplier; }
+	/** Return true when a depleted cell no longer occupies the reactor position. */
+	protected boolean depleteFuelCell(int[] cell, SolidFissionRecipes.FuelInfo fuel) {
+		ItemStack input = new ItemStack(nc.item.NCItems.fuel, 1, fuel.cellMeta);
+		ItemStack output = SolidFissionRecipes.instance().getOutput(0, input);
+		if (output == null || output.getItemDamage() != fuel.depletedMeta) {
+			output = new ItemStack(nc.item.NCItems.fuel, 1, fuel.depletedMeta);
+		} else output = output.copy();
+		worldObj.setBlock(cell[0], cell[1], cell[2], Blocks.air);
+		worldObj.spawnEntityInWorld(new EntityItem(worldObj, cell[0] + 0.5D, cell[1] + 0.5D, cell[2] + 0.5D, output));
+		return true;
+	}
+	/** Heat that a reactor-specific coolant component transfers out this tick. */
+	protected long coolGeneratedHeat(long availableHeat) { return 0L; }
+	/** Produce the reactor's normal RF/steam outputs; subclasses may use another cycle. */
+	protected void generateOutputs(double rawHeat, double weightedEfficiency, double thermalEfficiency) {
+		generation = MultiblockEnergy.roomFor(storage, positiveInt(weightedEfficiency * 0.25D * thermalEfficiency
+				* Math.max(0, NuclearCraft.fissionRF) / 100D
+				* Math.max(0, energyProductionMultiplier()) / 100D));
+		generation = storage.receiveEnergy(generation, false);
+		int proposedSteam = positiveInt(rawHeat * 0.2D * thermalEfficiency
+				* Math.max(0, NuclearCraft.fissionSteam) / 100D
+				* Math.max(0, steamProductionMultiplier()) / 100D);
+		steamOutput = Math.min(proposedSteam, Math.max(0, tank.getCapacity() - tank.getFluidAmount()));
+		if (steamOutput > 0) tank.fill(new FluidStack(NuclearCraft.steam, steamOutput), true);
+	}
+	/** Invoked after geometry and interior positions have been rebuilt. */
+	protected void onStructureScanned() {}
+
 	@Override
 	public void updateEntity() {
 		if (worldObj == null) return;
@@ -145,11 +196,10 @@ public class TileSolidFission extends TileMultiblockMachine {
 		if (!worldObj.isRemote) {
 			boolean working = isWorking();
 			Block controller = worldObj.getBlock(xCoord, yCoord, zCoord);
-			boolean blockActive = controller == NCBlocks.solidFissionControllerActive;
-			if (active != working || (controller == NCBlocks.solidFissionControllerIdle
-					|| controller == NCBlocks.solidFissionControllerActive) && blockActive != working) {
+			boolean blockActive = controller == activeControllerBlock();
+			if (active != working || isControllerBlock(controller) && blockActive != working) {
 				active = working;
-				BlockSolidFissionController.updateBlockState(active, worldObj, xCoord, yCoord, zCoord);
+				updateControllerBlockState(active, xCoord, yCoord, zCoord);
 			}
 		}
 		if (!worldObj.isRemote) {
@@ -180,12 +230,10 @@ public class TileSolidFission extends TileMultiblockMachine {
 		if (signal == lastComparatorSignal) return;
 		lastComparatorSignal = signal;
 		Block controller = worldObj.getBlock(xCoord, yCoord, zCoord);
-		if (controller == NCBlocks.solidFissionControllerIdle || controller == NCBlocks.solidFissionControllerActive) {
-			worldObj.func_147453_f(xCoord, yCoord, zCoord, controller);
-		}
+		if (isControllerBlock(controller)) worldObj.func_147453_f(xCoord, yCoord, zCoord, controller);
 	}
 
-	private static int positiveInt(double value) {
+	protected static int positiveInt(double value) {
 		if (Double.isNaN(value) || value <= 0D) return 0;
 		if (value >= Integer.MAX_VALUE) return Integer.MAX_VALUE;
 		return (int) Math.round(value);
@@ -211,10 +259,8 @@ public class TileSolidFission extends TileMultiblockMachine {
 				for (Block casing : casings()) if (block == casing) return true;
 				return false;
 			}
-			public boolean isController(Block block, int blockMeta) {
-				return block == NCBlocks.solidFissionControllerIdle || block == NCBlocks.solidFissionControllerActive;
-			}
-			public int maxLength() { return Math.max(3, NuclearCraft.solidFissionMaxLength); }
+			public boolean isController(Block block, int blockMeta) { return isControllerBlock(block); }
+			public int maxLength() { return maximumStructureLength(); }
 		});
 		complete = structure.complete ? 1 : 0;
 		problem = structure.complete ? "" : structure.problem;
@@ -223,6 +269,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 			x1 = structure.x1; y1 = structure.y1; z1 = structure.z1;
 		}
 		countInterior();
+		onStructureScanned();
 	}
 
 	private void countInterior() {
@@ -238,23 +285,21 @@ public class TileSolidFission extends TileMultiblockMachine {
 					for (int z = z0 + 1; z < z1; z++) {
 						Block block = worldBlock(x, y, z, meta);
 						int blockMeta = worldMeta(x, y, z, meta);
-						if (block instanceof BlockSolidFissionCell) {
-							int code = ((BlockSolidFissionCell) block).fuelCode(blockMeta);
-							if (code < 0 || code >= SolidFissionRecipes.cellVariantCount()) continue;
-							int wx = worldX(x, z, meta), wy = yCoord + y, wz = worldZ(x, z, meta);
+						int wx = worldX(x, z, meta), wy = yCoord + y, wz = worldZ(x, z, meta);
+						int code = fuelCellCodeAt(wx, wy, wz, block, blockMeta);
+						if (code >= 0 && code < fuelCodeCount()) {
 							cellList.add(new int[] {wx, wy, wz, code, x, y, z});
 							present.add(cellKey(wx, wy, wz, code));
 						} else if (block == NCBlocks.solidFissionSource) {
-						int wx = worldX(x, z, meta), wy = yCoord + y, wz = worldZ(x, z, meta);
-						sourceList.add(new int[] {wx, wy, wz, blockMeta, x, y, z});
-					} else if (block == NCBlocks.solidFissionReflector) {
-						reflectors++;
-					} else if (isModerator(block, blockMeta)) {
-						moderators++;
+							sourceList.add(new int[] {wx, wy, wz, blockMeta, x, y, z});
+						} else if (block == NCBlocks.solidFissionReflector) {
+							reflectors++;
+						} else if (isModerator(block, blockMeta)) {
+							moderators++;
+						}
 					}
 				}
 			}
-		}
 		}
 		cells = cellList.size();
 		sources = sourceList.size();
@@ -287,7 +332,23 @@ public class TileSolidFission extends TileMultiblockMachine {
 		return worldObj.getBlockMetadata(worldX(x, z, meta), yCoord + y, worldZ(x, z, meta));
 	}
 
-	private int worldX(int x, int z, int meta) {
+	/** Snapshot tile entities occupying the reactor's interior, in world coordinates. */
+	protected List<TileEntity> interiorTileEntities() {
+		List<TileEntity> tiles = new ArrayList<TileEntity>();
+		if (!isComplete() || worldObj == null) return tiles;
+		int meta = getBlockMetadata();
+		for (int x = 1; x < x1; x++) {
+			for (int y = y0 + 1; y < y1; y++) {
+				for (int z = z0 + 1; z < z1; z++) {
+					TileEntity tile = worldObj.getTileEntity(worldX(x, z, meta), yCoord + y, worldZ(x, z, meta));
+					if (tile != null) tiles.add(tile);
+				}
+			}
+		}
+		return tiles;
+	}
+
+	protected int worldX(int x, int z, int meta) {
 		if (meta == 4) return xCoord + x;
 		if (meta == 2) return xCoord - z;
 		if (meta == 5) return xCoord - x;
@@ -295,7 +356,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 		return xCoord;
 	}
 
-	private int worldZ(int x, int z, int meta) {
+	protected int worldZ(int x, int z, int meta) {
 		if (meta == 4) return zCoord + z;
 		if (meta == 2) return zCoord + x;
 		if (meta == 5) return zCoord - z;
@@ -351,9 +412,8 @@ public class TileSolidFission extends TileMultiblockMachine {
 			int[] cell = cellList.get(i);
 			Block block = worldObj.getBlock(cell[0], cell[1], cell[2]);
 			int meta = worldObj.getBlockMetadata(cell[0], cell[1], cell[2]);
-			SolidFissionRecipes.FuelInfo fuel = SolidFissionRecipes.fuelInfo(cell[3]);
-			if (fuel == null || !(block instanceof BlockSolidFissionCell)
-					|| ((BlockSolidFissionCell) block).fuelCode(meta) != cell[3]) continue;
+			SolidFissionRecipes.FuelInfo fuel = fuelInfo(cell[3]);
+			if (fuel == null || fuelCellCodeAt(cell[0], cell[1], cell[2], block, meta) != cell[3]) continue;
 			result.valid[i] = true;
 			result.fuels[i] = fuel;
 			indexByPosition.put(Long.valueOf(localKey(cell[4], cell[5], cell[6])), Integer.valueOf(i));
@@ -437,7 +497,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 		SolidFissionRecipes.FuelInfo fuel = result.fuels[sourceIndex];
 		long threshold = Math.max(1L, fuel.criticalityAtPoison(cellState(source).poison));
 		long lineFlux = Math.max((long) fuel.intrinsicFlux, threshold);
-		int reach = Math.max(1, Math.min(32, NuclearCraft.solidFissionNeutronReach));
+		int reach = Math.max(1, Math.min(32, neutronReach()));
 		int controllerMeta = getBlockMetadata();
 		for (int d = 0; d < DIRECTIONS.length; d++) {
 			int[] direction = DIRECTIONS[d];
@@ -497,7 +557,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 		if (type < 0) return -1;
 		int flux = nc.util.MachineParts.moderatorFlux(type);
 		if (worldObj.isBlockIndirectlyGettingPowered(x, y, z)) {
-			flux = positiveInt((double) flux * Math.max(100, NuclearCraft.solidFissionActiveModeratorFluxMultiplier) / 100D);
+			flux = positiveInt((double) flux * Math.max(100, activeModeratorFluxMultiplier()) / 100D);
 		}
 		return flux;
 	}
@@ -507,7 +567,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 		if (type < 0) return 1D;
 		double efficiency = nc.util.MachineParts.moderatorEfficiency(type);
 		if (worldObj.isBlockIndirectlyGettingPowered(x, y, z)) {
-			efficiency *= 1D + Math.max(0, NuclearCraft.solidFissionActiveModeratorEfficiencyBonus) / 100D;
+			efficiency *= 1D + Math.max(0, activeModeratorEfficiencyBonus()) / 100D;
 		}
 		return efficiency;
 	}
@@ -534,11 +594,10 @@ public class TileSolidFission extends TileMultiblockMachine {
 		int burnCount = 0, controllerMeta = getBlockMetadata();
 		for (int i = cellList.size() - 1; i >= 0; i--) {
 			int[] cell = cellList.get(i);
-			SolidFissionRecipes.FuelInfo fuel = SolidFissionRecipes.fuelInfo(cell[3]);
+			SolidFissionRecipes.FuelInfo fuel = fuelInfo(cell[3]);
 			Block block = worldObj.getBlock(cell[0], cell[1], cell[2]);
 			int meta = worldObj.getBlockMetadata(cell[0], cell[1], cell[2]);
-			if (fuel == null || !(block instanceof BlockSolidFissionCell)
-					|| ((BlockSolidFissionCell) block).fuelCode(meta) != cell[3]) {
+			if (fuel == null || fuelCellCodeAt(cell[0], cell[1], cell[2], block, meta) != cell[3]) {
 				cellList.remove(i);
 				cellStates.remove(cellKey(cell[0], cell[1], cell[2], cell[3]));
 				fluxDirty = true;
@@ -548,13 +607,13 @@ public class TileSolidFission extends TileMultiblockMachine {
 			double baseFuelHeat = fuel.scaledHeat();
 			totalBaseFuelHeating += baseFuelHeat;
 			boolean running = i < flux.critical.length && flux.valid[i] && flux.critical[i];
-			state.update(fuel.decayFactor, running);
+			state.update(fuel.decayFactor, running, decayMechanicsEnabled(), decayBuildUpTime());
 			int progress = state.burnProgress;
 			int burnTime = fuel.scaledBurnTime();
 			if (running) {
 				int lineMultiplier = i < flux.lines.length ? flux.lines[i] : 0;
 				double moderatorBonus = adjacentModerator(cell[4], cell[5], cell[6], controllerMeta)
-					? Math.max(100, NuclearCraft.solidFissionModeratorHeatMultiplier) / 100D : 1D;
+					? Math.max(100, moderatorHeatMultiplier()) / 100D : 1D;
 				double fissionHeat = baseFuelHeat * Math.max(1, lineMultiplier) * moderatorBonus;
 				int criticality = fuel.criticalityAtPoison(state.poison);
 				double moderatorEff = i < flux.moderatorEfficiency.length ? flux.moderatorEfficiency[i] : 1D;
@@ -565,15 +624,20 @@ public class TileSolidFission extends TileMultiblockMachine {
 				weightedEfficiency += fissionHeat * cellEff;
 				progress++;
 				if (progress >= burnTime) {
-					deplete(cell, fuel);
-					cellStates.remove(cellKey(cell[0], cell[1], cell[2], cell[3]));
-					cellList.remove(i);
-					fluxDirty = true;
-					continue;
+					if (depleteFuelCell(cell, fuel)) {
+						cellStates.remove(cellKey(cell[0], cell[1], cell[2], cell[3]));
+						cellList.remove(i);
+						fluxDirty = true;
+						continue;
+					}
+					// Pebble chambers keep the same fuel type loaded after one unit burns.
+					state.burnProgress = 0;
+					progress = 0;
+				} else {
+					state.burnProgress = progress;
 				}
-				state.burnProgress = progress;
 			}
-			if (NuclearCraft.solidFissionDecayMechanics && state.decayHeat > 0D) rawHeat += fuel.scaledHeat() * state.decayHeat;
+			if (decayMechanicsEnabled() && state.decayHeat > 0D) rawHeat += fuel.scaledHeat() * state.decayHeat;
 			burnProgress += progress;
 			burnFraction += (double) progress / Math.max(1, burnTime);
 			burnCount++;
@@ -584,33 +648,19 @@ public class TileSolidFission extends TileMultiblockMachine {
 		meanHeatMultiplier = totalBaseFuelHeating <= 0D ? 0D : fissionHeating / totalBaseFuelHeating;
 		meanEfficiency = totalBaseFuelHeating <= 0D ? 0D : weightedEfficiency / totalBaseFuelHeating;
 		burnDirtyState = NCDirty.update(this, burnDirtyState, cells, burnProgress, criticalFuelCells, totalNeutronFlux);
-		if (rawHeat <= 0D) return;
 		heatPerTick = positiveInt(rawHeat);
-		heatBuffer.addHeat(Math.max(0L, Math.round(rawHeat)), false);
+		long generatedHeat = Math.max(0L, Math.round(rawHeat));
+		heatBuffer.addHeat(generatedHeat, false);
+		long transferredHeat = Math.max(0L, Math.min(heatBuffer.getHeatStored(),
+				coolGeneratedHeat(heatBuffer.getHeatStored())));
+		heatBuffer.removeHeat(transferredHeat, false);
+		if (rawHeat <= 0D) return;
 		if (heatBuffer.isFull() && NuclearCraft.nuclearMeltdowns && !meltedDown) {
 			meltdown();
 			return;
 		}
 		double thermalEfficiency = 0.25D + 0.75D * heatBuffer.getTemperature();
-		generation = MultiblockEnergy.roomFor(storage, positiveInt(weightedEfficiency * 0.25D * thermalEfficiency
-				* Math.max(0, NuclearCraft.fissionRF) / 100D
-				* Math.max(0, NuclearCraft.solidFissionRFMultiplier) / 100D));
-		generation = storage.receiveEnergy(generation, false);
-		int proposedSteam = positiveInt(rawHeat * 0.2D * thermalEfficiency
-				* Math.max(0, NuclearCraft.fissionSteam) / 100D
-				* Math.max(0, NuclearCraft.solidFissionSteamMultiplier) / 100D);
-		steamOutput = Math.min(proposedSteam, Math.max(0, tank.getCapacity() - tank.getFluidAmount()));
-		if (steamOutput > 0) tank.fill(new FluidStack(NuclearCraft.steam, steamOutput), true);
-	}
-
-	private void deplete(int[] cell, SolidFissionRecipes.FuelInfo fuel) {
-		ItemStack input = new ItemStack(nc.item.NCItems.fuel, 1, fuel.cellMeta);
-		ItemStack output = SolidFissionRecipes.instance().getOutput(0, input);
-		if (output == null || output.getItemDamage() != fuel.depletedMeta) {
-			output = new ItemStack(nc.item.NCItems.fuel, 1, fuel.depletedMeta);
-		} else output = output.copy();
-		worldObj.setBlock(cell[0], cell[1], cell[2], Blocks.air);
-		worldObj.spawnEntityInWorld(new EntityItem(worldObj, cell[0] + 0.5D, cell[1] + 0.5D, cell[2] + 0.5D, output));
+		generateOutputs(rawHeat, weightedEfficiency, thermalEfficiency);
 	}
 
 	private void meltdown() {

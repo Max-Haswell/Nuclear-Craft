@@ -2,6 +2,7 @@ package nc.container.multiblock;
 
 import nc.tile.multiblock.TileCondenser;
 import nc.tile.multiblock.TileMultiblockMachine;
+import nc.tile.multiblock.TilePebbleFission;
 import nc.tile.multiblock.TileTurbine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -53,10 +54,12 @@ public class ContainerMultiblockSimple extends Container {
 	public void addCraftingToCrafters(ICrafting crafting) {
 		super.addCraftingToCrafters(crafting);
 		if (machine == null) return;
-		int currentInputAmount = machine.tank.getFluidAmount();
-		int currentOutputAmount = outputTank() == null ? 0 : outputTank().getFluidAmount();
-		int currentInputFluidId = fluidId(machine.tank.getFluid());
-		int currentOutputFluidId = outputTank() == null ? -1 : fluidId(outputTank().getFluid());
+		FluidStack input = inputFluidStack();
+		FluidStack output = outputFluidStack();
+		int currentInputAmount = input == null ? 0 : input.amount;
+		int currentOutputAmount = output == null ? 0 : output.amount;
+		int currentInputFluidId = fluidId(input);
+		int currentOutputFluidId = fluidId(output);
 		MultiblockProgressSync.sendInt(this, crafting, 0, 1, currentInputAmount);
 		MultiblockProgressSync.sendInt(this, crafting, 2, 3, currentOutputAmount);
 		crafting.sendProgressBarUpdate(this, 4, currentInputFluidId);
@@ -71,10 +74,12 @@ public class ContainerMultiblockSimple extends Container {
 	public void detectAndSendChanges() {
 		super.detectAndSendChanges();
 		if (machine == null) return;
-		int currentInputAmount = machine.tank.getFluidAmount();
-		int currentOutputAmount = outputTank() == null ? 0 : outputTank().getFluidAmount();
-		int currentInputFluidId = fluidId(machine.tank.getFluid());
-		int currentOutputFluidId = outputTank() == null ? -1 : fluidId(outputTank().getFluid());
+		FluidStack input = inputFluidStack();
+		FluidStack output = outputFluidStack();
+		int currentInputAmount = input == null ? 0 : input.amount;
+		int currentOutputAmount = output == null ? 0 : output.amount;
+		int currentInputFluidId = fluidId(input);
+		int currentOutputFluidId = fluidId(output);
 		for (int i = 0; i < crafters.size(); i++) {
 			ICrafting crafting = (ICrafting) crafters.get(i);
 			if (sentInputAmount != currentInputAmount) {
@@ -108,6 +113,17 @@ public class ContainerMultiblockSimple extends Container {
 
 	private int fluidId(FluidStack stack) {
 		return stack == null || stack.getFluid() == null ? -1 : stack.getFluid().getID();
+	}
+
+	private FluidStack inputFluidStack() {
+		if (machine instanceof TilePebbleFission) return ((TilePebbleFission) machine).pebbleInputFluid();
+		return machine == null ? null : machine.tank.getFluid();
+	}
+
+	private FluidStack outputFluidStack() {
+		if (machine instanceof TilePebbleFission) return ((TilePebbleFission) machine).pebbleOutputFluid();
+		FluidTank tank = outputTank();
+		return tank == null ? null : tank.getFluid();
 	}
 
 	private FluidTank outputTank() {

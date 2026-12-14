@@ -184,6 +184,7 @@ public class NuclearCraft {
 	public static final int guiIdQuantumComputer = 51;
 	public static final int guiIdEnricher = 52;
 	public static final int guiIdRadiationScrubber = 53;
+	public static final int guiIdPebbleFissionChamber = 54;
 	
 	// Config File
 	public static boolean workspace;
@@ -411,6 +412,16 @@ public class NuclearCraft {
 	public static int solidFissionNeutronReach = 4;
 	public static boolean solidFissionDecayMechanics = false;
 	public static int solidFissionDecayBuildUpTime = 24000;
+
+	// Pebble Fission fuel defaults follow upstream's six Bk/Cf TRISO recipes.
+	public static int[] pebbleFissionFuelTime = new int[] {2166, 2166, 1066, 1066, 2000, 2000};
+	public static int[] pebbleFissionFuelHeat = new int[] {266, 798, 540, 1620, 288, 864};
+	public static double[] pebbleFissionFuelEfficiency = new double[] {1.65D, 1.70D, 1.75D, 1.80D, 1.80D, 1.85D};
+	public static int[] pebbleFissionFuelCriticality = new int[] {62, 31, 51, 25, 60, 30};
+	public static int[] pebbleFissionFuelIntrinsicFlux = new int[] {10, 10, 10, 10, 10, 10};
+	public static double[] pebbleFissionFuelDecayFactor = new double[] {0.09D, 0.09D, 0.10D, 0.10D, 0.10D, 0.10D};
+	public static int[] pebbleFissionCoolerCoolingRates = new int[] {60, 110, 125, 115, 75, 100, 120, 105, 85, 80, 65, 95, 70, 50, 55, 90};
+	public static int pebbleFissionMaxLength = 32;
 
 	public static int baseRFLEU;
 	public static int baseRFHEU;

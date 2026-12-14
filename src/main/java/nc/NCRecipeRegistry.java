@@ -448,6 +448,14 @@ public final class NCRecipeRegistry {
 	 * Вызывается из {@code NCRegistry.register} уже после регистрации блоков.
 	 */
 	public static void addLateRecipes() {
+		// These blocks are registered near the end of NCRegistry.register().
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.pebbleFissionControllerIdle, 1), true,
+			new Object[] {"PAP", "ACA", "PAP", 'P', "plateAdvanced", 'A', "ingotSteel", 'C', new ItemStack(NCItems.parts, 1, 24)}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.pebbleFissionChamber, 1), true,
+			new Object[] {"IGI", "GCG", "IGI", 'I', "ingotTough", 'G', "ingotHardCarbon", 'C', new ItemStack(NCItems.material, 1, 0)}));
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.pebbleFissionCooler, 1), true,
+			new Object[] {"TCT", "GFG", "TCT", 'T', "ingotTin", 'C', "ingotCopper", 'G', "ingotGraphite", 'F', new ItemStack(NCItems.parts, 1, 6)}));
+
 		// Compact fertile isotopes into dense blocks, and recover the same nine
 		// isotope items when the block is unpacked.
 		int[] fertileIsotopeMetas = {24, 88, 34, 94, 100, 150, 151};
@@ -543,7 +551,7 @@ public final class NCRecipeRegistry {
 		GameRegistry.addRecipe(new ShapelessOreRecipe(solidFissionCellStack(code),
 				new Object[] {new ItemStack(NCItems.fuel, 1, fuel.cellMeta)}));
 	}
-	
+
 	// --- конденсатор 2.19d ---
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.heatExchangerComputerPort, 1), true, new Object[] {"III", "ICI", "III", 'I', "ingotSteel", 'C', "circuitBasic"}));
 	// Корпус конденсатора: рама, стена, стекло и компьютерный порт.

@@ -21,7 +21,7 @@ public class SolidFissionRecipes extends NCRecipeHelper {
 	}
 
 	/** Parameters for one of the 58 solid-fuel cell variants. */
-	public static final class FuelInfo {
+	public static class FuelInfo {
 		public final String name;
 		public final boolean oxide;
 		/** Metadata of the loaded fuel item (not the reactor block metadata). */

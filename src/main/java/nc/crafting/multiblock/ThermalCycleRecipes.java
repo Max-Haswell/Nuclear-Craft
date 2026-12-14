@@ -24,6 +24,7 @@ public final class ThermalCycleRecipes {
 	private static List<FluidProcessRecipe> heatExchangerRecipes = Collections.emptyList();
 	private static List<FluidProcessRecipe> turbineRecipes = Collections.emptyList();
 	private static List<FluidProcessRecipe> condenserRecipes = Collections.emptyList();
+	private static List<FluidProcessRecipe> gasCoolerRecipes = Collections.emptyList();
 	private static boolean initialized;
 
 	private ThermalCycleRecipes() {}
@@ -41,6 +42,7 @@ public final class ThermalCycleRecipes {
 		ArrayList<FluidProcessRecipe> exchanger = new ArrayList<FluidProcessRecipe>();
 		ArrayList<FluidProcessRecipe> turbine = new ArrayList<FluidProcessRecipe>();
 		ArrayList<FluidProcessRecipe> condenser = new ArrayList<FluidProcessRecipe>();
+		ArrayList<FluidProcessRecipe> gasCooler = new ArrayList<FluidProcessRecipe>();
 		Fluid water = fluid("water");
 
 		// Retain the 1.7.10 steam behavior for existing reactor builds.
@@ -79,6 +81,7 @@ public final class ThermalCycleRecipes {
 			Fluid base = FluidRecipeHelper.fluid(coolant);
 			Fluid hot = fluid(coolant + "_hot");
 			Fluid exhaust = fluid(coolant + "_exhaust");
+			add(gasCooler, base, 1, hot, 1);
 			add(turbine, hot, 1, exhaust, 2);
 			add(exchanger, hot, 2, base, 1);
 			add(exchanger, exhaust, 4, base, 1);
@@ -87,6 +90,7 @@ public final class ThermalCycleRecipes {
 		heatExchangerRecipes = Collections.unmodifiableList(exchanger);
 		turbineRecipes = Collections.unmodifiableList(turbine);
 		condenserRecipes = Collections.unmodifiableList(condenser);
+		gasCoolerRecipes = Collections.unmodifiableList(gasCooler);
 		initialized = true;
 	}
 
@@ -141,6 +145,19 @@ public final class ThermalCycleRecipes {
 	public static List<FluidProcessRecipe> condenserRecipes() {
 		initialize();
 		return condenserRecipes;
+	}
+
+	public static List<FluidProcessRecipe> gasCoolerRecipes() {
+		initialize();
+		return gasCoolerRecipes;
+	}
+
+	public static FluidProcessRecipe findGasCoolerRecipe(FluidStack input) {
+		return find(gasCoolerRecipes(), input);
+	}
+
+	public static boolean acceptsGasCoolerInput(Fluid input) {
+		return accepts(gasCoolerRecipes(), input);
 	}
 
 	public static FluidProcessRecipe findHeatExchangerRecipe(FluidStack input) {

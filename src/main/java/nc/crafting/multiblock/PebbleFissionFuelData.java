@@ -1,58 +1,115 @@
 package nc.crafting.multiblock;
 
+import nc.NuclearCraft;
+
 /**
- * Default fuel parameters from upstream 2.19d's Pebble Fission recipes.
+ * Configurable Bk/Cf TRISO fuel data used by the Pebble Fission reactor.
  *
- * This is data/tooltip support only: the 1.7.10 port does not yet include the
- * pebble-bed multiblock controller, chambers, or fuel-bunch simulation.
+ * The fuel-item metadata and default statistics follow NuclearCraft 2.19d.
+ * The port stores loose TRISO fuel in chamber inventories; the legacy
+ * cellMeta remains available for the existing item recipes and tooltips.
  */
 public final class PebbleFissionFuelData {
 
 	private PebbleFissionFuelData() {}
 
-	private static final FuelInfo[] FUELS = new FuelInfo[] {
-		new FuelInfo("LEB248", 141, 147, 153, 2166, 266, 1.65D, 62, 10, 0.09D, false),
-		new FuelInfo("HEB248", 142, 148, 154, 2166, 798, 1.70D, 31, 10, 0.09D, false),
-		new FuelInfo("LECf249", 143, 149, 155, 1066, 540, 1.75D, 51, 10, 0.10D, true),
-		new FuelInfo("HECf249", 144, 150, 156, 1066, 1620, 1.80D, 25, 10, 0.10D, true),
-		new FuelInfo("LECf251", 145, 151, 157, 2000, 288, 1.80D, 60, 10, 0.10D, true),
-		new FuelInfo("HECf251", 146, 152, 158, 2000, 864, 1.85D, 30, 10, 0.10D, true)
-	};
+	private static final String[] NAMES = {"LEB248", "HEB248", "LECf249", "HECf249", "LECf251", "HECf251"};
+	private static final int[] FUEL_METAS = {141, 142, 143, 144, 145, 146};
+	private static final int[] CELL_METAS = {147, 148, 149, 150, 151, 152};
+	private static final int[] DEPLETED_METAS = {153, 154, 155, 156, 157, 158};
+	private static final int[] DEFAULT_TIME = {2166, 2166, 1066, 1066, 2000, 2000};
+	private static final int[] DEFAULT_HEAT = {266, 798, 540, 1620, 288, 864};
+	private static final double[] DEFAULT_EFFICIENCY = {1.65D, 1.70D, 1.75D, 1.80D, 1.80D, 1.85D};
+	private static final int[] DEFAULT_CRITICALITY = {62, 31, 51, 25, 60, 30};
+	private static final int[] DEFAULT_INTRINSIC_FLUX = {10, 10, 10, 10, 10, 10};
+	private static final double[] DEFAULT_DECAY_FACTOR = {0.09D, 0.09D, 0.10D, 0.10D, 0.10D, 0.10D};
+	private static final boolean[] SELF_PRIMING = {false, false, true, true, true, true};
 
-	/** Resolve a fresh fuel, its fuel-cell item, or its depleted-cell item. */
+	/** Materialized only after NCConfig has loaded its arrays. */
+	private static FuelInfo[] fuels;
+
+	private static synchronized FuelInfo[] fuels() {
+		if (fuels == null) {
+			fuels = new FuelInfo[NAMES.length];
+			for (int i = 0; i < fuels.length; i++) {
+				fuels[i] = new FuelInfo(NAMES[i], FUEL_METAS[i], CELL_METAS[i], DEPLETED_METAS[i],
+					arrayValue(NuclearCraft.pebbleFissionFuelTime, i, DEFAULT_TIME[i]),
+					arrayValue(NuclearCraft.pebbleFissionFuelHeat, i, DEFAULT_HEAT[i]),
+					doubleArrayValue(NuclearCraft.pebbleFissionFuelEfficiency, i, DEFAULT_EFFICIENCY[i]),
+					arrayValue(NuclearCraft.pebbleFissionFuelCriticality, i, DEFAULT_CRITICALITY[i]),
+					arrayValue(NuclearCraft.pebbleFissionFuelIntrinsicFlux, i, DEFAULT_INTRINSIC_FLUX[i]),
+					doubleArrayValue(NuclearCraft.pebbleFissionFuelDecayFactor, i, DEFAULT_DECAY_FACTOR[i]), SELF_PRIMING[i]);
+			}
+		}
+		return fuels;
+	}
+
+	private static int arrayValue(int[] values, int index, int fallback) {
+		return values == null || index >= values.length ? fallback : values[index];
+	}
+
+	private static double doubleArrayValue(double[] values, int index, double fallback) {
+		return values == null || index >= values.length ? fallback : values[index];
+	}
+
+	/** Resolve a fuel item, legacy fuel-cell item, or depleted item metadata. */
 	public static FuelInfo fuelInfoForItemMeta(int itemMeta) {
-		for (FuelInfo fuel : FUELS) {
+		for (FuelInfo fuel : fuels()) {
 			if (itemMeta == fuel.fuelMeta || itemMeta == fuel.cellMeta || itemMeta == fuel.depletedMeta) return fuel;
 		}
 		return null;
 	}
 
-	public static final class FuelInfo {
-		public final String name;
+	/** Resolve loose TRISO fuel accepted by a Pebble Fission chamber. */
+	public static FuelInfo fuelInfoForFuelMeta(int itemMeta) {
+		for (FuelInfo fuel : fuels()) if (itemMeta == fuel.fuelMeta) return fuel;
+		return null;
+	}
+
+	/** Map an input fuel item to the dense index used by the reactor flux model. */
+	public static int fuelCodeForItemMeta(int itemMeta) {
+		for (int i = 0; i < FUEL_METAS.length; i++) if (itemMeta == FUEL_METAS[i]) return i;
+		return -1;
+	}
+
+	public static FuelInfo fuelInfo(int code) {
+		FuelInfo[] values = fuels();
+		return code < 0 || code >= values.length ? null : values[code];
+	}
+
+	public static int fuelCount() {
+		return NAMES.length;
+	}
+
+	/** Pebble fuel is also a fuel model understood by the shared reactor engine. */
+	public static final class FuelInfo extends SolidFissionRecipes.FuelInfo {
 		public final int fuelMeta;
-		public final int cellMeta;
-		public final int depletedMeta;
-		public final int time;
-		public final int heat;
-		public final double efficiency;
-		public final int criticality;
-		public final int intrinsicFlux;
-		public final double decayFactor;
-		public final boolean selfPriming;
 
 		private FuelInfo(String name, int fuelMeta, int cellMeta, int depletedMeta, int time, int heat,
 				double efficiency, int criticality, int intrinsicFlux, double decayFactor, boolean selfPriming) {
-			this.name = name;
+			super(name, false, cellMeta, depletedMeta, time, heat, efficiency, criticality, intrinsicFlux, decayFactor, selfPriming);
 			this.fuelMeta = fuelMeta;
-			this.cellMeta = cellMeta;
-			this.depletedMeta = depletedMeta;
-			this.time = time;
-			this.heat = heat;
-			this.efficiency = efficiency;
-			this.criticality = criticality;
-			this.intrinsicFlux = intrinsicFlux;
-			this.decayFactor = decayFactor;
-			this.selfPriming = selfPriming;
+		}
+
+		@Override
+		public int scaledBurnTime() {
+			return scaled(time, NuclearCraft.fissionEfficiency, 1);
+		}
+
+		@Override
+		public int scaledHeat() {
+			return scaled(heat, NuclearCraft.fissionHeat, 0);
+		}
+
+		@Override
+		public double scaledEfficiency() {
+			return efficiency;
+		}
+
+		private static int scaled(int value, int multiplier, int minimum) {
+			long positiveMultiplier = Math.max(0, multiplier);
+			long scaled = ((long) Math.max(0, value) * positiveMultiplier + 50L) / 100L;
+			return (int) Math.max(minimum, Math.min((long) Integer.MAX_VALUE, scaled));
 		}
 	}
 }

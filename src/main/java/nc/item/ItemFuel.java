@@ -92,9 +92,9 @@ public class ItemFuel extends ItemMeta {
 	private String[] pebbleFissionFuelInfo(PebbleFissionFuelData.FuelInfo fuel) {
 		return new String[] {
 			text("nc.tooltip.fission_fuel.name") + ": " + new ItemStack(this, 1, fuel.fuelMeta).getDisplayName(),
-			text("nc.tooltip.fission_fuel.burn_time") + ": " + fuel.time + " t",
-			text("nc.tooltip.fission_fuel.heat") + ": " + fuel.heat + " H/t",
-			text("nc.tooltip.fission_fuel.efficiency") + ": " + Math.round(fuel.efficiency * 100D) + "%",
+			text("nc.tooltip.fission_fuel.burn_time") + ": " + fuel.scaledBurnTime() + " t",
+			text("nc.tooltip.fission_fuel.heat") + ": " + fuel.scaledHeat() + " H/t",
+			text("nc.tooltip.fission_fuel.efficiency") + ": " + Math.round(fuel.scaledEfficiency() * 100D) + "%",
 			text("nc.tooltip.fission_fuel.criticality") + ": " + fuel.criticality,
 			text("nc.tooltip.fission_fuel.intrinsic_flux") + ": " + fuel.intrinsicFlux,
 			text("nc.tooltip.fission_fuel.decay_factor") + ": " + (Math.round(fuel.decayFactor * 1000D) / 10D) + "%",

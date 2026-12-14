@@ -108,6 +108,8 @@ import nc.block.multiblock.BlockMultiblockPart;
 import nc.block.multiblock.BlockSaltFissionController;
 import nc.block.multiblock.BlockSolidFissionCell;
 import nc.block.multiblock.BlockSolidFissionController;
+import nc.block.multiblock.BlockPebbleFissionController;
+import nc.block.multiblock.BlockPebbleFissionChamber;
 import nc.block.multiblock.BlockTurbineMulti;
 import nc.block.machine.BlockFluidExtractor;
 import nc.block.machine.BlockFuelReprocessor;
@@ -234,6 +236,8 @@ import nc.itemblock.multiblock.ItemBlockMultiblockPart;
 import nc.itemblock.multiblock.ItemBlockSaltFission;
 import nc.itemblock.multiblock.ItemBlockSolidFission;
 import nc.itemblock.multiblock.ItemBlockSolidFissionCell;
+import nc.itemblock.multiblock.ItemBlockPebbleFissionController;
+import nc.itemblock.multiblock.ItemBlockPebbleFissionChamber;
 import nc.itemblock.multiblock.ItemBlockTurbineMulti;
 import nc.itemblock.machine.ItemBlockFluidExtractor;
 import nc.itemblock.machine.ItemBlockFuelReprocessor;
@@ -1107,6 +1111,9 @@ public final class NCRegistry {
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileTurbine.class, "turbineMultiblockNC");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileSaltFission.class, "saltFissionNC");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileSolidFission.class, "solidFissionNC");
+	GameRegistry.registerTileEntity(nc.tile.multiblock.TilePebbleFission.class, "pebbleFissionNC");
+	GameRegistry.registerTileEntity(nc.tile.multiblock.TilePebbleFissionChamber.class, "pebbleFissionChamberNC");
+	GameRegistry.registerTileEntity(nc.tile.multiblock.TilePebbleFissionCooler.class, "pebbleFissionCoolerNC");
 	GameRegistry.registerTileEntity(nc.tile.multiblock.TileCondenser.class, "condenserNC");
 	// Наборы рецептов машин строятся в NuclearCraft.init(), после того как
 	// OreDictionary заполнен своими слитками и пылью: в preInit рецепты на
@@ -1941,6 +1948,17 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.solidFissionSource, ItemBlockMultiblockPart.class, "solidFissionSource", "nc.tooltip.solid_fission_source");
 	NCBlocks.solidFissionReflector = new BlockMultiblockPart("reactor", false, "graphiteBlock", "reactorBlock").setBlockName("solidFissionReflector").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.solidFissionReflector, ItemBlockMultiblockPart.class, "solidFissionReflector", "nc.tooltip.solid_fission_reflector");
+
+	// Pebble Fission reuses validated Solid Fission casing and neutron parts.
+	NCBlocks.pebbleFissionControllerIdle = new BlockPebbleFissionController(false).setBlockName("pebbleFissionControllerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20F).setHardness(5F);
+	GameRegistry.registerBlock(NCBlocks.pebbleFissionControllerIdle, ItemBlockPebbleFissionController.class, "pebbleFissionControllerIdle");
+	NCBlocks.pebbleFissionControllerActive = new BlockPebbleFissionController(true).setBlockName("pebbleFissionControllerActive").setStepSound(Block.soundTypeMetal).setResistance(20F).setHardness(5F);
+	GameRegistry.registerBlock(NCBlocks.pebbleFissionControllerActive, ItemBlockPebbleFissionController.class, "pebbleFissionControllerActive");
+	NCBlocks.pebbleFissionChamber = new BlockPebbleFissionChamber().setBlockName("pebbleFissionChamber");
+	GameRegistry.registerBlock(NCBlocks.pebbleFissionChamber, ItemBlockPebbleFissionChamber.class, "pebbleFissionChamber");
+	NCBlocks.pebbleFissionCooler = new BlockSimpleMachine("activeCooler", net.minecraft.block.material.Material.iron,
+		nc.tile.multiblock.TilePebbleFissionCooler.class).setBlockName("pebbleFissionCooler");
+	GameRegistry.registerBlock(NCBlocks.pebbleFissionCooler, ItemBlockSimpleMachine.PebbleFissionCooler.class, "pebbleFissionCooler");
 	
 	// Рецепты блоков, созданных выше: их нельзя добавлять в addRecipes(),
 	// потому что на тот момент блоки турбины, конденсатора, солевого реактора
