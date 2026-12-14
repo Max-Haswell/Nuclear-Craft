@@ -46,6 +46,10 @@ public class TileSolidFission extends TileMultiblockMachine {
 	public int fuelBurnPercent;
 	public int criticalFuelCells;
 	public int totalNeutronFlux;
+	/** Mean reactor heat output relative to the unmodified fuel heat. */
+	public double meanHeatMultiplier;
+	/** Mean effective heating relative to the unmodified fuel heat. */
+	public double meanEfficiency;
 
 	private MultiblockCubeValidator.Result structure;
 	private boolean active;
@@ -523,12 +527,13 @@ public class TileSolidFission extends TileMultiblockMachine {
 	@Override
 	protected void tickMachine() {
 		steamOutput = generation = heatPerTick = fuelBurnPercent = 0;
+		meanHeatMultiplier = meanEfficiency = 0D;
 		if (!isComplete()) {
 			criticalFuelCells = totalNeutronFlux = 0;
 			return;
 		}
 		FluxState flux = fluxState();
-		double rawHeat = 0D, weightedEfficiency = 0D, burnFraction = 0D;
+		double rawHeat = 0D, fissionHeating = 0D, weightedEfficiency = 0D, totalBaseFuelHeating = 0D, burnFraction = 0D;
 		long burnProgress = 0L;
 		int burnCount = 0, controllerMeta = getBlockMetadata();
 		for (int i = cellList.size() - 1; i >= 0; i--) {
@@ -544,6 +549,8 @@ public class TileSolidFission extends TileMultiblockMachine {
 				continue;
 			}
 			CellState state = cellState(cell);
+			double baseFuelHeat = fuel.scaledHeat();
+			totalBaseFuelHeating += baseFuelHeat;
 			boolean running = i < flux.critical.length && flux.valid[i] && flux.critical[i];
 			state.update(fuel.decayFactor, running);
 			int progress = state.burnProgress;
@@ -552,12 +559,13 @@ public class TileSolidFission extends TileMultiblockMachine {
 				int lineMultiplier = i < flux.lines.length ? flux.lines[i] : 0;
 				double moderatorBonus = adjacentModerator(cell[4], cell[5], cell[6], controllerMeta)
 					? Math.max(100, NuclearCraft.solidFissionModeratorHeatMultiplier) / 100D : 1D;
-				double fissionHeat = (double) fuel.scaledHeat() * Math.max(1, lineMultiplier) * moderatorBonus;
+				double fissionHeat = baseFuelHeat * Math.max(1, lineMultiplier) * moderatorBonus;
 				int criticality = fuel.criticalityAtPoison(state.poison);
 				double moderatorEff = i < flux.moderatorEfficiency.length ? flux.moderatorEfficiency[i] : 1D;
 				double sourceEff = i < flux.sourceEfficiency.length ? flux.sourceEfficiency[i] : 1D;
 				double cellEff = fuel.scaledEfficiency() * moderatorEff * sourceEff * fluxEfficiency(flux.flux[i], criticality);
 				rawHeat += fissionHeat;
+				fissionHeating += fissionHeat;
 				weightedEfficiency += fissionHeat * cellEff;
 				progress++;
 				if (progress >= burnTime) {
@@ -577,6 +585,8 @@ public class TileSolidFission extends TileMultiblockMachine {
 		cells = cellList.size();
 		criticalFuelCells = Math.min(criticalFuelCells, cells);
 		fuelBurnPercent = burnCount == 0 ? 0 : (int) Math.round(100D * burnFraction / burnCount);
+		meanHeatMultiplier = totalBaseFuelHeating <= 0D ? 0D : fissionHeating / totalBaseFuelHeating;
+		meanEfficiency = totalBaseFuelHeating <= 0D ? 0D : weightedEfficiency / totalBaseFuelHeating;
 		burnDirtyState = NCDirty.update(this, burnDirtyState, cells, burnProgress, criticalFuelCells, totalNeutronFlux);
 		if (rawHeat <= 0D) return;
 		heatPerTick = positiveInt(rawHeat);
@@ -585,9 +595,8 @@ public class TileSolidFission extends TileMultiblockMachine {
 			meltdown();
 			return;
 		}
-		double meanEfficiency = weightedEfficiency / rawHeat;
 		double thermalEfficiency = 0.25D + 0.75D * heatBuffer.getTemperature();
-		generation = MultiblockEnergy.roomFor(storage, positiveInt(rawHeat * 0.25D * thermalEfficiency * meanEfficiency
+		generation = MultiblockEnergy.roomFor(storage, positiveInt(weightedEfficiency * 0.25D * thermalEfficiency
 				* Math.max(0, NuclearCraft.fissionRF) / 100D
 				* Math.max(0, NuclearCraft.solidFissionRFMultiplier) / 100D));
 		generation = storage.receiveEnergy(generation, false);
@@ -706,6 +715,8 @@ public class TileSolidFission extends TileMultiblockMachine {
 		nbt.setInteger("fuelBurnPercent", fuelBurnPercent);
 		nbt.setInteger("criticalFuelCells", criticalFuelCells);
 		nbt.setInteger("totalNeutronFlux", totalNeutronFlux);
+		nbt.setDouble("meanHeatMultiplier", meanHeatMultiplier);
+		nbt.setDouble("meanEfficiency", meanEfficiency);
 		return new S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 0, nbt);
 	}
 
@@ -722,6 +733,8 @@ public class TileSolidFission extends TileMultiblockMachine {
 		fuelBurnPercent = nbt.getInteger("fuelBurnPercent");
 		criticalFuelCells = nbt.getInteger("criticalFuelCells");
 		totalNeutronFlux = nbt.getInteger("totalNeutronFlux");
+		meanHeatMultiplier = nbt.getDouble("meanHeatMultiplier");
+		meanEfficiency = nbt.getDouble("meanEfficiency");
 		meltedDown = nbt.getBoolean("meltedDown");
 		cachedFlux = null;
 		fluxDirty = true;
@@ -751,6 +764,8 @@ public class TileSolidFission extends TileMultiblockMachine {
 		nbt.setInteger("fuelBurnPercent", fuelBurnPercent);
 		nbt.setInteger("criticalFuelCells", criticalFuelCells);
 		nbt.setInteger("totalNeutronFlux", totalNeutronFlux);
+		nbt.setDouble("meanHeatMultiplier", meanHeatMultiplier);
+		nbt.setDouble("meanEfficiency", meanEfficiency);
 		nbt.setBoolean("meltedDown", meltedDown);
 		NBTTagList list = new NBTTagList();
 		for (Map.Entry<String, CellState> entry : cellStates.entrySet()) {

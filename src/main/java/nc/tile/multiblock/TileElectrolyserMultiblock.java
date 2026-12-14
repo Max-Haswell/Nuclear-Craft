@@ -46,6 +46,8 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 	public int electrodeEfficiencyPercent = 100;
 	public int progress;
 	public int processTime = 160;
+	/** Duration of the current operation, including low-fluid-level penalties. */
+	public int operationTime = 160;
 	/** Второй входной бак upstream: раствор-электролит для выбранной группы рецепта. */
 	private final FluidTank electrolyteTank = new FluidTank(TANK_CAPACITY);
 	/** Четыре раздельных выхода позволяют не смешивать продукты электролиза. */
@@ -141,6 +143,7 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		electrodeEfficiencyPercent = (int) Math.round(100D * electrodesBonus);
 		speed *= electrodesBonus;
 		processTime = (int) Math.max(40, Math.round(160D / speed));
+		operationTime = processTime;
 	}
 
 	/** Лучший катод полости (1,0, если катодов нет). */
@@ -221,12 +224,13 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 	}
 
 	protected void tickMachine() {
-		if (!isComplete()) { progress = 0; return; }
+		if (!isComplete()) { progress = 0; operationTime = processTime; return; }
 		ItemStack input = slots[SLOT_INPUT];
 		if (input == null) {
 			tickFluid();
 			return;
 		}
+		operationTime = processTime;
 		ItemStack[] outputs = ElectrolyserMultiblockRecipes.instance().getOutput(input);
 		if (!hasRecipe(outputs) || !canStore(outputs)) { progress = 0; return; }
 		if (storage.extractEnergy(ENERGY_PER_TICK, true) < ENERGY_PER_TICK) { progress = 0; return; }
@@ -244,19 +248,19 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 	private void tickFluid() {
 		ElectrolyserMultiblockRecipes recipes = ElectrolyserMultiblockRecipes.instance();
 		ElectrolyserMultiblockRecipes.FluidRecipe recipe = recipes.findFluidRecipe(tank.getFluid());
-		if (recipe == null) { progress = 0; return; }
+		if (recipe == null) { progress = 0; operationTime = processTime; return; }
 
 		double electrolyteEfficiency = recipes.electrolyteEfficiency(recipe.electrolyteGroup(), electrolyteTank.getFluid());
 		double electrolyteLevel = electrolyteTank.getFluidAmount() / (double) electrolyteTank.getCapacity();
 		double speedMultiplier = electrolyteEfficiency * electrolyteLevel;
-		if (speedMultiplier <= 0D) { progress = 0; return; }
-		FluidStack[] products = recipe.outputs();
-		int[] outputSlots = fluidOutputAssignments(products);
-		if (outputSlots == null) { progress = 0; return; }
-
+		if (speedMultiplier <= 0D) { progress = 0; operationTime = processTime; return; }
 		// Upstream scales speed and power with reservoir fill, while the
 		// electrolyte itself is reusable and is not drained by each recipe.
 		int recipeTime = (int) Math.max(1D, Math.ceil(processTime * recipe.timeMultiplier() / speedMultiplier));
+		operationTime = recipeTime;
+		FluidStack[] products = recipe.outputs();
+		int[] outputSlots = fluidOutputAssignments(products);
+		if (outputSlots == null) { progress = 0; return; }
 		int energyPerTick = (int) Math.max(1D, Math.ceil(ENERGY_PER_TICK * recipe.powerMultiplier() * electrolyteLevel));
 		if (storage.extractEnergy(energyPerTick, true) < energyPerTick) { progress = 0; return; }
 		storage.extractEnergy(energyPerTick, false);
@@ -500,6 +504,9 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		cathodes = nbt.getInteger("cathodes");
 		anodes = nbt.getInteger("anodes");
 		processTime = nbt.getInteger("processTime");
+		if (processTime <= 0) processTime = 160;
+		operationTime = nbt.hasKey("operationTime") ? nbt.getInteger("operationTime") : processTime;
+		if (operationTime <= 0) operationTime = processTime;
 		if (nbt.hasKey("electrolyteTank")) electrolyteTank.readFromNBT(nbt.getCompoundTag("electrolyteTank"));
 		for (int i = 0; i < fluidOutputTanks.length; i++) {
 			String key = "electrolyserOutputTank" + i;
@@ -523,6 +530,7 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		nbt.setInteger("cathodes", cathodes);
 		nbt.setInteger("anodes", anodes);
 		nbt.setInteger("processTime", processTime);
+		nbt.setInteger("operationTime", operationTime);
 		NBTTagCompound electrolyte = new NBTTagCompound();
 		electrolyteTank.writeToNBT(electrolyte);
 		nbt.setTag("electrolyteTank", electrolyte);

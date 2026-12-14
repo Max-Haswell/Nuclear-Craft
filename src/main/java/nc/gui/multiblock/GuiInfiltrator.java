@@ -27,7 +27,7 @@ public class GuiInfiltrator extends GuiContainer {
 	protected void drawGuiContainerBackgroundLayer(float partial, int mouseX, int mouseY) {
 		mc.getTextureManager().bindTexture(TEXTURE);
 		drawTexturedModalRect(guiLeft, guiTop, 0, 0, xSize, ySize);
-		int width = tile.processTime <= 0 ? 0 : (int) (24F * tile.progress / tile.processTime);
+		int width = tile.processTime <= 0 ? 0 : Math.max(0, Math.min(24, (int) (24F * tile.progress / tile.processTime)));
 		drawTexturedModalRect(guiLeft + 66, guiTop + 35, 176, 0, width + 1, 16);
 	}
 

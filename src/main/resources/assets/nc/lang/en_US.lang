@@ -1842,6 +1842,8 @@ gui.solid_fission.tank=Tank
 # Solid Fuel Fission - additional labels
 gui.solid_fission.moderators=Moderators
 gui.solid_fission.steam_output=Steam
+gui.solid_fission.mean_heat_short=H×
+gui.solid_fission.mean_efficiency_short=E×
 
 tile.solidifiedCorium.name=Solidified Corium
 nc.tooltip.solidified_corium=Radioactive residue from a fission reactor meltdown. It remains dangerously hot.

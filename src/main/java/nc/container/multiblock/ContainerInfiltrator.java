@@ -17,6 +17,11 @@ public class ContainerInfiltrator extends Container {
 	private int lastHeating;
 	private int lastPressure;
 	private int lastEfficiency;
+	private int lastProcessTime;
+	private int clientProgressLow;
+	private int clientProgressHigh;
+	private int clientProcessTimeLow;
+	private int clientProcessTimeHigh;
 
 	public ContainerInfiltrator(InventoryPlayer inventory, TileInfiltratorMultiblock tile) {
 		this.tile = tile;
@@ -36,36 +41,54 @@ public class ContainerInfiltrator extends Container {
 
 	public void addCraftingToCrafters(ICrafting crafting) {
 		super.addCraftingToCrafters(crafting);
-		crafting.sendProgressBarUpdate(this, 0, tile.progress);
+		MultiblockProgressSync.sendInt(this, crafting, 0, 5, tile.progress);
 		crafting.sendProgressBarUpdate(this, 1, tile.chambers);
 		crafting.sendProgressBarUpdate(this, 2, tile.heatingUnits);
 		crafting.sendProgressBarUpdate(this, 3, tile.pressurePercent);
 		crafting.sendProgressBarUpdate(this, 4, tile.pressureEfficiencyPercent);
+		MultiblockProgressSync.sendInt(this, crafting, 6, 7, tile.processTime);
 	}
 
 	public void detectAndSendChanges() {
 		super.detectAndSendChanges();
 		for (int i = 0; i < crafters.size(); i++) {
 			ICrafting crafting = (ICrafting) crafters.get(i);
-			if (lastProgress != tile.progress) crafting.sendProgressBarUpdate(this, 0, tile.progress);
+			if (lastProgress != tile.progress) MultiblockProgressSync.sendInt(this, crafting, 0, 5, tile.progress);
 			if (lastChambers != tile.chambers) crafting.sendProgressBarUpdate(this, 1, tile.chambers);
 			if (lastHeating != tile.heatingUnits) crafting.sendProgressBarUpdate(this, 2, tile.heatingUnits);
 			if (lastPressure != tile.pressurePercent) crafting.sendProgressBarUpdate(this, 3, tile.pressurePercent);
 			if (lastEfficiency != tile.pressureEfficiencyPercent) crafting.sendProgressBarUpdate(this, 4, tile.pressureEfficiencyPercent);
+			if (lastProcessTime != tile.processTime) MultiblockProgressSync.sendInt(this, crafting, 6, 7, tile.processTime);
 		}
 		lastProgress = tile.progress;
 		lastChambers = tile.chambers;
 		lastHeating = tile.heatingUnits;
 		lastPressure = tile.pressurePercent;
 		lastEfficiency = tile.pressureEfficiencyPercent;
+		lastProcessTime = tile.processTime;
 	}
 
 	public void updateProgressBar(int id, int value) {
-		if (id == 0) tile.progress = value;
-		if (id == 1) tile.chambers = value;
-		if (id == 2) tile.heatingUnits = value;
-		if (id == 3) tile.pressurePercent = value;
-		if (id == 4) tile.pressureEfficiencyPercent = value;
+		if (id == 0) {
+			clientProgressLow = MultiblockProgressSync.part(value);
+			tile.progress = MultiblockProgressSync.combine(clientProgressLow, clientProgressHigh);
+		}
+		if (id == 5) {
+			clientProgressHigh = MultiblockProgressSync.part(value);
+			tile.progress = MultiblockProgressSync.combine(clientProgressLow, clientProgressHigh);
+		}
+		if (id == 6) {
+			clientProcessTimeLow = MultiblockProgressSync.part(value);
+			tile.processTime = MultiblockProgressSync.combine(clientProcessTimeLow, clientProcessTimeHigh);
+		}
+		if (id == 7) {
+			clientProcessTimeHigh = MultiblockProgressSync.part(value);
+			tile.processTime = MultiblockProgressSync.combine(clientProcessTimeLow, clientProcessTimeHigh);
+		}
+		if (id == 1) tile.chambers = MultiblockProgressSync.part(value);
+		if (id == 2) tile.heatingUnits = MultiblockProgressSync.part(value);
+		if (id == 3) tile.pressurePercent = MultiblockProgressSync.part(value);
+		if (id == 4) tile.pressureEfficiencyPercent = MultiblockProgressSync.part(value);
 	}
 
 	public boolean canInteractWith(EntityPlayer player) {

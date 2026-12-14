@@ -27,7 +27,7 @@ public class GuiDistiller extends GuiContainer {
 	protected void drawGuiContainerBackgroundLayer(float partial, int mouseX, int mouseY) {
 		mc.getTextureManager().bindTexture(TEXTURE);
 		drawTexturedModalRect(guiLeft, guiTop, 0, 0, xSize, ySize);
-		int width = tile.processTime <= 0 ? 0 : (int) (24F * tile.progress / tile.processTime);
+		int width = tile.operationTime <= 0 ? 0 : Math.max(0, Math.min(24, (int) (24F * tile.progress / tile.operationTime)));
 		drawTexturedModalRect(guiLeft + 66, guiTop + 35, 176, 0, width + 1, 16);
 	}
 
@@ -45,7 +45,7 @@ public class GuiDistiller extends GuiContainer {
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.trays") + ": " + tile.trays, 8, 20, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.sieves") + ": " + tile.sieves, 8, 26, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.time") + ": "
-			+ tile.processTime + " " + StatCollector.translateToLocal("gui.ticks"), 8, 32, color);
+			+ tile.operationTime + " " + StatCollector.translateToLocal("gui.ticks"), 8, 32, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.column") + ": "
 			+ tile.refluxUnits + " / " + tile.reboilingUnits + " / " + tile.liquidDistributors, 8, 38, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.catalyst") + ": "

@@ -12,6 +12,8 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
 
+import java.util.Locale;
+
 /**
  * Простой интерфейс мультиблока: состояние, объём полости, энергия и нагрев.
  *
@@ -61,6 +63,10 @@ public class GuiMultiblockSimple extends GuiContainer {
 			line(StatCollector.translateToLocal("gui.solid_fission.burn") + ": " + reactor.fuelBurnPercent + "%", 95, 56, color);
 			line(StatCollector.translateToLocal("gui.solid_fission.steam_output") + ": " + reactor.steamOutput + " mB/t", 8, 64, color);
 			line(StatCollector.translateToLocal("gui.solid_fission.tank") + ": " + reactor.tank.getFluidAmount(), 95, 64, color);
+			line(StatCollector.translateToLocal("gui.solid_fission.mean_heat_short") + " "
+				+ String.format(Locale.ROOT, "%.2f", reactor.meanHeatMultiplier) + " "
+				+ StatCollector.translateToLocal("gui.solid_fission.mean_efficiency_short") + " "
+				+ String.format(Locale.ROOT, "%.2f", reactor.meanEfficiency), 76, ySize - 94, color);
 		} else if (tile instanceof TileSaltFission) {
 			TileSaltFission reactor = (TileSaltFission) tile;
 			line(StatCollector.translateToLocal("gui.vessels") + ": " + reactor.vessels

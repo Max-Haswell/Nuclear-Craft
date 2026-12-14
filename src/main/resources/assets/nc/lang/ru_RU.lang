@@ -1848,6 +1848,8 @@ gui.solid_fission.tank=Бак
 # Solid Fuel Fission - additional labels
 gui.solid_fission.moderators=Модераторы
 gui.solid_fission.steam_output=Пар
+gui.solid_fission.mean_heat_short=Т×
+gui.solid_fission.mean_efficiency_short=Э×
 
 tile.solidifiedCorium.name=Застывший кориум
 nc.tooltip.solidified_corium=Радиоактивный остаток аварии реактора деления. Он остаётся опасно горячим.

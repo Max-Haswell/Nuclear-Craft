@@ -18,6 +18,11 @@ public class ContainerElectrolyserMulti extends Container {
 	private int lastCathodes;
 	private int lastAnodes;
 	private int lastElectrodeEfficiency;
+	private int lastOperationTime;
+	private int clientProgressLow;
+	private int clientProgressHigh;
+	private int clientOperationTimeLow;
+	private int clientOperationTimeHigh;
 
 	public ContainerElectrolyserMulti(InventoryPlayer inventory, TileElectrolyserMultiblock tile) {
 		this.tile = tile;
@@ -38,24 +43,26 @@ public class ContainerElectrolyserMulti extends Container {
 
 	public void addCraftingToCrafters(ICrafting crafting) {
 		super.addCraftingToCrafters(crafting);
-		crafting.sendProgressBarUpdate(this, 0, tile.progress);
+		MultiblockProgressSync.sendInt(this, crafting, 0, 6, tile.progress);
 		crafting.sendProgressBarUpdate(this, 1, tile.electrodes);
 		crafting.sendProgressBarUpdate(this, 2, tile.diaphragms);
 		crafting.sendProgressBarUpdate(this, 3, tile.cathodes);
 		crafting.sendProgressBarUpdate(this, 4, tile.anodes);
 		crafting.sendProgressBarUpdate(this, 5, tile.electrodeEfficiencyPercent);
+		MultiblockProgressSync.sendInt(this, crafting, 7, 8, tile.operationTime);
 	}
 
 	public void detectAndSendChanges() {
 		super.detectAndSendChanges();
 		for (int i = 0; i < crafters.size(); i++) {
 			ICrafting crafting = (ICrafting) crafters.get(i);
-			if (lastProgress != tile.progress) crafting.sendProgressBarUpdate(this, 0, tile.progress);
+			if (lastProgress != tile.progress) MultiblockProgressSync.sendInt(this, crafting, 0, 6, tile.progress);
 			if (lastElectrodes != tile.electrodes) crafting.sendProgressBarUpdate(this, 1, tile.electrodes);
 			if (lastDiaphragms != tile.diaphragms) crafting.sendProgressBarUpdate(this, 2, tile.diaphragms);
 			if (lastCathodes != tile.cathodes) crafting.sendProgressBarUpdate(this, 3, tile.cathodes);
 			if (lastAnodes != tile.anodes) crafting.sendProgressBarUpdate(this, 4, tile.anodes);
 			if (lastElectrodeEfficiency != tile.electrodeEfficiencyPercent) crafting.sendProgressBarUpdate(this, 5, tile.electrodeEfficiencyPercent);
+			if (lastOperationTime != tile.operationTime) MultiblockProgressSync.sendInt(this, crafting, 7, 8, tile.operationTime);
 		}
 		lastProgress = tile.progress;
 		lastElectrodes = tile.electrodes;
@@ -63,15 +70,31 @@ public class ContainerElectrolyserMulti extends Container {
 		lastCathodes = tile.cathodes;
 		lastAnodes = tile.anodes;
 		lastElectrodeEfficiency = tile.electrodeEfficiencyPercent;
+		lastOperationTime = tile.operationTime;
 	}
 
 	public void updateProgressBar(int id, int value) {
-		if (id == 0) tile.progress = value;
-		if (id == 1) tile.electrodes = value;
-		if (id == 2) tile.diaphragms = value;
-		if (id == 3) tile.cathodes = value;
-		if (id == 4) tile.anodes = value;
-		if (id == 5) tile.electrodeEfficiencyPercent = value;
+		if (id == 0) {
+			clientProgressLow = MultiblockProgressSync.part(value);
+			tile.progress = MultiblockProgressSync.combine(clientProgressLow, clientProgressHigh);
+		}
+		if (id == 6) {
+			clientProgressHigh = MultiblockProgressSync.part(value);
+			tile.progress = MultiblockProgressSync.combine(clientProgressLow, clientProgressHigh);
+		}
+		if (id == 7) {
+			clientOperationTimeLow = MultiblockProgressSync.part(value);
+			tile.operationTime = MultiblockProgressSync.combine(clientOperationTimeLow, clientOperationTimeHigh);
+		}
+		if (id == 8) {
+			clientOperationTimeHigh = MultiblockProgressSync.part(value);
+			tile.operationTime = MultiblockProgressSync.combine(clientOperationTimeLow, clientOperationTimeHigh);
+		}
+		if (id == 1) tile.electrodes = MultiblockProgressSync.part(value);
+		if (id == 2) tile.diaphragms = MultiblockProgressSync.part(value);
+		if (id == 3) tile.cathodes = MultiblockProgressSync.part(value);
+		if (id == 4) tile.anodes = MultiblockProgressSync.part(value);
+		if (id == 5) tile.electrodeEfficiencyPercent = MultiblockProgressSync.part(value);
 	}
 
 	public boolean canInteractWith(EntityPlayer player) {

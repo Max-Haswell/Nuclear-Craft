@@ -423,6 +423,8 @@ gui.solid_fission.tank=Tanque
 # Solid Fuel Fission - additional labels
 gui.solid_fission.moderators=Moderadores
 gui.solid_fission.steam_output=Vapor
+gui.solid_fission.mean_heat_short=C×
+gui.solid_fission.mean_efficiency_short=E×
 LEU235Cell.name=Celda de combustible LEU-235
 dLEU235Cell.name=Celda de combustible agotada LEU-235
 HEU235Cell.name=Celda de combustible HEU-235

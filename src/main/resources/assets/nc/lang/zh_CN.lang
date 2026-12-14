@@ -701,6 +701,8 @@ gui.solid_fission.tank=储量
 # Solid Fuel Fission - additional labels
 gui.solid_fission.moderators=慢化剂
 gui.solid_fission.steam_output=蒸汽
+gui.solid_fission.mean_heat_short=热×
+gui.solid_fission.mean_efficiency_short=效×
 
 # Multiblock and GUI labels
 gui.condensate=冷凝水

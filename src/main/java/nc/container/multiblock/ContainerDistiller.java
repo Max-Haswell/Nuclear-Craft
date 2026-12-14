@@ -24,6 +24,7 @@ public class ContainerDistiller extends Container {
 	private int lastReflux;
 	private int lastReboiling;
 	private int lastDistributors;
+	private int lastOperationTime;
 
 	public ContainerDistiller(InventoryPlayer inventory, TileDistiller tile) {
 		this.tile = tile;
@@ -48,6 +49,7 @@ public class ContainerDistiller extends Container {
 		crafting.sendProgressBarUpdate(this, 3, tile.refluxUnits);
 		crafting.sendProgressBarUpdate(this, 4, tile.reboilingUnits);
 		crafting.sendProgressBarUpdate(this, 5, tile.liquidDistributors);
+		crafting.sendProgressBarUpdate(this, 6, tile.operationTime);
 	}
 
 	public void detectAndSendChanges() {
@@ -60,6 +62,7 @@ public class ContainerDistiller extends Container {
 			if (lastReflux != tile.refluxUnits) crafting.sendProgressBarUpdate(this, 3, tile.refluxUnits);
 			if (lastReboiling != tile.reboilingUnits) crafting.sendProgressBarUpdate(this, 4, tile.reboilingUnits);
 			if (lastDistributors != tile.liquidDistributors) crafting.sendProgressBarUpdate(this, 5, tile.liquidDistributors);
+			if (lastOperationTime != tile.operationTime) crafting.sendProgressBarUpdate(this, 6, tile.operationTime);
 		}
 		lastProgress = tile.progress;
 		lastTrays = tile.trays;
@@ -67,6 +70,7 @@ public class ContainerDistiller extends Container {
 		lastReflux = tile.refluxUnits;
 		lastReboiling = tile.reboilingUnits;
 		lastDistributors = tile.liquidDistributors;
+		lastOperationTime = tile.operationTime;
 	}
 
 	public void updateProgressBar(int id, int value) {
@@ -76,6 +80,7 @@ public class ContainerDistiller extends Container {
 		if (id == 3) tile.refluxUnits = value;
 		if (id == 4) tile.reboilingUnits = value;
 		if (id == 5) tile.liquidDistributors = value;
+		if (id == 6) tile.operationTime = value;
 	}
 
 	public boolean canInteractWith(EntityPlayer player) {

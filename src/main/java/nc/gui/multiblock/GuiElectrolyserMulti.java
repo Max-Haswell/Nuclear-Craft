@@ -24,7 +24,7 @@ public class GuiElectrolyserMulti extends GuiContainer {
 	protected void drawGuiContainerBackgroundLayer(float partial, int mouseX, int mouseY) {
 		mc.getTextureManager().bindTexture(TEXTURE);
 		drawTexturedModalRect(guiLeft, guiTop, 0, 0, xSize, ySize);
-		int width = tile.processTime <= 0 ? 0 : (int) (24F * tile.progress / tile.processTime);
+		int width = tile.operationTime <= 0 ? 0 : Math.max(0, Math.min(24, (int) (24F * tile.progress / tile.operationTime)));
 		drawTexturedModalRect(guiLeft + 56, guiTop + 35, 176, 0, width + 1, 16);
 	}
 
@@ -40,7 +40,7 @@ public class GuiElectrolyserMulti extends GuiContainer {
 		}
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.electrolyser.electrodes") + ": " + tile.electrodes, 8, 20, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.electrolyser.diaphragms") + ": " + tile.diaphragms, 8, 44, color);
-		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.time") + ": " + tile.processTime + " "
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.distiller.time") + ": " + tile.operationTime + " "
 			+ StatCollector.translateToLocal("gui.ticks"), 8, 32, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.electrolyser.cathodes") + ": " + tile.cathodes, 8, 56, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.electrolyser.anodes") + ": " + tile.anodes, 8, 68, color);

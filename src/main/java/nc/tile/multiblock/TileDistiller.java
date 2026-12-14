@@ -50,6 +50,8 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 	public int progress;
 	/** Время одного разделения с учётом тарелок. */
 	public int processTime = 200;
+	/** Duration of the currently selected item or liquid operation. */
+	public int operationTime = 200;
 
 	/** Основной продукт: вода, обогащённая по изотопам, или предварительно нагретая вода. */
 	public net.minecraftforge.fluids.FluidTank outputTank = new net.minecraftforge.fluids.FluidTank(TANK_CAPACITY);
@@ -155,6 +157,7 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 			speed *= 1D + (double) liquidDistributors / (area * (1D + trays));
 		}
 		processTime = (int) Math.max(40, Math.round(200D / speed));
+		operationTime = processTime;
 	}
 
 	/** Площадь полости: произведение сторон без стенок. */
@@ -214,13 +217,14 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 
 	/** Основная механика: разделение предмета по рецепту. */
 	protected void tickMachine() {
-		if (!isComplete()) { progress = 0; return; }
+		if (!isComplete()) { progress = 0; operationTime = processTime; return; }
 		ItemStack input = slots[SLOT_INPUT];
 		if (input == null) {
 			// Предметного входа нет — работает жидкостная часть.
 			tickFluid();
 			return;
 		}
+		operationTime = processTime;
 		ItemStack[] outputs = DistillerRecipes.instance().getOutput(input);
 		if (!hasRecipe(outputs) || !canStore(outputs)) { progress = 0; return; }
 		if (storage.extractEnergy(80, true) < 80) { progress = 0; return; }
@@ -382,9 +386,10 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 
 	private void tickFluid() {
 		FluidProcessRecipe recipe = fluidRecipe();
-		if (recipe == null || !canStoreFluids(recipe)) { progress = 0; return; }
-
+		if (recipe == null) { progress = 0; operationTime = processTime; return; }
 		int recipeTime = (int) Math.max(1D, Math.ceil(processTime * recipe.timeMultiplier()));
+		operationTime = recipeTime;
+		if (!canStoreFluids(recipe)) { progress = 0; return; }
 		int energyPerTick = (int) Math.max(1D, Math.ceil(FLUID_ENERGY_PER_TICK * recipe.powerMultiplier()));
 		if (storage.extractEnergy(energyPerTick, true) < energyPerTick) { progress = 0; return; }
 		storage.extractEnergy(energyPerTick, false);
@@ -489,6 +494,9 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 		reboilingUnits = nbt.getInteger("reboilingUnits");
 		liquidDistributors = nbt.getInteger("liquidDistributors");
 		processTime = nbt.getInteger("processTime");
+		if (processTime <= 0) processTime = 200;
+		operationTime = nbt.hasKey("operationTime") ? nbt.getInteger("operationTime") : processTime;
+		if (operationTime <= 0) operationTime = processTime;
 		// Второй вход и оба выхода хранятся отдельно; базовый класс сохраняет tank.
 		if (nbt.hasKey("outputTank")) outputTank.readFromNBT(nbt.getCompoundTag("outputTank"));
 		if (nbt.hasKey("catalystTank")) catalystTank.readFromNBT(nbt.getCompoundTag("catalystTank"));
@@ -512,6 +520,7 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 		nbt.setInteger("reboilingUnits", reboilingUnits);
 		nbt.setInteger("liquidDistributors", liquidDistributors);
 		nbt.setInteger("processTime", processTime);
+		nbt.setInteger("operationTime", operationTime);
 		NBTTagCompound output = new NBTTagCompound();
 		outputTank.writeToNBT(output);
 		nbt.setTag("outputTank", output);

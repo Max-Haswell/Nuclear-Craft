@@ -17,10 +17,15 @@ public class ContainerDecayPoolMultiblock extends Container {
 	private int lastProcessTime;
 	private int lastGeneration;
 	private int lastWaterProcessProgress;
-	private int lastEnergyHigh;
-	private int lastEnergyLow;
+	private int lastEnergy;
 	private int clientEnergyHigh;
 	private int clientEnergyLow;
+	private int clientProgressLow;
+	private int clientProgressHigh;
+	private int clientProcessTimeLow;
+	private int clientProcessTimeHigh;
+	private int clientGenerationLow;
+	private int clientGenerationHigh;
 
 	public ContainerDecayPoolMultiblock(InventoryPlayer inventory, TileDecayPoolMultiblock tile) {
 		this.tile = tile;
@@ -38,57 +43,73 @@ public class ContainerDecayPoolMultiblock extends Container {
 
 	public void addCraftingToCrafters(ICrafting crafting) {
 		super.addCraftingToCrafters(crafting);
-		crafting.sendProgressBarUpdate(this, 0, tile.progress);
+		MultiblockProgressSync.sendInt(this, crafting, 0, 7, tile.progress);
 		crafting.sendProgressBarUpdate(this, 1, tile.cells);
-		crafting.sendProgressBarUpdate(this, 2, tile.processTime);
-		crafting.sendProgressBarUpdate(this, 3, tile.generation);
+		MultiblockProgressSync.sendInt(this, crafting, 2, 8, tile.processTime);
+		MultiblockProgressSync.sendInt(this, crafting, 3, 9, tile.generation);
 		crafting.sendProgressBarUpdate(this, 6, tile.waterProcessProgress);
-		crafting.sendProgressBarUpdate(this, 4, (tile.storage.getEnergyStored() >>> 16) & 0xFFFF);
-		crafting.sendProgressBarUpdate(this, 5, tile.storage.getEnergyStored() & 0xFFFF);
+		MultiblockProgressSync.sendInt(this, crafting, 5, 4, tile.storage.getEnergyStored());
 	}
 
 	public void detectAndSendChanges() {
 		super.detectAndSendChanges();
 		int energy = tile.storage.getEnergyStored();
-		int energyHigh = (energy >>> 16) & 0xFFFF;
-		int energyLow = energy & 0xFFFF;
 		for (int i = 0; i < crafters.size(); i++) {
 			ICrafting crafting = (ICrafting) crafters.get(i);
-			if (lastProgress != tile.progress) crafting.sendProgressBarUpdate(this, 0, tile.progress);
+			if (lastProgress != tile.progress) MultiblockProgressSync.sendInt(this, crafting, 0, 7, tile.progress);
 			if (lastCells != tile.cells) crafting.sendProgressBarUpdate(this, 1, tile.cells);
-			if (lastProcessTime != tile.processTime) crafting.sendProgressBarUpdate(this, 2, tile.processTime);
-			if (lastGeneration != tile.generation) crafting.sendProgressBarUpdate(this, 3, tile.generation);
+			if (lastProcessTime != tile.processTime) MultiblockProgressSync.sendInt(this, crafting, 2, 8, tile.processTime);
+			if (lastGeneration != tile.generation) MultiblockProgressSync.sendInt(this, crafting, 3, 9, tile.generation);
 			if (lastWaterProcessProgress != tile.waterProcessProgress) crafting.sendProgressBarUpdate(this, 6, tile.waterProcessProgress);
-			if (lastEnergyHigh != energyHigh) crafting.sendProgressBarUpdate(this, 4, energyHigh);
-			if (lastEnergyLow != energyLow) crafting.sendProgressBarUpdate(this, 5, energyLow);
+			if (lastEnergy != energy) MultiblockProgressSync.sendInt(this, crafting, 5, 4, energy);
 		}
 		lastProgress = tile.progress;
 		lastCells = tile.cells;
 		lastProcessTime = tile.processTime;
 		lastGeneration = tile.generation;
 		lastWaterProcessProgress = tile.waterProcessProgress;
-		lastEnergyHigh = energyHigh;
-		lastEnergyLow = energyLow;
+		lastEnergy = energy;
 	}
 
 	public void updateProgressBar(int id, int value) {
-		if (id == 0) tile.progress = value;
-		if (id == 1) tile.cells = value;
-		if (id == 2) tile.processTime = value;
-		if (id == 3) tile.generation = value;
-		if (id == 6) tile.waterProcessProgress = value;
+		if (id == 0) {
+			clientProgressLow = MultiblockProgressSync.part(value);
+			tile.progress = MultiblockProgressSync.combine(clientProgressLow, clientProgressHigh);
+		}
+		if (id == 7) {
+			clientProgressHigh = MultiblockProgressSync.part(value);
+			tile.progress = MultiblockProgressSync.combine(clientProgressLow, clientProgressHigh);
+		}
+		if (id == 1) tile.cells = MultiblockProgressSync.part(value);
+		if (id == 2) {
+			clientProcessTimeLow = MultiblockProgressSync.part(value);
+			tile.processTime = MultiblockProgressSync.combine(clientProcessTimeLow, clientProcessTimeHigh);
+		}
+		if (id == 8) {
+			clientProcessTimeHigh = MultiblockProgressSync.part(value);
+			tile.processTime = MultiblockProgressSync.combine(clientProcessTimeLow, clientProcessTimeHigh);
+		}
+		if (id == 3) {
+			clientGenerationLow = MultiblockProgressSync.part(value);
+			tile.generation = MultiblockProgressSync.combine(clientGenerationLow, clientGenerationHigh);
+		}
+		if (id == 9) {
+			clientGenerationHigh = MultiblockProgressSync.part(value);
+			tile.generation = MultiblockProgressSync.combine(clientGenerationLow, clientGenerationHigh);
+		}
+		if (id == 6) tile.waterProcessProgress = MultiblockProgressSync.part(value);
 		if (id == 4) {
-			clientEnergyHigh = value & 0xFFFF;
+			clientEnergyHigh = MultiblockProgressSync.part(value);
 			updateClientEnergy();
 		}
 		if (id == 5) {
-			clientEnergyLow = value & 0xFFFF;
+			clientEnergyLow = MultiblockProgressSync.part(value);
 			updateClientEnergy();
 		}
 	}
 
 	private void updateClientEnergy() {
-		tile.storage.setEnergyStored((clientEnergyHigh << 16) | clientEnergyLow);
+		tile.storage.setEnergyStored(MultiblockProgressSync.combine(clientEnergyLow, clientEnergyHigh));
 	}
 
 	public boolean canInteractWith(EntityPlayer player) {

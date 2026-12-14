@@ -699,6 +699,8 @@ gui.solid_fission.tank=Tank
 # Solid Fuel Fission - additional labels
 gui.solid_fission.moderators=Moderatoren
 gui.solid_fission.steam_output=Dampf
+gui.solid_fission.mean_heat_short=W×
+gui.solid_fission.mean_efficiency_short=E×
 
 # Multiblock and GUI labels
 gui.condensate=Kondensat
