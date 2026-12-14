@@ -420,6 +420,10 @@ public class NuclearCraft {
 	public static int[] pebbleFissionFuelCriticality = new int[] {62, 31, 51, 25, 60, 30};
 	public static int[] pebbleFissionFuelIntrinsicFlux = new int[] {10, 10, 10, 10, 10, 10};
 	public static double[] pebbleFissionFuelDecayFactor = new double[] {0.09D, 0.09D, 0.10D, 0.10D, 0.10D, 0.10D};
+	// Default active radiation uses the local fresh/depleted TRISO source means divided by 64.
+	public static double[] pebbleFissionFuelRadiation = new double[] {
+		0.779774305556D, 0.877517361111D, 1.323177083333D,
+		1.226475694444D, 1.326302083333D, 1.244531250000D};
 	public static int[] pebbleFissionCoolerCoolingRates = new int[] {60, 110, 125, 115, 75, 100, 120, 105, 85, 80, 65, 95, 70, 50, 55, 90};
 	public static int pebbleFissionMaxLength = 32;
 

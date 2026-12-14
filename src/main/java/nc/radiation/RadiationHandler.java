@@ -5,11 +5,14 @@ import java.util.List;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import nc.NuclearCraft;
+import nc.block.NCBlocks;
+import nc.tile.multiblock.TilePebbleFissionChamber;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import nc.radiation.RadPotionEffects;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -134,8 +137,14 @@ public class RadiationHandler {
 			for (int y = y0; y <= y1; y++) {
 				for (int z = z0; z <= z1; z++) {
 					if (world.isAirBlock(x, y, z)) continue;
-					double block = RadiationSources.ofBlock(world.getBlock(x, y, z),
-						world.getBlockMetadata(x, y, z));
+					net.minecraft.block.Block sourceBlock = world.getBlock(x, y, z);
+					double block = RadiationSources.ofBlock(sourceBlock, world.getBlockMetadata(x, y, z));
+					if (sourceBlock == NCBlocks.pebbleFissionChamber) {
+						TileEntity tile = world.getTileEntity(x, y, z);
+						if (tile instanceof TilePebbleFissionChamber) {
+							block += ((TilePebbleFissionChamber) tile).activeRadiationLevel();
+						}
+					}
 					if (block <= 0D) continue;
 					double dx = x + 0.5D - player.posX;
 					double dy = y + 0.5D - player.posY;

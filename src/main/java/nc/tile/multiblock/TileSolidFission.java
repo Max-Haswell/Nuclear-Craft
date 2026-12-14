@@ -172,6 +172,8 @@ public class TileSolidFission extends TileMultiblockMachine {
 	}
 	/** Heat that a reactor-specific coolant component transfers out this tick. */
 	protected long coolGeneratedHeat(long availableHeat) { return 0L; }
+	/** Notify a related controller whether a discovered fuel component is fissioning. */
+	protected void onFuelCellActivity(int[] cell, SolidFissionRecipes.FuelInfo fuel, boolean running) {}
 	/** Produce the reactor's normal RF/steam outputs; subclasses may use another cycle. */
 	protected void generateOutputs(double rawHeat, double weightedEfficiency, double thermalEfficiency) {
 		generation = MultiblockEnergy.roomFor(storage, positiveInt(weightedEfficiency * 0.25D * thermalEfficiency
@@ -273,6 +275,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 	}
 
 	private void countInterior() {
+		for (int[] cell : cellList) onFuelCellActivity(cell, fuelInfo(cell[3]), false);
 		cellList.clear();
 		sourceList.clear();
 		moderators = reflectors = 0;
@@ -598,6 +601,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 			Block block = worldObj.getBlock(cell[0], cell[1], cell[2]);
 			int meta = worldObj.getBlockMetadata(cell[0], cell[1], cell[2]);
 			if (fuel == null || fuelCellCodeAt(cell[0], cell[1], cell[2], block, meta) != cell[3]) {
+				onFuelCellActivity(cell, fuel, false);
 				cellList.remove(i);
 				cellStates.remove(cellKey(cell[0], cell[1], cell[2], cell[3]));
 				fluxDirty = true;
@@ -607,6 +611,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 			double baseFuelHeat = fuel.scaledHeat();
 			totalBaseFuelHeating += baseFuelHeat;
 			boolean running = i < flux.critical.length && flux.valid[i] && flux.critical[i];
+			onFuelCellActivity(cell, fuel, running);
 			state.update(fuel.decayFactor, running, decayMechanicsEnabled(), decayBuildUpTime());
 			int progress = state.burnProgress;
 			int burnTime = fuel.scaledBurnTime();

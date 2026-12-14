@@ -73,15 +73,16 @@ public final class ThermalCycleRecipes {
 		add(condenser, exhaustSteam, 16, condensateWater, 1);
 		add(condenser, lowQualitySteam, 32, condensateWater, 1);
 
-		// The gas coolants are also used by Pebble Fission. Turbines expand
-		// one mB of hot gas into two mB of exhaust gas; heat exchangers return
+		// The gas coolants are also used by Pebble Fission. Upstream produces
+		// two mB of hot gas from one mB of base coolant; turbines expand one mB
+		// of hot gas into two mB of exhaust, and heat exchangers return
 		// two/four mB of hot/exhaust gas to one mB of coolant.
 		for (int i = 0; i < ProcessorFluids.GAS_COOLANTS.length; i++) {
 			String coolant = ProcessorFluids.GAS_COOLANTS[i];
 			Fluid base = FluidRecipeHelper.fluid(coolant);
 			Fluid hot = fluid(coolant + "_hot");
 			Fluid exhaust = fluid(coolant + "_exhaust");
-			add(gasCooler, base, 1, hot, 1);
+			add(gasCooler, base, 1, hot, 2);
 			add(turbine, hot, 1, exhaust, 2);
 			add(exchanger, hot, 2, base, 1);
 			add(exchanger, exhaust, 4, base, 1);

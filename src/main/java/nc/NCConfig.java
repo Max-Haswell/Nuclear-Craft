@@ -341,6 +341,9 @@ public final class NCConfig {
 	NuclearCraft.pebbleFissionFuelDecayFactor = partDoubleArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Decay Factors",
 		new double[] {0.09D, 0.09D, 0.10D, 0.10D, 0.10D, 0.10D}, 0D, 1D,
 		"Decay factor for the six Bk/Cf TRISO fuels in fuel-item order.");
+	NuclearCraft.pebbleFissionFuelRadiation = partDoubleArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Radiation",
+		NuclearCraft.pebbleFissionFuelRadiation, 0D, 1000D,
+		"Active radiation per tick for LEB248, HEB248, LECf249, HECf249, LECf251 and HECf251 TRISO.");
 	NuclearCraft.pebbleFissionCoolerCoolingRates = partIntArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Gas Cooler Cooling Rates",
 		new int[] {60, 110, 125, 115, 75, 100, 120, 105, 85, 80, 65, 95, 70, 50, 55, 90}, 0, 32767,
 		"Maximum coolant processing rate (mB/t) per Pebble gas cooler for oxygen, hydrogen, helium, nitrogen, fluorine, methane, carbon dioxide, carbon monoxide, ethene, ethyne, fluoromethane, ammonia, diborane, sulfur dioxide, sulfur trioxide and sulfur hexafluoride.");

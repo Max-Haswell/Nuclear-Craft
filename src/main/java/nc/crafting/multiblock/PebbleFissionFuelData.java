@@ -32,7 +32,7 @@ public final class PebbleFissionFuelData {
 		if (fuels == null) {
 			fuels = new FuelInfo[NAMES.length];
 			for (int i = 0; i < fuels.length; i++) {
-				fuels[i] = new FuelInfo(NAMES[i], FUEL_METAS[i], CELL_METAS[i], DEPLETED_METAS[i],
+				fuels[i] = new FuelInfo(i, NAMES[i], FUEL_METAS[i], CELL_METAS[i], DEPLETED_METAS[i],
 					arrayValue(NuclearCraft.pebbleFissionFuelTime, i, DEFAULT_TIME[i]),
 					arrayValue(NuclearCraft.pebbleFissionFuelHeat, i, DEFAULT_HEAT[i]),
 					doubleArrayValue(NuclearCraft.pebbleFissionFuelEfficiency, i, DEFAULT_EFFICIENCY[i]),
@@ -83,11 +83,13 @@ public final class PebbleFissionFuelData {
 
 	/** Pebble fuel is also a fuel model understood by the shared reactor engine. */
 	public static final class FuelInfo extends SolidFissionRecipes.FuelInfo {
+		private final int fuelCode;
 		public final int fuelMeta;
 
-		private FuelInfo(String name, int fuelMeta, int cellMeta, int depletedMeta, int time, int heat,
+		private FuelInfo(int fuelCode, String name, int fuelMeta, int cellMeta, int depletedMeta, int time, int heat,
 				double efficiency, int criticality, int intrinsicFlux, double decayFactor, boolean selfPriming) {
 			super(name, false, cellMeta, depletedMeta, time, heat, efficiency, criticality, intrinsicFlux, decayFactor, selfPriming);
+			this.fuelCode = fuelCode;
 			this.fuelMeta = fuelMeta;
 		}
 
@@ -104,6 +106,14 @@ public final class PebbleFissionFuelData {
 		@Override
 		public double scaledEfficiency() {
 			return efficiency;
+		}
+
+		/** Active radiation for this fuel; defaults follow upstream's fission rate and remain configurable. */
+		public double processRadiation() {
+			double[] values = NuclearCraft.pebbleFissionFuelRadiation;
+			if (values == null || fuelCode >= values.length) return 0D;
+			double value = values[fuelCode];
+			return Double.isNaN(value) || Double.isInfinite(value) ? 0D : Math.max(0D, value);
 		}
 
 		private static int scaled(int value, int multiplier, int minimum) {

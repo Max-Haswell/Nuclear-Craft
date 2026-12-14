@@ -18,6 +18,9 @@ public class TilePebbleFissionChamber extends TileEntity implements IInventory {
 
 	private static final String INVENTORY_NAME = "container.pebble_fission_chamber";
 	private ItemStack fuel;
+	/** Transient source level while the controller is actively fissioning this chamber. */
+	private double activeRadiation;
+	private long activeRadiationTick = -1L;
 
 	/** Returns the Pebble fuel-table index, or -1 when the chamber is empty. */
 	public int fuelCode() {
@@ -27,6 +30,19 @@ public class TilePebbleFissionChamber extends TileEntity implements IInventory {
 
 	public int fuelAmount() {
 		return fuel == null ? 0 : fuel.stackSize;
+	}
+
+	/** Server-side source level; a short timeout clears it if the reactor unloads. */
+	public double activeRadiationLevel() {
+		if (worldObj == null || worldObj.isRemote || activeRadiationTick < 0L) return 0D;
+		long age = worldObj.getTotalWorldTime() - activeRadiationTick;
+		return age >= 0L && age <= 1L ? activeRadiation : 0D;
+	}
+
+	/** Called by the shared reactor simulation for each discovered fuel chamber. */
+	public void setActiveRadiationLevel(double radiation) {
+		activeRadiation = Double.isNaN(radiation) || radiation <= 0D ? 0D : radiation;
+		activeRadiationTick = worldObj == null ? -1L : worldObj.getTotalWorldTime();
 	}
 
 	/** Consume one TRISO item and drop its matching depleted product. */
