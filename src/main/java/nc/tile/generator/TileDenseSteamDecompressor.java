@@ -31,55 +31,71 @@ public class TileDenseSteamDecompressor extends TileEntity implements IFluidHand
 	protected long[] dirtyState;
 	
 	public void updateEntity() {
-    	super.updateEntity();
-    	if(!this.worldObj.isRemote) {
-    		steam();
-    		addSteam();
-    	}
+		super.updateEntity();
+		if (worldObj != null && !worldObj.isRemote) {
+			steam();
+			addSteam();
+		}
 
-		// Помечаем изменённым только при реальном изменении данных
-		dirtyState = NCDirty.update(this, dirtyState, (tank != null ? tank.getFluidAmount() : 0));
-    }
-	
+		fluid = tank == null ? 0 : tank.getFluidAmount();
+		fluid2 = tank2 == null ? 0 : tank2.getFluidAmount();
+		dirtyState = NCDirty.update(this, dirtyState, fluid, fluidId(tank), fluid2, fluidId(tank2));
+	}
+
+	private long fluidId(FluidTank source) {
+		FluidStack stored = source == null ? null : source.getFluid();
+		return stored == null || stored.getFluid() == null ? -1L : stored.getFluid().getID();
+	}
+
 	public void addSteam() {
+		if (worldObj == null) return;
 		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
-			TileEntity tile = this.worldObj.getTileEntity(xCoord + side.offsetX, yCoord + side.offsetY, zCoord + side.offsetZ);
+			TileEntity tile = worldObj.getTileEntity(xCoord + side.offsetX, yCoord + side.offsetY, zCoord + side.offsetZ);
 			if (tile instanceof TileSteamDecompressor) {
 				tank2.drain(((TileSteamDecompressor)tile).fill(side.getOpposite(), tank2.drain(tank2.getCapacity(), false), true), true);
 			}
 		}
 	}
-	
+
 	public void steam() {
-		if (tank.getFluidAmount() != 0) {
-			if (tank.getFluid().getFluid() != NuclearCraft.superdenseSteam && tank.getFluid().getFluid() != FluidRegistry.getFluid("superdenseSteam")) {
-				tank.drain(NuclearCraft.steamDecompressRate, true);
-			}
-			else if (tank.getFluid().getFluid() == NuclearCraft.superdenseSteam || tank.getFluid().getFluid() == FluidRegistry.getFluid("superdenseSteam")) {
-				for (int i = 0; i < NuclearCraft.steamDecompressRate; i++) {
-					if (tank2.getFluidAmount() <= tank2.getCapacity() - 1000 && tank.getFluidAmount() != 0) {
-						tank2.fill(new FluidStack(NuclearCraft.denseSteam, 1000), true);
-						tank.drain(1, true);
-					} else break;
-				}
+		if (tank == null || tank.getFluidAmount() == 0 || tank.getFluid() == null) return;
+		Fluid storedFluid = tank.getFluid().getFluid();
+		Fluid superdenseSteam = FluidRegistry.getFluid("superdenseSteam");
+		if (storedFluid != NuclearCraft.superdenseSteam && storedFluid != superdenseSteam) {
+			tank.drain(NuclearCraft.steamDecompressRate, true);
+		} else {
+			for (int i = 0; i < NuclearCraft.steamDecompressRate; i++) {
+				if (tank2.getFluidAmount() <= tank2.getCapacity() - 1000 && tank.getFluidAmount() != 0) {
+					tank2.fill(new FluidStack(NuclearCraft.denseSteam, 1000), true);
+					tank.drain(1, true);
+				} else break;
 			}
 		}
 	}
 
 	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
-		return this.tank.fill(resource, doFill);
+		if (resource == null || resource.getFluid() == null || !canFill(from, resource.getFluid())) return 0;
+		int accepted = tank.fill(resource, doFill);
+		if (doFill && accepted > 0) updateFluidState();
+		return accepted;
 	}
 
 	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
-		return this.tank2.drain(resource.amount, doDrain);
+		if (resource == null || resource.getFluid() == null || resource.amount <= 0
+				|| tank2.getFluid() == null || !tank2.getFluid().isFluidEqual(resource)) return null;
+		FluidStack drained = tank2.drain(resource.amount, doDrain);
+		if (doDrain && drained != null) updateFluidState();
+		return drained;
 	}
 
 	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
-		return this.tank2.drain(maxDrain, doDrain);
+		FluidStack drained = tank2.drain(maxDrain, doDrain);
+		if (doDrain && drained != null) updateFluidState();
+		return drained;
 	}
 
 	public boolean canFill(ForgeDirection from, Fluid fluid) {
-		return fluid == NuclearCraft.superdenseSteam || fluid == FluidRegistry.getFluid("superdenseSteam");
+		return fluid != null && (fluid == NuclearCraft.superdenseSteam || fluid == FluidRegistry.getFluid("superdenseSteam"));
 	}
 
 	public boolean canDrain(ForgeDirection from, Fluid fluid) {
@@ -89,53 +105,60 @@ public class TileDenseSteamDecompressor extends TileEntity implements IFluidHand
 	public FluidTankInfo[] getTankInfo(ForgeDirection from) {
 		return new FluidTankInfo[] {this.tank.getInfo()};
 	}
+
+	private void updateFluidState() {
+		fluid = tank.getFluidAmount();
+		fluid2 = tank2.getFluidAmount();
+		markDirty();
+		if (worldObj != null && !worldObj.isRemote) worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
+	}
 	
 	public void readFromNBT(NBTTagCompound nbt) {
 		super.readFromNBT(nbt);
-		this.tank.readFromNBT(nbt.getCompoundTag("tank"));
-		this.tank2.readFromNBT(nbt.getCompoundTag("tank2"));
+		readFluid(nbt);
 	}
 
 	public void writeToNBT(NBTTagCompound nbt) {
 		super.writeToNBT(nbt);
-		NBTTagCompound fluidTag = new NBTTagCompound();
-		this.tank.writeToNBT(fluidTag);
-		nbt.setTag("tank", fluidTag);
-		this.tank2.writeToNBT(fluidTag);
-		nbt.setTag("tank2", fluidTag);
+		writeFluid(nbt);
 	}
-	
+
+	private void writeFluidTanks(NBTTagCompound nbt) {
+		// Serialize each tank into its own tag; reusing one compound aliases both NBT keys.
+		NBTTagCompound inputTag = new NBTTagCompound();
+		tank.writeToNBT(inputTag);
+		nbt.setTag("tank", inputTag);
+
+		NBTTagCompound outputTag = new NBTTagCompound();
+		tank2.writeToNBT(outputTag);
+		nbt.setTag("tank2", outputTag);
+	}
+
 	public void writeFluid(NBTTagCompound nbt) {
-		NBTTagCompound fluidTag = new NBTTagCompound();
-		this.tank.writeToNBT(fluidTag);
-		nbt.setTag("tank", fluidTag);
-		this.tank2.writeToNBT(fluidTag);
-		nbt.setTag("tank2", fluidTag);
+		writeFluidTanks(nbt);
 	}
 
 	public Packet getDescriptionPacket() {
 		NBTTagCompound nbtTag = new NBTTagCompound();
-		nbtTag.setInteger("fluid", this.tank.getFluidAmount());
-		this.fluid = nbtTag.getInteger("fluid");
-		nbtTag.setInteger("fluid2", this.tank.getFluidAmount());
-		this.fluid2 = nbtTag.getInteger("fluid2");
+		fluid = tank.getFluidAmount();
+		fluid2 = tank2.getFluidAmount();
+		nbtTag.setInteger("fluid", fluid);
+		nbtTag.setInteger("fluid2", fluid2);
 		writeFluid(nbtTag);
-		this.writeToNBT(nbtTag);
-		return new S35PacketUpdateTileEntity(this.xCoord, this.yCoord, this.zCoord, 0, nbtTag);
+		writeToNBT(nbtTag);
+		return new S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 0, nbtTag);
 	}
-	
+
 	public void readFluid(NBTTagCompound nbt) {
-		if (nbt.hasKey("tank")) {
-			this.tank.readFromNBT(nbt.getCompoundTag("tank"));
-		}
-		if (nbt.hasKey("tank2")) {
-			this.tank2.readFromNBT(nbt.getCompoundTag("tank2"));
-		}
+		if (nbt.hasKey("tank")) tank.readFromNBT(nbt.getCompoundTag("tank"));
+		if (nbt.hasKey("tank2")) tank2.readFromNBT(nbt.getCompoundTag("tank2"));
+		fluid = tank.getFluidAmount();
+		fluid2 = tank2.getFluidAmount();
 	}
 
 	public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity packet) {
 		super.onDataPacket(net, packet);
 		readFluid(packet.func_148857_g());
-		this.readFromNBT(packet.func_148857_g());
+		readFromNBT(packet.func_148857_g());
 	}
 }

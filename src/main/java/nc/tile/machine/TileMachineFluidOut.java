@@ -47,7 +47,10 @@ public abstract class TileMachineFluidOut extends TileMachineBase implements IFl
 				if (this.cookTime >= getProcessTime) {
 					this.cookTime = 0;
 					cookItem();
-					tank.fill(new FluidStack(fluidType, fluidAmount), true);
+					if (fluidType != null && fluidAmount > 0) {
+						int filled = tank.fill(new FluidStack(fluidType, fluidAmount), true);
+						if (filled > 0) updateFluidState();
+					}
 				}
 			} else {
 				this.cookTime = 0;
@@ -62,7 +65,11 @@ public abstract class TileMachineFluidOut extends TileMachineBase implements IFl
 				return false;
 			}
 		}
-		if (tank.getFluidAmount() > tank.getCapacity() - fluidAmount) {
+		// A legacy or invalid fill must not consume an item without room for this product.
+		FluidStack storedFluid = tank.getFluid();
+		if ((storedFluid != null && (fluidType == null
+				|| !storedFluid.isFluidEqual(new FluidStack(fluidType, fluidAmount))))
+				|| tank.getFluidAmount() > tank.getCapacity() - fluidAmount) {
 			flag = false;
 			return false;
 		}
@@ -115,6 +122,7 @@ public abstract class TileMachineFluidOut extends TileMachineBase implements IFl
 	public void readFromNBT(NBTTagCompound nbt) {
 		super.readFromNBT(nbt);
 		tank.readFromNBT(nbt.getCompoundTag("tank"));
+		fluid = tank.getFluidAmount();
 	}
  
 	public void writeToNBT(NBTTagCompound nbt) {
@@ -146,9 +154,8 @@ public abstract class TileMachineFluidOut extends TileMachineBase implements IFl
 	}
 	
 	public void readFluid(NBTTagCompound nbt) {
-		if (nbt.hasKey("tank")) {
-			tank.readFromNBT(nbt.getCompoundTag("tank"));
-		}
+		if (nbt.hasKey("tank")) tank.readFromNBT(nbt.getCompoundTag("tank"));
+		fluid = tank.getFluidAmount();
 	}
 	
 	public void writeFluid(NBTTagCompound nbt) {
@@ -158,16 +165,24 @@ public abstract class TileMachineFluidOut extends TileMachineBase implements IFl
 	}
 	
 	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
-		return tank.fill(resource, doFill);
+		if (resource == null || resource.getFluid() == null || !canFill(from, resource.getFluid())) return 0;
+		int filled = tank.fill(resource, doFill);
+		if (doFill && filled > 0) updateFluidState();
+		return filled;
 	}
 
 	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
-		if (resource == null || tank.getFluid() == null || !tank.getFluid().isFluidEqual(resource)) return null;
-		return tank.drain(resource.amount, doDrain);
+		if (resource == null || resource.getFluid() == null || resource.amount <= 0
+				|| tank.getFluid() == null || !tank.getFluid().isFluidEqual(resource)) return null;
+		FluidStack drained = tank.drain(resource.amount, doDrain);
+		if (doDrain && drained != null) updateFluidState();
+		return drained;
 	}
 
 	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
-		return tank.drain(maxDrain, doDrain);
+		FluidStack drained = tank.drain(maxDrain, doDrain);
+		if (doDrain && drained != null) updateFluidState();
+		return drained;
 	}
 
 	public boolean canFill(ForgeDirection from, Fluid fluid) {
@@ -180,5 +195,11 @@ public abstract class TileMachineFluidOut extends TileMachineBase implements IFl
 
 	public FluidTankInfo[] getTankInfo(ForgeDirection from) {
 		return new FluidTankInfo[] {tank.getInfo()};
+	}
+
+	private void updateFluidState() {
+		fluid = tank.getFluidAmount();
+		markDirty();
+		if (worldObj != null && !worldObj.isRemote) worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
 	}
 }

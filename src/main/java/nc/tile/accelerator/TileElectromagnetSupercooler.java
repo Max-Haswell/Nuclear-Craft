@@ -30,6 +30,7 @@ public class TileElectromagnetSupercooler extends TileEntity implements IFluidHa
 	public boolean isActive;
 
 	private int tick;
+	private long[] dirtyState;
 
 	public TileElectromagnetSupercooler() {
 		super();
@@ -49,6 +50,16 @@ public class TileElectromagnetSupercooler extends TileEntity implements IFluidHa
 		if (wasActive != isActive) {
 			nc.block.accelerator.BlockElectromagnetSupercooler.updateBlockState(isActive, worldObj, xCoord, yCoord, zCoord);
 		}
+		dirtyState = NCDirty.update(this, dirtyState, tank.getFluidAmount(), fluidId());
+	}
+
+	private long fluidId() {
+		FluidStack stored = tank.getFluid();
+		return stored == null || stored.getFluid() == null ? -1L : stored.getFluid().getID();
+	}
+
+	private void markTankDirty() {
+		markDirty();
 	}
 
 	private void spread() {
@@ -62,34 +73,46 @@ public class TileElectromagnetSupercooler extends TileEntity implements IFluidHa
 			FluidStack half = tank.drain(diff / 2, false);
 			if (half == null) continue;
 			int accepted = other.tank.fill(half, true);
-			if (accepted > 0) tank.drain(accepted, true);
+			if (accepted > 0 && tank.drain(accepted, true) != null) {
+				markTankDirty();
+				other.markTankDirty();
+			}
 		}
 	}
 
 	@Override
 	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
-		return tank.fill(resource, doFill);
+		if (resource == null || resource.getFluid() == null || !canFill(from, resource.getFluid())) return 0;
+		int accepted = tank.fill(resource, doFill);
+		if (doFill && accepted > 0) markTankDirty();
+		return accepted;
 	}
 
 	@Override
 	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
-		if (resource == null || !resource.isFluidEqual(tank.getFluid())) return null;
-		return tank.drain(resource.amount, doDrain);
+		if (resource == null || resource.getFluid() == null || resource.amount <= 0
+				|| tank.getFluid() == null || !tank.getFluid().isFluidEqual(resource)) return null;
+		FluidStack drained = tank.drain(resource.amount, doDrain);
+		if (doDrain && drained != null) markTankDirty();
+		return drained;
 	}
 
 	@Override
 	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
-		return tank.drain(maxDrain, doDrain);
+		FluidStack drained = tank.drain(maxDrain, doDrain);
+		if (doDrain && drained != null) markTankDirty();
+		return drained;
 	}
 
 	@Override
 	public boolean canFill(ForgeDirection from, Fluid fluid) {
-		return true;
+		return fluid != null;
 	}
 
 	@Override
 	public boolean canDrain(ForgeDirection from, Fluid fluid) {
-		return true;
+		FluidStack stored = tank.getFluid();
+		return fluid != null && stored != null && stored.getFluid() == fluid;
 	}
 
 	@Override
