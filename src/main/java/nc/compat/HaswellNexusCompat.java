@@ -655,10 +655,15 @@ public final class HaswellNexusCompat {
 			List<MappedInputRecipe> mappings) {
 		if (recipe.getClass() == ShapedRecipes.class) {
 			ShapedRecipes shaped = (ShapedRecipes) recipe;
-			for (int offsetX = 0; offsetX <= inventory.getWidth() - shaped.recipeWidth; offsetX++) {
-				for (int offsetY = 0; offsetY <= inventory.getHeight() - shaped.recipeHeight; offsetY++) {
-					if (matchesShapedAliasLayout(shaped, inventory, offsetX, offsetY, false, mappings)
-							|| matchesShapedAliasLayout(shaped, inventory, offsetX, offsetY, true, mappings)) return true;
+			int gridWidth = craftingGridWidth(inventory);
+			int gridHeight = craftingGridHeight(inventory);
+			if (gridWidth <= 0 || gridHeight <= 0) return false;
+			for (int offsetX = 0; offsetX <= gridWidth - shaped.recipeWidth; offsetX++) {
+				for (int offsetY = 0; offsetY <= gridHeight - shaped.recipeHeight; offsetY++) {
+					if (matchesShapedAliasLayout(shaped, inventory, gridWidth, gridHeight,
+							offsetX, offsetY, false, mappings)
+							|| matchesShapedAliasLayout(shaped, inventory, gridWidth, gridHeight,
+								offsetX, offsetY, true, mappings)) return true;
 				}
 			}
 			return false;
@@ -669,10 +674,30 @@ public final class HaswellNexusCompat {
 		return false;
 	}
 
+	/** InventoryCrafting in 1.7.10 exposes its size but not its dimensions. */
+	private static int craftingGridWidth(InventoryCrafting inventory) {
+		if (inventory == null) return 0;
+		int size = inventory.getSizeInventory();
+		if (size <= 0) return 0;
+		int width = (int) Math.sqrt(size);
+		// The supported crafting grids are square (2x2, 3x3, or the NC 5x5 table).
+		// For a non-square third-party grid, keep the wrapper's storage size exact
+		// and let the vanilla shaped matcher fail closed rather than guess a layout.
+		return width * width == size ? width : size;
+	}
+
+	private static int craftingGridHeight(InventoryCrafting inventory) {
+		if (inventory == null) return 0;
+		int size = inventory.getSizeInventory();
+		int width = craftingGridWidth(inventory);
+		return size <= 0 || width <= 0 ? 0 : size / width;
+	}
+
 	private static boolean matchesShapedAliasLayout(ShapedRecipes recipe, InventoryCrafting inventory,
-			int offsetX, int offsetY, boolean mirrored, List<MappedInputRecipe> mappings) {
-		for (int x = 0; x < inventory.getWidth(); x++) {
-			for (int y = 0; y < inventory.getHeight(); y++) {
+			int gridWidth, int gridHeight, int offsetX, int offsetY, boolean mirrored,
+			List<MappedInputRecipe> mappings) {
+		for (int x = 0; x < gridWidth; x++) {
+			for (int y = 0; y < gridHeight; y++) {
 				int recipeX = x - offsetX;
 				int recipeY = y - offsetY;
 				ItemStack expected = null;
