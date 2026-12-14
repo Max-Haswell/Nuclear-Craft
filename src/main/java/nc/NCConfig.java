@@ -225,6 +225,19 @@ public final class NCConfig {
 		"Газы давления инфильтратора: имя_жидкости@эффективность, по одному в строке.\nПорядок и числа — как machine_infiltrator_pressure_fluid_efficiency в 2.19d.");
 	NuclearCraft.electrolyserSpeed = config.getInt("Electrolyser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.electrolyserEfficiency = config.getInt("Electrolyser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
+	// Part-value arrays used by the port multiblocks; electrode tiers are a local mapping.
+	nc.util.MachineParts.DIAPHRAGM_EFFICIENCY = partDoubleArray(config, "1.0: RF Machines",
+		"Electrolyser Diaphragm Efficiencies", nc.util.MachineParts.DEFAULT_DIAPHRAGM_EFFICIENCY, 0D, 255D,
+		"Efficiencies by material: sintered steel, polyethersulfone, Zirfon.");
+	nc.util.MachineParts.SIEVE_EFFICIENCY = partDoubleArray(config, "1.0: RF Machines",
+		"Distiller Sieve Efficiencies", nc.util.MachineParts.DEFAULT_SIEVE_EFFICIENCY, 0D, 255D,
+		"Efficiencies by material: steel, polytetrafluoroethene, Hastelloy.");
+	nc.util.MachineParts.CATHODE_EFFICIENCY = partDoubleArray(config, "1.0: RF Machines",
+		"Multiblock Electrolyser Cathode Efficiencies", nc.util.MachineParts.DEFAULT_CATHODE_EFFICIENCY, 0D, 255D,
+		"Efficiencies by metadata: iron, steel, zirconium.");
+	nc.util.MachineParts.ANODE_EFFICIENCY = partDoubleArray(config, "1.0: RF Machines",
+		"Multiblock Electrolyser Anode Efficiencies", nc.util.MachineParts.DEFAULT_ANODE_EFFICIENCY, 0D, 255D,
+		"Efficiencies by metadata: copper, tin, tin-silver.");
 	NuclearCraft.oxidiserSpeed = config.getInt("Oxidiser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.oxidiserEfficiency = config.getInt("Oxidiser Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.ioniserSpeed = config.getInt("Ioniser Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
@@ -306,6 +319,15 @@ public final class NCConfig {
 	NuclearCraft.solidFissionNeutronReach = fissionConfig.getInt("Solid Fission Neutron Reach", "6: Solid Fuel Fission", 4, 1, 32, "");
 	NuclearCraft.solidFissionDecayMechanics = fissionConfig.getBoolean("Solid Fission Decay Mechanics", "6: Solid Fuel Fission", false, "");
 	NuclearCraft.solidFissionDecayBuildUpTime = fissionConfig.getInt("Solid Fission Decay Build-up Time (ticks)", "6: Solid Fuel Fission", 24000, 1, Integer.MAX_VALUE, "");
+	nc.util.MachineParts.FISSION_MODERATOR_FLUX = partIntArray(fissionConfig, "6: Solid Fuel Fission",
+		"Solid Fission Moderator Flux Factors", nc.util.MachineParts.DEFAULT_FISSION_MODERATOR_FLUX, 0, 32767,
+		"Flux contribution by moderator: graphite, beryllium, heavy water.");
+	nc.util.MachineParts.FISSION_MODERATOR_EFFICIENCY = partDoubleArray(fissionConfig, "6: Solid Fuel Fission",
+		"Solid Fission Moderator Efficiencies", nc.util.MachineParts.DEFAULT_FISSION_MODERATOR_EFFICIENCY, 0D, 255D,
+		"Efficiency by moderator: graphite, beryllium, heavy water.");
+	nc.util.MachineParts.HEATER_COOLING = partIntArray(fissionConfig, "7: Salt Fuel Fission",
+		"Salt Fission Heater Cooling Rates", nc.util.MachineParts.DEFAULT_HEATER_COOLING, 0, 32767,
+		"Cooling rates by upstream variant index; index 5 is nether brick and index 6 is glowstone.");
 
 	NuclearCraft.baseRFLEU = fissionConfig.getInt("LEU Base Power", "1: Fission Fuel Base Power/Steam Production", 200, 20, 2000, "");
 	NuclearCraft.baseRFHEU = fissionConfig.getInt("HEU Base Power", "1: Fission Fuel Base Power/Steam Production", 800, 80, 8000, "");
@@ -556,6 +578,44 @@ public final class NCConfig {
 	fusionConfig.save();
 	acceleratorConfig.save();
 	toolConfig.save();
+	}
+
+	private static int[] partIntArray(Configuration config, String category, String name, int[] defaults,
+			int minimum, int maximum, String comment) {
+		Property property = config.get(category, name, defaults, comment);
+		int[] result = defaults.clone();
+		try {
+			int[] current = property.getIntList();
+			if (current != null) {
+				for (int i = 0; i < Math.min(current.length, result.length); i++) {
+					result[i] = Math.max(minimum, Math.min(maximum, current[i]));
+				}
+			}
+		} catch (RuntimeException exception) {
+			// Keep the complete built-in array if a hand-edited value is invalid.
+		}
+		property.set(result);
+		return result;
+	}
+
+	private static double[] partDoubleArray(Configuration config, String category, String name, double[] defaults,
+			double minimum, double maximum, String comment) {
+		Property property = config.get(category, name, defaults, comment);
+		double[] result = defaults.clone();
+		try {
+			double[] current = property.getDoubleList();
+			if (current != null) {
+				for (int i = 0; i < Math.min(current.length, result.length); i++) {
+					double value = current[i];
+					if (Double.isNaN(value) || Double.isInfinite(value)) continue;
+					result[i] = Math.max(minimum, Math.min(maximum, value));
+				}
+			}
+		} catch (RuntimeException exception) {
+			// Keep the complete built-in array if a hand-edited value is invalid.
+		}
+		property.set(result);
+		return result;
 	}
 
 	private static int[] scrubberIntArray(Configuration config, String name, int[] defaults,

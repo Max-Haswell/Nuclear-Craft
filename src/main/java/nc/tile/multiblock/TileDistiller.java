@@ -156,7 +156,7 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 			speed *= 1D + (double) reboilingUnits / area;
 			speed *= 1D + (double) liquidDistributors / (area * (1D + trays));
 		}
-		processTime = (int) Math.max(40, Math.round(200D / speed));
+		processTime = nc.util.MachineParts.operationTime(200, speed, 40);
 		operationTime = processTime;
 	}
 
@@ -217,7 +217,11 @@ public class TileDistiller extends TileMultiblockMachine implements ISidedInvent
 
 	/** Основная механика: разделение предмета по рецепту. */
 	protected void tickMachine() {
-		if (!isComplete()) { progress = 0; operationTime = processTime; return; }
+		if (!isComplete() || processTime == Integer.MAX_VALUE) {
+			progress = 0;
+			operationTime = processTime;
+			return;
+		}
 		ItemStack input = slots[SLOT_INPUT];
 		if (input == null) {
 			// Предметного входа нет — работает жидкостная часть.

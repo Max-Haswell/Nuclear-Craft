@@ -142,7 +142,7 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		double electrodesBonus = cathodeEfficiency() * anodeEfficiency();
 		electrodeEfficiencyPercent = (int) Math.round(100D * electrodesBonus);
 		speed *= electrodesBonus;
-		processTime = (int) Math.max(40, Math.round(160D / speed));
+		processTime = nc.util.MachineParts.operationTime(160, speed, 40);
 		operationTime = processTime;
 	}
 
@@ -224,7 +224,11 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 	}
 
 	protected void tickMachine() {
-		if (!isComplete()) { progress = 0; operationTime = processTime; return; }
+		if (!isComplete() || processTime == Integer.MAX_VALUE) {
+			progress = 0;
+			operationTime = processTime;
+			return;
+		}
 		ItemStack input = slots[SLOT_INPUT];
 		if (input == null) {
 			tickFluid();

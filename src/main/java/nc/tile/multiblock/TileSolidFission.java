@@ -493,11 +493,9 @@ public class TileSolidFission extends TileMultiblockMachine {
 	}
 
 	private int moderatorFluxFactor(Block block, int meta, int x, int y, int z) {
-		int flux;
-		if (block == NCBlocks.graphiteBlock) flux = 10;
-		else if (block == NCBlocks.blockBlock && meta == 11) flux = 22;
-		else if (block == NCBlocks.blockHeavyWater || block == NCBlocks.heavyWaterModerator) flux = 36;
-		else return -1;
+		int type = nc.util.MachineParts.moderatorType(block, meta);
+		if (type < 0) return -1;
+		int flux = nc.util.MachineParts.moderatorFlux(type);
 		if (worldObj.isBlockIndirectlyGettingPowered(x, y, z)) {
 			flux = positiveInt((double) flux * Math.max(100, NuclearCraft.solidFissionActiveModeratorFluxMultiplier) / 100D);
 		}
@@ -505,11 +503,9 @@ public class TileSolidFission extends TileMultiblockMachine {
 	}
 
 	private double moderatorEfficiency(Block block, int meta, int x, int y, int z) {
-		double efficiency;
-		if (block == NCBlocks.graphiteBlock) efficiency = 1.1D;
-		else if (block == NCBlocks.blockBlock && meta == 11) efficiency = 1.05D;
-		else if (block == NCBlocks.blockHeavyWater || block == NCBlocks.heavyWaterModerator) efficiency = 1D;
-		else return 1D;
+		int type = nc.util.MachineParts.moderatorType(block, meta);
+		if (type < 0) return 1D;
+		double efficiency = nc.util.MachineParts.moderatorEfficiency(type);
 		if (worldObj.isBlockIndirectlyGettingPowered(x, y, z)) {
 			efficiency *= 1D + Math.max(0, NuclearCraft.solidFissionActiveModeratorEfficiencyBonus) / 100D;
 		}
