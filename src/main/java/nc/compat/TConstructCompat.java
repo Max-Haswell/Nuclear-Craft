@@ -47,6 +47,28 @@ public final class TConstructCompat {
 		}
 	}
 
+	/** Register Nexus ingots in the same optional smeltery routes as NC's legacy ingots. */
+	public static boolean addHaswellNexusIngots(ItemStack[] ingots) {
+		if (!Loader.isModLoaded("TConstruct")) return true;
+		if (ingots == null || ingots.length < 3) return false;
+		Object smeltery = smelteryInstance();
+		if (smeltery == null) return false;
+
+		String[] metals = {"copper", "tin", "lead"};
+		boolean complete = true;
+		for (int i = 0; i < metals.length; i++) {
+			if (ingots[i] == null || ingots[i].getItem() == null) {
+				complete = false;
+				continue;
+			}
+			FluidStack molten = metalFluid(metals[i], 144);
+			// If this TConstruct build has no matching molten metal, there is no
+			// existing NC smeltery route for that material to synchronize.
+			if (molten != null && melt(smeltery, ingots[i], molten, 600) == 0) complete = false;
+		}
+		return complete;
+	}
+
 	private static Object smelteryInstance() {
 		try {
 			Class<?> clazz = Class.forName("tconstruct.library.crafting.Smeltery");
@@ -70,18 +92,44 @@ public final class TConstructCompat {
 			Method method = methods[i];
 			if (!"addMelting".equals(method.getName())) continue;
 			Class<?>[] params = method.getParameterTypes();
-			if (params.length != 3) continue;
-			if (!params[0].isAssignableFrom(ItemStack.class)) continue;
-			if (!params[1].isAssignableFrom(FluidStack.class)) continue;
+			if (params.length != 3 || !params[0].isAssignableFrom(ItemStack.class)) continue;
+			Object[] arguments = new Object[3];
+			arguments[0] = input;
+			boolean hasFluid = false;
+			boolean hasTemperature = false;
+			boolean supported = true;
+			for (int parameter = 1; parameter < params.length; parameter++) {
+				if (params[parameter].isAssignableFrom(FluidStack.class)) {
+					arguments[parameter] = output.copy();
+					hasFluid = true;
+				} else {
+					Object temperatureValue = temperatureArgument(params[parameter], temperature);
+					if (temperatureValue == null) {
+						supported = false;
+						break;
+					}
+					arguments[parameter] = temperatureValue;
+					hasTemperature = true;
+				}
+			}
+			if (!supported || !hasFluid || !hasTemperature) continue;
 			Object receiver = target instanceof Class ? null : target;
 			try {
-				method.invoke(receiver, input, output.copy(), Integer.valueOf(temperature));
+				method.invoke(receiver, arguments);
 				return 1;
 			} catch (Throwable ignored) {
 				// Try another overload; incompatible APIs remain optional.
 			}
 		}
 		return 0;
+	}
+
+	private static Object temperatureArgument(Class<?> type, int temperature) {
+		if (type == int.class || type == Integer.class) return Integer.valueOf(temperature);
+		if (type == long.class || type == Long.class) return Long.valueOf(temperature);
+		if (type == short.class || type == Short.class) return Short.valueOf((short) temperature);
+		if (type == byte.class || type == Byte.class) return Byte.valueOf((byte) temperature);
+		return null;
 	}
 
 	/** First usable stack from an Ore Dictionary entry. */

@@ -101,12 +101,13 @@ import cpw.mods.fml.common.Mod.Instance;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLInterModComms;
+import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import cpw.mods.fml.common.registry.GameRegistry;
 
-@Mod(modid = NuclearCraft.modid, version = NuclearCraft.version)
+@Mod(modid = NuclearCraft.modid, version = NuclearCraft.version, dependencies = "after:haswellnexus")
 
 public class NuclearCraft {
 	public static final String modid = "NuclearCraft";
@@ -1637,6 +1638,9 @@ public class NuclearCraft {
 		// OreDictionary уже знает свои слитки, пластины и пыль, поэтому рецепты
 		// на собственные материалы не пропускаются как «нет руды».
 		nc.crafting.NCRecipeHelper.initAll();
+		// Mekanism accepts direct ItemStack IMC recipes; queue Nexus ore variants
+		// after NC's blocks and machine recipe sets are available.
+		nc.compat.HaswellNexusCompat.sendMekanismRecipes();
 		
 		// Seeds
 		MinecraftForge.addGrassSeed(extraDrops ? new ItemStack(Items.pumpkin_seeds) : new ItemStack(Items.wheat_seeds), 1);
@@ -1747,10 +1751,17 @@ public class NuclearCraft {
 		// замена CraftTweaker для сборок, где его нет. Файла нет — ничего
 		// не происходит.
 		nc.crafting.RecipeOverrides.apply(new java.io.File("config/NuclearCraft/recipe_overrides.json"));
-		
+
 		// Регистрируем уведомление при входе и (на клиенте) запуск проверки
 		// после подключения; запрос на сервере запускается в FMLServerStartedEvent.
 		nc.update.UpdateChecker.registerHandler();
 		NCProxy.registerUpdateHandler();
+	}
+
+	@EventHandler
+	public void loadComplete(FMLLoadCompleteEvent event) {
+		// All mods have finished recipe registration, including integrations that
+		// add recipes in postInit; Nexus variants are synchronized before NEI use.
+		nc.compat.HaswellNexusCompat.init();
 	}
 }

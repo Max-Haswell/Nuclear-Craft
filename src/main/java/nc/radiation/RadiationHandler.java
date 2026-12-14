@@ -39,21 +39,23 @@ public class RadiationHandler {
 	/** Доля фона, которая остаётся после одного шага спада. */
 	public static final double DECAY_FACTOR = 0.99D;
 	
-	private int tick;
 	/** Генератор для мутаций блоков: свой, чтобы не мешать мировому. */
 	private final java.util.Random mutationRand = new java.util.Random();
 	
 	@SubscribeEvent
 	public void onWorldTick(TickEvent.WorldTickEvent event) {
 		if (event.phase != TickEvent.Phase.END) return;
-		if (event.world.isRemote) return;
-		tick++;
-		if (tick % DECAY_PERIOD == 0) {
-			// Раз в минуту фон «выветривается» на процент.
-			RadiationWorldDataHolder.get(event.world).decay(DECAY_FACTOR);
-		}
-		if (tick % PERIOD != 0) return;
 		World world = event.world;
+		if (world == null || world.isRemote) return;
+		// WorldTickEvent fires once for every dimension. A handler-wide counter
+		// makes each dimension tick faster/slower as worlds are loaded; use this
+		// world's own clock so radiation rates stay stable per dimension.
+		long worldTime = world.getTotalWorldTime();
+		if (worldTime > 0L && worldTime % DECAY_PERIOD == 0L) {
+			// Раз в минуту фон «выветривается» на процент.
+			RadiationWorldDataHolder.get(world).decay(DECAY_FACTOR);
+		}
+		if (worldTime <= 0L || worldTime % PERIOD != 0L) return;
 		List<?> players = world.playerEntities;
 		for (int i = 0; i < players.size(); i++) {
 			Object entry = players.get(i);
@@ -73,6 +75,7 @@ public class RadiationHandler {
 			data = RadiationPlayerData.get(player);
 		}
 		if (data == null) return;
+		if (!isFinite(data.dose) || data.dose < 0D) data.dose = 0D;
 		
 		// Радвей замедленного действия снимает дозу понемногу каждый период,
 		// пока идёт его таймер. Обычный радвей снимает дозу сразу при приёме.
@@ -96,6 +99,7 @@ public class RadiationHandler {
 		}
 		
 		double exposure = (background(world, player) + inventory(player)) * (1D - protection(player));
+		if (!isFinite(exposure) || exposure < 0D) exposure = 0D;
 		data.add(exposure);
 		chargeBadges(player, exposure);
 		applyEffects(player, data);
@@ -175,16 +179,12 @@ public class RadiationHandler {
 	 * случайная точка чанка в структуру», и не требует обхода чанков.
 	 */
 	private double structureBackground(World world, EntityPlayer player) {
-		if (RadStructures.STRUCTURE_LIST.isEmpty()) return 0D;
-		int x = (int) Math.floor(player.posX);
-		int z = (int) Math.floor(player.posZ);
-		for (int i = 0; i < RadStructures.STRUCTURE_LIST.size(); i++) {
-			String structure = RadStructures.STRUCTURE_LIST.get(i);
-			if (RadStructures.isInStructure(world, structure, x, z)) {
-				return RadStructures.radiation(structure);
-			}
-		}
-		return 0D;
+		return RadStructures.radiationAt(world,
+			(int) Math.floor(player.posX), (int) Math.floor(player.posZ));
+	}
+
+	private static boolean isFinite(double value) {
+		return !Double.isNaN(value) && !Double.isInfinite(value);
 	}
 
 	/**

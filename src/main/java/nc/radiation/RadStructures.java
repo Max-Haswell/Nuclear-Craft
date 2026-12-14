@@ -1,10 +1,12 @@
 package nc.radiation;
 
 import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
@@ -51,6 +53,7 @@ public class RadStructures {
 			if (name.isEmpty()) continue;
 			try {
 				double value = Double.parseDouble(entry.substring(split + 1).trim());
+				if (!isFinite(value)) continue;
 				if (!RAD_MAP.containsKey(name)) STRUCTURE_LIST.add(name);
 				RAD_MAP.put(name, Double.valueOf(value));
 			} catch (NumberFormatException ignored) {
@@ -62,7 +65,21 @@ public class RadStructures {
 	/** Доза структуры по имени; 0, если её нет в таблице. */
 	public static double radiation(String structure) {
 		Double value = structure == null ? null : RAD_MAP.get(structure);
-		return value == null ? 0D : value.doubleValue();
+		return value == null || !isFinite(value.doubleValue()) ? 0D : value.doubleValue();
+	}
+
+	/** Фоновая доза в точке; порядок структуры берётся из конфигурации. */
+	public static double radiationAt(World world, int x, int z) {
+		if (world == null) return 0D;
+		for (int i = 0; i < STRUCTURE_LIST.size(); i++) {
+			String structure = STRUCTURE_LIST.get(i);
+			if (isInStructure(world, structure, x, z)) return radiation(structure);
+		}
+		return 0D;
+	}
+
+	private static boolean isFinite(double value) {
+		return !Double.isNaN(value) && !Double.isInfinite(value);
 	}
 
 	/**
@@ -76,8 +93,10 @@ public class RadStructures {
 	 * то есть имя файла данных структуры. Поэтому данные грузятся по имени и
 	 * проверяется попадание точки в рамку старта.
 	 *
-	 * Готовые рамки кэшируются по имени структуры: проверка идёт раз в
-	 * несколько тиков на чанк, и повторно разбирать NBT незачем.
+	 * Готовые рамки кэшируются отдельно для каждого объекта мира; кэш
+	 * перестраивается при появлении новых стартов структуры. Это не позволяет
+	 * переносить рамки из старого мира после перезагрузки или пропускать новые
+	 * постройки, сгенерированные позже.
 	 */
 	public static boolean isInStructure(World world, String structure, int x, int z) {
 		if (world == null || structure == null) return false;
@@ -92,13 +111,21 @@ public class RadStructures {
 
 	/** Рамки всех стартов структуры в этом мире. */
 	public static List<int[]> boxes(World world, String structure) {
-		String key = Integer.valueOf(world.provider.dimensionId) + "/" + structure;
-		List<int[]> cached = CACHE.get(key);
-		if (cached != null) return cached;
-		List<int[]> boxes = new ArrayList<int[]>();
+		if (world == null || structure == null) return Collections.<int[]>emptyList();
+		Map<String, CachedBoxes> worldCache = CACHE.get(world);
+		if (worldCache == null) {
+			worldCache = new HashMap<String, CachedBoxes>();
+			CACHE.put(world, worldCache);
+		}
+
 		MapGenStructureData data = structureData(world, structure);
-		if (data != null) {
-			NBTTagCompound tag = data.func_143041_a();
+		NBTTagCompound tag = data == null ? null : data.func_143041_a();
+		int entryCount = tag == null ? 0 : tag.func_150296_c().size();
+		CachedBoxes cached = worldCache.get(structure);
+		if (cached != null && cached.entryCount == entryCount) return cached.boxes;
+
+		List<int[]> boxes = new ArrayList<int[]>();
+		if (tag != null) {
 			Iterator<?> keys = tag.func_150296_c().iterator();
 			while (keys.hasNext()) {
 				Object entryKey = keys.next();
@@ -109,8 +136,7 @@ public class RadStructures {
 				if (box.length >= 6) boxes.add(box);
 			}
 		}
-		if (CACHE.size() > 32) CACHE.clear();
-		CACHE.put(key, boxes);
+		worldCache.put(structure, new CachedBoxes(entryCount, boxes));
 		return boxes;
 	}
 
@@ -129,6 +155,17 @@ public class RadStructures {
 		}
 	}
 
-	/** Кэш рамок: ключ «измерение/имя структуры». */
-	private static final Map<String, List<int[]>> CACHE = new HashMap<String, List<int[]>>();
+	/** Кэш рамок: мир (слабая ссылка) -> имя структуры -> данные и число стартов. */
+	private static final Map<World, Map<String, CachedBoxes>> CACHE =
+		new WeakHashMap<World, Map<String, CachedBoxes>>();
+
+	private static final class CachedBoxes {
+		private final int entryCount;
+		private final List<int[]> boxes;
+
+		private CachedBoxes(int entryCount, List<int[]> boxes) {
+			this.entryCount = entryCount;
+			this.boxes = boxes;
+		}
+	}
 }

@@ -29,13 +29,23 @@ public class CrusherRecipesOld
     }
     
     private void AddRecipe(String ore, ItemStack out) {
-    	ArrayList<ItemStack> tList = OreDictionary.getOres(ore);
-    	for (int i = 0; i < tList.size(); i++) {
-    	    ItemStack tStack = tList.get(i);
-    	    tStack = tStack.copy();
-    	    tStack.stackSize = 1;
-    	    this.recipeSmelt((ItemStack)OreDictionary.getOres(ore).get(i), out);
-    	}
+        registerOreDictionaryRecipe(ore, out);
+    }
+
+    /** Register variants added to an Ore Dictionary group after this legacy map was created. */
+    public void registerOreDictionaryRecipe(String ore, ItemStack out) {
+        if (ore == null || out == null) return;
+        ArrayList<ItemStack> tList = OreDictionary.getOres(ore);
+        for (int i = 0; i < tList.size(); i++) {
+            ItemStack input = tList.get(i);
+            if (input == null || input.getItem() == null) continue;
+            input = input.copy();
+            input.stackSize = 1;
+            // The constructor may already have captured a variant before a late
+            // compatibility hook runs. Do not duplicate or override an existing
+            // exact/wildcard route on repeated registration.
+            if (this.getSmeltingResult(input) == null) this.recipeSmelt(input, out.copy());
+        }
     }
 
     private CrusherRecipesOld() {

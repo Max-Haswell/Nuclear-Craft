@@ -297,6 +297,9 @@ public class NEINCConfig implements IConfigureNEI {
 		API.hideItem(new ItemStack(NCBlocks.antimatterBombE));
 		API.hideItem(new ItemStack(NCBlocks.EMPE));
 		API.hideItem(new ItemStack(NCItems.nuclearGrenadeThrown));
+
+		// Hide only exact old metadata whose recipes were fully synchronized.
+		HaswellNexusNEI.hideSyncedOldItems();
 	}
 
 	public String getName() {

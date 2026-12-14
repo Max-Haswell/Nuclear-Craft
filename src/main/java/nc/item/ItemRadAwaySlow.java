@@ -45,7 +45,9 @@ public class ItemRadAwaySlow extends Item {
 		if (!world.isRemote) {
 			RadiationPlayerData data = RadiationPlayerData.get(player);
 			if (data != null && data.dose > 0D) {
-				data.slowCleanTicks += TICKS;
+				int remaining = Math.max(0, data.slowCleanTicks);
+				data.slowCleanTicks = remaining > Integer.MAX_VALUE - TICKS
+					? Integer.MAX_VALUE : remaining + TICKS;
 				if (!player.capabilities.isCreativeMode) stack.stackSize--;
 			}
 		}

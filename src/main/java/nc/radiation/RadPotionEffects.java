@@ -62,7 +62,7 @@ public final class RadPotionEffects {
 
 	/** Эффекты, которые положены при такой дозе: всё, что не выше неё. */
 	public static List<PotionEffect> effectsFor(double dose) {
-		if (!initialised || ENTRIES.isEmpty()) return Collections.emptyList();
+		if (!isFinite(dose) || dose < 0D || !initialised || ENTRIES.isEmpty()) return Collections.emptyList();
 		List<PotionEffect> result = new ArrayList<PotionEffect>();
 		for (int i = 0; i < ENTRIES.size(); i++) {
 			if (ENTRIES.get(i).threshold <= dose) result.addAll(ENTRIES.get(i).effects);
@@ -72,6 +72,7 @@ public final class RadPotionEffects {
 
 	/** Самый высокий порог, который перекрыт дозой (для сообщений в чат). */
 	public static double highestThreshold(double dose) {
+		if (!isFinite(dose) || dose < 0D) return 0D;
 		double best = 0D;
 		for (int i = 0; i < ENTRIES.size(); i++) {
 			if (ENTRIES.get(i).threshold <= dose) best = ENTRIES.get(i).threshold;
@@ -92,6 +93,7 @@ public final class RadPotionEffects {
 		} catch (NumberFormatException e) {
 			return null;
 		}
+		if (!isFinite(threshold) || threshold < 0D) return null;
 		String rest = line.substring(cut + 1);
 		List<PotionEffect> effects = new ArrayList<PotionEffect>();
 		String[] parts = rest.split(",");
@@ -124,6 +126,10 @@ public final class RadPotionEffects {
 		if (name.equals("wither")) return Math.max(duration, 40 >> amplifier);
 		if (name.equals("poison")) return Math.max(duration, 25 >> amplifier);
 		return duration;
+	}
+
+	private static boolean isFinite(double value) {
+		return !Double.isNaN(value) && !Double.isInfinite(value);
 	}
 
 	/** Имя зелья или числовой id — в 1.7.10 реестра имён нет. */

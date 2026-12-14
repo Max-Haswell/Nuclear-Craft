@@ -61,19 +61,24 @@ public class ItemRadiationBadge extends ItemMeta {
 	
 	/** Сколько дозы значок уже впитал, мкрад. */
 	public static double getCharge(ItemStack stack) {
-		if (stack.stackTagCompound == null) return 0D;
-		return stack.stackTagCompound.getDouble("charge");
+		if (stack == null || stack.stackTagCompound == null) return 0D;
+		double charge = stack.stackTagCompound.getDouble("charge");
+		if (Double.isNaN(charge) || Double.isInfinite(charge)) return 0D;
+		return Math.max(0D, Math.min(CAPACITY, charge));
 	}
 	
 	public static void setCharge(ItemStack stack, double charge) {
+		if (stack == null) return;
+		if (Double.isNaN(charge) || Double.isInfinite(charge)) charge = 0D;
 		if (stack.stackTagCompound == null) stack.stackTagCompound = new NBTTagCompound();
 		stack.stackTagCompound.setDouble("charge", Math.max(0D, Math.min(CAPACITY, charge)));
 	}
 	
 	/** Впитать дозу игрока: значок забирает её часть себе. */
 	public void absorb(ItemStack stack, EntityPlayer player) {
+		if (stack == null) return;
 		RadiationPlayerData data = RadiationHelper.data(player);
-		if (data == null || data.dose <= 0D) return;
+		if (data == null || Double.isNaN(data.dose) || Double.isInfinite(data.dose) || data.dose <= 0D) return;
 		double room = CAPACITY - getCharge(stack);
 		if (room <= 0D) return;
 		double taken = Math.min(room, data.dose * 0.02D);

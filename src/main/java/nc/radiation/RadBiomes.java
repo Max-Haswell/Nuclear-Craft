@@ -2,6 +2,7 @@ package nc.radiation;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -52,7 +53,9 @@ public class RadBiomes {
 			BiomeGenBase biome = biomeByName(entry.substring(0, split).trim());
 			if (biome == null) continue;
 			try {
-				target.put(biome, Double.valueOf(Double.parseDouble(entry.substring(split + 1).trim())));
+				double value = Double.parseDouble(entry.substring(split + 1).trim());
+				if (!isFinite(value)) continue;
+				target.put(biome, Double.valueOf(value));
 			} catch (NumberFormatException ignored) {
 			}
 		}
@@ -64,7 +67,7 @@ public class RadBiomes {
 	 */
 	public static BiomeGenBase biomeByName(String name) {
 		if (name == null || name.isEmpty()) return null;
-		String wanted = name.toLowerCase();
+		String wanted = name.toLowerCase(Locale.ROOT);
 		int colon = wanted.indexOf(':');
 		if (colon >= 0) wanted = wanted.substring(colon + 1);
 		// Реестр биомов 1.7.10 — массив на 256 мест, а не карта имён:
@@ -75,7 +78,7 @@ public class RadBiomes {
 			if (biome == null) continue;
 			String key = biome.biomeName;
 			if (key == null) continue;
-			String normalized = key.toLowerCase();
+			String normalized = key.toLowerCase(Locale.ROOT);
 			int biomeColon = normalized.indexOf(':');
 			if (biomeColon >= 0) normalized = normalized.substring(biomeColon + 1);
 			if (normalized.equals(wanted)) return biome;
@@ -86,12 +89,16 @@ public class RadBiomes {
 	/** Добавка к фону для биома; 0, если биома нет в таблице. */
 	public static double radiation(BiomeGenBase biome) {
 		Double value = biome == null ? null : RAD_MAP.get(biome);
-		return value == null ? 0D : value.doubleValue();
+		return value == null || !isFinite(value.doubleValue()) ? 0D : value.doubleValue();
 	}
 
 	/** Предел фона для биома; -1, если предела нет. */
 	public static double limit(BiomeGenBase biome) {
 		Double value = biome == null ? null : LIMIT_MAP.get(biome);
-		return value == null ? -1D : value.doubleValue();
+		return value == null || !isFinite(value.doubleValue()) ? -1D : value.doubleValue();
+	}
+
+	private static boolean isFinite(double value) {
+		return !Double.isNaN(value) && !Double.isInfinite(value);
 	}
 }

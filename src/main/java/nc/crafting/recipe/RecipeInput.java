@@ -17,7 +17,7 @@ import net.minecraftforge.oredict.OreDictionary;
 public final class RecipeInput {
 	
 	/** Допустимые варианты предмета. Пустой массив — позиция не важна. */
-	private final ItemStack[] variants;
+	private ItemStack[] variants;
 	private final int amount;
 	private final float chance;
 	
@@ -48,6 +48,35 @@ public final class RecipeInput {
 	}
 	
 	public ItemStack[] variants() { return variants; }
+
+	/** Whether this input already accepts the supplied item and metadata. */
+	public boolean contains(ItemStack stack) {
+		if (stack == null) return false;
+		for (int i = 0; i < variants.length; i++) {
+			ItemStack variant = variants[i];
+			if (variant != null && variant.getItem() == stack.getItem()
+					&& (variant.getItemDamage() == OreDictionary.WILDCARD_VALUE
+						|| variant.getItemDamage() == stack.getItemDamage())) return true;
+		}
+		return false;
+	}
+
+	/**
+	 * Add a late Ore Dictionary variant without changing the recipe's required
+	 * amount or its existing alternatives. This is used for optional mods whose
+	 * Ore Dictionary entries may be registered after NC's machine recipes.
+	 */
+	public boolean addVariant(ItemStack stack) {
+		if (stack == null || stack.getItem() == null || contains(stack)) return false;
+		ItemStack[] extended = new ItemStack[variants.length + 1];
+		for (int i = 0; i < variants.length; i++) {
+			extended[i] = variants[i];
+		}
+		extended[variants.length] = stack.copy();
+		extended[variants.length].stackSize = amount;
+		variants = extended;
+		return true;
+	}
 	
 	public int amount() { return amount; }
 	

@@ -30,8 +30,9 @@ public class RadWorlds {
 				int split = entry.indexOf('_');
 				if (split <= 0) continue;
 				try {
-					RAD_MAP.put(Integer.parseInt(entry.substring(0, split).trim()),
-						Double.parseDouble(entry.substring(split + 1).trim()));
+					double value = Double.parseDouble(entry.substring(split + 1).trim());
+					if (!isFinite(value)) continue;
+					RAD_MAP.put(Integer.parseInt(entry.substring(0, split).trim()), Double.valueOf(value));
 				} catch (NumberFormatException ignored) {
 					// Кривая строка в конфиге не должна ронять запуск.
 				}
@@ -44,8 +45,9 @@ public class RadWorlds {
 				int split = entry.indexOf('_');
 				if (split <= 0) continue;
 				try {
-					LIMIT_MAP.put(Integer.parseInt(entry.substring(0, split).trim()),
-						Double.parseDouble(entry.substring(split + 1).trim()));
+					double value = Double.parseDouble(entry.substring(split + 1).trim());
+					if (!isFinite(value)) continue;
+					LIMIT_MAP.put(Integer.parseInt(entry.substring(0, split).trim()), Double.valueOf(value));
 				} catch (NumberFormatException ignored) {
 				}
 			}
@@ -55,12 +57,16 @@ public class RadWorlds {
 	/** Добавка к фону для измерения; 0, если измерения нет в таблице. */
 	public static double radiation(int dimension) {
 		Double value = RAD_MAP.get(Integer.valueOf(dimension));
-		return value == null ? 0D : value.doubleValue();
+		return value == null || !isFinite(value.doubleValue()) ? 0D : value.doubleValue();
 	}
 
 	/** Предел фона для измерения; -1, если предела нет. */
 	public static double limit(int dimension) {
 		Double value = LIMIT_MAP.get(Integer.valueOf(dimension));
-		return value == null ? -1D : value.doubleValue();
+		return value == null || !isFinite(value.doubleValue()) ? -1D : value.doubleValue();
+	}
+
+	private static boolean isFinite(double value) {
+		return !Double.isNaN(value) && !Double.isInfinite(value);
 	}
 }

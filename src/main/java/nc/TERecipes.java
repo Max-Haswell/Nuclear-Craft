@@ -62,6 +62,20 @@ public final class TERecipes {
 		try {ThermalExpansionHelper.addCoolant("liquidHelium", 3000000);} catch(Exception e) { cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт TE (addCoolant): " + e.toString()); }
 	}
 	
+	/** Same NC lead-processing recipe, with the optional Nexus ingot as an input. */
+	@Method(modid = "ThermalExpansion")
+	public static boolean addHaswellNexusLeadRecipe(ItemStack nexusLead) {
+		if (nexusLead == null || nexusLead.getItem() == null) return false;
+		try {
+			ThermalExpansionHelper.addSmelterRecipe(1600, nexusLead.copy(),
+				new ItemStack(NCItems.material, 1, 14), new ItemStack(NCItems.parts, 1, 0));
+			return true;
+		} catch (Exception e) {
+			cpw.mods.fml.common.FMLLog.getLogger().warn("[NuclearCraft] Не удалось добавить рецепт TE для слитка Haswell Nexus: " + e.toString());
+			return false;
+		}
+	}
+
 	public static void addTESubstitutes() {
 		GameRegistry.addRecipe(new ShapelessOreRecipe(NCBlocks.cryotheumCoolerBlock, new Object[] {NCBlocks.emptyCoolerBlock, new ItemStack (NCItems.fuel, 1, 75), new ItemStack (NCItems.fuel, 1, 75), new ItemStack (NCItems.fuel, 1, 75), new ItemStack (NCItems.fuel, 1, 75), Items.snowball, Items.snowball, Items.snowball, Items.snowball}));
 		GameRegistry.addRecipe(new ShapelessOreRecipe(NCBlocks.redstoneCoolerBlock, new Object[] {NCBlocks.emptyCoolerBlock, "dustRedstone", "dustRedstone", "dustRedstone", "dustRedstone", "dustRedstone", "dustRedstone", "dustRedstone", "dustRedstone"}));

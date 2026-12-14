@@ -1,8 +1,10 @@
 package nc.crafting;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -18,6 +20,9 @@ import nc.crafting.recipe.RecipeOutput;
 
 public abstract class NCRecipeHelper {
 
+	/** All initialized machine recipe sets, retained for late optional integrations. */
+	private static final List<NCRecipeHelper> ALL_HELPERS = new ArrayList<NCRecipeHelper>();
+
 	public int outputSize, inputSize;
 
 	/** add all your recipes here */
@@ -26,6 +31,7 @@ public abstract class NCRecipeHelper {
 	public NCRecipeHelper(int inputSize, int outputSize) {
 		this.inputSize = inputSize;
 		this.outputSize = outputSize;
+		ALL_HELPERS.add(this);
 
 		this.addRecipes();
 		reportLater();
@@ -56,6 +62,244 @@ public abstract class NCRecipeHelper {
 	/** get the full list of recipes */
 	public Map<Object[], Object[]> getRecipes() {
 		return this.recipeList;
+	}
+
+	/** Snapshot of every initialized machine recipe set. */
+	public static List<NCRecipeHelper> allHelpers() {
+		return Collections.unmodifiableList(new ArrayList<NCRecipeHelper>(ALL_HELPERS));
+	}
+
+	/**
+	 * Add a late Ore Dictionary variant to every machine input that was built
+	 * from this Ore Dictionary name. Both the modern recipe index and the
+	 * compatibility arrays used by older machines/NEI handlers are updated.
+	 */
+	public static int addOreDictionaryInputVariant(String oreName, ItemStack variant) {
+		if (oreName == null || variant == null || variant.getItem() == null) return 0;
+		ArrayList<ItemStack> registered = OreDictionary.getOres(oreName);
+		if (registered.isEmpty()) return 0;
+		ItemStack[] sources = registered.toArray(new ItemStack[registered.size()]);
+		int changed = 0;
+		for (int i = 0; i < ALL_HELPERS.size(); i++) {
+			changed += ALL_HELPERS.get(i).addInputVariant(sources, variant);
+		}
+		return changed;
+	}
+
+	private int addInputVariant(ItemStack[] sources, ItemStack variant) {
+		int changed = 0;
+		for (int i = 0; i < recipes.size(); i++) {
+			MachineRecipe recipe = recipes.get(i);
+			if (recipe.addInputVariant(sources, variant)) {
+				indexRecipe(recipe);
+				changed++;
+			}
+		}
+		for (Object[] legacyInput : recipeList.keySet()) {
+			if (addLegacyInputVariant(legacyInput, sources, variant)) changed++;
+		}
+		return changed;
+	}
+
+	private static boolean addLegacyInputVariant(Object[] inputs, ItemStack[] sources, ItemStack variant) {
+		boolean changed = false;
+		for (int i = 0; i < inputs.length; i++) {
+			Object input = inputs[i];
+			if (input instanceof ItemStack) {
+				ItemStack existing = (ItemStack) input;
+				if (matchesAny(existing, sources) && !acceptsVariant(existing, variant)) {
+					ItemStack oldCopy = existing.copy();
+					ItemStack newCopy = variant.copy();
+					newCopy.stackSize = existing.stackSize;
+					inputs[i] = new ItemStack[] {oldCopy, newCopy};
+					changed = true;
+				}
+			} else if (input instanceof ItemStack[]) {
+				ItemStack[] existing = (ItemStack[]) input;
+				if (matchesAny(existing, sources) && !acceptsVariant(existing, variant)) {
+					ItemStack[] extended = new ItemStack[existing.length + 1];
+					System.arraycopy(existing, 0, extended, 0, existing.length);
+					extended[existing.length] = variant.copy();
+					extended[existing.length].stackSize = existing.length > 0 && existing[0] != null
+						? existing[0].stackSize : variant.stackSize;
+					inputs[i] = extended;
+					changed = true;
+				}
+			}
+		}
+		return changed;
+	}
+
+	private static boolean acceptsVariant(ItemStack input, ItemStack variant) {
+		return input != null && variant != null && input.getItem() == variant.getItem()
+			&& (input.getItemDamage() == OreDictionary.WILDCARD_VALUE
+				|| input.getItemDamage() == variant.getItemDamage());
+	}
+
+	private static boolean acceptsVariant(ItemStack[] inputs, ItemStack variant) {
+		if (inputs == null || variant == null) return false;
+		for (int i = 0; i < inputs.length; i++) {
+			if (acceptsVariant(inputs[i], variant)) return true;
+		}
+		return false;
+	}
+
+	private static boolean matchesAny(ItemStack input, ItemStack[] sources) {
+		if (input == null || sources == null) return false;
+		for (int i = 0; i < sources.length; i++) {
+			ItemStack source = sources[i];
+			if (source != null && source.getItem() == input.getItem()
+					&& (source.getItemDamage() == OreDictionary.WILDCARD_VALUE
+						|| source.getItemDamage() == input.getItemDamage())) return true;
+		}
+		return false;
+	}
+
+	private static boolean matchesAny(ItemStack[] inputs, ItemStack[] sources) {
+		if (inputs == null || sources == null) return false;
+		for (int i = 0; i < inputs.length; i++) {
+			if (matchesAny(inputs[i], sources)) return true;
+		}
+		return false;
+	}
+
+	/** Verify that every existing recipe using an ore group also accepts a late variant. */
+	public static boolean areOreDictionaryInputsSynchronized(String oreName, ItemStack variant) {
+		if (oreName == null || variant == null) return false;
+		ArrayList<ItemStack> registered = OreDictionary.getOres(oreName);
+		if (registered.isEmpty()) return false;
+		ItemStack[] sources = registered.toArray(new ItemStack[registered.size()]);
+		for (int i = 0; i < ALL_HELPERS.size(); i++) {
+			NCRecipeHelper helper = ALL_HELPERS.get(i);
+			for (int r = 0; r < helper.recipes.size(); r++) {
+				MachineRecipe recipe = helper.recipes.get(r);
+				for (int p = 0; p < recipe.inputs().size(); p++) {
+					RecipeInput input = recipe.inputs().get(p);
+					if (containsNonVariant(input.variants(), sources, variant) && !input.contains(variant)) return false;
+				}
+			}
+			for (Object[] legacyInput : helper.recipeList.keySet()) {
+				for (int p = 0; p < legacyInput.length; p++) {
+					Object input = legacyInput[p];
+					if (input instanceof ItemStack && containsNonVariant((ItemStack) input, sources, variant)
+							&& !acceptsVariant((ItemStack) input, variant)) return false;
+					if (input instanceof ItemStack[] && containsNonVariant((ItemStack[]) input, sources, variant)
+							&& !acceptsVariant((ItemStack[]) input, variant)) return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	private static boolean containsNonVariant(ItemStack[] stacks, ItemStack[] sources, ItemStack variant) {
+		if (stacks == null) return false;
+		for (int i = 0; i < stacks.length; i++) {
+			ItemStack stack = stacks[i];
+			if (matchesAny(stack, sources) && !acceptsVariant(stack, variant)) return true;
+		}
+		return false;
+	}
+
+	private static boolean containsNonVariant(ItemStack stack, ItemStack[] sources, ItemStack variant) {
+		return matchesAny(stack, sources) && !acceptsVariant(stack, variant);
+	}
+
+	/** Replace a direct output in all NuclearCraft machine recipe sets. */
+	public static int replaceMachineOutputStack(ItemStack source, ItemStack replacement) {
+		if (source == null || replacement == null) return 0;
+		int changed = 0;
+		for (int i = 0; i < ALL_HELPERS.size(); i++) {
+			changed += ALL_HELPERS.get(i).replaceMachineOutput(new ItemStack[] {source}, replacement, null);
+		}
+		return changed;
+	}
+
+	/** Replace a machine output resolved from a named Ore Dictionary group. */
+	public static int replaceMachineOreDictionaryOutputs(String oreName, ItemStack replacement) {
+		if (oreName == null || replacement == null) return 0;
+		ArrayList<ItemStack> registered = OreDictionary.getOres(oreName);
+		if (registered.isEmpty()) return 0;
+		ItemStack[] sources = registered.toArray(new ItemStack[registered.size()]);
+		int changed = 0;
+		for (int i = 0; i < ALL_HELPERS.size(); i++) {
+			changed += ALL_HELPERS.get(i).replaceMachineOutput(sources, replacement, oreName);
+		}
+		return changed;
+	}
+
+	private int replaceMachineOutput(ItemStack[] sources, ItemStack replacement, String oreName) {
+		int changed = 0;
+		for (int i = 0; i < recipes.size(); i++) {
+			if (recipes.get(i).replaceOutput(sources, replacement)) changed++;
+		}
+		for (Object[] legacyOutput : recipeList.values()) {
+			for (int i = 0; i < legacyOutput.length; i++) {
+				Object output = legacyOutput[i];
+				if (output instanceof OreStack && oreName != null
+						&& oreName.equals(((OreStack) output).oreString)) {
+						ItemStack mapped = replacement.copy();
+						mapped.stackSize = ((OreStack) output).stackSize;
+						legacyOutput[i] = mapped;
+						changed++;
+				} else if (output instanceof ItemStack && matchesAny((ItemStack) output, sources)) {
+					legacyOutput[i] = replacementStack((ItemStack) output, replacement);
+					changed++;
+				} else if (output instanceof ItemStack[] && matchesAny((ItemStack[]) output, sources)) {
+					ItemStack[] outputs = (ItemStack[]) output;
+					for (int j = 0; j < outputs.length; j++) {
+						if (matchesAny(outputs[j], sources)) outputs[j] = replacementStack(outputs[j], replacement);
+					}
+					changed++;
+				}
+			}
+		}
+		return changed;
+	}
+
+	private static ItemStack replacementStack(ItemStack source, ItemStack replacement) {
+		ItemStack mapped = replacement.copy();
+		mapped.stackSize = source == null ? replacement.stackSize : source.stackSize;
+		if (source != null && source.hasTagCompound()) {
+			mapped.setTagCompound((net.minecraft.nbt.NBTTagCompound) source.getTagCompound().copy());
+		}
+		return mapped;
+	}
+
+	/** Whether any NuclearCraft machine recipe (modern or legacy) still outputs this variant. */
+	public static boolean hasMachineOutput(ItemStack target) {
+		if (target == null) return false;
+		for (int i = 0; i < ALL_HELPERS.size(); i++) {
+			NCRecipeHelper helper = ALL_HELPERS.get(i);
+			for (int r = 0; r < helper.recipes.size(); r++) {
+				if (helper.recipes.get(r).hasOutput(target)) return true;
+			}
+			for (Object[] legacyOutput : helper.recipeList.values()) {
+				for (int p = 0; p < legacyOutput.length; p++) {
+					Object output = legacyOutput[p];
+					if (output instanceof ItemStack && sameType((ItemStack) output, target)) return true;
+					if (output instanceof ItemStack[] && hasType((ItemStack[]) output, target)) return true;
+					if (output instanceof OreStack && oreStackHasType((OreStack) output, target)) return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static boolean hasType(ItemStack[] stacks, ItemStack target) {
+		if (stacks == null) return false;
+		for (int i = 0; i < stacks.length; i++) if (sameType(stacks[i], target)) return true;
+		return false;
+	}
+
+	private static boolean sameType(ItemStack first, ItemStack second) {
+		return first != null && second != null && first.getItem() == second.getItem()
+			&& first.getItemDamage() == second.getItemDamage();
+	}
+
+	private static boolean oreStackHasType(OreStack ore, ItemStack target) {
+		ArrayList<ItemStack> ores = OreDictionary.getOres(ore.oreString);
+		for (int i = 0; i < ores.size(); i++) if (sameType(ores.get(i), target)) return true;
+		return false;
 	}
 
 	/** Имя рецепта для сообщений в лог (задаётся наследниками для понятных предупреждений). */
@@ -587,13 +831,8 @@ public abstract class NCRecipeHelper {
 	 * @return full list of output stacks
 	 */
 	public ItemStack[] getOutput(ItemStack... input) {
-		if (input.length != inputSize) {
+		if (input == null || input.length != inputSize) {
 			return new ItemStack[outputSize];
-		}
-		for (int i = 0; i < input.length; i++) {
-			if (input[i] == null) {
-				return new ItemStack[outputSize];
-			}
 		}
 		Iterator<?> iterator = this.recipeList.entrySet().iterator();
 
@@ -728,11 +967,10 @@ public abstract class NCRecipeHelper {
 	}
 
 	private boolean checkInput(ItemStack[] input, Object[] key) {
-
-		if (input.length != key.length && input.length == inputSize) {
-			return false;
-		}
+		if (input == null || key == null || input.length != key.length) return false;
 		for (int i = 0; i < key.length; i++) {
+			if (key[i] == null) continue; // Empty recipe positions are optional.
+			if (input[i] == null) return false;
 			if (key[i] instanceof ItemStack) {
 				if (!equalStack(input[i], (ItemStack) key[i], true)) {
 					return false;

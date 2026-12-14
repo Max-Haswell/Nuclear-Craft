@@ -53,20 +53,22 @@ public class RadiationPlayerData implements IExtendedEntityProperties {
 	
 	public void saveNBTData(NBTTagCompound compound) {
 		NBTTagCompound tag = new NBTTagCompound();
-		tag.setDouble("dose", dose);
-		tag.setInteger("ticksExposed", ticksExposed);
-		tag.setInteger("slowCleanTicks", slowCleanTicks);
-		tag.setInteger("radXTicks", radXTicks);
+		tag.setDouble("dose", isFinite(dose) && dose > 0D ? dose : 0D);
+		tag.setInteger("ticksExposed", Math.max(0, ticksExposed));
+		tag.setInteger("slowCleanTicks", Math.max(0, slowCleanTicks));
+		tag.setInteger("radXTicks", Math.max(0, radXTicks));
 		compound.setTag(TAG, tag);
 	}
 	
 	public void loadNBTData(NBTTagCompound compound) {
 		if (!compound.hasKey(TAG)) return;
 		NBTTagCompound tag = compound.getCompoundTag(TAG);
-		dose = tag.getDouble("dose");
-		ticksExposed = tag.getInteger("ticksExposed");
-		radXTicks = tag.getInteger("radXTicks");
-		slowCleanTicks = tag.getInteger("slowCleanTicks");
+		double loadedDose = tag.getDouble("dose");
+		dose = isFinite(loadedDose) && loadedDose > 0D ? loadedDose : 0D;
+		ticksExposed = Math.max(0, tag.getInteger("ticksExposed"));
+		radXTicks = Math.max(0, tag.getInteger("radXTicks"));
+		slowCleanTicks = Math.max(0, tag.getInteger("slowCleanTicks"));
+		exposure = 0D;
 	}
 	
 	public void init(Entity entity, net.minecraft.world.World world) {
@@ -75,10 +77,16 @@ public class RadiationPlayerData implements IExtendedEntityProperties {
 	
 	/** Добавить дозу и запомнить облучённость. */
 	public void add(double amount) {
+		if (!isFinite(dose) || dose < 0D) dose = 0D;
+		if (!isFinite(amount) || amount < 0D) {
+			exposure = 0D;
+			ticksExposed = 0;
+			return;
+		}
 		exposure = amount;
-		dose += amount;
 		if (amount > 0D) {
-			ticksExposed++;
+			dose = amount > Double.MAX_VALUE - dose ? Double.MAX_VALUE : dose + amount;
+			if (ticksExposed < Integer.MAX_VALUE) ticksExposed++;
 		} else {
 			ticksExposed = 0;
 		}
@@ -86,7 +94,13 @@ public class RadiationPlayerData implements IExtendedEntityProperties {
 	
 	/** Снять дозу (лекарства, дезактивация). */
 	public void remove(double amount) {
-		dose = Math.max(0D, dose - amount);
+		if (!isFinite(dose) || dose < 0D) dose = 0D;
+		if (!isFinite(amount) || amount < 0D) return;
+		dose = amount >= dose ? 0D : dose - amount;
+	}
+
+	private static boolean isFinite(double value) {
+		return !Double.isNaN(value) && !Double.isInfinite(value);
 	}
 	
 	public EntityPlayer player() {

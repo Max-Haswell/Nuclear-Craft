@@ -39,7 +39,8 @@ public class RadiationWorldData extends WorldSavedData {
 	
 	public double get(int chunkX, int chunkZ) {
 		Double value = chunks.get(chunkKey(chunkX, chunkZ));
-		return value == null ? 0D : value;
+		return value == null || !isFinite(value.doubleValue()) || value.doubleValue() <= 0D
+			? 0D : value.doubleValue();
 	}
 	
 	/** Установить фон чанка точно (команды администратора). */
@@ -50,8 +51,10 @@ public class RadiationWorldData extends WorldSavedData {
 			if (chunks.remove(key) != null) markDirty();
 			return;
 		}
-		chunks.put(key, Double.valueOf(value));
-		markDirty();
+		if (value != get(chunkX, chunkZ)) {
+			chunks.put(key, Double.valueOf(value));
+			markDirty();
+		}
 	}
 
 	/** Добавить загрязнение или убрать его (авария, разлив, очистка). */
@@ -74,19 +77,28 @@ public class RadiationWorldData extends WorldSavedData {
 	 * Возвращает true, если что-то изменилось.
 	 */
 	public boolean decay(double factor) {
-		if (chunks.isEmpty()) return false;
+		if (chunks.isEmpty() || !isFinite(factor) || factor < 0D || factor > 1D) return false;
+		boolean changed = false;
 		java.util.Iterator<Map.Entry<Long, Double>> iterator = chunks.entrySet().iterator();
 		while (iterator.hasNext()) {
 			Map.Entry<Long, Double> entry = iterator.next();
-			double value = entry.getValue() * factor;
-			if (value < 0.01D) {
+			double oldValue = entry.getValue().doubleValue();
+			if (!isFinite(oldValue) || oldValue <= 0D) {
 				iterator.remove();
-			} else {
-				entry.setValue(value);
+				changed = true;
+				continue;
+			}
+			double value = oldValue * factor;
+			if (!isFinite(value) || value < 0.01D) {
+				iterator.remove();
+				changed = true;
+			} else if (value != oldValue) {
+				entry.setValue(Double.valueOf(value));
+				changed = true;
 			}
 		}
-		markDirty();
-		return true;
+		if (changed) markDirty();
+		return changed;
 	}
 	
 	public boolean isEmpty() {
