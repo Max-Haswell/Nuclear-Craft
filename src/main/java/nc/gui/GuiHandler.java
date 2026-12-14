@@ -47,6 +47,7 @@ import nc.container.machine.ContainerSeparator;
 import nc.container.machine.ContainerSupercoolerProcessor;
 import nc.container.multiblock.ContainerHeatExchanger;
 import nc.container.quantum.ContainerQuantumComputer;
+import nc.container.radiation.ContainerScrubber;
 import nc.container.turbine.ContainerTurbine;
 import nc.gui.accelerator.GuiSynchrotron;
 import nc.gui.crafting.GuiNuclearWorkspace;
@@ -92,6 +93,7 @@ import nc.gui.machine.GuiSeparator;
 import nc.gui.machine.GuiSupercoolerProcessor;
 import nc.gui.multiblock.GuiHeatExchanger;
 import nc.gui.quantum.GuiQuantumComputer;
+import nc.gui.radiation.GuiScrubber;
 import nc.gui.turbine.GuiTurbine;
 import nc.tile.accelerator.TileSynchrotron;
 import nc.tile.crafting.TileNuclearWorkspace;
@@ -138,6 +140,7 @@ import nc.tile.machine.TileSupercoolerProcessor;
 import nc.tile.multiblock.TileHeatExchanger;
 import nc.tile.multiblock.TileSolidFission;
 import nc.tile.quantum.TileQuantumComputer;
+import nc.tile.radiation.TileScrubber;
 import nc.tile.turbine.TileTurbine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
@@ -233,6 +236,9 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 52:
 					if(entity instanceof TileEnricher) return new ContainerEnricher(player.inventory, (TileEnricher) entity);
+					return null;
+				case 53:
+					if(entity instanceof TileScrubber) return new ContainerScrubber(player.inventory, (TileScrubber) entity);
 					return null;
 				case 38:
 					if(entity instanceof TileSaltMixer) return new ContainerSaltMixer(player.inventory, (TileSaltMixer) entity);
@@ -530,6 +536,9 @@ public class GuiHandler implements IGuiHandler {
 					return null;
 				case 52:
 					if(entity instanceof TileEnricher) return new GuiEnricher(player.inventory, (TileEnricher) entity);
+					return null;
+				case 53:
+					if(entity instanceof TileScrubber) return new GuiScrubber(player.inventory, (TileScrubber) entity);
 					return null;
 			}
 		}

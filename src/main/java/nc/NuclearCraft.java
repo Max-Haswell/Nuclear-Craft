@@ -183,6 +183,7 @@ public class NuclearCraft {
 	public static final int guiIdInfiltrator = 50;
 	public static final int guiIdQuantumComputer = 51;
 	public static final int guiIdEnricher = 52;
+	public static final int guiIdRadiationScrubber = 53;
 	
 	// Config File
 	public static boolean workspace;
@@ -320,6 +321,14 @@ public class NuclearCraft {
 	public static String[] radiationStructures;
 	/** Учитывать радиоактивные блоки рядом с игроком. */
 	public static boolean radiationCheckBlocks;
+	/** Radiation scrubber mechanics and per-agent recipe tuning from upstream 2.19d. */
+	public static double radiationScrubberFraction = 0.125D;
+	public static int radiationScrubberRadius = 4;
+	public static boolean radiationScrubberNonLinear = true;
+	public static double[] radiationScrubberParam = new double[] {2.14280951676725D, 3D, 4D, 2D};
+	public static int[] radiationScrubberTime = new int[] {12000, 2400, 96000};
+	public static int[] radiationScrubberPower = new int[] {200, 40, 20};
+	public static double[] radiationScrubberEfficiency = new double[] {1D, 5D, 0.25D};
 	/** Обшив брони экраном: исключения, белый список, вкл/выкл и уровни. */
 	public static String[] radiationShieldingItemBlacklist;
 	public static String[] radiationShieldingCustomStacks;

@@ -3,6 +3,7 @@ package nc;
 import java.io.File;
 
 import net.minecraftforge.common.config.Configuration;
+import net.minecraftforge.common.config.Property;
 
 /**
  * Чтение конфигов NuclearCraft (config/NuclearCraft/*.cfg).
@@ -193,6 +194,24 @@ public final class NCConfig {
 		config.get("2.0: Radiation", "Radiation Shielding Level Medium", 0.25D, "Прибавка защиты среднего экрана (доля)").getDouble(0.25D),
 		config.get("2.0: Radiation", "Radiation Shielding Level Heavy", 0.45D, "Прибавка защиты тяжёлого экрана (доля)").getDouble(0.45D)
 	};
+	NuclearCraft.radiationScrubberFraction = config.get("2.0: Radiation", "radiation_scrubber_fraction", 0.125D,
+		"Доля фоновой радиации чанка, которую скруббер с эффективностью 100% удаляет за один шаг линейной очистки.", 0.001D, 1D).getDouble(0.125D);
+	NuclearCraft.radiationScrubberRadius = config.getInt("radiation_scrubber_radius", "2.0: Radiation", 4, 1, 10,
+		"Радиус поиска блоков, снижающих эффективность скруббера.");
+	NuclearCraft.radiationScrubberNonLinear = config.getBoolean("radiation_scrubber_non_linear", "2.0: Radiation", true,
+		"Использовать нелинейное сложение эффективности скрубберов в одном чанке.");
+	NuclearCraft.radiationScrubberParam = scrubberDoubleArray(config, "radiation_scrubber_param",
+		new double[] {2.14280951676725D, 3D, 4D, 2D}, 1D, 15D,
+		"Четыре параметра нелинейного уравнения скруббера: a, b, c, d.");
+	NuclearCraft.radiationScrubberTime = scrubberIntArray(config, "radiation_scrubber_time",
+		new int[] {12000, 2400, 96000}, 1, Integer.MAX_VALUE,
+		"Время обработки одного агента в тиках: бура, RadAway, медленный RadAway.");
+	NuclearCraft.radiationScrubberPower = scrubberIntArray(config, "radiation_scrubber_power",
+		new int[] {200, 40, 20}, 0, Integer.MAX_VALUE,
+		"Энергия скруббера в RF/т: бура, RadAway, медленный RadAway.");
+	NuclearCraft.radiationScrubberEfficiency = scrubberDoubleArray(config, "radiation_scrubber_efficiency",
+		new double[] {1D, 5D, 0.25D}, 0D, 255D,
+		"Множитель эффективности агента: бура, RadAway, медленный RadAway.");
 	// Инфильтратор (большая машина 2.19d): числа как в апстриме.
 	NuclearCraft.infiltratorTime = config.getInt("Infiltrator Process Time", "1.0: RF Machines", 1600, 20, 128000, "Базовое время операции инфильтратора, тиков");
 	NuclearCraft.infiltratorPower = config.getInt("Infiltrator Process Power", "1.0: RF Machines", 320, 1, 128000, "Расход энергии инфильтратора, RF/т");
@@ -532,5 +551,40 @@ public final class NCConfig {
 	fusionConfig.save();
 	acceleratorConfig.save();
 	toolConfig.save();
+	}
+
+	private static int[] scrubberIntArray(Configuration config, String name, int[] defaults,
+			int minimum, int maximum, String comment) {
+		Property property = config.get("2.0: Radiation", name, defaults, comment);
+		int[] current = property.getIntList();
+		int[] result = defaults.clone();
+		if (current != null) {
+			for (int i = 0; i < Math.min(current.length, result.length); i++) {
+				result[i] = Math.max(minimum, Math.min(maximum, current[i]));
+			}
+		}
+		property.set(result);
+		return result;
+	}
+
+	private static double[] scrubberDoubleArray(Configuration config, String name, double[] defaults,
+			double minimum, double maximum, String comment) {
+		Property property = config.get("2.0: Radiation", name, defaults, comment);
+		double[] current = null;
+		try {
+			current = property.getDoubleList();
+		} catch (RuntimeException exception) {
+			// Invalid hand-edited values fall back to the built-in defaults.
+		}
+		double[] result = defaults.clone();
+		if (current != null) {
+			for (int i = 0; i < Math.min(current.length, result.length); i++) {
+				double value = current[i];
+				if (Double.isNaN(value) || Double.isInfinite(value)) continue;
+				result[i] = Math.max(minimum, Math.min(maximum, value));
+			}
+		}
+		property.set(result);
+		return result;
 	}
 }
