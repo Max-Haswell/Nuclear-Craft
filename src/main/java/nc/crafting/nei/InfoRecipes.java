@@ -8,6 +8,7 @@ import java.util.Map;
 
 import nc.NuclearCraft;
 import nc.block.NCBlocks;
+import nc.item.ItemFuel;
 import nc.item.NCItems;
 import nc.util.InfoNC;
 import net.minecraft.block.Block;
@@ -55,7 +56,7 @@ public class InfoRecipes {
 		// Bk/Cf solid-fission fuels expose their ported burn parameters for the
 		// raw, loaded-cell and depleted item forms in NEI as well as tooltips.
 		for (int meta = 159; meta <= 224; meta++) {
-			String[] fuelInfo = NCItems.fuel.info(meta);
+			String[] fuelInfo = ((ItemFuel) NCItems.fuel).info(meta);
 			if (fuelInfo != InfoNC.nul) {
 				addRecipe(new ItemStack(NCItems.fuel, 1, meta), InfoNC.join(fuelInfo));
 			}
