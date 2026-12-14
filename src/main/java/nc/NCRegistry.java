@@ -1948,6 +1948,11 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.solidFissionSource, ItemBlockMultiblockPart.class, "solidFissionSource", "nc.tooltip.solid_fission_source");
 	NCBlocks.solidFissionReflector = new BlockMultiblockPart("reactor", false, "graphiteBlock", "reactorBlock").setBlockName("solidFissionReflector").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.solidFissionReflector, ItemBlockMultiblockPart.class, "solidFissionReflector", "nc.tooltip.solid_fission_reflector");
+	// The 1.7.10 legacy Fission Reactor has no neutron-path simulation, so
+	// these shield variants use the Solid Fission transport model.
+	NCBlocks.solidFissionShield = new BlockMultiblockPart("reactor", false,
+		"boronSilverShield", "gadoliniumSamariumShield").setBlockName("solidFissionShield").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.solidFissionShield, ItemBlockMultiblockPart.class, "solidFissionShield", "nc.tooltip.solid_fission_shield");
 
 	// Pebble Fission reuses validated Solid Fission casing and neutron parts.
 	NCBlocks.pebbleFissionControllerIdle = new BlockPebbleFissionController(false).setBlockName("pebbleFissionControllerIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20F).setHardness(5F);

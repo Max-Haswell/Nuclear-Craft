@@ -419,6 +419,9 @@ public class NuclearCraft {
 	public static int solidFissionModeratorHeatMultiplier = 200;
 	public static int solidFissionActiveModeratorFluxMultiplier = 200;
 	public static int solidFissionActiveModeratorEfficiencyBonus = 10;
+	/** Shield variants are ordered boron-silver, then gadolinium-samarium. */
+	public static double[] solidFissionShieldHeatPerFlux = new double[] {5D, 10D};
+	public static double[] solidFissionShieldEfficiency = new double[] {0.5D, 0.75D};
 	public static int solidFissionMaxLength = 32;
 	public static int solidFissionNeutronReach = 4;
 	public static boolean solidFissionDecayMechanics = false;

@@ -327,6 +327,12 @@ public final class NCConfig {
 	NuclearCraft.solidFissionModeratorHeatMultiplier = fissionConfig.getInt("Solid Fission Moderator Heat Multiplier (%)", "6: Solid Fuel Fission", 200, 100, 400, "");
 	NuclearCraft.solidFissionActiveModeratorFluxMultiplier = fissionConfig.getInt("Redstone-Active Moderator Flux Multiplier (%)", "6: Solid Fuel Fission", 200, 100, 1000, "");
 	NuclearCraft.solidFissionActiveModeratorEfficiencyBonus = fissionConfig.getInt("Redstone-Active Moderator Efficiency Bonus (%)", "6: Solid Fuel Fission", 10, 0, 100, "");
+	NuclearCraft.solidFissionShieldHeatPerFlux = partDoubleArray(fissionConfig, "6: Solid Fuel Fission", "Neutron Shield Heat Per Flux",
+		new double[] {5D, 10D}, 0D, 32767D,
+		"Heat generated per neutron-flux unit by Boron-Silver, Gadolinium-Samarium shields, respectively.");
+	NuclearCraft.solidFissionShieldEfficiency = partDoubleArray(fissionConfig, "6: Solid Fuel Fission", "Neutron Shield Efficiencies",
+		new double[] {0.5D, 0.75D}, 0D, 255D,
+		"Efficiency multipliers for Boron-Silver, Gadolinium-Samarium shields, respectively.");
 	NuclearCraft.solidFissionMaxLength = fissionConfig.getInt("Solid Fission Maximum Structure Edge Length", "6: Solid Fuel Fission", 32, 3, 32, "");
 	NuclearCraft.solidFissionNeutronReach = fissionConfig.getInt("Solid Fission Neutron Reach", "6: Solid Fuel Fission", 4, 1, 32, "");
 	NuclearCraft.solidFissionDecayMechanics = fissionConfig.getBoolean("Solid Fission Decay Mechanics", "6: Solid Fuel Fission", false, "");

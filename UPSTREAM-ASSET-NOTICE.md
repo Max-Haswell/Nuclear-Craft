@@ -75,6 +75,8 @@ The following pixel textures were adapted from NuclearCraft upstream sources (1.
 - `src/main/resources/assets/nc/textures/blocks/quantum_computer/controller.png`
 - `src/main/resources/assets/nc/textures/blocks/reactor/heavyWaterModerator.png`
 - `src/main/resources/assets/nc/textures/blocks/reactor/supercoldIce.png`
+- `src/main/resources/assets/nc/textures/blocks/reactor/boronSilverShield.png` (Boron-Silver neutron-shield texture adapted from upstream)
+- `src/main/resources/assets/nc/textures/blocks/reactor/gadoliniumSamariumShield.png` (Gadolinium-Samarium neutron-shield texture adapted from upstream commit `cde183144ab6c0bb5f11225bee9f27f3e41daa9e`)
 - `src/main/resources/assets/nc/textures/entity/feral_ghoul.png`
 - `src/main/resources/assets/nc/textures/entity/glowing_ghoul.png`
 - `src/main/resources/assets/nc/textures/entity/glowing_ghoul_glow.png`

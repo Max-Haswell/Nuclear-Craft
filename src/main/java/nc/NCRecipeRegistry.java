@@ -546,6 +546,10 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCBlocks.solidFissionSource, 1, 2), new Object[] {new ItemStack(NCBlocks.solidFissionSource, 1, 1), "ingotTough"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.solidFissionReflector, 1, 0), true, new Object[] {"BGB", "GSG", "BGB", 'B', "ingotBeryllium", 'G', "ingotGraphite", 'S', "ingotSteel"}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.solidFissionReflector, 1, 1), true, new Object[] {"LSL", "S S", "LSL", 'L', "ingotLead", 'S', "ingotSteel"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.solidFissionShield, 4, 0), true,
+		new Object[] {"PBP", "SFS", "PBP", 'P', "plateBasic", 'B', "ingotBoron", 'S', "ingotSilver", 'F', "steelFrame"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.solidFissionShield, 4, 1), true,
+		new Object[] {"PGP", "SFS", "PGP", 'P', "plateBasic", 'G', "ingotGadolinium", 'S', "ingotSamarium", 'F', "steelFrame"}));
 	for (int code = 0; code < nc.crafting.multiblock.SolidFissionRecipes.cellVariantCount(); code++) {
 		nc.crafting.multiblock.SolidFissionRecipes.FuelInfo fuel = nc.crafting.multiblock.SolidFissionRecipes.fuelInfo(code);
 		GameRegistry.addRecipe(new ShapelessOreRecipe(solidFissionCellStack(code),

@@ -68,6 +68,8 @@ public class GuiMultiblockSimple extends GuiContainer {
 			line(StatCollector.translateToLocal("gui.pebble_fission.heat_output") + ": " + reactor.heatPerTick + " H/t", 8, 47, color);
 			fluidLine("gui.input", container.inputFluid(), container.inputAmount(), 56, color);
 			fluidLine("gui.output", container.outputFluid(), container.outputAmount(), 65, color);
+			line(StatCollector.translateToLocal("gui.solid_fission.sources_short") + ": " + reactor.sources + " "
+				+ StatCollector.translateToLocal("gui.solid_fission.shields_short") + ": " + reactor.shields, 95, 38, color);
 		} else if (tile instanceof TileSolidFission) {
 			TileSolidFission reactor = (TileSolidFission) tile;
 			line(StatCollector.translateToLocal("gui.solid_fission.cells") + ": " + reactor.cells, 8, 20, color);
@@ -79,7 +81,8 @@ public class GuiMultiblockSimple extends GuiContainer {
 				+ String.format(Locale.ROOT, "%.2f", reactor.meanEfficiency);
 			line(meanMultipliers, 89, 29, color);
 			line(StatCollector.translateToLocal("gui.solid_fission.moderators") + ": " + reactor.moderators, 8, 38, color);
-			line(StatCollector.translateToLocal("gui.solid_fission.sources") + ": " + reactor.sources, 95, 38, color);
+			line(StatCollector.translateToLocal("gui.solid_fission.sources_short") + ": " + reactor.sources + " "
+				+ StatCollector.translateToLocal("gui.solid_fission.shields_short") + ": " + reactor.shields, 95, 38, color);
 			line(StatCollector.translateToLocal("gui.solid_fission.reflectors") + ": " + reactor.reflectors, 8, 47, color);
 			line(StatCollector.translateToLocal("gui.solid_fission.heat") + ": " + reactor.heatPercent() + "%", 95, 47, color);
 			line(StatCollector.translateToLocal("gui.solid_fission.power") + ": " + reactor.generation + " RF/t", 8, 56, color);

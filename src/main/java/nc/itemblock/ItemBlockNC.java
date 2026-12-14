@@ -38,7 +38,8 @@ public class ItemBlockNC extends ItemBlock {
 	 */
 	@SideOnly(Side.CLIENT)
 	public IIcon getIconFromDamage(int meta) {
-		return this.block.getIcon(3, 0);
+		int iconMeta = this.block instanceof nc.block.multiblock.BlockMultiblockPart ? meta : 0;
+		return this.block.getIcon(3, iconMeta);
 	}
 
 	@SuppressWarnings({ "rawtypes" })

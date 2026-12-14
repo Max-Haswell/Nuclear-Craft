@@ -58,6 +58,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 	public int cells;
 	public int moderators;
 	public int reflectors;
+	public int shields;
 	public int sources;
 	public int heatPerTick;
 	public int fuelBurnPercent;
@@ -134,6 +135,9 @@ public class TileSolidFission extends TileMultiblockMachine {
 		final SolidFissionRecipes.FuelInfo[] fuels;
 		int criticalCells;
 		int totalFlux;
+		/** Heat and effective heating captured by neutron shields this cycle. */
+		double shieldHeat;
+		double shieldEffectiveHeat;
 
 		FluxState(int size) {
 			flux = new long[size];
@@ -296,7 +300,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 		for (int[] cell : cellList) onFuelCellActivity(cell, fuelInfo(cell[3]), false);
 		cellList.clear();
 		sourceList.clear();
-		moderators = reflectors = 0;
+		moderators = reflectors = shields = 0;
 		fluxDirty = true;
 		Set<String> present = new HashSet<String>();
 		if (complete == 1) {
@@ -315,6 +319,8 @@ public class TileSolidFission extends TileMultiblockMachine {
 							sourceList.add(new int[] {wx, wy, wz, blockMeta, x, y, z});
 						} else if (block == NCBlocks.solidFissionReflector) {
 							reflectors++;
+						} else if (block == NCBlocks.solidFissionShield) {
+							shields++;
 						} else if (isModerator(block, blockMeta)) {
 							moderators++;
 						}
@@ -540,6 +546,17 @@ public class TileSolidFission extends TileMultiblockMachine {
 				int wx = worldX(lx, lz, controllerMeta), wy = yCoord + ly, wz = worldZ(lx, lz, controllerMeta);
 				Block block = worldObj.getBlock(wx, wy, wz);
 				int meta = worldObj.getBlockMetadata(wx, wy, wz);
+				if (block == NCBlocks.solidFissionShield) {
+					int shieldType = Math.max(0, Math.min(1, meta));
+					double heatPerFlux = finiteNonNegative(NuclearCraft.solidFissionShieldHeatPerFlux[shieldType]);
+					double efficiency = finiteNonNegative(NuclearCraft.solidFissionShieldEfficiency[shieldType]);
+					if (flux > 0L && heatPerFlux > 0D) {
+						double absorbedHeat = (double) flux * heatPerFlux;
+						result.shieldHeat += absorbedHeat;
+						result.shieldEffectiveHeat += absorbedHeat * efficiency;
+					}
+					break;
+				}
 				if (block == NCBlocks.solidFissionReflector) {
 					if (distance - 1 <= reach / 2) {
 						double reflectivity = meta == 0 ? 1D : 0.5D;
@@ -591,6 +608,10 @@ public class TileSolidFission extends TileMultiblockMachine {
 			efficiency *= 1D + Math.max(0, activeModeratorEfficiencyBonus()) / 100D;
 		}
 		return efficiency;
+	}
+
+	private static double finiteNonNegative(double value) {
+		return Double.isNaN(value) || Double.isInfinite(value) ? 0D : Math.max(0D, value);
 	}
 
 	private static double fluxEfficiency(long flux, int criticality) {
@@ -675,7 +696,10 @@ public class TileSolidFission extends TileMultiblockMachine {
 			return;
 		}
 		FluxState flux = fluxState();
-		double rawHeat = 0D, fissionHeating = 0D, weightedEfficiency = 0D, totalBaseFuelHeating = 0D, burnFraction = 0D;
+		// Absorbed neutron flux heats the shield and contributes its configured
+		// efficiency to the same RF/steam conversion as fuel-cell heat.
+		double rawHeat = flux.shieldHeat, fissionHeating = 0D;
+		double weightedEfficiency = flux.shieldEffectiveHeat, totalBaseFuelHeating = 0D, burnFraction = 0D;
 		long burnProgress = 0L;
 		int burnCount = 0, controllerMeta = getBlockMetadata();
 		for (int i = cellList.size() - 1; i >= 0; i--) {
@@ -848,6 +872,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 		nbt.setInteger("cells", cells);
 		nbt.setInteger("moderators", moderators);
 		nbt.setInteger("reflectors", reflectors);
+		nbt.setInteger("shields", shields);
 		nbt.setInteger("sources", sources);
 		nbt.setInteger("heatPerTick", heatPerTick);
 		nbt.setInteger("fuelBurnPercent", fuelBurnPercent);
@@ -866,6 +891,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 		cells = nbt.getInteger("cells");
 		moderators = nbt.getInteger("moderators");
 		reflectors = nbt.getInteger("reflectors");
+		shields = nbt.getInteger("shields");
 		sources = nbt.getInteger("sources");
 		heatPerTick = nbt.getInteger("heatPerTick");
 		fuelBurnPercent = nbt.getInteger("fuelBurnPercent");
@@ -897,6 +923,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 		nbt.setInteger("cells", cells);
 		nbt.setInteger("moderators", moderators);
 		nbt.setInteger("reflectors", reflectors);
+		nbt.setInteger("shields", shields);
 		nbt.setInteger("sources", sources);
 		nbt.setInteger("heatPerTick", heatPerTick);
 		nbt.setInteger("fuelBurnPercent", fuelBurnPercent);
