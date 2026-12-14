@@ -166,6 +166,20 @@ public final class ProcessorFluids {
 		addFissionIsotope("californium_251", 0x3B0B16);
 		addFissionIsotope("californium_252", 0x430B0E);
 
+		// Radioactive liquids and stable molten products used by the upstream
+		// Decay Pool heat-source recipes. Caesium-137 keeps the upstream spelling;
+		// the recipe helper also accepts the American alias if another mod owns it.
+		addFissionIsotope("strontium_90", 0xB8BE88);
+		addFissionIsotope("ruthenium_106", 0xA3A3A3);
+		addFissionIsotope("caesium_137", 0xADADAD);
+		addFissionIsotope("promethium_147", 0x96C199);
+		addFissionIsotope("europium_155", 0x74664A);
+		addFissionElement("zirconium", 0xE0E0B8);
+		addFissionElement("palladium", 0x767676);
+		addFissionElement("barium", 0x4B4B4B);
+		addFissionElement("samarium", 0xC8B4D0);
+		addFissionElement("gadolinium", 0x99C3F2);
+
 		// Coolant/NAK pairs consumed by the upstream Centrifuge and Salt Mixer.
 		add("nak", FluidLiquid.LIQUID, 0xFFE5BC, 850, 400, 500);
 		addCoolant("redstone", 0xAB1C09);

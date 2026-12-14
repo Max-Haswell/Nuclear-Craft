@@ -27,6 +27,12 @@ public class IrradiatorRecipes extends NCRecipeHelper {
 		fissionDust(new ItemStack(NCItems.material, 1, 5), "dustThorium", 3);
 		fissionDust(oreStack("dustThorium", 1), "dustThorium", 3);
 		fissionDust(new ItemStack(NCItems.fissionDust, 1, 3), "dustTBP", 4);
+
+		// Upstream's third irradiator chain: ingot/dust Bismuth -> Polonium-210.
+		// Keep both Ore Dictionary forms so the recipe works with vanilla-era
+		// material mods as well as this port's fission-dust Bismuth.
+		fissionDust(oreStack("ingotBismuth", 1), "dustBismuth", 2);
+		fissionDust(oreStack("dustBismuth", 1), "dustBismuth", 2);
 	}
 
 	/**

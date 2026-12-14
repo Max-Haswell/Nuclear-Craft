@@ -8,42 +8,47 @@ import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidTank;
+import net.minecraftforge.fluids.FluidTankInfo;
 
 /**
  * Мультиблок-пул распада (Decay Pool) из 2.19d.
  *
- * В апстриме это несколько блоков распада в одном корпусе: они складывают
- * выработку, а тепло уходит в охлаждающую жидкость. Порт сохраняет смысл:
- * ячейки в полости дают выработку, вход — материал, который «распадается» в
- * продукт по цепочке генератора распада.
- *
- * Отличие от одиночного генератора распада: пул обрабатывает пачку за раз
- * (по числу ячеек) и не требует отдельного блока топлива под собой. Тепло
- * не моделируется — в порте нет теплоносителя пула, но выработка считается
- * по числу ячеек, а не по времени.
+ * Сохраняет совместимые рецепты блоков 1.7.10, а также upstream item/fluid
+ * источники Sr-90, Ru-106, Cs-137, Pm-147 и Eu-155. Жидкостные источники
+ * проходят через отдельные входной и выходной баки; их времена жизни и
+ * выработка берутся из upstream-формулы DecayPoolHeatSourceRecipes.
  */
 public class TileDecayPoolMultiblock extends TileMultiblockMachine implements ISidedInventory {
 
 	public static final int CAPACITY = 800000;
 	public static final int SLOT_INPUT = 0;
 	public static final int SLOT_OUTPUT_0 = 1;
-	/** Выработка за тик на одну ячейку. */
+	public static final int TANK_CAPACITY = 16000;
+	/** Выработка за тик на ячейку для сохранённых legacy-рецептов. */
 	public static final int GENERATION_PER_CELL = 120;
-	/** Время «распада» одной пачки, тиков. */
+	/** Время legacy-рецепта, тиков. Upstream sources use their calculated lifetime. */
 	public static final int BASE_TIME = 100;
 
 	private ItemStack[] slots = new ItemStack[2];
+	/** Жидкий продукт upstream-источников; базовый tank родителя служит входом. */
+	public final FluidTank outputTank = new FluidTank(TANK_CAPACITY);
 	public int cells;
 	public int progress;
 	public int processTime = BASE_TIME;
 	/** Выработка за прошлый тик — для интерфейса. */
 	public int generation;
 
+	private boolean processingFluid;
+	private ItemStack activeItemInput;
+	private FluidStack activeFluidInput;
 	private MultiblockCubeValidator.Result structure;
 	private boolean active;
 
 	public TileDecayPoolMultiblock() {
-		super(CAPACITY, 16000, 0);
+		super(CAPACITY, 16000, TANK_CAPACITY);
 	}
 
 	@Override
@@ -135,27 +140,115 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 	}
 
 	/**
-	 * Механика: пока идёт «распад», пул вырабатывает энергию; по окончании
-	 * цикла вход превращается в продукт. Выработка есть и во время цикла, и
-	 * между циклами её нет — иначе пул был бы вечным двигателем.
+	 * Item and fluid sources share one processing cycle. Legacy block recipes
+	 * keep their short cell-scaled timing; upstream radioactive sources use
+	 * the source-specific lifetime and heat rate from DecayPoolHeatSourceRecipes.
 	 */
 	@Override
 	protected void tickMachine() {
 		generation = 0;
-		if (!isComplete() || cells <= 0) { progress = 0; return; }
-		ItemStack input = slots[SLOT_INPUT];
-		if (progress <= 0 && (input == null || !canStore(outputFor(input)))) { return; }
-		// Энергия на операцию не тратится: пул сам является источником.
-		progress++;
-		generation = nc.util.MultiblockEnergy.roomFor(storage, cells * GENERATION_PER_CELL);
-		storage.receiveEnergy(generation, false);
-		if (progress >= processTime) {
-			progress = 0;
-			ItemStack output = outputFor(input);
-			slots[SLOT_INPUT].stackSize--;
-			if (slots[SLOT_INPUT].stackSize <= 0) slots[SLOT_INPUT] = null;
-			if (output != null) store(output);
+		if (!isComplete() || cells <= 0) {
+			resetProcess();
+			return;
 		}
+
+		DecayPoolRecipes recipeBook = DecayPoolRecipes.instance();
+		if (progress <= 0 && !beginProcess(recipeBook)) return;
+
+		int heatPerTick;
+		if (processingFluid) {
+			FluidStack input = tank.getFluid();
+			if (activeFluidInput == null || input == null || !activeFluidInput.isFluidEqual(input)
+					|| input.amount < activeFluidInput.amount) {
+				resetProcess();
+				return;
+			}
+			DecayPoolRecipes.FluidDecayRecipe recipe = recipeBook.findFluidRecipe(input);
+			if (recipe == null) {
+				resetProcess();
+				return;
+			}
+			processTime = recipe.lifetime();
+			FluidStack output = recipe.output();
+			if (outputTank.fill(output, false) < output.amount) return;
+			heatPerTick = recipe.heatPerTick();
+			generation = nc.util.MultiblockEnergy.roomFor(storage, heatPerTick);
+			storage.receiveEnergy(generation, false);
+			progress++;
+			if (progress >= processTime) {
+				FluidStack consumed = tank.drain(activeFluidInput.amount, false);
+				if (consumed == null || consumed.amount < activeFluidInput.amount
+						|| outputTank.fill(output, false) < output.amount) return;
+				tank.drain(activeFluidInput.amount, true);
+				outputTank.fill(output, true);
+				syncFluidState();
+				resetProcess();
+			}
+			return;
+		}
+
+		ItemStack input = slots[SLOT_INPUT];
+		if (activeItemInput == null || input == null || !activeItemInput.isItemEqual(input)) {
+			resetProcess();
+			return;
+		}
+		ItemStack output = outputFor(input);
+		if (output == null) {
+			resetProcess();
+			return;
+		}
+		// Pause rather than consume an input if the output slot fills mid-cycle.
+		if (!canStore(output)) return;
+		DecayPoolRecipes.DecayData decay = recipeBook.itemDecayData(input);
+		processTime = decay == null ? BASE_TIME : decay.lifetime;
+		heatPerTick = decay == null ? cells * GENERATION_PER_CELL : decay.heatPerTick;
+		generation = nc.util.MultiblockEnergy.roomFor(storage, heatPerTick);
+		storage.receiveEnergy(generation, false);
+		progress++;
+		if (progress >= processTime) {
+			input.stackSize--;
+			if (input.stackSize <= 0) slots[SLOT_INPUT] = null;
+			store(output);
+			resetProcess();
+		}
+	}
+
+	private boolean beginProcess(DecayPoolRecipes recipeBook) {
+		ItemStack input = slots[SLOT_INPUT];
+		if (input != null) {
+			ItemStack output = outputFor(input);
+			if (output != null && canStore(output)) {
+				processingFluid = false;
+				activeItemInput = input.copy();
+				activeItemInput.stackSize = 1;
+				activeFluidInput = null;
+				DecayPoolRecipes.DecayData decay = recipeBook.itemDecayData(input);
+				processTime = decay == null ? BASE_TIME : decay.lifetime;
+				return true;
+			}
+		}
+
+		FluidStack stored = tank.getFluid();
+		DecayPoolRecipes.FluidDecayRecipe fluidRecipe = recipeBook.findFluidRecipe(stored);
+		if (fluidRecipe != null) {
+			FluidStack output = fluidRecipe.output();
+			if (outputTank.fill(output, false) >= output.amount) {
+				processingFluid = true;
+				activeItemInput = null;
+				activeFluidInput = fluidRecipe.input();
+				processTime = fluidRecipe.lifetime();
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private void resetProcess() {
+		progress = 0;
+		processTime = BASE_TIME;
+		processingFluid = false;
+		activeItemInput = null;
+		activeFluidInput = null;
 	}
 
 	private ItemStack outputFor(ItemStack input) {
@@ -181,17 +274,64 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 		else existing.stackSize += output.stackSize;
 	}
 
-	/** Пул энергию только отдаёт. */
+	/** The Decay Pool is an energy source and accepts only registered sources. */
 	@Override
 	public int receiveEnergy(ForgeDirection from, int maxReceive, boolean simulate) {
 		return 0;
 	}
 
-	/** Пул не работает с жидкостями (теплоноситель не моделируется). */
-	public boolean canFill(ForgeDirection from, net.minecraftforge.fluids.Fluid fluid) { return false; }
+	@Override
+	public boolean canFill(ForgeDirection from, Fluid fluid) {
+		return DecayPoolRecipes.instance().acceptsFluid(fluid);
+	}
 
-	/** Пул не работает с жидкостями (теплоноситель не моделируется). */
-	public boolean canDrain(ForgeDirection from, net.minecraftforge.fluids.Fluid fluid) { return false; }
+	@Override
+	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
+		if (resource == null || !canFill(from, resource.getFluid())) return 0;
+		int filled = tank.fill(resource, doFill);
+		if (doFill && filled > 0) syncFluidState();
+		return filled;
+	}
+
+	@Override
+	public boolean canDrain(ForgeDirection from, Fluid fluid) {
+		return hasFluid(outputTank, fluid) || hasFluid(tank, fluid);
+	}
+
+	private boolean hasFluid(FluidTank source, Fluid fluid) {
+		FluidStack stored = source.getFluid();
+		return stored != null && (fluid == null || stored.getFluid() == fluid);
+	}
+
+	@Override
+	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
+		if (maxDrain <= 0 || !canDrain(from, null)) return null;
+		FluidTank source = outputTank.getFluid() != null ? outputTank : tank;
+		FluidStack drained = source.drain(maxDrain, doDrain);
+		if (doDrain && drained != null) syncFluidState();
+		return drained;
+	}
+
+	@Override
+	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
+		if (resource == null || resource.getFluid() == null || resource.amount <= 0
+				|| !canDrain(from, resource.getFluid())) return null;
+		FluidTank source = hasFluid(outputTank, resource.getFluid()) ? outputTank : tank;
+		FluidStack drained = source.drain(resource.amount, doDrain);
+		if (doDrain && drained != null) syncFluidState();
+		return drained;
+	}
+
+	@Override
+	public FluidTankInfo[] getTankInfo(ForgeDirection from) {
+		return new FluidTankInfo[] {tank.getInfo(), outputTank.getInfo()};
+	}
+
+	private void syncFluidState() {
+		if (worldObj == null || worldObj.isRemote) return;
+		markDirty();
+		worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
+	}
 
 	// --- инвентарь ---------------------------------------------------------
 
@@ -250,6 +390,12 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 		cells = nbt.getInteger("cells");
 		processTime = nbt.getInteger("processTime");
 		if (processTime <= 0) processTime = BASE_TIME;
+		processingFluid = nbt.getBoolean("processingFluid");
+		activeItemInput = nbt.hasKey("activeItemInput", 10)
+			? ItemStack.loadItemStackFromNBT(nbt.getCompoundTag("activeItemInput")) : null;
+		activeFluidInput = nbt.hasKey("activeFluidInput", 10)
+			? FluidStack.loadFluidStackFromNBT(nbt.getCompoundTag("activeFluidInput")) : null;
+		if (nbt.hasKey("outputTank", 10)) outputTank.readFromNBT(nbt.getCompoundTag("outputTank"));
 		slots = new ItemStack[2];
 		net.minecraft.nbt.NBTTagList list = nbt.getTagList("Items", 10);
 		for (int i = 0; i < list.tagCount(); i++) {
@@ -257,6 +403,9 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 			int slot = tag.getByte("Slot") & 255;
 			if (slot < slots.length) slots[slot] = ItemStack.loadItemStackFromNBT(tag);
 		}
+		// Older saves have no active-input marker; discard their partial cycle safely.
+		if (progress > 0 && ((processingFluid && activeFluidInput == null)
+				|| (!processingFluid && activeItemInput == null))) resetProcess();
 	}
 
 	@Override
@@ -265,6 +414,16 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 		nbt.setInteger("progress", progress);
 		nbt.setInteger("cells", cells);
 		nbt.setInteger("processTime", processTime);
+		nbt.setBoolean("processingFluid", processingFluid);
+		if (activeItemInput != null) {
+			nbt.setTag("activeItemInput", activeItemInput.writeToNBT(new NBTTagCompound()));
+		}
+		if (activeFluidInput != null) {
+			nbt.setTag("activeFluidInput", activeFluidInput.writeToNBT(new NBTTagCompound()));
+		}
+		NBTTagCompound outputFluid = new NBTTagCompound();
+		outputTank.writeToNBT(outputFluid);
+		nbt.setTag("outputTank", outputFluid);
 		net.minecraft.nbt.NBTTagList list = new net.minecraft.nbt.NBTTagList();
 		for (int i = 0; i < slots.length; i++) {
 			if (slots[i] == null) continue;

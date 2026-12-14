@@ -1650,10 +1650,12 @@ tile.decayPoolMultiblockCell.name=Ячейка распада
 nc.tooltip.decay_pool_frame=Каркас мультиблока-пула распада.
 nc.tooltip.decay_pool_wall=Стенка корпуса пула распада.
 nc.tooltip.decay_pool_glass=Смотровое стекло пула распада.
-nc.tooltip.decay_pool_cell=Ячейка в полости: 120 RF/т выработки на каждую.
+nc.tooltip.decay_pool_cell=Ячейка в полости; старые источники распада дают дополнительно 120 RF/т за ячейку.
 container.decayPoolMultiblock=Пул распада
 gui.decayPool.cells=Ячейки
 gui.decayPool.generation=Выработка
+gui.decayPool.input=Вход жидкости
+gui.decayPool.output=Выход жидкости
 
 # --- Порты больших машин ---
 gui.port.energy=Энергопорт

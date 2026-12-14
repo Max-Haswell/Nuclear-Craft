@@ -14,6 +14,12 @@ public class ContainerDecayPoolMultiblock extends Container {
 	private final TileDecayPoolMultiblock tile;
 	private int lastProgress;
 	private int lastCells;
+	private int lastProcessTime;
+	private int lastGeneration;
+	private int lastEnergyHigh;
+	private int lastEnergyLow;
+	private int clientEnergyHigh;
+	private int clientEnergyLow;
 
 	public ContainerDecayPoolMultiblock(InventoryPlayer inventory, TileDecayPoolMultiblock tile) {
 		this.tile = tile;
@@ -33,22 +39,51 @@ public class ContainerDecayPoolMultiblock extends Container {
 		super.addCraftingToCrafters(crafting);
 		crafting.sendProgressBarUpdate(this, 0, tile.progress);
 		crafting.sendProgressBarUpdate(this, 1, tile.cells);
+		crafting.sendProgressBarUpdate(this, 2, tile.processTime);
+		crafting.sendProgressBarUpdate(this, 3, tile.generation);
+		crafting.sendProgressBarUpdate(this, 4, (tile.storage.getEnergyStored() >>> 16) & 0xFFFF);
+		crafting.sendProgressBarUpdate(this, 5, tile.storage.getEnergyStored() & 0xFFFF);
 	}
 
 	public void detectAndSendChanges() {
 		super.detectAndSendChanges();
+		int energy = tile.storage.getEnergyStored();
+		int energyHigh = (energy >>> 16) & 0xFFFF;
+		int energyLow = energy & 0xFFFF;
 		for (int i = 0; i < crafters.size(); i++) {
 			ICrafting crafting = (ICrafting) crafters.get(i);
 			if (lastProgress != tile.progress) crafting.sendProgressBarUpdate(this, 0, tile.progress);
 			if (lastCells != tile.cells) crafting.sendProgressBarUpdate(this, 1, tile.cells);
+			if (lastProcessTime != tile.processTime) crafting.sendProgressBarUpdate(this, 2, tile.processTime);
+			if (lastGeneration != tile.generation) crafting.sendProgressBarUpdate(this, 3, tile.generation);
+			if (lastEnergyHigh != energyHigh) crafting.sendProgressBarUpdate(this, 4, energyHigh);
+			if (lastEnergyLow != energyLow) crafting.sendProgressBarUpdate(this, 5, energyLow);
 		}
 		lastProgress = tile.progress;
 		lastCells = tile.cells;
+		lastProcessTime = tile.processTime;
+		lastGeneration = tile.generation;
+		lastEnergyHigh = energyHigh;
+		lastEnergyLow = energyLow;
 	}
 
 	public void updateProgressBar(int id, int value) {
 		if (id == 0) tile.progress = value;
 		if (id == 1) tile.cells = value;
+		if (id == 2) tile.processTime = value;
+		if (id == 3) tile.generation = value;
+		if (id == 4) {
+			clientEnergyHigh = value & 0xFFFF;
+			updateClientEnergy();
+		}
+		if (id == 5) {
+			clientEnergyLow = value & 0xFFFF;
+			updateClientEnergy();
+		}
+	}
+
+	private void updateClientEnergy() {
+		tile.storage.setEnergyStored((clientEnergyHigh << 16) | clientEnergyLow);
 	}
 
 	public boolean canInteractWith(EntityPlayer player) {

@@ -7,7 +7,7 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
 
-/** Интерфейс пула распада: прогресс, ячейки, выработка и буфер. */
+/** Интерфейс пула распада: прогресс, ячейки, выработка, энергия и жидкие баки. */
 public class GuiDecayPoolMultiblock extends GuiContainer {
 
 	private static final ResourceLocation TEXTURE = new ResourceLocation("nc:textures/gui/heatExchanger.png");
@@ -41,5 +41,13 @@ public class GuiDecayPoolMultiblock extends GuiContainer {
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.decayPool.cells") + ": " + tile.cells, 8, 20, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.decayPool.generation") + ": " + tile.generation + " RF/t", 8, 32, color);
 		fontRendererObj.drawString(tile.storage.getEnergyStored() + " RF", 8, 56, color);
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.decayPool.input") + ": "
+			+ fluidName(tile.tank) + " " + tile.tank.getFluidAmount() + " mB", 8, 68, color);
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.decayPool.output") + ": "
+			+ fluidName(tile.outputTank) + " " + tile.outputTank.getFluidAmount() + " mB", 8, 80, color);
+	}
+
+	private String fluidName(net.minecraftforge.fluids.FluidTank tank) {
+		return tank.getFluid() == null ? "—" : tank.getFluid().getFluid().getLocalizedName();
 	}
 }
