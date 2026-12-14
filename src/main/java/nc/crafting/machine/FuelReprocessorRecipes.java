@@ -14,8 +14,6 @@ import net.minecraft.item.ItemStack;
  */
 public class FuelReprocessorRecipes extends NCRecipeHelper {
 
-	private static final FuelReprocessorRecipes recipes = new FuelReprocessorRecipes();
-
 	/** Метаданные tiny-изотопов в {@link NCItems#material}. */
 	private static final int TINY_U238 = 25;
 	private static final int TINY_U235 = 27;
@@ -50,7 +48,20 @@ public class FuelReprocessorRecipes extends NCRecipeHelper {
 	private static final int TINY_CM246_OXIDE = 119;
 
 	private static final int BERKELIUM_247 = 150;
+	private static final int BERKELIUM_248 = 177;
+	private static final int CALIFORNIUM_249 = 178;
+	private static final int CALIFORNIUM_251 = 179;
+	private static final int[][] BK_CF_FORM_MATERIAL_METAS = {
+		{180, 184, 188, 192, 195, 199}, // Carbide (TRISO)
+		{181, 185, 189, 124, 196, 200}, // Oxide (Cf-250 uses its legacy metadata)
+		{182, 186, 190, 193, 197, 201}, // Nitride
+		{183, 187, 191, 194, 198, 202}  // Zirconium alloy
+	};
 	private static final int TINY_PARTS_PER_INGOT = 9;
+
+	// NCRecipeHelper invokes addRecipes() from the constructor, so initialize
+	// this singleton only after every static recipe table above is ready.
+	private static final FuelReprocessorRecipes recipes = new FuelReprocessorRecipes();
 
 	public FuelReprocessorRecipes() {
 		super(1, 4);
@@ -90,24 +101,43 @@ public class FuelReprocessorRecipes extends NCRecipeHelper {
 		reprocessUpstream(73, TINY_PU242_OXIDE, 5, TINY_AM243_OXIDE, 1, TINY_CM246_OXIDE, 1); // LEP-241; Bk-247 oxide is unavailable
 		reprocessUpstream(74, TINY_AM241_OXIDE, 1, TINY_AM242_OXIDE, 1, TINY_AM243_OXIDE, 3, TINY_CM246_OXIDE, 2); // HEP-241
 
-		// Advanced actinide fuels. Keep every output with an exact 1.7.10
-		// isotope/form; unavailable Bk-248 and Cf-249/251 products are omitted.
+		// Advanced actinide fuels. Bk-248, Cf-249 and Cf-251 now have exact
+		// solid legacy item forms. Chance-waste by-products from upstream are
+		// omitted because this machine exposes only four product slots.
 		reprocessUpstream(119, TINY_U238, 4, TINY_NP237, 1, TINY_PU241, 1, TINY_PU242, 2); // LEN-236
 		reprocessUpstream(120, TINY_U238, 4, TINY_PU238, 1, TINY_PU241, 1, TINY_PU242, 1); // HEN-236
-		reprocessUpstream(121, TINY_AM243, 3, TINY_CM245, 1, TINY_CM246, 3); // LEA-242 (Bk-248 unavailable)
+		reprocessUpstreamWithIsotopeOutputs(121,
+			new int[] {TINY_AM243, TINY_CM245, TINY_CM246}, new int[] {3, 1, 3},
+			new int[] {BERKELIUM_248}, new int[] {1}); // LEA-242
 		reprocessUpstreamWithBerkelium247(122,
 			new int[] {TINY_AM243, TINY_CM243, TINY_CM246}, new int[] {3, 1, 2}, 1); // HEA-242
-		reprocessUpstreamWithBerkelium247(123,
-			new int[] {TINY_CM246, TINY_CM247}, new int[] {4, 1}, 2); // LECm-243
-		reprocessUpstreamWithBerkelium247(124,
-			new int[] {TINY_CM245, TINY_CM246}, new int[] {1, 3}, 2); // HECm-243
-		reprocessUpstreamWithBerkelium247(125,
-			new int[] {TINY_CM246, TINY_CM247}, new int[] {4, 1}, 2); // LECm-245
-		reprocessUpstreamWithBerkelium247(126,
-			new int[] {TINY_CM246, TINY_CM247}, new int[] {3, 1}, 2); // HECm-245
-		reprocessUpstreamWithBerkelium247(127,
-			new int[] {TINY_CM246}, new int[] {5}, 1); // LECm-247
-		reprocessUpstreamWithBerkelium247(128, new int[0], new int[0], 4); // HECm-247; only Bk-247 is available
+		reprocessUpstreamWithIsotopeOutputs(123,
+			new int[] {TINY_CM246, TINY_CM247}, new int[] {4, 1},
+			new int[] {BERKELIUM_247, BERKELIUM_248}, new int[] {2, 1}); // LECm-243
+		reprocessUpstreamWithIsotopeOutputs(124,
+			new int[] {TINY_CM245, TINY_CM246}, new int[] {1, 3},
+			new int[] {BERKELIUM_247, BERKELIUM_248}, new int[] {2, 1}); // HECm-243
+		reprocessUpstreamWithIsotopeOutputs(125,
+			new int[] {TINY_CM246, TINY_CM247}, new int[] {4, 1},
+			new int[] {BERKELIUM_247, CALIFORNIUM_249}, new int[] {2, 1}); // LECm-245
+		reprocessUpstreamWithIsotopeOutputs(126,
+			new int[] {TINY_CM246, TINY_CM247}, new int[] {3, 1},
+			new int[] {BERKELIUM_247, CALIFORNIUM_249}, new int[] {2, 1}); // HECm-245
+		reprocessUpstreamWithIsotopeOutputs(127,
+			new int[] {TINY_CM246}, new int[] {5},
+			new int[] {BERKELIUM_247, BERKELIUM_248, CALIFORNIUM_249}, new int[] {1, 1, 1}); // LECm-247
+		reprocessMaterials(128,
+			new int[] {BERKELIUM_247, BERKELIUM_248, CALIFORNIUM_249, CALIFORNIUM_251}, new int[] {4, 1, 1, 1}); // HECm-247
+
+		// New Bk/Cf families: TRISO products are carbide-form isotopes, while
+		// oxide, nitride and ZA fuels preserve their corresponding output forms.
+		// Repeated Cf-252 products are combined to fit the legacy four-slot machine.
+		reprocessBkCfFamily(0, new int[] {0, 1, 2, 4}, new int[] {5, 1, 1, 1}); // LEB-248
+		reprocessBkCfFamily(1, new int[] {1, 2, 4, 5}, new int[] {1, 1, 2, 3}); // HEB-248
+		reprocessBkCfFamily(2, new int[] {5}, new int[] {8}); // LECf-249
+		reprocessBkCfFamily(3, new int[] {3, 5}, new int[] {1, 6}); // HECf-249
+		reprocessBkCfFamily(4, new int[] {5}, new int[] {8}); // LECf-251
+		reprocessBkCfFamily(5, new int[] {5}, new int[] {7}); // HECf-251
 	}
 
 	/** Map upstream ingot yields to 1.7.10's nine tiny fragments per ingot. */
@@ -125,6 +155,46 @@ public class FuelReprocessorRecipes extends NCRecipeHelper {
 			oreStackStack(out1, ingots1 * TINY_PARTS_PER_INGOT),
 			oreStackStack(out2, ingots2 * TINY_PARTS_PER_INGOT),
 			oreStackStack(out3, ingots3 * TINY_PARTS_PER_INGOT));
+	}
+
+	/** Mix tiny isotope fragments and full-quantity actinide items in one recipe. */
+	private void reprocessUpstreamWithIsotopeOutputs(int depletedCell, int[] tinyMetas,
+			int[] tinyIngots, int[] materialMetas, int[] materialCounts) {
+		if (tinyMetas == null || tinyIngots == null || materialMetas == null || materialCounts == null
+				|| tinyMetas.length != tinyIngots.length || materialMetas.length != materialCounts.length
+				|| tinyMetas.length + materialMetas.length > outputSize) return;
+		Object[] recipe = new Object[1 + tinyMetas.length + materialMetas.length];
+		recipe[0] = new ItemStack(NCItems.fuel, 1, depletedCell);
+		int output = 1;
+		for (int i = 0; i < tinyMetas.length; i++) {
+			recipe[output++] = oreStackStack(tinyMetas[i], tinyIngots[i] * TINY_PARTS_PER_INGOT);
+		}
+		for (int i = 0; i < materialMetas.length; i++) {
+			if (materialCounts[i] < 1 || materialCounts[i] > 64) return;
+			recipe[output++] = new ItemStack(NCItems.material, materialCounts[i], materialMetas[i]);
+		}
+		addRecipe(recipe);
+	}
+
+	/** Full-item isotope products, already using the legacy ingot-sized material. */
+	private void reprocessMaterials(int depletedCell, int[] materialMetas, int[] materialCounts) {
+		reprocessUpstreamWithIsotopeOutputs(depletedCell, new int[0], new int[0], materialMetas, materialCounts);
+	}
+
+	/** Register TRISO, oxide, nitride and ZA reprocessing for one Bk/Cf fuel. */
+	private void reprocessBkCfFamily(int family, int[] isotopeIndexes, int[] materialCounts) {
+		if (family < 0 || family >= 6 || isotopeIndexes == null || materialCounts == null
+				|| isotopeIndexes.length != materialCounts.length) return;
+		for (int form = 0; form < BK_CF_FORM_MATERIAL_METAS.length; form++) {
+			int depletedMeta = form == 0 ? 153 + family : 195 + family * 3 + form - 1;
+			int[] materialMetas = new int[isotopeIndexes.length];
+			for (int i = 0; i < isotopeIndexes.length; i++) {
+				int isotope = isotopeIndexes[i];
+				if (isotope < 0 || isotope >= BK_CF_FORM_MATERIAL_METAS[form].length) return;
+				materialMetas[i] = BK_CF_FORM_MATERIAL_METAS[form][isotope];
+			}
+			reprocessMaterials(depletedMeta, materialMetas, materialCounts);
+		}
 	}
 
 	/** Retain the exact full-item Bk-247 output where the tiny form is absent. */

@@ -1571,6 +1571,64 @@ public final class NCRegistry {
 		OreDictionary.registerOre("itemCookedFish", new ItemStack(Items.cooked_fished, 1, i));
 	}
 
+	// Register all Bk/Cf isotope compounds before vanilla recipe construction.
+	// Separate metadata preserves upstream Carbide/Oxide/Nitride/ZA inputs.
+	String[] actinideNames = {"Berkelium247", "Berkelium248", "Californium249", "Californium250", "Californium251", "Californium252"};
+	String[] actinideSymbols = {"Bk247", "Bk248", "Cf249", "Cf250", "Cf251", "Cf252"};
+	int[] actinideBaseMetas = {150, 177, 178, 122, 179, 151};
+	int[][] actinideCompoundMetas = {
+		{180, 181, 182, 183}, {184, 185, 186, 187}, {188, 189, 190, 191},
+		{192, 124, 193, 194}, {195, 196, 197, 198}, {199, 200, 201, 202}
+	};
+	String[] actinideForms = {"Carbide", "Oxide", "Nitride", "ZA"};
+	for (int isotope = 0; isotope < actinideNames.length; isotope++) {
+		ItemStack base = new ItemStack(NCItems.material, 1, actinideBaseMetas[isotope]);
+		OreDictionary.registerOre(actinideSymbols[isotope], base);
+		OreDictionary.registerOre(actinideSymbols[isotope] + "Base", base);
+		OreDictionary.registerOre(actinideNames[isotope], base);
+		OreDictionary.registerOre(actinideNames[isotope] + "Base", base);
+		OreDictionary.registerOre("ingot" + actinideNames[isotope], base);
+		OreDictionary.registerOre("ingot" + actinideNames[isotope] + "All", base);
+		for (int form = 0; form < actinideForms.length; form++) {
+			ItemStack compound = new ItemStack(NCItems.material, 1, actinideCompoundMetas[isotope][form]);
+			OreDictionary.registerOre(actinideSymbols[isotope] + actinideForms[form], compound);
+			OreDictionary.registerOre(actinideNames[isotope] + actinideForms[form], compound);
+			OreDictionary.registerOre("ingot" + actinideNames[isotope] + actinideForms[form], compound);
+			OreDictionary.registerOre("ingot" + actinideNames[isotope] + "All", compound);
+			// Preserve the legacy generic Cf250 alias used by the RTG and crafting recipes.
+			if ("Cf250".equals(actinideSymbols[isotope]) && "Oxide".equals(actinideForms[form])) {
+				OreDictionary.registerOre(actinideSymbols[isotope], compound);
+			}
+		}
+	}
+
+	// The legacy item model adds fuel-cell wrappers around each upstream form.
+	String[] addedFuelBases = {"LEB248", "HEB248", "LECf249", "HECf249", "LECf251", "HECf251"};
+	String[] fuelItemForms = {"", "Oxide", "Nitride", "ZA"};
+	String[] upstreamFuelForms = {"TRISO", "Oxide", "Nitride", "ZA"};
+	for (int fuel = 0; fuel < addedFuelBases.length; fuel++) {
+		for (int form = 0; form < fuelItemForms.length; form++) {
+			int rawMeta = form == 0 ? 141 + fuel : 159 + fuel * 3 + form - 1;
+			int cellMeta = form == 0 ? 147 + fuel : 177 + fuel * 3 + form - 1;
+			int depletedMeta = form == 0 ? 153 + fuel : 195 + fuel * 3 + form - 1;
+			String rawName = addedFuelBases[fuel] + fuelItemForms[form];
+			String cellName = addedFuelBases[fuel] + "Cell" + fuelItemForms[form];
+			String depletedName = "d" + cellName;
+			ItemStack raw = new ItemStack(NCItems.fuel, 1, rawMeta);
+			ItemStack cell = new ItemStack(NCItems.fuel, 1, cellMeta);
+			ItemStack depleted = new ItemStack(NCItems.fuel, 1, depletedMeta);
+			OreDictionary.registerOre(rawName, raw);
+			OreDictionary.registerOre("ingot" + addedFuelBases[fuel] + upstreamFuelForms[form], raw);
+			OreDictionary.registerOre(cellName, cell);
+			OreDictionary.registerOre(depletedName, depleted);
+			OreDictionary.registerOre("ingotDepleted" + addedFuelBases[fuel] + upstreamFuelForms[form], depleted);
+		}
+		// Upstream pellets are distinct from the finished TRISO fuel item:
+		// ordinary pellets feed Alloy Furnace, carbide pellets feed Assembler.
+		OreDictionary.registerOre("ingot" + addedFuelBases[fuel], new ItemStack(NCItems.fuel, 1, 213 + fuel));
+		OreDictionary.registerOre("ingot" + addedFuelBases[fuel] + "Carbide", new ItemStack(NCItems.fuel, 1, 219 + fuel));
+	}
+
 	NCRecipeRegistry.addRecipes();
 	
 	NCRecipeRegistry.s(NCItems.material, 124, 122);
@@ -1875,8 +1933,10 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.solidFissionCell0, ItemBlockSolidFissionCell.class, "solidFissionCell0");
 	NCBlocks.solidFissionCell1 = new BlockSolidFissionCell(16, 16).setBlockName("solidFissionCell1").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.solidFissionCell1, ItemBlockSolidFissionCell.class, "solidFissionCell1");
-	NCBlocks.solidFissionCell2 = new BlockSolidFissionCell(32, 8).setBlockName("solidFissionCell2").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	NCBlocks.solidFissionCell2 = new BlockSolidFissionCell(32, 16).setBlockName("solidFissionCell2").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.solidFissionCell2, ItemBlockSolidFissionCell.class, "solidFissionCell2");
+	NCBlocks.solidFissionCell3 = new BlockSolidFissionCell(48, 10).setBlockName("solidFissionCell3").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	GameRegistry.registerBlock(NCBlocks.solidFissionCell3, ItemBlockSolidFissionCell.class, "solidFissionCell3");
 	NCBlocks.solidFissionSource = new BlockMultiblockPart("reactor", false, "graphiteBlock", "speedBlock", "reactorBlock").setBlockName("solidFissionSource").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.solidFissionSource, ItemBlockMultiblockPart.class, "solidFissionSource", "nc.tooltip.solid_fission_source");
 	NCBlocks.solidFissionReflector = new BlockMultiblockPart("reactor", false, "graphiteBlock", "reactorBlock").setBlockName("solidFissionReflector").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);

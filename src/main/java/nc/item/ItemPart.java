@@ -11,7 +11,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ItemPart extends ItemMeta {
 
 	public ItemPart() {
-		super("parts", "parts", 28);
+		super("parts", "parts", 29);
 	}
 	
 	@SuppressWarnings({ "rawtypes" })
@@ -65,6 +65,7 @@ public class ItemPart extends ItemMeta {
 		    case 25: return "steelFrame";
 		    case 26: return "sicFiber";
 		    case 27: return "plateElite";
+		    case 28: return "pyrolyticCarbon";
 		    default: return super.getUnlocalizedName(stack);
 	    }
 	}

@@ -32,7 +32,16 @@ public class HastenerRecipes extends NCRecipeHelper {
 		addFissionDustDecay(10, "Gadolinium");
 
 		addRecipe("Bk247Base", "Am243Base");
+		addRecipe("Bk248Base", "dustThorium");
+		addRecipe("Cf249Base", "Cm245Base");
+		addRecipe("Cf251Base", "Cm247Base");
 		addRecipe("Cf252Base", "dustThorium");
+		addIsotopeDecayForms("Bk247", "Am243");
+		addDecayFormsToOutput("Bk248", "dustThorium", "Oxide", "Nitride");
+		addIsotopeDecayForms("Cf249", "Cm245");
+		addIsotopeDecayForms("Cf250", "Cm246");
+		addIsotopeDecayForms("Cf251", "Cm247");
+		addDecayFormsToOutput("Cf252", "dustThorium", "Oxide", "Nitride");
 
 		addRecipe("U238Base", "dustRadium");
 		addRecipe("U235Base", "dustLead");
@@ -105,7 +114,6 @@ public class HastenerRecipes extends NCRecipeHelper {
 		addRecipe("Cm245Oxide", "Pu241Oxide");
 		addRecipe("Cm246Oxide", "Pu242Oxide");
 		addRecipe("Cm247Oxide", "Am243Oxide");
-		addRecipe("Cf250Oxide", "Cm246Oxide");
 		
 		addRecipe("tinyNp236Oxide", "dustTinyLead");
 		addRecipe("tinyNp237Oxide", "tinyU233Oxide");
@@ -120,6 +128,23 @@ public class HastenerRecipes extends NCRecipeHelper {
     	
     	addRecipe(new ItemStack(NCItems.fuel, 1, 38), new ItemStack(NCItems.fuel, 1, 39));
     	addRecipe(new ItemStack(NCItems.fuel, 1, 47), new ItemStack(NCItems.fuel, 1, 49));
+	}
+
+	private void addIsotopeDecayForms(String isotope, String product) {
+		for (String form : new String[] {"Carbide", "Oxide", "Nitride", "ZA"}) {
+			String input = isotope + form;
+			String output = product + form;
+			if (!OreDictionary.getOres(input).isEmpty() && !OreDictionary.getOres(output).isEmpty()) {
+				addRecipe(input, output);
+			}
+		}
+	}
+
+	private void addDecayFormsToOutput(String isotope, String output, String... forms) {
+		for (String form : forms) {
+			String input = isotope + form;
+			if (!OreDictionary.getOres(input).isEmpty()) addRecipe(input, output);
+		}
 	}
 
 	private void addFissionDustDecay(int inputMeta, String product) {

@@ -1,6 +1,6 @@
 # Upstream asset notice
 
-The following pixel textures were adapted from the NuclearCraft 1.12.2o source repository:
+The following pixel textures were adapted from NuclearCraft upstream sources (1.12.2o and the later 2.19d asset set):
 
 - `src/main/resources/assets/nc/textures/blocks/corium/solidifiedCorium.png`
 - `src/main/resources/assets/nc/textures/blocks/machine/enricher/frontIdle.png` (adapted from upstream `enricher_front_off.png`)
@@ -52,6 +52,12 @@ The following pixel textures were adapted from the NuclearCraft 1.12.2o source r
 - `src/main/resources/assets/nc/textures/blocks/salt_fission/salt_fission_heater_cryotheum.png`
 - `src/main/resources/assets/nc/textures/items/materials/150.png`
 - `src/main/resources/assets/nc/textures/items/materials/151.png`
+- `src/main/resources/assets/nc/textures/items/materials/177.png` through `179.png` (Bk-248, Cf-249, Cf-251 isotope sprites adapted from upstream commit `cde183144ab6c0bb5f11225bee9f27f3e41daa9e`)
+- `src/main/resources/assets/nc/textures/items/materials/180.png` through `202.png` (Bk-247/248 and Cf-249/250/251/252 carbide, oxide, nitride and zirconium-alloy sprites from the same upstream commit; the existing Cf-250 oxide sprite at metadata 124 is reused)
+- `src/main/resources/assets/nc/textures/items/fuel/141.png` through `146.png` and `159.png` through `176.png` (Bk-248, Cf-249 and Cf-251 TRISO, oxide, nitride and zirconium-alloy fuel sprites, adapted at 2x nearest-neighbor from upstream `fuel_berkelium` and `fuel_californium` textures)
+- `src/main/resources/assets/nc/textures/items/fuel/153.png` through `158.png` and `195.png` through `212.png` (matching depleted-fuel form sprites, adapted at 2x nearest-neighbor from upstream `depleted_fuel_berkelium` and `depleted_fuel_californium` textures)
+- `src/main/resources/assets/nc/textures/items/fuel/213.png` through `224.png` (ordinary and carbide Bk/Cf fuel pellets, recolored from the corresponding upstream-derived fuel sprites)
+- `src/main/resources/assets/nc/textures/items/parts/28.png` (pyrolytic carbon sprite adapted from the graphite ingot texture)
 - `src/main/resources/assets/nc/textures/items/materials/152.png` (barite dust)
 - `src/main/resources/assets/nc/textures/items/alloy/hastelloy.png`
 - `src/main/resources/assets/nc/textures/items/alloy/samarium.png`
@@ -87,6 +93,7 @@ The following quantum-circuit and code-generation components are adapted from th
 - `src/main/java/nc/quantum/operator/MonomialOperator.java`
 
 Source: https://github.com/tomdodd4598/NuclearCraft/tree/1.12.2o
+Additional 2.19d asset source: https://github.com/tomdodd4598/NuclearCraft/tree/cde183144ab6c0bb5f11225bee9f27f3e41daa9e
 
 Copyright (c) 2020 "tomdodd4598"
 

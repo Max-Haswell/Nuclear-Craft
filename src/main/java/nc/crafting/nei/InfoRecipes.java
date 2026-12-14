@@ -51,6 +51,15 @@ public class InfoRecipes {
 		fissionFuelInfo(65, NuclearCraft.baseRFLEPOx, NuclearCraft.baseFuelLEPOx, NuclearCraft.baseHeatLEPOx);
 		fissionFuelInfo(62, NuclearCraft.baseRFHEPOx, NuclearCraft.baseFuelHEPOx, NuclearCraft.baseHeatHEPOx);
 		fissionFuelInfo(66, NuclearCraft.baseRFHEPOx, NuclearCraft.baseFuelHEPOx, NuclearCraft.baseHeatHEPOx);
+
+		// Bk/Cf solid-fission fuels expose their ported burn parameters for the
+		// raw, loaded-cell and depleted item forms in NEI as well as tooltips.
+		for (int meta = 159; meta <= 224; meta++) {
+			String[] fuelInfo = NCItems.fuel.info(meta);
+			if (fuelInfo != InfoNC.nul) {
+				addRecipe(new ItemStack(NCItems.fuel, 1, meta), InfoNC.join(fuelInfo));
+			}
+		}
 		
 		addRecipe(new ItemStack(NCBlocks.graphiteBlock), text("nc.tooltip.generates_additional_power") + "\n" + text("nc.tooltip.and_heat_in_fission_reactors"));
 		

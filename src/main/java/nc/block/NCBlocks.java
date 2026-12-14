@@ -108,6 +108,7 @@ public class NCBlocks {
 	public static Block solidFissionCell0;
 	public static Block solidFissionCell1;
 	public static Block solidFissionCell2;
+	public static Block solidFissionCell3;
 	public static Block solidFissionSource;
 	public static Block solidFissionReflector;
 	// Конденсатор: в 2.19d это отдельные блоки-трубы, по одному на материал.

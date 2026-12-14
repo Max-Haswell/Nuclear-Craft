@@ -57,8 +57,16 @@ public final class RadiationSources {
 		register("Cm245", 18.0D);
 		register("Cm246", 16.0D);
 		register("Cm247", 14.0D);
-		register("Cf250", 40.0D);
-		register("Cf252", 45.0D);
+		// Bk/Cf base isotopes and every supported compound form. The values use
+		// this port's established radiation scale and are shared by the short,
+		// full-name, base, compound and ingot Ore Dictionary aliases.
+		String[] bkCfIsotopeNames = {"Berkelium247", "Berkelium248", "Californium249", "Californium250", "Californium251", "Californium252"};
+		String[] bkCfIsotopeSymbols = {"Bk247", "Bk248", "Cf249", "Cf250", "Cf251", "Cf252"};
+		double[] bkCfIsotopeRadiation = {25D, 22D, 35D, 40D, 38D, 45D};
+		String[] bkCfCompoundForms = {"Carbide", "Oxide", "Nitride", "ZA"};
+		for (int isotope = 0; isotope < bkCfIsotopeNames.length; isotope++) {
+			registerBkCfIsotope(bkCfIsotopeNames[isotope], bkCfIsotopeSymbols[isotope], bkCfIsotopeRadiation[isotope], bkCfCompoundForms);
+		}
 		// The fertile isotope storage blocks contain nine isotope items each.
 		register("blockUranium238", 13.5D);
 		register("blockNeptunium237", 63.0D);
@@ -70,11 +78,7 @@ public final class RadiationSources {
 		register("corium", 80.0D);
 		register("solidifiedCorium", 65.0D);
 		
-		// Радиоизотопы из 2.19d: те же элементы, что в топливных семействах
-		register("Bk247", 25.0D);
-		register("Bk248", 22.0D);
-		register("Cf249", 35.0D);
-		register("Cf251", 38.0D);
+		// Радиоизотопы из 2.19d
 		register("Cm244", 19.0D);
 		register("Cm248", 15.0D);
 		register("Am241", 14.0D);
@@ -125,6 +129,30 @@ public final class RadiationSources {
 		register("dustEuropium155", 20.0D);
 		register("dustMolybdenum", 0.4D);
 
+		// Upstream 2.19d fresh/depleted isotope yields, converted to the port's
+		// established scale. Every TRISO/Oxide/Nitride/ZA fuel, cell and depleted
+		// Ore Dictionary alias gets a value so radiation follows the whole chain.
+		String[] bkCfFuels = {"LEB248", "HEB248", "LECf249", "HECf249", "LECf251", "HECf251"};
+		double bk247 = source("Bk247"), bk248 = source("Bk248");
+		double cf249 = source("Cf249"), cf250 = source("Cf250"), cf251 = source("Cf251"), cf252 = source("Cf252");
+		double ru106 = source("Ru106"), pm147 = source("dustPromethium147"), eu155 = source("dustEuropium155");
+		double[] freshBkCfFuelRadiation = {
+			(8D * bk247 + bk248) / 9D, (6D * bk247 + 3D * bk248) / 9D,
+			(8D * cf252 + cf249) / 9D, (6D * cf252 + 3D * cf249) / 9D,
+			(8D * cf252 + cf251) / 9D, (6D * cf252 + 3D * cf251) / 9D
+		};
+		double[] depletedBkCfFuelRadiation = {
+			(5D * bk247 + bk248 + cf249 + cf251 + ru106 * 0.5D * 0.6D + pm147 * 0.5D * 0.4D) / 9D,
+			(bk248 + cf249 + 2D * cf251 + 3D * cf252 + ru106 * 1.5D * 0.6D + pm147 * 1.5D * 0.4D) / 9D,
+			(8D * cf252 + ru106 * 0.5D * 0.6D + pm147 * 0.5D * 0.4D) / 9D,
+			(cf250 + 6D * cf252 + ru106 * 1.5D * 0.6D + pm147 * 1.5D * 0.4D) / 9D,
+			(8D * cf252 + ru106 * 0.5D * 0.6D + eu155 * 0.5D * 0.4D) / 9D,
+			(7D * cf252 + ru106 * 1.5D * 0.6D + eu155 * 1.5D * 0.4D) / 9D
+		};
+		for (int i = 0; i < bkCfFuels.length; i++) {
+			registerBkCfFuel(bkCfFuels[i], freshBkCfFuelRadiation[i], depletedBkCfFuelRadiation[i]);
+		}
+
 		// Термоядерные материалы и отходы
 		register("dustTritium", 6.0D);
 		register("cellTritium", 5.0D);
@@ -148,6 +176,48 @@ public final class RadiationSources {
 		register("antiMatter", 0.0D);
 	}
 	
+	private static double source(String oreName) {
+		Double value = SOURCES.get(oreName);
+		return value == null ? 0D : value;
+	}
+
+	private static void registerBkCfIsotope(String name, String symbol, double radiation, String[] forms) {
+		register(symbol, radiation);
+		register(symbol + "Base", radiation);
+		register(name, radiation);
+		register(name + "Base", radiation);
+		register("ingot" + name, radiation);
+		register("ingot" + name + "All", radiation);
+		for (String form : forms) {
+			register(symbol + form, radiation);
+			register(name + form, radiation);
+			register("ingot" + name + form, radiation);
+			register("ingot" + name + "All", radiation);
+		}
+	}
+
+	private static void registerBkCfFuel(String fuel, double freshRadiation, double depletedRadiation) {
+		// Pellet metadata used before the upstream carbide -> TRISO Assembler step.
+		register("ingot" + fuel, freshRadiation);
+		register("ingot" + fuel + "Carbide", freshRadiation);
+		register("ingotDepleted" + fuel, depletedRadiation);
+		register("ingotDepleted" + fuel + "Carbide", depletedRadiation);
+		String[] itemForms = {"", "Oxide", "Nitride", "ZA"};
+		String[] upstreamForms = {"TRISO", "Oxide", "Nitride", "ZA"};
+		for (int form = 0; form < itemForms.length; form++) {
+			String raw = fuel + itemForms[form];
+			String cell = fuel + "Cell" + itemForms[form];
+			String depletedCell = "d" + cell;
+			String upstream = "ingot" + fuel + upstreamForms[form];
+			String depletedUpstream = "ingotDepleted" + fuel + upstreamForms[form];
+			register(raw, freshRadiation);
+			register(upstream, freshRadiation);
+			register(cell, freshRadiation);
+			register(depletedCell, depletedRadiation);
+			register(depletedUpstream, depletedRadiation);
+		}
+	}
+
 	private static void register(String oreName, double radiation) {
 		SOURCES.put(oreName, radiation);
 	}

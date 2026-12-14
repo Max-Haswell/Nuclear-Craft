@@ -13,6 +13,12 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Не допускаем параллельного расчёта одного номера версии. Если в ожидании
+# накопилось несколько push, публикуется последняя ревизия ветки.
+concurrency:
+  group: nuclearcraft-auto-release
+  cancel-in-progress: false
+
 # Нужно, чтобы сборка могла опубликовать мод в разделе Releases
 permissions:
   contents: write
@@ -339,10 +345,17 @@ jobs:
         run: |
           set -e
           TAG="$NEW_TAG"
+          if [ "$GITHUB_REF_TYPE" != "tag" ] && [ "$NEED_TAG" != "1" ]; then
+            echo "Новый тег не требуется; повторно релиз не публикуем."
+            exit 0
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Релиз $TAG уже существует; сохраняем опубликованные файлы без изменений."
+            exit 0
+          fi
           echo "Публикуем $TAG"
-          # Если такой релиз уже есть — удаляем, чтобы файл всегда был один и свежий
-          gh release delete "$TAG" --yes --cleanup-tag=false || true
-          # Команда создаёт тег (если его нет) и релиз с готовым файлом
+          # Создаём новый тег и релиз. Никогда не удаляем уже опубликованный релиз:
+          # повторный workflow не должен заменять исторические клиентский/серверный JAR.
           gh release create "$TAG" \
             release/NuclearCraft-v$MOD_VERSION-client.jar \
             release/NuclearCraft-v$MOD_VERSION-server.jar \

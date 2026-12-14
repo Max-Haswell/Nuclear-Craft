@@ -78,5 +78,14 @@ public class AssemblerRecipes extends NCRecipeHelper {
 		addRecipe(oreStack("plateAdvanced", NuclearCraft.workspace ? 10 : 6), new ItemStack(NCBlocks.steamDecompressor, NuclearCraft.workspace ? 5 : 3), new ItemStack(Items.stick, 0), new ItemStack(Items.stick, 0), new ItemStack(NCBlocks.denseSteamDecompressor, 1));
 		addRecipe(oreStack("ingotLithiumManganeseDioxide", NuclearCraft.workspace ? 4 : 3), oreStack("dustLithium", NuclearCraft.workspace ? 4 : 1), oreStack("ingotHardCarbon", NuclearCraft.workspace ? 4 : 3), oreStack("plateAdvanced", NuclearCraft.workspace ? 4 : 2), new ItemStack(NCItems.lithiumIonBattery, 1));
 		addRecipe(new ItemStack(NCBlocks.machineBlock, 1), oreStack("plateLead", NuclearCraft.workspace ? 12 : 4), oreStack("ingotTough", NuclearCraft.workspace ? 8 : 2), oreStack("ingotHardCarbon", NuclearCraft.workspace ? 4 : 2), new ItemStack(NCBlocks.recyclerIdle, 1));
+
+		// Upstream TRISO assembly for the newly ported Bk/Cf fuel families.
+		String[] trisoFuelBases = {"LEB248", "HEB248", "LECf249", "HECf249", "LECf251", "HECf251"};
+		for (int i = 0; i < trisoFuelBases.length; i++) {
+			String fuel = trisoFuelBases[i];
+			addRecipe(oreStack("ingot" + fuel + "Carbide", 9), oreStack("dustGraphite", 1),
+				oreStack("ingotPyrolyticCarbon", 1), oreStack("ingotSiliconCarbide", 1),
+				oreStack("ingot" + fuel + "TRISO", 9));
+		}
 	}
 }

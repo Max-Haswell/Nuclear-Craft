@@ -6,6 +6,7 @@ import static nc.util.InfoNC.text;
 import java.util.List;
 
 import nc.NuclearCraft;
+import nc.crafting.multiblock.SolidFissionRecipes;
 import nc.util.InfoNC;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
@@ -18,17 +19,22 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ItemFuel extends ItemMeta {
 
 	public ItemFuel() {
-		super("fuel", "fuel", 141);
+		super("fuel", "fuel", 225);
 	}
 	
 	@SuppressWarnings({ "rawtypes" })
 	@SideOnly(Side.CLIENT)
 	public void addInformation(ItemStack itemStack, EntityPlayer player, List list, boolean whatIsThis) {
 		super.addInformation(itemStack, player, list, whatIsThis);
-		if (info(itemStack.getItemDamage()) == InfoNC.nul); else if (info(itemStack.getItemDamage()).length > 0) InfoNC.infoFull(list, info(itemStack.getItemDamage()));
+		String[] tooltip = info(itemStack.getItemDamage());
+		if (tooltip != InfoNC.nul && tooltip.length > 0) InfoNC.infoFull(list, tooltip);
 	}
 	
 	public String[] info(int m) {
+		if (m >= 213 && m <= 218) return new String[] {text("nc.tooltip.fission_pellet.raw")};
+		if (m >= 219 && m <= 224) return new String[] {text("nc.tooltip.fission_pellet.carbide")};
+		SolidFissionRecipes.FuelInfo solidFuel = SolidFissionRecipes.fuelInfoForItemMeta(m);
+		if (solidFuel != null) return solidFissionFuelInfo(solidFuel);
 		if (m == 0 || m == 6 || m == 11 || m == 17) return fuelInfo(NuclearCraft.baseRFLEU, NuclearCraft.baseFuelLEU, NuclearCraft.baseHeatLEU);
 		else if (m == 1 || m == 7 || m == 12 || m == 18) return fuelInfo(NuclearCraft.baseRFHEU, NuclearCraft.baseFuelHEU, NuclearCraft.baseHeatHEU);
 		else if (m == 2 || m == 8 || m == 13 || m == 19) return fuelInfo(NuclearCraft.baseRFLEP, NuclearCraft.baseFuelLEP, NuclearCraft.baseHeatLEP);
@@ -64,6 +70,20 @@ public class ItemFuel extends ItemMeta {
 		else if (m == 44) return fuelInfo("Hydrogen");
 		
 		else return InfoNC.nul;
+	}
+
+	private String[] solidFissionFuelInfo(SolidFissionRecipes.FuelInfo fuel) {
+		return new String[] {
+			text("nc.tooltip.solid_fission.fuel") + ": " + new ItemStack(this, 1, fuel.cellMeta).getDisplayName(),
+			text("nc.tooltip.solid_fission.burn_time") + ": " + fuel.scaledBurnTime() + " t",
+			text("nc.tooltip.solid_fission.heat") + ": " + fuel.scaledHeat() + " H/t",
+			text("nc.tooltip.solid_fission.efficiency") + ": " + Math.round(fuel.scaledEfficiency() * 100D) + "%",
+			text("nc.tooltip.solid_fission.criticality") + ": " + fuel.criticality,
+			text("nc.tooltip.solid_fission.intrinsic_flux") + ": " + fuel.intrinsicFlux,
+			text("nc.tooltip.solid_fission.decay_factor") + ": " + (Math.round(fuel.decayFactor * 1000D) / 10D) + "%",
+			text("nc.tooltip.solid_fission.self_priming") + ": "
+				+ text(fuel.selfPriming ? "nc.tooltip.solid_fission.yes" : "nc.tooltip.solid_fission.no")
+		};
 	}
 	
 	public String[] fuelInfo(int power, int time, int heat) {
@@ -235,6 +255,90 @@ public class ItemFuel extends ItemMeta {
 			case 138: return "dHEC247CellOxide";
 			case 139: return "AmRTGCell";
 			case 140: return "CfRTGCell";
+			case 141: return "LEB248";
+			case 142: return "HEB248";
+			case 143: return "LECf249";
+			case 144: return "HECf249";
+			case 145: return "LECf251";
+			case 146: return "HECf251";
+			case 147: return "LEB248Cell";
+			case 148: return "HEB248Cell";
+			case 149: return "LECf249Cell";
+			case 150: return "HECf249Cell";
+			case 151: return "LECf251Cell";
+			case 152: return "HECf251Cell";
+			case 153: return "dLEB248Cell";
+			case 154: return "dHEB248Cell";
+			case 155: return "dLECf249Cell";
+			case 156: return "dHECf249Cell";
+			case 157: return "dLECf251Cell";
+			case 158: return "dHECf251Cell";
+			case 159: return "LEB248Oxide";
+			case 160: return "LEB248Nitride";
+			case 161: return "LEB248ZA";
+			case 162: return "HEB248Oxide";
+			case 163: return "HEB248Nitride";
+			case 164: return "HEB248ZA";
+			case 165: return "LECf249Oxide";
+			case 166: return "LECf249Nitride";
+			case 167: return "LECf249ZA";
+			case 168: return "HECf249Oxide";
+			case 169: return "HECf249Nitride";
+			case 170: return "HECf249ZA";
+			case 171: return "LECf251Oxide";
+			case 172: return "LECf251Nitride";
+			case 173: return "LECf251ZA";
+			case 174: return "HECf251Oxide";
+			case 175: return "HECf251Nitride";
+			case 176: return "HECf251ZA";
+			case 177: return "LEB248CellOxide";
+			case 178: return "LEB248CellNitride";
+			case 179: return "LEB248CellZA";
+			case 180: return "HEB248CellOxide";
+			case 181: return "HEB248CellNitride";
+			case 182: return "HEB248CellZA";
+			case 183: return "LECf249CellOxide";
+			case 184: return "LECf249CellNitride";
+			case 185: return "LECf249CellZA";
+			case 186: return "HECf249CellOxide";
+			case 187: return "HECf249CellNitride";
+			case 188: return "HECf249CellZA";
+			case 189: return "LECf251CellOxide";
+			case 190: return "LECf251CellNitride";
+			case 191: return "LECf251CellZA";
+			case 192: return "HECf251CellOxide";
+			case 193: return "HECf251CellNitride";
+			case 194: return "HECf251CellZA";
+			case 195: return "dLEB248CellOxide";
+			case 196: return "dLEB248CellNitride";
+			case 197: return "dLEB248CellZA";
+			case 198: return "dHEB248CellOxide";
+			case 199: return "dHEB248CellNitride";
+			case 200: return "dHEB248CellZA";
+			case 201: return "dLECf249CellOxide";
+			case 202: return "dLECf249CellNitride";
+			case 203: return "dLECf249CellZA";
+			case 204: return "dHECf249CellOxide";
+			case 205: return "dHECf249CellNitride";
+			case 206: return "dHECf249CellZA";
+			case 207: return "dLECf251CellOxide";
+			case 208: return "dLECf251CellNitride";
+			case 209: return "dLECf251CellZA";
+			case 210: return "dHECf251CellOxide";
+			case 211: return "dHECf251CellNitride";
+			case 212: return "dHECf251CellZA";
+			case 213: return "LEB248Pellet";
+			case 214: return "HEB248Pellet";
+			case 215: return "LECf249Pellet";
+			case 216: return "HECf249Pellet";
+			case 217: return "LECf251Pellet";
+			case 218: return "HECf251Pellet";
+			case 219: return "LEB248CarbidePellet";
+			case 220: return "HEB248CarbidePellet";
+			case 221: return "LECf249CarbidePellet";
+			case 222: return "HECf249CarbidePellet";
+			case 223: return "LECf251CarbidePellet";
+			case 224: return "HECf251CarbidePellet";
 			default: return super.getUnlocalizedName(stack);
 		}
 	}

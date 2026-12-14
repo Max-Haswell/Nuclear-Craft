@@ -20,7 +20,7 @@ public class SolidFissionRecipes extends NCRecipeHelper {
 		private static final SolidFissionRecipes INSTANCE = new SolidFissionRecipes();
 	}
 
-	/** Parameters for one of the 40 legacy solid-fuel cell variants. */
+	/** Parameters for one of the 58 solid-fuel cell variants. */
 	public static final class FuelInfo {
 		public final String name;
 		public final boolean oxide;
@@ -83,9 +83,11 @@ public class SolidFissionRecipes extends NCRecipeHelper {
 	}
 
 	/**
-	 * Code order matches TileFissionReactor.cellTypes in this port: the first
-	 * eleven conventional cells, their oxide forms, then the newer isotopes,
-	 * their oxides, and TBU oxide. This also fits the 16/16/8 block split.
+	 * Code order preserves the existing solid-fission cell variants: the first
+	 * eleven conventional fuels, their oxide forms, then newer isotopes, their
+	 * oxides, and TBU oxide. Bk/Cf oxide, nitride and ZA forms follow; upstream
+	 * solid-fission recipes do not include TRISO, giving 58 variants across four
+	 * metadata-limited cell blocks (16/16/16/10).
 	 */
 	public static final FuelInfo[] FUELS = new FuelInfo[] {
 		new FuelInfo("LEU235", false, 11, 22, 4800, 120, 1.0D, 87, 10, 0.065D, false),
@@ -130,11 +132,44 @@ public class SolidFissionRecipes extends NCRecipeHelper {
 		new FuelInfo("HEC245", true, 116, 136, 2420, 714, 1.55D, 37, 0, 0.085D, false),
 		new FuelInfo("LEC247", true, 117, 137, 2150, 268, 1.55D, 72, 0, 0.085D, false),
 		new FuelInfo("HEC247", true, 118, 138, 2150, 804, 1.6D, 36, 0, 0.085D, false),
-		new FuelInfo("TBU", true, 77, 78, 14400, 40, 1.25D, 234, 0, 0.04D, false)
+		new FuelInfo("TBU", true, 77, 78, 14400, 40, 1.25D, 234, 0, 0.04D, false),
+
+		// Upstream 2.19d Bk/Cf solid-fission forms: oxide, nitride and ZA only.
+		// TRISO fuels remain available as item variants but are not cell recipes.
+		new FuelInfo("LEB248Oxide", true, 177, 195, 2166, 266, 1.65D, 73, 0, 0.09D, false),
+		new FuelInfo("LEB248Nitride", false, 178, 196, 2716, 212, 1.65D, 91, 0, 0.09D, false),
+		new FuelInfo("LEB248ZA", false, 179, 197, 1734, 332, 1.65D, 62, 0, 0.09D, false),
+		new FuelInfo("HEB248Oxide", true, 180, 198, 2166, 798, 1.70D, 36, 0, 0.09D, false),
+		new FuelInfo("HEB248Nitride", false, 181, 199, 2716, 636, 1.70D, 45, 0, 0.09D, false),
+		new FuelInfo("HEB248ZA", false, 182, 200, 1734, 996, 1.70D, 31, 0, 0.09D, false),
+		new FuelInfo("LECf249Oxide", true, 183, 201, 1066, 540, 1.75D, 60, 0, 0.10D, true),
+		new FuelInfo("LECf249Nitride", false, 184, 202, 1334, 432, 1.75D, 75, 0, 0.10D, true),
+		new FuelInfo("LECf249ZA", false, 185, 203, 852, 676, 1.75D, 51, 0, 0.10D, true),
+		new FuelInfo("HECf249Oxide", true, 186, 204, 1066, 1620, 1.80D, 30, 0, 0.10D, true),
+		new FuelInfo("HECf249Nitride", false, 187, 205, 1334, 1296, 1.80D, 37, 0, 0.10D, true),
+		new FuelInfo("HECf249ZA", false, 188, 206, 852, 2028, 1.80D, 25, 0, 0.10D, true),
+		new FuelInfo("LECf251Oxide", true, 189, 207, 2000, 288, 1.80D, 71, 0, 0.10D, true),
+		new FuelInfo("LECf251Nitride", false, 190, 208, 2504, 230, 1.80D, 89, 0, 0.10D, true),
+		new FuelInfo("LECf251ZA", false, 191, 209, 1600, 360, 1.80D, 60, 0, 0.10D, true),
+		new FuelInfo("HECf251Oxide", true, 192, 210, 2000, 864, 1.85D, 35, 0, 0.10D, true),
+		new FuelInfo("HECf251Nitride", false, 193, 211, 2504, 690, 1.85D, 44, 0, 0.10D, true),
+		new FuelInfo("HECf251ZA", false, 194, 212, 1600, 1080, 1.85D, 30, 0, 0.10D, true)
 	};
 
 	public static FuelInfo fuelInfo(int cellCode) {
 		return cellCode < 0 || cellCode >= FUELS.length ? null : FUELS[cellCode];
+	}
+
+	/** Resolve Bk/Cf raw, cell or depleted item metadata to its solid-fission data. */
+	public static FuelInfo fuelInfoForItemMeta(int itemMeta) {
+		int cellMeta = itemMeta;
+		if (itemMeta >= 159 && itemMeta <= 176) cellMeta += 18;
+		else if (itemMeta >= 195 && itemMeta <= 212) cellMeta -= 18;
+		if (cellMeta < 177 || cellMeta > 194) return null;
+		for (FuelInfo fuel : FUELS) {
+			if (fuel.cellMeta == cellMeta) return fuel;
+		}
+		return null;
 	}
 
 	public static int cellVariantCount() {

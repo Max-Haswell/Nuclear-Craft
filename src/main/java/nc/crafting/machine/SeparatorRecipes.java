@@ -33,6 +33,16 @@ public class SeparatorRecipes extends NCRecipeHelper {
 		fuel("C243", "Cm246", "Cm243");
 		fuel("C245", "Cm246", "Cm245");
 		fuel("C247", "Cm246", "Cm247");
+		// Upstream Bk/Cf TRISO, oxide, nitride and zirconium-alloy fuels.
+		fuelBase("B248", "Bk247", "Bk248");
+		fuelBase("Cf249", "Cf252", "Cf249");
+		fuelBase("Cf251", "Cf252", "Cf251");
+		for (String form : new String[] {"Oxide", "Nitride"}) {
+			fuelCompound("B248", "Bk247", "Bk248", form);
+			fuelCompound("Cf249", "Cf252", "Cf249", form);
+			fuelCompound("Cf251", "Cf252", "Cf251", form);
+		}
+		addBkCfAlloySeparationRecipes();
 		
 		// Natural isotope separation uses the exact 2.19d input/output ratios.
 		isotopeRecipe("ingotUranium", 10, "U238Base", 9, "U235Base", 1);
@@ -79,14 +89,36 @@ public class SeparatorRecipes extends NCRecipeHelper {
 	}
 	
 	public void fuel(String fuel, String fertile, String fissile) {
-		recipe("LE" + fuel, fertile + "Base", 8, fissile + "Base", 1);
-		recipe("HE" + fuel, fertile + "Base", 6, fissile + "Base", 3);
-		recipe("LE" + fuel + "Cell", fertile + "Base", 8, fissile + "Base", 1);
-		recipe("HE" + fuel + "Cell", fertile + "Base", 6, fissile + "Base", 3);
-		
+		fuelBase(fuel, fertile, fissile);
 		recipe("LE" + fuel + "Oxide", fertile + "Oxide", 8, fissile + "Oxide", 1);
 		recipe("HE" + fuel + "Oxide", fertile + "Oxide", 6, fissile + "Oxide", 3);
 		recipe("LE" + fuel + "CellOxide", fertile + "Oxide", 8, fissile + "Oxide", 1);
 		recipe("HE" + fuel + "CellOxide", fertile + "Oxide", 6, fissile + "Oxide", 3);
+	}
+
+	private void fuelBase(String fuel, String fertile, String fissile) {
+		recipe("LE" + fuel, fertile + "Base", 8, fissile + "Base", 1);
+		recipe("HE" + fuel, fertile + "Base", 6, fissile + "Base", 3);
+		recipe("LE" + fuel + "Cell", fertile + "Base", 8, fissile + "Base", 1);
+		recipe("HE" + fuel + "Cell", fertile + "Base", 6, fissile + "Base", 3);
+	}
+
+	private void fuelCompound(String fuel, String fertile, String fissile, String form) {
+		recipe("LE" + fuel + form, fertile + form, 8, fissile + form, 1);
+		recipe("HE" + fuel + form, fertile + form, 6, fissile + form, 3);
+		recipe("LE" + fuel + "Cell" + form, fertile + form, 8, fissile + form, 1);
+		recipe("HE" + fuel + "Cell" + form, fertile + form, 6, fissile + form, 3);
+	}
+
+	/** Separate supported Bk/Cf Carbide and ZA alloys without broadening fuel separation. */
+	private void addBkCfAlloySeparationRecipes() {
+		String[] isotopes = {
+			"Berkelium247", "Berkelium248", "Californium249",
+			"Californium250", "Californium251", "Californium252"
+		};
+		for (String isotope : isotopes) {
+			recipe("ingot" + isotope + "Carbide", "ingot" + isotope, "dustGraphite");
+			recipe("ingot" + isotope + "ZA", "ingot" + isotope, "dustZirconium");
+		}
 	}
 }

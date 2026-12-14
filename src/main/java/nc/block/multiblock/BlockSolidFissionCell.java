@@ -1,6 +1,6 @@
 package nc.block.multiblock;
 
-/** Fuel-cell variants split over three blocks to stay within 1.7.10 metadata. */
+/** Fuel-cell variants split over four blocks to stay within 1.7.10 metadata. */
 public class BlockSolidFissionCell extends BlockMultiblockPart {
 
 	private final int firstFuelCode;

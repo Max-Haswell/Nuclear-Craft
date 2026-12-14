@@ -11,8 +11,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ItemMaterial extends ItemMeta {
 	
 	public ItemMaterial() {
-		// Metadata 155-176 port the remaining 2.19d ingot and dust variants.
-		super("materials", "materials", 177);
+		// Metadata 155-176 port 2.19d materials; 177-202 add Bk/Cf isotopes and missing compounds.
+		super("materials", "materials", 203);
 	}
 	
 	@SuppressWarnings({ "rawtypes" })
@@ -221,6 +221,32 @@ public class ItemMaterial extends ItemMeta {
 	    // 2.19d manganese compounds; the existing dusts remain at metadata 74-75.
 	    case 175: return "manganeseOxideIngot";
 	    case 176: return "manganeseDioxideIngot";
+	    case 177: return "Bk248";
+	    case 178: return "Cf249";
+	    case 179: return "Cf251";
+	    case 180: return "Bk247Carbide";
+	    case 181: return "Bk247Oxide";
+	    case 182: return "Bk247Nitride";
+	    case 183: return "Bk247ZA";
+	    case 184: return "Bk248Carbide";
+	    case 185: return "Bk248Oxide";
+	    case 186: return "Bk248Nitride";
+	    case 187: return "Bk248ZA";
+	    case 188: return "Cf249Carbide";
+	    case 189: return "Cf249Oxide";
+	    case 190: return "Cf249Nitride";
+	    case 191: return "Cf249ZA";
+	    case 192: return "Cf250Carbide";
+	    case 193: return "Cf250Nitride";
+	    case 194: return "Cf250ZA";
+	    case 195: return "Cf251Carbide";
+	    case 196: return "Cf251Oxide";
+	    case 197: return "Cf251Nitride";
+	    case 198: return "Cf251ZA";
+	    case 199: return "Cf252Carbide";
+	    case 200: return "Cf252Oxide";
+	    case 201: return "Cf252Nitride";
+	    case 202: return "Cf252ZA";
 	    default: return super.getUnlocalizedName(stack);
 	    }
 	}

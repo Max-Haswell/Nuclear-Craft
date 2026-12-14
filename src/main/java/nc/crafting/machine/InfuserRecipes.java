@@ -29,7 +29,8 @@ public class InfuserRecipes extends NCRecipeHelper {
 	private static final int BUCKET_VOLUME = FluidContainerRegistry.BUCKET_VOLUME;
 	private static final String[] FISSION_ISOTOPE_ORES = new String[] {
 		"U238", "U235", "U233", "Pu238", "Pu239", "Pu242", "Pu241", "Th232", "Th230",
-		"Np236", "Np237", "Am241", "Am242", "Am243", "Cm243", "Cm245", "Cm246", "Cm247", "Cf250"
+		"Np236", "Np237", "Am241", "Am242", "Am243", "Cm243", "Cm245", "Cm246", "Cm247",
+		"Bk247", "Bk248", "Cf249", "Cf250", "Cf251", "Cf252"
 	};
 	private static final int REDSTONE_DUST_VOLUME = 100;
 	private static final int EUM_DUST_VOLUME = 250;
@@ -82,7 +83,8 @@ public class InfuserRecipes extends NCRecipeHelper {
 		}, ender, EUM_DUST_VOLUME, new ItemStack(Blocks.end_stone), 1D, 1D);
 
 		addOxidationRecipes();
-		addFissionOxidationRecipes();
+		addFissionCompoundInfusionRecipes();
+		addFissionFuelCompoundInfusionRecipes();
 		addAlloyInfusionRecipes();
 		addTreatedWoodRecipe();
 		addRadiationMedicineRecipes();
@@ -118,17 +120,37 @@ public class InfuserRecipes extends NCRecipeHelper {
 	}
 
 	/**
-	 * 1.7.10 stores fission isotopes as Base/Oxide ore-dictionary entries,
-	 * rather than the later ingot names used upstream. Add the compatible
-	 * oxygen infusion for every isotope whose matching oxide exists locally.
+	 * 1.7.10 stores fission isotopes as Base/Oxide/Nitride ore-dictionary
+	 * entries rather than the later ingot names used upstream. Add only forms
+	 * whose input and output materials are registered in this port.
 	 */
-	private void addFissionOxidationRecipes() {
+	private void addFissionCompoundInfusionRecipes() {
 		Fluid oxygen = FluidRegistry.getFluid("oxygen");
-		if (oxygen == null) return;
+		Fluid nitrogen = FluidRegistry.getFluid("nitrogen");
 		for (int i = 0; i < FISSION_ISOTOPE_ORES.length; i++) {
 			String isotope = FISSION_ISOTOPE_ORES[i];
-			addOreFluidRecipe(isotope + "Base", oxygen, BUCKET_VOLUME,
-				isotope + "Oxide", 1D, 1D);
+			if (oxygen != null) {
+				addOreFluidRecipe(isotope + "Base", oxygen, BUCKET_VOLUME,
+					isotope + "Oxide", 1D, 1D);
+			}
+			if (nitrogen != null) {
+				addOreFluidRecipe(isotope + "Base", nitrogen, BUCKET_VOLUME,
+					isotope + "Nitride", 1D, 1D);
+			}
+		}
+	}
+
+	/** Upstream infusion of the legacy Bk/Cf TRISO fuel items into oxide/nitride. */
+	private void addFissionFuelCompoundInfusionRecipes() {
+		Fluid oxygen = FluidRegistry.getFluid("oxygen");
+		Fluid nitrogen = FluidRegistry.getFluid("nitrogen");
+		String[] fuels = {"LEB248", "HEB248", "LECf249", "HECf249", "LECf251", "HECf251"};
+		for (String fuel : fuels) {
+			String trisoOre = "ingot" + fuel + "TRISO";
+			if (oxygen != null) addOreFluidRecipe(trisoOre, oxygen, BUCKET_VOLUME,
+				"ingot" + fuel + "Oxide", 1D, 1D);
+			if (nitrogen != null) addOreFluidRecipe(trisoOre, nitrogen, BUCKET_VOLUME,
+				"ingot" + fuel + "Nitride", 1D, 1D);
 		}
 	}
 

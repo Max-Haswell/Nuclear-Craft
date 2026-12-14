@@ -271,6 +271,32 @@ public final class NCRecipeRegistry {
 	c(116, "HEC245Oxide");
 	c(117, "LEC247Oxide");
 	c(118, "HEC247Oxide");
+
+	// Upstream 2.19d Bk/Cf fuel flow: craft ordinary and carbide fuel pellets,
+	// alloy the ordinary pellets when desired, then finish carbide pellets in
+	// the Assembler to produce TRISO fuel. Oxide/nitride/ZA fuels remain direct.
+	String[] addedFuelBases = {"LEB248", "HEB248", "LECf249", "HECf249", "LECf251", "HECf251"};
+	String[] fertileActinides = {"Bk247", "Bk247", "Cf252", "Cf252", "Cf252", "Cf252"};
+	String[] fissileActinides = {"Bk248", "Bk248", "Cf249", "Cf249", "Cf251", "Cf251"};
+	int[] fertileAmounts = {8, 6, 8, 6, 8, 6};
+	int[] fissileAmounts = {1, 3, 1, 3, 1, 3};
+	String[] materialForms = {"Carbide", "Oxide", "Nitride", "ZA"};
+	String[] fuelForms = {"", "Oxide", "Nitride", "ZA"};
+	for (int fuel = 0; fuel < addedFuelBases.length; fuel++) {
+		fissionFuelRecipe(213 + fuel, fertileActinides[fuel], fertileAmounts[fuel],
+			fissileActinides[fuel], fissileAmounts[fuel]);
+		fissionFuelRecipe(219 + fuel, fertileActinides[fuel] + "Carbide", fertileAmounts[fuel],
+			fissileActinides[fuel] + "Carbide", fissileAmounts[fuel]);
+		for (int form = 1; form < materialForms.length; form++) {
+			int rawMeta = 159 + fuel * 3 + form - 1;
+			fissionFuelRecipe(rawMeta, fertileActinides[fuel] + materialForms[form], fertileAmounts[fuel],
+					fissileActinides[fuel] + materialForms[form], fissileAmounts[fuel]);
+		}
+		for (int form = 0; form < fuelForms.length; form++) {
+			int cellMeta = form == 0 ? 147 + fuel : 177 + fuel * 3 + form - 1;
+			c(cellMeta, addedFuelBases[fuel] + fuelForms[form]);
+		}
+	}
 	
 	c(41, "Li6");
 	c(42, "Li7");
@@ -1071,14 +1097,15 @@ public final class NCRecipeRegistry {
 	
 	}
 	
-	/** Item form of a fuel-cell block, split into 16/16/8 metadata ranges. */
+	/** Item form of a fuel-cell block, split into 16/16/16/10 metadata ranges. */
 	private static ItemStack solidFissionCellStack(int code) {
 		if (code < 0 || code >= nc.crafting.multiblock.SolidFissionRecipes.cellVariantCount()) {
 			throw new IllegalArgumentException("Invalid solid-fission cell code: " + code);
 		}
 		if (code < 16) return new ItemStack(NCBlocks.solidFissionCell0, 1, code);
 		if (code < 32) return new ItemStack(NCBlocks.solidFissionCell1, 1, code - 16);
-		return new ItemStack(NCBlocks.solidFissionCell2, 1, code - 32);
+		if (code < 48) return new ItemStack(NCBlocks.solidFissionCell2, 1, code - 32);
+		return new ItemStack(NCBlocks.solidFissionCell3, 1, code - 48);
 	}
 
 	/** Переплавка предмета с одного метаданного в другое. */
@@ -1113,6 +1140,15 @@ public final class NCRecipeRegistry {
 		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.material, 1, meta), true, new Object[] {"XXX", "XXX", "XXX", 'X', item}));
 	}
 	
+	/** Upstream fuel pellets are made in nine-item batches from nine isotope ingots. */
+	private static void fissionFuelRecipe(int meta, String fertile, int fertileCount, String fissile, int fissileCount) {
+		Object[] ingredients = new Object[fertileCount + fissileCount];
+		int index = 0;
+		for (int i = 0; i < fertileCount; i++) ingredients[index++] = fertile;
+		for (int i = 0; i < fissileCount; i++) ingredients[index++] = fissile;
+		GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.fuel, 9, meta), ingredients));
+	}
+
 	public static void c(int meta, String fuel) {
 		GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.fuel, 1, meta), new Object[] {fuel, new ItemStack(NCItems.material, 1, 0)}));
 	}

@@ -1147,6 +1147,8 @@ public class NuclearCraft {
 		OreDictionary.registerOre("steelFrame", new ItemStack(NCItems.parts, 1, 25));
 		OreDictionary.registerOre("fiberSiliconCarbide", new ItemStack(NCItems.parts, 1, 26));
 		OreDictionary.registerOre("plateElite", new ItemStack(NCItems.parts, 1, 27));
+		// Dedicated 2.19d material used by the TRISO fuel Assembler chain.
+		OreDictionary.registerOre("ingotPyrolyticCarbon", new ItemStack(NCItems.parts, 1, 28));
 
 		// Слитки, перенесённые из 2.19d: бериллий, цирконий, марганец, алюминий
 		OreDictionary.registerOre("ingotBeryllium", new ItemStack(NCItems.material, 1, 128));
@@ -1425,18 +1427,13 @@ public class NuclearCraft {
 		OreDictionary.registerOre("tinyCm247", new ItemStack(NCItems.material, 1, 121));
 		OreDictionary.registerOre("tinyCm247Oxide", new ItemStack(NCItems.material, 1, 121));
 		
-		OreDictionary.registerOre("Cf250", new ItemStack(NCItems.material, 1, 122));
-		OreDictionary.registerOre("Cf250Base", new ItemStack(NCItems.material, 1, 122));
-		OreDictionary.registerOre("Cf250", new ItemStack(NCItems.material, 1, 124));
-		OreDictionary.registerOre("Cf250Oxide", new ItemStack(NCItems.material, 1, 124));
+		// Cf-250 base and compound Ore Dictionary entries are registered once in NCRegistry.
 		OreDictionary.registerOre("tinyCf250", new ItemStack(NCItems.material, 1, 123));
 		OreDictionary.registerOre("tinyCf250Base", new ItemStack(NCItems.material, 1, 123));
 		OreDictionary.registerOre("tinyCf250", new ItemStack(NCItems.material, 1, 125));
 		OreDictionary.registerOre("tinyCf250Oxide", new ItemStack(NCItems.material, 1, 125));
-		OreDictionary.registerOre("Bk247", new ItemStack(NCItems.material, 1, 150));
-		OreDictionary.registerOre("Bk247Base", new ItemStack(NCItems.material, 1, 150));
-		OreDictionary.registerOre("Cf252", new ItemStack(NCItems.material, 1, 151));
-		OreDictionary.registerOre("Cf252Base", new ItemStack(NCItems.material, 1, 151));
+		// Bk/Cf isotope Ores are registered in NCRegistry before vanilla recipe
+		// construction; machine recipes are initialized later in init().
 		
 		// Lithium and Boron Isotopes
 		OreDictionary.registerOre("Li6", new ItemStack(NCItems.material, 1, 46));
@@ -1587,6 +1584,9 @@ public class NuclearCraft {
 		OreDictionary.registerOre("HEC247CellOxide", new ItemStack(NCItems.fuel, 1, 118));
 		OreDictionary.registerOre("dHEC247Cell", new ItemStack(NCItems.fuel, 1, 128));
 		OreDictionary.registerOre("dHEC247CellOxide", new ItemStack(NCItems.fuel, 1, 138));
+
+		// Added Bk/Cf fuel Ore Dictionary forms were registered before vanilla
+		// recipes in NCRegistry.register().
 		
 		// Vanilla Ore Dictionary
 		OreDictionary.registerOre("gemCoal", new ItemStack(Items.coal, 1));
