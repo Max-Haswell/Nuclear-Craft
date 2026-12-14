@@ -5,47 +5,43 @@ import java.lang.reflect.Method;
 import cpw.mods.fml.common.Loader;
 import nc.item.NCItems;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
-/**
- * Мягкая совместимость с Tinkers' Construct.
- *
- * В апстриме 1.12 порт регистрирует свои металлы в Tinkers через
- * {@code TinkerRegistry}. В 1.7.10 API другое и живёт в
- * {@code tconstruct.library.crafting.Smeltery}, а главное — TConstruct есть
- * далеко не в каждой сборке. Поэтому здесь нет жёсткой зависимости: класс
- * инспектируется через reflection, а любой сбой (мод другой версии, метод
- * переименован) молча пропускается — игра запускается как обычно.
- *
- * Регистрируется плавка наших пылей и слитков в существующие жидкости Forge:
- * медь, свинец, олово, серебро, золото и железо. Своих жидкостей не
- * добавляем — в Smeltery они всё равно не появятся без её реестра.
- */
+/** Optional reflection-based compatibility with Tinkers' Construct 1.7.10. */
 public final class TConstructCompat {
 
 	private TConstructCompat() {}
 
-	public static void preInit() {
+	public static void init() {
 		if (!Loader.isModLoaded("TConstruct")) return;
 		Object smeltery = smelteryInstance();
 		if (smeltery == null) {
 			System.out.println("[NuclearCraft] TConstruct найден, но реестр плавки не найден — совместимость пропущена.");
 			return;
 		}
+
 		int registered = 0;
-		// Слитки мода лежат в NCItems.material: 0 медь, 2 свинец, 3 олово,
-		// 4 серебро (см. регистрацию Ore Dictionary в NuclearCraft.init).
-		// Пыли тех же металлов дают столько же расплава.
+		// NCItems.material metadata: 0 copper, 1 tin, 2 lead, 3 silver.
+		// The old loop stopped at 3 and its switch mapped the variants to the
+		// wrong fluids, so silver was never registered and tin could be skipped.
 		for (int meta = 0; meta <= 3; meta++) {
 			FluidStack molten = metalFluid(meta);
-			if (molten == null) continue;
-			registered += melt(smeltery, new ItemStack(NCItems.material, 1, meta), molten, 600);
+			if (molten != null) {
+				registered += melt(smeltery, new ItemStack(NCItems.material, 1, meta), molten, 600);
+			}
 		}
-		registered += melt(smeltery, oreStack("dustCopper"), fluid("copper", 144), 600);
-		registered += melt(smeltery, oreStack("dustLead"), fluid("lead", 144), 600);
-		registered += melt(smeltery, oreStack("dustTin"), fluid("tin", 144), 600);
-		registered += melt(smeltery, oreStack("dustSilver"), fluid("silver", 144), 600);
+
+		registered += melt(smeltery, oreStack("dustCopper"), metalFluid("copper", 144), 600);
+		registered += melt(smeltery, oreStack("dustTin"), metalFluid("tin", 144), 600);
+		registered += melt(smeltery, oreStack("dustLead"), metalFluid("lead", 144), 600);
+		registered += melt(smeltery, oreStack("dustSilver"), metalFluid("silver", 144), 600);
+		// TConstruct already handles vanilla ingots; register the extra dust
+		// forms so NuclearCraft's own dusts can enter the same molten-metal loop.
+		registered += melt(smeltery, oreStack("dustIron"), metalFluid("iron", 144), 600);
+		registered += melt(smeltery, oreStack("dustGold"), metalFluid("gold", 144), 600);
+
 		if (registered > 0) {
 			System.out.println("[NuclearCraft] TConstruct: добавлено рецептов плавки — " + registered);
 		}
@@ -57,7 +53,7 @@ public final class TConstructCompat {
 			try {
 				return clazz.getField("instance").get(null);
 			} catch (NoSuchFieldException e) {
-				// В части версий реестр статический — тогда работаем с классом.
+				// Some versions expose a static registry instead of an instance.
 				return clazz;
 			}
 		} catch (Throwable ignored) {
@@ -65,13 +61,9 @@ public final class TConstructCompat {
 		}
 	}
 
-	/**
-	 * Ищет перегрузку {@code addMelting}, подходящую по типам. Так вызов
-	 * переживает различия между версиями TConstruct.
-	 */
+	/** Invoke whichever three-argument addMelting overload this TConstruct build exposes. */
 	private static int melt(Object target, ItemStack input, FluidStack output, int temperature) {
-		if (input == null || output == null) return 0;
-		if (input.getItem() == null) return 0;
+		if (input == null || output == null || input.getItem() == null) return 0;
 		Class<?> clazz = target instanceof Class ? (Class<?>) target : target.getClass();
 		Method[] methods = clazz.getMethods();
 		for (int i = 0; i < methods.length; i++) {
@@ -86,39 +78,44 @@ public final class TConstructCompat {
 				method.invoke(receiver, input, output.copy(), Integer.valueOf(temperature));
 				return 1;
 			} catch (Throwable ignored) {
-				// Другая семантика третьего аргумента — пробуем следующую
-				// перегрузку, а если их нет, просто выходим.
+				// Try another overload; incompatible APIs remain optional.
 			}
 		}
 		return 0;
 	}
 
-	/** Первый подходящий предмет из записи Ore Dictionary. */
+	/** First usable stack from an Ore Dictionary entry. */
 	private static ItemStack oreStack(String name) {
 		java.util.List<ItemStack> ores = net.minecraftforge.oredict.OreDictionary.getOres(name);
 		return ores.isEmpty() ? null : ores.get(0).copy();
 	}
 
-	/** Расплав под металл слитка: метаданные 0..3 — медь, свинец, олово, серебро. */
 	private static FluidStack metalFluid(int meta) {
 		switch (meta) {
-			case 0: return fluid("copper", 144);
-			case 2: return fluid("lead", 144);
-			case 3: return fluid("tin", 144);
-			case 4: return fluid("silver", 144);
+			case 0: return metalFluid("copper", 144);
+			case 1: return metalFluid("tin", 144);
+			case 2: return metalFluid("lead", 144);
+			case 3: return metalFluid("silver", 144);
 			default: return null;
 		}
 	}
 
-	private static FluidStack fluid(String name, int amount) {
-		if (name == null) return null;
-		if (!FluidRegistry.isFluidRegistered(name)) return null;
-		return new FluidStack(FluidRegistry.getFluid(name), amount);
+	/** Prefer TConstruct's fluid IDs, then accept common Forge aliases. */
+	private static FluidStack metalFluid(String name, int amount) {
+		if (name == null || name.length() == 0) return null;
+		String capitalized = Character.toUpperCase(name.charAt(0)) + name.substring(1);
+		String[] candidates = {"molten" + capitalized, "molten." + name, name + ".molten", name};
+		for (int i = 0; i < candidates.length; i++) {
+			if (FluidRegistry.isFluidRegistered(candidates[i])) {
+				Fluid fluid = FluidRegistry.getFluid(candidates[i]);
+				if (fluid != null) return new FluidStack(fluid, amount);
+			}
+		}
+		return null;
 	}
 
-	/** Для отчёта в логе: доступен ли реестр плавки. */
+	/** For startup diagnostics: can the optional smeltery registry be reached? */
 	public static boolean available() {
 		return Loader.isModLoaded("TConstruct") && smelteryInstance() != null;
 	}
-
 }

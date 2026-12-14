@@ -298,7 +298,16 @@ public class NuclearCraft {
 	public static int ingotFormerSpeed;
 	public static int ingotFormerEfficiency;
 	public static int rockCrusherEfficiency;
+	/** Legacy global scale: 20 RF/t preserves the upstream per-isotope decay_power defaults. */
 	public static int decayGeneratorRF;
+	/** Per-isotope decay lifetimes, in ticks, in upstream fuel order. */
+	public static double[] decayGeneratorLifetime = new double[] {
+		165260D, 136120D, 145415D, 19740D, 6360D, 1680D, 1545D, 1265D, 645D
+	};
+	/** Per-isotope decay power, in RF/t, in upstream fuel order. */
+	public static double[] decayGeneratorPower = new double[] {
+		1.45D, 1.75D, 1.65D, 12.15D, 37.75D, 142.8D, 155.1D, 190.1D, 370.7D
+	};
 	public static int fluidExtractorSpeed;
 	public static int fluidExtractorEfficiency;
 	public static int dissolverSpeed;
@@ -785,10 +794,6 @@ public class NuclearCraft {
 		// генератор чанков не сможет его назначить.
 		nc.world.NCWorlds.preInit(event);
 
-		// Мягкая совместимость: если TConstruct в сборке, регистрируем плавку
-		// наших металлов. Без него — просто ничего не делает.
-		nc.compat.TConstructCompat.preInit();
-		
 		// Настройки взрывов (config/Events/NuclearCraft.cfg)
 		nc.util.NCExplosionConfig.load();
 		
@@ -1716,6 +1721,10 @@ public class NuclearCraft {
 	
 	@EventHandler
 	public void postInit(FMLPostInitializationEvent event) {
+		// All mod items, Ore Dictionary entries, and TConstruct fluids are now
+		// registered; add optional Smeltery recipes only after those prerequisites.
+		nc.compat.TConstructCompat.init();
+
 		// Mod Recipes
 		IC2Hook = new IC2Recipes();
 		IC2Hook.hook();

@@ -1,69 +1,88 @@
 package nc.crafting.machine;
 
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 
+import nc.NuclearCraft;
 import nc.crafting.NCRecipeHelper;
 import nc.crafting.recipe.MachineRecipe;
 import nc.crafting.recipe.RecipeInput;
 import nc.crafting.recipe.RecipeOutput;
 import net.minecraftforge.oredict.OreDictionary;
 
-/** Рецепты генератора распада с временами по умолчанию из NuclearCraft 2.19d. */
+/** Decay Generator recipes and per-isotope settings from NuclearCraft 2.19d. */
 public class DecayGeneratorRecipes extends NCRecipeHelper {
 
-	/** Fallback для рецептов, которым отдельно не задано время. */
+	/** Fallback for port-specific recipes without an upstream isotope setting. */
 	public static final int DEFAULT_TICKS = 12000;
-
-	// Значения decay_lifetime по умолчанию из NC 2.19d, переведённые в тики.
-	private static final int THORIUM_TICKS = 74880;       // 62.4 * 1200
-	private static final int URANIUM_TICKS = 24480;        // 20.4 * 1200
-	private static final int THORIUM_230_TICKS = 43920;    // 36.6 * 1200
-	private static final int URANIUM_238_TICKS = 47520;    // 39.6 * 1200
-	private static final int NEPTUNIUM_237_TICKS = 42600;  // 35.5 * 1200
-	private static final int PLUTONIUM_242_TICKS = 15360;  // 12.8 * 1200
-	private static final int AMERICIUM_243_TICKS = 63360;  // 52.8 * 1200
-	private static final int CURIUM_246_TICKS = 10200;     // 8.5 * 1200
-	private static final int BERKELIUM_247_TICKS = 8640;   // 7.2 * 1200
-	private static final int CALIFORNIUM_252_TICKS = 78240;// 65.2 * 1200
+	private static final int[] LEGACY_TICKS = {165260, 136120, 145415, 19740, 6360, 1680, 1545, 1265, 645};
+	private static final String[] FORMS = {"", "Carbide", "Oxide", "Nitride", "ZA"};
+	private static final String[] NON_FISSION_FORMS = {"", "Oxide", "Nitride"};
 
 	private static final DecayGeneratorRecipes recipes = new DecayGeneratorRecipes();
+
+	/** Identity map keeps the upstream decay_power index attached to the exact recipe. */
+	private Map<MachineRecipe, Integer> powerIndices;
 
 	public DecayGeneratorRecipes() {
 		super(1, 1);
 	}
 
-	public static final NCRecipeHelper instance() {
+	public static final DecayGeneratorRecipes instance() {
 		return recipes;
 	}
 
 	@Override
 	public void addRecipes() {
-		// Апстрим распадается блоками радиоизотопов. В этом порте используются
-		// соответствующие ore-dictionary блоки; Th-230 доступен как материал,
-		// так как отдельного блока Th-230 здесь нет.
-		decay("blockThorium", "blockLead", THORIUM_TICKS);
-		decay("blockUranium", "blockUranium238", URANIUM_TICKS);
-		// В 1.7.10 нет отдельного блока Th-230: используем upstream ore,
-		// если его добавил другой мод, иначе — локальный материал Th230.
-		String thorium230 = OreDictionary.getOres("blockThorium230").isEmpty() ? "Th230" : "blockThorium230";
-		decay(thorium230, "blockLead", THORIUM_230_TICKS);
-		decay("blockUranium238", thorium230, URANIUM_238_TICKS);
-		String neptuniumOutput = OreDictionary.getOres("blockBismuth").isEmpty() ? "blockLead" : "blockBismuth";
-		decay("blockNeptunium237", neptuniumOutput, NEPTUNIUM_237_TICKS);
-		decay("blockPlutonium242", "blockUranium238", PLUTONIUM_242_TICKS);
-		decay("blockAmericium243", "blockLead", AMERICIUM_243_TICKS);
-		decay("blockCurium246", "blockPlutonium242", CURIUM_246_TICKS);
-		decay("blockBerkelium247", "blockAmericium243", BERKELIUM_247_TICKS);
-		decay("blockCalifornium252", "blockLead", CALIFORNIUM_252_TICKS);
+		// NCRecipeHelper invokes this from its constructor, before subclass field
+		// initializers run, so initialize the map here rather than inline.
+		powerIndices = new IdentityHashMap<MachineRecipe, Integer>();
 
-		// Портовые расширения для лёгких блоков; в 2.19d их нет.
-		decay("blockLithium", "blockBoron", 4000);
-		decay("blockBoron", "blockGraphite", 4000);
+		// The nine upstream fuel families. Where a 1.7.10 pack has equivalent
+		// Ore Dictionary block forms, the recipe keeps carbide/oxide/nitride/ZA
+		// inputs and outputs in the same form. Missing optional forms are skipped.
+		decayFamily("Thorium", "Lead", 0);
+		decayFamily("Uranium", "Uranium238", 1);
+		String uranium238Output = OreDictionary.getOres("blockRadium").isEmpty() ? "Lead" : "Radium";
+		decayFamily("Uranium238", uranium238Output, 2);
+		String neptuniumOutput = OreDictionary.getOres("blockBismuth").isEmpty() ? "Lead" : "Bismuth";
+		decayFamily("Neptunium237", neptuniumOutput, 3);
+		decayFamily("Plutonium242", "Uranium238", 4);
+		decayFamily("Americium243", "Lead", 5);
+		decayFamily("Curium246", "Plutonium242", 6);
+		decayFamily("Berkelium247", "Americium243", 7);
+		decayFamily("Californium252", "Lead", 8);
+
+		// Port-specific compatibility recipes retained from the earlier 1.7.10
+		// implementation; they use the legacy global scale and fixed duration.
+		decay("Th230", "blockLead", -1, 43920);
+		decay("blockLithium", "blockBoron", -1, 4000);
+		decay("blockBoron", "blockGraphite", -1, 4000);
 	}
 
-	/** Добавляет рецепт с индивидуальным временем, пропуская отсутствующие ore IDs. */
-	private void decay(String input, String output, int ticks) {
+	private void decayFamily(String input, String output, int fuelIndex) {
+		String[] forms = isNonFissionOutput(output) ? NON_FISSION_FORMS : FORMS;
+		for (int i = 0; i < forms.length; i++) {
+			String form = forms[i];
+			String inputOre = "block" + input + form;
+			String outputOre = "block" + output + (isNonFissionOutput(output) ? "" : form);
+			decay(inputOre, outputOre, fuelIndex, fallbackTicks(fuelIndex));
+		}
+	}
+
+	private static boolean isNonFissionOutput(String isotope) {
+		return "Lead".equals(isotope) || "Bismuth".equals(isotope)
+			|| "Radium".equals(isotope) || "Thorium".equals(isotope);
+	}
+
+	private static int fallbackTicks(int index) {
+		return index >= 0 && index < LEGACY_TICKS.length ? LEGACY_TICKS[index] : DEFAULT_TICKS;
+	}
+
+	/** Adds a recipe if both Ore Dictionary entries exist, attaching its fuel index. */
+	private void decay(String input, String output, int fuelIndex, int fallbackLifetime) {
 		if (OreDictionary.getOres(input).isEmpty() || OreDictionary.getOres(output).isEmpty()) return;
 		RecipeInput in = toInput(oreStack(input, 1));
 		if (in.isEmpty()) return;
@@ -73,6 +92,31 @@ public class DecayGeneratorRecipes extends NCRecipeHelper {
 		ins.add(in);
 		List<RecipeOutput> outs = new ArrayList<RecipeOutput>();
 		outs.add(out);
-		addRecipe(new MachineRecipe(ins, outs, ticks));
+
+		MachineRecipe recipe = new MachineRecipe(ins, outs, configuredLifetime(fuelIndex, fallbackLifetime));
+		addRecipe(recipe);
+		if (fuelIndex >= 0) powerIndices.put(recipe, Integer.valueOf(fuelIndex));
+	}
+
+	private static int configuredLifetime(int index, int fallback) {
+		double[] lifetimes = NuclearCraft.decayGeneratorLifetime;
+		if (index < 0 || lifetimes == null || index >= lifetimes.length) return fallback;
+		double lifetime = lifetimes[index];
+		if (Double.isNaN(lifetime) || Double.isInfinite(lifetime) || lifetime < 1D) return fallback;
+		return (int) Math.min(Integer.MAX_VALUE, Math.round(lifetime));
+	}
+
+	/** Per-recipe RF/t, scaled by the legacy 20 RF/t compatibility setting. */
+	public double powerFor(MachineRecipe recipe) {
+		if (recipe == null) return 0D;
+		Integer index = powerIndices == null ? null : powerIndices.get(recipe);
+		if (index == null) return Math.max(0, NuclearCraft.decayGeneratorRF);
+		double[] powers = NuclearCraft.decayGeneratorPower;
+		if (powers == null || index.intValue() < 0 || index.intValue() >= powers.length) {
+			return Math.max(0, NuclearCraft.decayGeneratorRF);
+		}
+		double power = powers[index.intValue()];
+		if (Double.isNaN(power) || Double.isInfinite(power) || power < 0D) return 0D;
+		return power * Math.max(0, NuclearCraft.decayGeneratorRF) / 20D;
 	}
 }

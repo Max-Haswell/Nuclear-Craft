@@ -3,6 +3,7 @@ package nc.crafting.nei;
 import java.awt.Rectangle;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 import nc.crafting.machine.DecayGeneratorRecipes;
 import nc.crafting.recipe.MachineRecipe;
@@ -16,7 +17,7 @@ import net.minecraft.util.StatCollector;
 import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.TemplateRecipeHandler;
 
-/** NEI page for Decay Generator recipes, including their per-recipe lifetime. */
+/** NEI page for Decay Generator recipes, including per-fuel time and RF/t. */
 public class DecayGeneratorRecipeHandler extends TemplateRecipeHandler {
 
 	public class DecayPair extends TemplateRecipeHandler.CachedRecipe {
@@ -115,11 +116,15 @@ public class DecayGeneratorRecipeHandler extends TemplateRecipeHandler {
 		drawProgressBar(74, 23, 176, 14, 24, 16, 40, 0);
 		DecayPair pair = (DecayPair) arecipes.get(recipeIndex);
 		int ticks = pair.recipe.ticks() > 0 ? pair.recipe.ticks() : DecayGeneratorRecipes.DEFAULT_TICKS;
+		String stats = String.format(Locale.US, "%.2f RF/t | %d %s",
+			DecayGeneratorRecipes.instance().powerFor(pair.recipe), ticks, tickUnit());
+		Minecraft.getMinecraft().fontRenderer.drawString(stats,
+			88 - Minecraft.getMinecraft().fontRenderer.getStringWidth(stats) / 2, 65, 4210752);
+	}
+
+	private static String tickUnit() {
 		String tickUnit = StatCollector.translateToLocal("gui.ticks");
-		if ("gui.ticks".equals(tickUnit)) tickUnit = "ticks";
-		String lifetime = ticks + " " + tickUnit;
-		Minecraft.getMinecraft().fontRenderer.drawString(lifetime,
-			88 - Minecraft.getMinecraft().fontRenderer.getStringWidth(lifetime) / 2, 65, 4210752);
+		return "gui.ticks".equals(tickUnit) ? "ticks" : tickUnit;
 	}
 
 	private void addAllRecipes() {

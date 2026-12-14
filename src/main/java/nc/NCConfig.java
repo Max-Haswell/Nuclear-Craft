@@ -149,8 +149,16 @@ public final class NCConfig {
 	NuclearCraft.extractorEfficiency = config.getInt("Extractor Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.ingotFormerSpeed = config.getInt("Ingot Former Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.ingotFormerEfficiency = config.getInt("Ingot Former Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
-	// Decay Generator — мощность генератора распада
-	NuclearCraft.decayGeneratorRF = config.getInt("Decay Generator RF/t", "1.1: RF Generators", 20, 1, 1000, "");
+	// The legacy scalar remains as a compatibility scale: 20 means 100% of the
+	// upstream per-isotope decay_power values; other values scale every fuel.
+	NuclearCraft.decayGeneratorRF = config.getInt("Decay Generator RF/t", "1.1: RF Generators", 20, 1, 1000,
+		"Compatibility base: 20 preserves the upstream per-isotope output; other values scale all decay powers relative to 20.");
+	NuclearCraft.decayGeneratorLifetime = partDoubleArray(config, "1.1: RF Generators", "decay_lifetime",
+		NuclearCraft.decayGeneratorLifetime, 1D, 16777215D,
+		"Per-isotope decay duration in ticks: thorium, uranium, uranium-238, neptunium-237, plutonium-242, americium-243, curium-246, berkelium-247, californium-252.");
+	NuclearCraft.decayGeneratorPower = partDoubleArray(config, "1.1: RF Generators", "decay_power",
+		NuclearCraft.decayGeneratorPower, 0D, 32767D,
+		"Per-isotope Decay Generator output in RF/t, in the same order as decay_lifetime.");
 	// Fluid Extractor (жидкостный экстрактор)
 	NuclearCraft.fluidExtractorSpeed = config.getInt("Fluid Extractor Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.fluidExtractorEfficiency = config.getInt("Fluid Extractor Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");

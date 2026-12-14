@@ -37,6 +37,8 @@ public class TileSaltFission extends TileMultiblockMachine {
 	/** Сколько сосудов и модераторов найдено в полости. */
 	public int vessels;
 	public int moderators;
+	/** Vessel count with at least one adjacent moderator. */
+	public int moderatedVessels;
 	/** Нагреватели в полости и их суммарная скорость охлаждения. */
 	public int heaters;
 	public int heaterCooling;
@@ -110,6 +112,7 @@ public class TileSaltFission extends TileMultiblockMachine {
 	private void countVessels() {
 		vessels = 0;
 		moderators = 0;
+		moderatedVessels = 0;
 		heaters = 0;
 		heaterCooling = 0;
 		if (complete != 1) return;
@@ -118,8 +121,10 @@ public class TileSaltFission extends TileMultiblockMachine {
 			for (int y = y0 + 1; y <= y1 - 1; y++) {
 				for (int z = z0 + 1; z <= z1 - 1; z++) {
 					Block block = worldBlock(x, y, z, meta);
-					if (block == NCBlocks.saltFissionVessel) vessels++;
-					else if (block == NCBlocks.saltFissionModerator) moderators++;
+					if (block == NCBlocks.saltFissionVessel) {
+						vessels++;
+						if (hasAdjacentModerator(x, y, z, meta)) moderatedVessels++;
+					} else if (block == NCBlocks.saltFissionModerator) moderators++;
 					else if (block == NCBlocks.saltFissionHeater || block == NCBlocks.saltFissionHeater2) {
 						heaters++;
 						heaterCooling += (int) nc.util.MachineParts.heaterCooling(block, worldMeta(x, y, z, meta));
@@ -127,6 +132,15 @@ public class TileSaltFission extends TileMultiblockMachine {
 				}
 			}
 		}
+	}
+
+	/** A moderator contributes to the vessel it touches, not to a global count. */
+	private boolean hasAdjacentModerator(int x, int y, int z, int meta) {
+		for (ForgeDirection direction : ForgeDirection.VALID_DIRECTIONS) {
+			if (worldBlock(x + direction.offsetX, y + direction.offsetY, z + direction.offsetZ, meta)
+					== NCBlocks.saltFissionModerator) return true;
+		}
+		return false;
 	}
 
 	private Block worldBlock(int x, int y, int z, int meta) {
@@ -160,7 +174,7 @@ public class TileSaltFission extends TileMultiblockMachine {
 	protected void tickMachine() {
 		steamOutput = 0;
 		if (!isComplete() || vessels <= 0) return;
-		double bonus = moderators > 0 ? 1D + Math.min(1D, (double) moderators / (double) vessels) : 1D;
+		double bonus = 1D + (double) moderatedVessels / (double) vessels;
 		// Сосуды греют контур. Расплавленная соль держит тепло, поэтому
 		// мощность пара зависит от температуры: пока контур не остыл за счёт
 		// теплообменника, реактор почти не парит.
