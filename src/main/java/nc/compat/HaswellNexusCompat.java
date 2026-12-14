@@ -681,9 +681,9 @@ public final class HaswellNexusCompat {
 		if (size <= 0) return 0;
 		int width = (int) Math.sqrt(size);
 		// The supported crafting grids are square (2x2, 3x3, or the NC 5x5 table).
-		// For a non-square third-party grid, keep the wrapper's storage size exact
-		// and let the vanilla shaped matcher fail closed rather than guess a layout.
-		return width * width == size ? width : size;
+		// A non-square third-party grid has no dimensions exposed by this API, so
+		// fail closed rather than guess a layout for vanilla shaped recipes.
+		return width * width == size ? width : 0;
 	}
 
 	private static int craftingGridHeight(InventoryCrafting inventory) {
@@ -998,8 +998,8 @@ public final class HaswellNexusCompat {
 	}
 
 	private static boolean hasFurnaceOutput(ItemStack output) {
-		for (ItemStack result : FurnaceRecipes.smelting().getSmeltingList().values()) {
-			if (sameType(result, output)) return true;
+		for (Object value : FurnaceRecipes.smelting().getSmeltingList().values()) {
+			if (value instanceof ItemStack && sameType((ItemStack) value, output)) return true;
 		}
 		return false;
 	}
@@ -1167,7 +1167,7 @@ public final class HaswellNexusCompat {
 
 		private MappedInventoryCrafting(InventoryCrafting delegate, ItemStack legacyInput,
 				ItemStack preferredInput, boolean preferredToLegacy) {
-			super(null, delegate.getWidth(), delegate.getSizeInventory() / delegate.getWidth());
+			super(null, delegate.getSizeInventory(), 1);
 			this.delegate = delegate;
 			this.legacyInput = legacyInput;
 			this.preferredInput = preferredInput;
