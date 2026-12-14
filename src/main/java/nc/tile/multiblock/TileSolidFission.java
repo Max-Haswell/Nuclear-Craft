@@ -2,11 +2,13 @@ package nc.tile.multiblock;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 
 import nc.NuclearCraft;
 import nc.block.NCBlocks;
@@ -25,6 +27,7 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
@@ -35,6 +38,20 @@ public class TileSolidFission extends TileMultiblockMachine {
 	public static final int CAPACITY = 2000000;
 	public static final int TANK_CAPACITY = 32000;
 	public static final long HEAT_CAPACITY = 4800000L;
+
+	private static final class ActiveRadiationSource {
+		final double level;
+		final long tick;
+
+		ActiveRadiationSource(double level, long tick) {
+			this.level = level;
+			this.tick = tick;
+		}
+	}
+
+	/** Short-lived, non-persistent cell sources; stale entries vanish after a controller unloads. */
+	private static final Map<World, Map<Long, ActiveRadiationSource>> ACTIVE_RADIATION =
+		Collections.synchronizedMap(new WeakHashMap<World, Map<Long, ActiveRadiationSource>>());
 
 	public int steamOutput;
 	public int generation;
@@ -71,6 +88,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 	private final List<int[]> sourceList = new ArrayList<int[]>();
 	/** Fuel progress and optional decay fractions, indexed by world position and fuel code. */
 	private final Map<String, CellState> cellStates = new HashMap<String, CellState>();
+	private final Set<Long> activeRadiationPositions = new HashSet<Long>();
 
 	private static final class CellState {
 		int burnProgress;
@@ -583,8 +601,73 @@ public class TileSolidFission extends TileMultiblockMachine {
 		return numerator / (1D + Math.exp(exponent));
 	}
 
+	/** Pack the 1.7.10 world coordinates into a stable lookup key. */
+	private static long radiationKey(int x, int y, int z) {
+		return ((long) (x & 0x3FFFFFF) << 38) | ((long) (z & 0x3FFFFFF) << 12) | (long) (y & 0xFFF);
+	}
+
+	private void clearActiveRadiationSources() {
+		if (worldObj != null && !activeRadiationPositions.isEmpty()) {
+			synchronized (ACTIVE_RADIATION) {
+				Map<Long, ActiveRadiationSource> sources = ACTIVE_RADIATION.get(worldObj);
+				if (sources != null) {
+					for (Long position : activeRadiationPositions) sources.remove(position);
+					if (sources.isEmpty()) ACTIVE_RADIATION.remove(worldObj);
+				}
+			}
+		}
+		activeRadiationPositions.clear();
+	}
+
+	private void setActiveRadiationSource(int[] cell, double level) {
+		if (worldObj == null || Double.isNaN(level) || Double.isInfinite(level) || level <= 0D) return;
+		long key = radiationKey(cell[0], cell[1], cell[2]);
+		synchronized (ACTIVE_RADIATION) {
+			Map<Long, ActiveRadiationSource> sources = ACTIVE_RADIATION.get(worldObj);
+			if (sources == null) {
+				sources = new HashMap<Long, ActiveRadiationSource>();
+				ACTIVE_RADIATION.put(worldObj, sources);
+			}
+			sources.put(Long.valueOf(key), new ActiveRadiationSource(level, worldObj.getTotalWorldTime()));
+		}
+		activeRadiationPositions.add(Long.valueOf(key));
+	}
+
+	/** Active source for a fuel-cell position, or zero once the reactor stops ticking. */
+	public static double activeRadiationAt(World world, int x, int y, int z) {
+		if (world == null) return 0D;
+		long key = radiationKey(x, y, z);
+		synchronized (ACTIVE_RADIATION) {
+			Map<Long, ActiveRadiationSource> sources = ACTIVE_RADIATION.get(world);
+			if (sources == null) return 0D;
+			Long boxedKey = Long.valueOf(key);
+			ActiveRadiationSource source = sources.get(boxedKey);
+			if (source == null) return 0D;
+			long age = world.getTotalWorldTime() - source.tick;
+			if (age < 0L || age > 1L) {
+				sources.remove(boxedKey);
+				if (sources.isEmpty()) ACTIVE_RADIATION.remove(world);
+				return 0D;
+			}
+			return source.level;
+		}
+	}
+
+	@Override
+	public void invalidate() {
+		clearActiveRadiationSources();
+		super.invalidate();
+	}
+
+	@Override
+	public void onChunkUnload() {
+		clearActiveRadiationSources();
+		super.onChunkUnload();
+	}
+
 	@Override
 	protected void tickMachine() {
+		clearActiveRadiationSources();
 		steamOutput = generation = heatPerTick = fuelBurnPercent = 0;
 		meanHeatMultiplier = meanEfficiency = 0D;
 		if (!isComplete()) {
@@ -612,6 +695,10 @@ public class TileSolidFission extends TileMultiblockMachine {
 			totalBaseFuelHeating += baseFuelHeat;
 			boolean running = i < flux.critical.length && flux.valid[i] && flux.critical[i];
 			onFuelCellActivity(cell, fuel, running);
+			if (running && !(this instanceof TilePebbleFission) && NuclearCraft.radiationEnabled
+					&& NuclearCraft.radiationCheckBlocks) {
+				setActiveRadiationSource(cell, fuel.processRadiation());
+			}
 			state.update(fuel.decayFactor, running, decayMechanicsEnabled(), decayBuildUpTime());
 			int progress = state.burnProgress;
 			int burnTime = fuel.scaledBurnTime();

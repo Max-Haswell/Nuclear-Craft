@@ -313,6 +313,7 @@ public final class NCConfig {
 	NuclearCraft.solidFissionFuelTimeMultiplier = fissionConfig.getInt("Solid Fission Fuel Lifetime Multiplier (%)", "6: Solid Fuel Fission", 100, 10, 1000, "Higher values slow fuel depletion.");
 	NuclearCraft.solidFissionHeatMultiplier = fissionConfig.getInt("Solid Fission Heat Production Multiplier (%)", "6: Solid Fuel Fission", 100, 0, 1000, "");
 	NuclearCraft.solidFissionEfficiencyMultiplier = fissionConfig.getInt("Solid Fission Fuel Efficiency Multiplier (%)", "6: Solid Fuel Fission", 100, 0, 1000, "");
+	NuclearCraft.solidFissionFuelRadiationMultiplier = fissionConfig.getInt("Solid Fission Fuel Radiation Multiplier (%)", "6: Solid Fuel Fission", 100, 0, 1000, "Scales the active radiation emitted by fissioning solid fuel cells.");
 	NuclearCraft.solidFissionRFMultiplier = fissionConfig.getInt("Solid Fission RF Production Multiplier (%)", "6: Solid Fuel Fission", 100, 0, 1000, "");
 	NuclearCraft.solidFissionSteamMultiplier = fissionConfig.getInt("Solid Fission Steam Production Multiplier (%)", "6: Solid Fuel Fission", 100, 0, 1000, "");
 	NuclearCraft.solidFissionModeratorHeatMultiplier = fissionConfig.getInt("Solid Fission Moderator Heat Multiplier (%)", "6: Solid Fuel Fission", 200, 100, 400, "");

@@ -92,6 +92,19 @@ public final class RadiationSources {
 		register("Cs137", 11.0D);
 		register("Ce144", 7.0D);
 		register("Ru106", 6.5D);
+
+		// Legacy solid-fission fuel compositions missing from the original port.
+		// Use the same nine-isotope mixture proportions as the upstream recipes.
+		register("LEN236", (8D * source("Np237") + source("Np236")) / 9D);
+		register("HEN236", (6D * source("Np237") + 3D * source("Np236")) / 9D);
+		register("LEA242", (8D * source("Am243") + source("Am242")) / 9D);
+		register("HEA242", (6D * source("Am243") + 3D * source("Am242")) / 9D);
+		register("LEC243", (8D * source("Cm246") + source("Cm243")) / 9D);
+		register("HEC243", (6D * source("Cm246") + 3D * source("Cm243")) / 9D);
+		register("LEC245", (8D * source("Cm246") + source("Cm245")) / 9D);
+		register("HEC245", (6D * source("Cm246") + 3D * source("Cm245")) / 9D);
+		register("LEC247", (8D * source("Cm246") + source("Cm247")) / 9D);
+		register("HEC247", (6D * source("Cm246") + 3D * source("Cm247")) / 9D);
 		
 		// Топливо: свежее опаснее сырья, обеднённое — заметно активнее
 		register("LEU235", 2.5D);
@@ -226,6 +239,16 @@ public final class RadiationSources {
 	public static double ofOre(String oreName) {
 		Double value = SOURCES.get(oreName);
 		return value == null ? 0D : value;
+	}
+
+	/**
+	 * Baseline fission-source rate for one solid-fission cell, before the
+	 * per-cell multiplier. Upstream distributes fuel radiation across 64
+	 * pellets; the legacy block cell uses the same normalized source scale.
+	 */
+	public static double solidFissionFuelRadiation(String fuelName) {
+		double value = ofOre(fuelName) / 64D;
+		return Double.isNaN(value) || Double.isInfinite(value) ? 0D : Math.max(0D, value);
 	}
 	
 	/**

@@ -64,6 +64,13 @@ public class SolidFissionRecipes extends NCRecipeHelper {
 			return efficiency * Math.max(0, NuclearCraft.solidFissionEfficiencyMultiplier) / 100D;
 		}
 
+		/** Active μrad/t source from this fuel, scaled by the server config. */
+		public double processRadiation() {
+			double value = nc.radiation.RadiationSources.solidFissionFuelRadiation(name)
+				* Math.max(0, NuclearCraft.solidFissionFuelRadiationMultiplier) / 100D;
+			return Double.isNaN(value) || Double.isInfinite(value) ? 0D : Math.max(0D, value);
+		}
+
 		/** Poison raises the criticality threshold; decay heat does not change it. */
 		public int criticalityAtPoison(double poisonFraction) {
 			double poison = Double.isNaN(poisonFraction) ? 0D : Math.max(0D, poisonFraction);

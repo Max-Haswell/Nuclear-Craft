@@ -30,10 +30,6 @@ public final class RadMobEffects {
 	 */
 	public static final String NBT_KEY = "ncMobDose";
 
-	/** Порог, после которого мобы начинают получать эффекты. */
-	public static final double THRESHOLD = 1000D;
-	/** Доза, после которой моб умирает. */
-	public static final double LETHAL = 100000D;
 
 	public static double doseOf(EntityLivingBase entity) {
 		return entity.getEntityData().getDouble(NBT_KEY);
@@ -68,10 +64,11 @@ public final class RadMobEffects {
 		if (amount <= 0D) return;
 		double dose = doseOf(entity) + amount;
 		entity.getEntityData().setDouble(NBT_KEY, dose);
-		if (dose < THRESHOLD) return;
-		List<PotionEffect> effects = RadPotionEffects.effectsFor(dose / 1000D);
+		// Mob dose uses the same μrad scale and configurable thresholds as players.
+		if (dose < nc.NuclearCraft.radiationHurtThreshold) return;
+		List<PotionEffect> effects = RadPotionEffects.effectsFor(dose);
 		for (int i = 0; i < effects.size(); i++) entity.addPotionEffect(new PotionEffect(effects.get(i)));
-		if (dose > LETHAL && entity instanceof EntityMob) {
+		if (dose > nc.NuclearCraft.radiationLethalThreshold && entity instanceof EntityMob) {
 			entity.attackEntityFrom(nc.handler.RadiationDamageSource.get(), 4F);
 		}
 	}

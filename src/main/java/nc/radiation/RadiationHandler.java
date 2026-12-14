@@ -6,7 +6,9 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import nc.NuclearCraft;
 import nc.block.NCBlocks;
+import nc.block.multiblock.BlockSolidFissionCell;
 import nc.tile.multiblock.TilePebbleFissionChamber;
+import nc.tile.multiblock.TileSolidFission;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import nc.radiation.RadPotionEffects;
@@ -87,6 +89,9 @@ public class RadiationHandler {
 			data.radXTicks -= PERIOD;
 			if (data.radXTicks < 0) data.radXTicks = 0;
 			data.exposure = 0D;
+			// Rad-X blocks new exposure, not the effects of a dose already
+			// accumulated. Keep applying effects and lethal damage while protected.
+			applyEffects(player, data);
 			return;
 		}
 		
@@ -139,6 +144,9 @@ public class RadiationHandler {
 					if (world.isAirBlock(x, y, z)) continue;
 					net.minecraft.block.Block sourceBlock = world.getBlock(x, y, z);
 					double block = RadiationSources.ofBlock(sourceBlock, world.getBlockMetadata(x, y, z));
+					if (sourceBlock instanceof BlockSolidFissionCell) {
+						block += TileSolidFission.activeRadiationAt(world, x, y, z);
+					}
 					if (sourceBlock == NCBlocks.pebbleFissionChamber) {
 						TileEntity tile = world.getTileEntity(x, y, z);
 						if (tile instanceof TilePebbleFissionChamber) {
@@ -248,7 +256,8 @@ public class RadiationHandler {
 
 	/** Доза -> эффекты: чем дольше облучение, тем тяжелее последствия. */
 	private void applyEffects(EntityPlayer player, RadiationPlayerData data) {
-		double dose = data.dose / 1000D; // мкрад -> «единицы дозы» для порогов
+		// dose, config thresholds, and RadPotionEffects entries are all in μrad.
+		double dose = data.dose;
 		if (dose < NuclearCraft.radiationHurtThreshold) return;
 		
 		int duration = PERIOD * 4;

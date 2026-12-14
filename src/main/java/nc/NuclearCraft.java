@@ -403,6 +403,7 @@ public class NuclearCraft {
 	public static int solidFissionFuelTimeMultiplier = 100;
 	public static int solidFissionHeatMultiplier = 100;
 	public static int solidFissionEfficiencyMultiplier = 100;
+	public static int solidFissionFuelRadiationMultiplier = 100;
 	public static int solidFissionRFMultiplier = 100;
 	public static int solidFissionSteamMultiplier = 100;
 	public static int solidFissionModeratorHeatMultiplier = 200;
