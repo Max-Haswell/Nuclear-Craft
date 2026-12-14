@@ -86,6 +86,7 @@ public class InfuserRecipes extends NCRecipeHelper {
 		addAlloyInfusionRecipes();
 		addTreatedWoodRecipe();
 		addRadiationMedicineRecipes();
+		addSaltFissionHeaterRecipes();
 		addPassiveGeneratorRecipes();
 		addTritiumLampRecipe();
 	}
@@ -167,6 +168,22 @@ public class InfuserRecipes extends NCRecipeHelper {
 			new ItemStack(NCItems.radawaySlow), 1D, 0.5D);
 		addFluidRecipe(new ItemStack(NCItems.radaway), FluidRegistry.getFluid("redstone"),
 			REDSTONE_DUST_VOLUME * 2, new ItemStack(NCItems.radawaySlow), 1D, 0.5D);
+	}
+
+	/** Upstream liquid upgrades for the final four salt-fission heater tiers. */
+	private void addSaltFissionHeaterRecipes() {
+		if (NCBlocks.saltFissionHeater == null || NCBlocks.saltFissionHeater2 == null) return;
+		ItemStack standardHeater = new ItemStack(NCBlocks.saltFissionHeater, 1, 0);
+		addFluidRecipe(standardHeater, FluidRegistry.getFluid("liquid_nitrogen"), BUCKET_VOLUME,
+			new ItemStack(NCBlocks.saltFissionHeater2, 1, 12), 1D, 1D);
+		Fluid helium = NuclearCraft.liquidHelium != null
+			? NuclearCraft.liquidHelium : FluidRegistry.getFluid("liquid_helium");
+		addFluidRecipe(standardHeater, helium, BUCKET_VOLUME,
+			new ItemStack(NCBlocks.saltFissionHeater2, 1, 13), 1D, 1D);
+		addFluidRecipe(standardHeater, FluidRegistry.getFluid("enderium"), 576,
+			new ItemStack(NCBlocks.saltFissionHeater2, 1, 14), 1D, 1D);
+		addFluidRecipe(standardHeater, FluidRegistry.getFluid("cryotheum"), BUCKET_VOLUME,
+			new ItemStack(NCBlocks.saltFissionHeater2, 1, 15), 1D, 1D);
 	}
 
 	/** Upstream water-source, cobblestone-generator and heavy-water recipes. */

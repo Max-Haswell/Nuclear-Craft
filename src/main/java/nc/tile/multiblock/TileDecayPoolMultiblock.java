@@ -33,19 +33,26 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 	public static final int BASE_TIME = 100;
 
 	private ItemStack[] slots = new ItemStack[2];
-	/** Жидкий продукт upstream-источников; базовый tank родителя служит входом. */
+	/** Жидкий продукт радиоактивного источника; базовый tank родителя — его вход. */
 	public final FluidTank outputTank = new FluidTank(TANK_CAPACITY);
+	/** Separate water-processing tanks, so preheated water never blocks decay products. */
+	public final FluidTank waterInputTank = new FluidTank(TANK_CAPACITY);
+	public final FluidTank waterOutputTank = new FluidTank(TANK_CAPACITY);
 	public int cells;
+	/** Progress toward the upstream 1 mB water -> preheated water recipe. */
+	public int waterProcessProgress;
 	public int progress;
 	public int processTime = BASE_TIME;
 	/** Выработка за прошлый тик — для интерфейса. */
 	public int generation;
 
 	private boolean processingFluid;
+	private boolean heatSourceActiveThisTick;
 	private ItemStack activeItemInput;
 	private FluidStack activeFluidInput;
 	private MultiblockCubeValidator.Result structure;
 	private boolean active;
+	private long[] waterDirtyState;
 
 	public TileDecayPoolMultiblock() {
 		super(CAPACITY, 16000, TANK_CAPACITY);
@@ -56,6 +63,11 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 		if (worldObj == null) return;
 		if (!worldObj.isRemote && worldTicks() % 40 == 0) scanStructure();
 		super.updateEntity();
+		if (!worldObj.isRemote) {
+			tickWaterPreheater();
+			waterDirtyState = nc.util.NCDirty.update(this, waterDirtyState,
+				waterInputTank.getFluidAmount(), waterOutputTank.getFluidAmount(), waterProcessProgress);
+		}
 		if (!worldObj.isRemote && active != isWorking()) {
 			active = isWorking();
 			nc.block.multiblock.BlockDecayPoolMultiblockController.updateBlockState(active, worldObj, xCoord, yCoord, zCoord);
@@ -147,6 +159,7 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 	@Override
 	protected void tickMachine() {
 		generation = 0;
+		heatSourceActiveThisTick = false;
 		if (!isComplete() || cells <= 0) {
 			resetProcess();
 			return;
@@ -171,6 +184,7 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 			processTime = recipe.lifetime();
 			FluidStack output = recipe.output();
 			if (outputTank.fill(output, false) < output.amount) return;
+			heatSourceActiveThisTick = true;
 			heatPerTick = recipe.heatPerTick();
 			generation = nc.util.MultiblockEnergy.roomFor(storage, heatPerTick);
 			storage.receiveEnergy(generation, false);
@@ -199,6 +213,7 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 		}
 		// Pause rather than consume an input if the output slot fills mid-cycle.
 		if (!canStore(output)) return;
+		heatSourceActiveThisTick = true;
 		DecayPoolRecipes.DecayData decay = recipeBook.itemDecayData(input);
 		processTime = decay == null ? BASE_TIME : decay.lifetime;
 		heatPerTick = decay == null ? cells * GENERATION_PER_CELL : decay.heatPerTick;
@@ -211,6 +226,34 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 			store(output);
 			resetProcess();
 		}
+	}
+
+	/** Process one millibucket of water for every 32 ticks of active decay heat. */
+	private void tickWaterPreheater() {
+		if (!isComplete() || cells <= 0 || !heatSourceActiveThisTick) return;
+		DecayPoolRecipes.FluidPreheatRecipe recipe = DecayPoolRecipes.instance()
+			.findWaterPreheatRecipe(waterInputTank.getFluid());
+		if (recipe == null) {
+			waterProcessProgress = 0;
+			return;
+		}
+		FluidStack output = recipe.output();
+		if (waterOutputTank.fill(output, false) < output.amount) return;
+		if (waterProcessProgress < 0 || waterProcessProgress >= recipe.processTime()) waterProcessProgress = 0;
+		waterProcessProgress++;
+		if (waterProcessProgress < recipe.processTime()) return;
+
+		FluidStack required = recipe.input();
+		FluidStack available = waterInputTank.getFluid();
+		if (available == null || available.amount < required.amount || !required.isFluidEqual(available)
+				|| waterOutputTank.fill(output, false) < output.amount) {
+			waterProcessProgress = 0;
+			return;
+		}
+		waterInputTank.drain(required.amount, true);
+		waterOutputTank.fill(output, true);
+		waterProcessProgress = 0;
+		syncFluidState();
 	}
 
 	private boolean beginProcess(DecayPoolRecipes recipeBook) {
@@ -282,20 +325,23 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 
 	@Override
 	public boolean canFill(ForgeDirection from, Fluid fluid) {
-		return DecayPoolRecipes.instance().acceptsFluid(fluid);
+		DecayPoolRecipes recipes = DecayPoolRecipes.instance();
+		return recipes.acceptsFluid(fluid) || recipes.acceptsWaterPreheatFluid(fluid);
 	}
 
 	@Override
 	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
 		if (resource == null || !canFill(from, resource.getFluid())) return 0;
-		int filled = tank.fill(resource, doFill);
+		DecayPoolRecipes recipes = DecayPoolRecipes.instance();
+		FluidTank target = recipes.acceptsWaterPreheatFluid(resource.getFluid()) ? waterInputTank : tank;
+		int filled = target.fill(resource, doFill);
 		if (doFill && filled > 0) syncFluidState();
 		return filled;
 	}
 
 	@Override
 	public boolean canDrain(ForgeDirection from, Fluid fluid) {
-		return hasFluid(outputTank, fluid) || hasFluid(tank, fluid);
+		return hasFluid(outputTank, fluid) || hasFluid(waterOutputTank, fluid) || hasFluid(tank, fluid);
 	}
 
 	private boolean hasFluid(FluidTank source, Fluid fluid) {
@@ -303,10 +349,18 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 		return stored != null && (fluid == null || stored.getFluid() == fluid);
 	}
 
+	private FluidTank drainTank(Fluid fluid) {
+		if (hasFluid(outputTank, fluid)) return outputTank;
+		if (hasFluid(waterOutputTank, fluid)) return waterOutputTank;
+		if (hasFluid(tank, fluid)) return tank;
+		return null;
+	}
+
 	@Override
 	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
-		if (maxDrain <= 0 || !canDrain(from, null)) return null;
-		FluidTank source = outputTank.getFluid() != null ? outputTank : tank;
+		if (maxDrain <= 0) return null;
+		FluidTank source = drainTank(null);
+		if (source == null) return null;
 		FluidStack drained = source.drain(maxDrain, doDrain);
 		if (doDrain && drained != null) syncFluidState();
 		return drained;
@@ -314,9 +368,9 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 
 	@Override
 	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
-		if (resource == null || resource.getFluid() == null || resource.amount <= 0
-				|| !canDrain(from, resource.getFluid())) return null;
-		FluidTank source = hasFluid(outputTank, resource.getFluid()) ? outputTank : tank;
+		if (resource == null || resource.getFluid() == null || resource.amount <= 0) return null;
+		FluidTank source = drainTank(resource.getFluid());
+		if (source == null) return null;
 		FluidStack drained = source.drain(resource.amount, doDrain);
 		if (doDrain && drained != null) syncFluidState();
 		return drained;
@@ -324,7 +378,8 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 
 	@Override
 	public FluidTankInfo[] getTankInfo(ForgeDirection from) {
-		return new FluidTankInfo[] {tank.getInfo(), outputTank.getInfo()};
+		return new FluidTankInfo[] {tank.getInfo(), outputTank.getInfo(),
+			waterInputTank.getInfo(), waterOutputTank.getInfo()};
 	}
 
 	private void syncFluidState() {
@@ -396,6 +451,9 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 		activeFluidInput = nbt.hasKey("activeFluidInput", 10)
 			? FluidStack.loadFluidStackFromNBT(nbt.getCompoundTag("activeFluidInput")) : null;
 		if (nbt.hasKey("outputTank", 10)) outputTank.readFromNBT(nbt.getCompoundTag("outputTank"));
+		if (nbt.hasKey("waterInputTank", 10)) waterInputTank.readFromNBT(nbt.getCompoundTag("waterInputTank"));
+		if (nbt.hasKey("waterOutputTank", 10)) waterOutputTank.readFromNBT(nbt.getCompoundTag("waterOutputTank"));
+		waterProcessProgress = Math.max(0, Math.min(31, nbt.getInteger("waterProcessProgress")));
 		slots = new ItemStack[2];
 		net.minecraft.nbt.NBTTagList list = nbt.getTagList("Items", 10);
 		for (int i = 0; i < list.tagCount(); i++) {
@@ -424,6 +482,13 @@ public class TileDecayPoolMultiblock extends TileMultiblockMachine implements IS
 		NBTTagCompound outputFluid = new NBTTagCompound();
 		outputTank.writeToNBT(outputFluid);
 		nbt.setTag("outputTank", outputFluid);
+		NBTTagCompound waterInput = new NBTTagCompound();
+		waterInputTank.writeToNBT(waterInput);
+		nbt.setTag("waterInputTank", waterInput);
+		NBTTagCompound waterOutput = new NBTTagCompound();
+		waterOutputTank.writeToNBT(waterOutput);
+		nbt.setTag("waterOutputTank", waterOutput);
+		nbt.setInteger("waterProcessProgress", waterProcessProgress);
 		net.minecraft.nbt.NBTTagList list = new net.minecraft.nbt.NBTTagList();
 		for (int i = 0; i < slots.length; i++) {
 			if (slots[i] == null) continue;

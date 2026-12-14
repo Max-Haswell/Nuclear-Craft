@@ -23,8 +23,9 @@ public class DecayPoolRecipes extends NCRecipeHelper {
 	private static final DecayPoolRecipes recipes = new DecayPoolRecipes();
 
 	// NCRecipeHelper calls addRecipes() from its constructor, so initialize the
-	// secondary fluid recipe list there rather than in a field initializer.
+	// secondary recipe data there rather than in field initializers.
 	private List<FluidDecayRecipe> fluidDecayRecipes;
+	private FluidPreheatRecipe waterPreheatRecipe;
 
 	public DecayPoolRecipes() {
 		super(1, 1);
@@ -36,6 +37,15 @@ public class DecayPoolRecipes extends NCRecipeHelper {
 
 	public void addRecipes() {
 		fluidDecayRecipes = new ArrayList<FluidDecayRecipe>();
+		Fluid water = FluidRecipeHelper.fluid("water");
+		Fluid preheatedWater = FluidRecipeHelper.fluid("preheated_water");
+		if (water == null || preheatedWater == null) {
+			throw new IllegalStateException("Missing Decay Pool preheating fluid: water -> preheated_water");
+		}
+		// Upstream MultiblockDecayPoolRecipes: 1 mB water becomes 1 mB
+		// preheated water in 32 ticks while a radioactive source powers the pool.
+		waterPreheatRecipe = new FluidPreheatRecipe(new FluidStack(water, 1),
+			new FluidStack(preheatedWater, 1), 32);
 
 		// Preserve the 1.7.10 item equivalents already used by this controller.
 		decay("blockThorium", "blockLead");
@@ -149,6 +159,18 @@ public class DecayPoolRecipes extends NCRecipeHelper {
 		return false;
 	}
 
+	public boolean acceptsWaterPreheatFluid(Fluid fluid) {
+		return waterPreheatRecipe != null && waterPreheatRecipe.accepts(fluid);
+	}
+
+	public FluidPreheatRecipe findWaterPreheatRecipe(FluidStack input) {
+		return waterPreheatRecipe != null && waterPreheatRecipe.matches(input) ? waterPreheatRecipe : null;
+	}
+
+	public FluidPreheatRecipe waterPreheatRecipe() {
+		return waterPreheatRecipe;
+	}
+
 	public List<FluidDecayRecipe> fluidRecipes() {
 		return Collections.unmodifiableList(fluidDecayRecipes);
 	}
@@ -156,6 +178,31 @@ public class DecayPoolRecipes extends NCRecipeHelper {
 	/** For reports and tests: number of registered item recipes. */
 	public int count() {
 		return getRecipes().size();
+	}
+
+	/** One-millibucket water preheating recipe supplied by the decay pool. */
+	public static final class FluidPreheatRecipe {
+		private final FluidStack input;
+		private final FluidStack output;
+		private final int processTime;
+
+		private FluidPreheatRecipe(FluidStack input, FluidStack output, int processTime) {
+			this.input = input.copy();
+			this.output = output.copy();
+			this.processTime = Math.max(1, processTime);
+		}
+
+		public boolean matches(FluidStack stack) {
+			return stack != null && stack.amount >= input.amount && input.isFluidEqual(stack);
+		}
+
+		public boolean accepts(Fluid fluid) {
+			return fluid != null && input.getFluid() == fluid;
+		}
+
+		public FluidStack input() { return input.copy(); }
+		public FluidStack output() { return output.copy(); }
+		public int processTime() { return processTime; }
 	}
 
 	public static final class DecayData {

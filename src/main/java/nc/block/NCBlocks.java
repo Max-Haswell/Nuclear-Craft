@@ -90,6 +90,7 @@ public class NCBlocks {
 	public static Block saltFissionComputerPort;
 	public static Block saltFissionDistributor;
 	public static Block saltFissionHeater;
+	public static Block saltFissionHeater2;
 	public static Block saltFissionModerator;
 	public static Block saltFissionRedstonePort;
 	public static Block saltFissionRetriever;

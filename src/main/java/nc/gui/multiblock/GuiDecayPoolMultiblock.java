@@ -40,6 +40,9 @@ public class GuiDecayPoolMultiblock extends GuiContainer {
 		}
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.decayPool.cells") + ": " + tile.cells, 8, 20, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.decayPool.generation") + ": " + tile.generation + " RF/t", 8, 32, color);
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.decayPool.preheat") + ": "
+			+ tile.waterInputTank.getFluidAmount() + " -> " + tile.waterOutputTank.getFluidAmount()
+			+ " mB (" + tile.waterProcessProgress + "/32)", 8, 44, color);
 		fontRendererObj.drawString(tile.storage.getEnergyStored() + " RF", 8, 56, color);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.decayPool.input") + ": "
 			+ fluidName(tile.tank) + " " + tile.tank.getFluidAmount() + " mB", 8, 68, color);

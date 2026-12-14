@@ -39,12 +39,20 @@ public final class MachineParts {
 	public static final String[] DIAPHRAGM_NAMES = { "sinteredSteel", "polyethersulfone", "zirfon" };
 	public static final String[] SIEVE_NAMES = { "steel", "polytetrafluoroethene", "hastelloy" };
 	/**
-	 * Нагреватели солевого реактора: скорость охлаждения по материалу —
-	 * первые шесть чисел апстримного {@code fission_heater_cooling_rate}
-	 * (standard 55, iron 50, redstone 85, quartz 80, obsidian 70, glowstone 90).
+	 * Все 32 скорости нагревателей солевого реактора из upstream
+	 * {@code fission_heater_cooling_rate}. Старый блок сохраняет glowstone
+	 * в метаданных 5; {@link #heaterType(Block, int)} переводит его в upstream-индекс 6.
 	 */
-	public static final double[] HEATER_COOLING = { 55D, 50D, 85D, 80D, 70D, 90D };
-	public static final String[] HEATER_NAMES = { "standard", "iron", "redstone", "quartz", "obsidian", "glowstone" };
+	public static final double[] HEATER_COOLING = {
+		55D, 50D, 85D, 80D, 70D, 105D, 90D, 100D, 110D, 115D, 145D, 65D, 95D, 200D, 195D, 75D,
+		120D, 60D, 160D, 130D, 125D, 150D, 175D, 170D, 165D, 180D, 140D, 135D, 185D, 190D, 155D, 205D
+	};
+	public static final String[] HEATER_NAMES = {
+		"standard", "iron", "redstone", "quartz", "obsidian", "nether_brick", "glowstone", "lapis",
+		"gold", "prismarine", "slime", "end_stone", "purpur", "diamond", "emerald", "copper", "tin",
+		"lead", "boron", "lithium", "magnesium", "manganese", "aluminum", "silver", "fluorite",
+		"villiaumite", "carobbiite", "arsenic", "liquid_nitrogen", "liquid_helium", "enderium", "cryotheum"
+	};
 
 	public static final String[] CATHODE_NAMES = { "cathode_iron", "cathode_steel", "cathode_zirconium" };
 	public static final String[] ANODE_NAMES = { "anode_copper", "anode_tin", "anode_tinsilver" };
@@ -107,10 +115,28 @@ public final class MachineParts {
 		return best;
 	}
 
-	/** Скорость охлаждения нагревателя по метаданным (standard, если мета вне таблицы). */
+	/** Upstream heater index for either of the two 16-variant blocks. */
+	public static int heaterType(Block block, int meta) {
+		if (meta < 0 || meta >= 16) return -1;
+		if (block == NCBlocks.saltFissionHeater) {
+			if (meta <= 4) return meta;
+			if (meta == 5) return 6; // Keep legacy metadata 5 as glowstone.
+			if (meta == 6) return 5; // New nether-brick variant occupies the next free slot.
+			return meta; // Metadata 7–15 retain their upstream indices.
+		}
+		if (block == NCBlocks.saltFissionHeater2) return 16 + meta;
+		return -1;
+	}
+
+	/** Cooling rate for a registered heater block and its metadata. */
+	public static double heaterCooling(Block block, int meta) {
+		int type = heaterType(block, meta);
+		return type < 0 ? HEATER_COOLING[0] : HEATER_COOLING[type];
+	}
+
+	/** Legacy single-block lookup; metadata 5 remains the old glowstone variant. */
 	public static double heaterCooling(int meta) {
-		if (meta < 0 || meta >= HEATER_COOLING.length) return HEATER_COOLING[0];
-		return HEATER_COOLING[meta];
+		return heaterCooling(NCBlocks.saltFissionHeater, meta);
 	}
 
 	/** Лучшая из найденных диафрагм даёт множитель эффективности (1.0, если их нет). */

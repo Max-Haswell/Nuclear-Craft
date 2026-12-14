@@ -16,6 +16,7 @@ public class ContainerDecayPoolMultiblock extends Container {
 	private int lastCells;
 	private int lastProcessTime;
 	private int lastGeneration;
+	private int lastWaterProcessProgress;
 	private int lastEnergyHigh;
 	private int lastEnergyLow;
 	private int clientEnergyHigh;
@@ -41,6 +42,7 @@ public class ContainerDecayPoolMultiblock extends Container {
 		crafting.sendProgressBarUpdate(this, 1, tile.cells);
 		crafting.sendProgressBarUpdate(this, 2, tile.processTime);
 		crafting.sendProgressBarUpdate(this, 3, tile.generation);
+		crafting.sendProgressBarUpdate(this, 6, tile.waterProcessProgress);
 		crafting.sendProgressBarUpdate(this, 4, (tile.storage.getEnergyStored() >>> 16) & 0xFFFF);
 		crafting.sendProgressBarUpdate(this, 5, tile.storage.getEnergyStored() & 0xFFFF);
 	}
@@ -56,6 +58,7 @@ public class ContainerDecayPoolMultiblock extends Container {
 			if (lastCells != tile.cells) crafting.sendProgressBarUpdate(this, 1, tile.cells);
 			if (lastProcessTime != tile.processTime) crafting.sendProgressBarUpdate(this, 2, tile.processTime);
 			if (lastGeneration != tile.generation) crafting.sendProgressBarUpdate(this, 3, tile.generation);
+			if (lastWaterProcessProgress != tile.waterProcessProgress) crafting.sendProgressBarUpdate(this, 6, tile.waterProcessProgress);
 			if (lastEnergyHigh != energyHigh) crafting.sendProgressBarUpdate(this, 4, energyHigh);
 			if (lastEnergyLow != energyLow) crafting.sendProgressBarUpdate(this, 5, energyLow);
 		}
@@ -63,6 +66,7 @@ public class ContainerDecayPoolMultiblock extends Container {
 		lastCells = tile.cells;
 		lastProcessTime = tile.processTime;
 		lastGeneration = tile.generation;
+		lastWaterProcessProgress = tile.waterProcessProgress;
 		lastEnergyHigh = energyHigh;
 		lastEnergyLow = energyLow;
 	}
@@ -72,6 +76,7 @@ public class ContainerDecayPoolMultiblock extends Container {
 		if (id == 1) tile.cells = value;
 		if (id == 2) tile.processTime = value;
 		if (id == 3) tile.generation = value;
+		if (id == 6) tile.waterProcessProgress = value;
 		if (id == 4) {
 			clientEnergyHigh = value & 0xFFFF;
 			updateClientEnergy();

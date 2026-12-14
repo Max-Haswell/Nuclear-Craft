@@ -74,7 +74,7 @@ public class TileSaltFission extends TileMultiblockMachine {
 			NCBlocks.saltFissionFrame, NCBlocks.saltFissionWall, NCBlocks.saltFissionGlass,
 			NCBlocks.saltFissionBeam, NCBlocks.saltFissionVent, NCBlocks.saltFissionDistributor,
 			NCBlocks.saltFissionRetriever, NCBlocks.saltFissionComputerPort,
-			NCBlocks.saltFissionRedstonePort, NCBlocks.saltFissionHeater
+			NCBlocks.saltFissionRedstonePort, NCBlocks.saltFissionHeater, NCBlocks.saltFissionHeater2
 		};
 	}
 
@@ -120,9 +120,9 @@ public class TileSaltFission extends TileMultiblockMachine {
 					Block block = worldBlock(x, y, z, meta);
 					if (block == NCBlocks.saltFissionVessel) vessels++;
 					else if (block == NCBlocks.saltFissionModerator) moderators++;
-					else if (block == NCBlocks.saltFissionHeater) {
+					else if (block == NCBlocks.saltFissionHeater || block == NCBlocks.saltFissionHeater2) {
 						heaters++;
-						heaterCooling += (int) nc.util.MachineParts.heaterCooling(worldMeta(x, y, z, meta));
+						heaterCooling += (int) nc.util.MachineParts.heaterCooling(block, worldMeta(x, y, z, meta));
 					}
 				}
 			}

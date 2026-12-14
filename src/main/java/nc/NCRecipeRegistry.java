@@ -734,6 +734,22 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionHeater, 2, 3), true, new Object[] {" A ", "ABA", " A ", 'A', "gemQuartz", 'B', new ItemStack(NCBlocks.saltFissionVessel, 1)}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionHeater, 2, 4), true, new Object[] {" A ", "ABA", " A ", 'A', "dustObsidian", 'B', new ItemStack(NCBlocks.saltFissionVessel, 1)}));
 	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.saltFissionHeater, 2, 5), true, new Object[] {" A ", "ABA", " A ", 'A', "dustGlowstone", 'B', new ItemStack(NCBlocks.saltFissionVessel, 1)}));
+
+	// Remaining material heater variants from 2.19d. The old 1.7.10 meta-5
+	// glowstone recipe is intentionally retained; new variants use free slots.
+	Object[] heaterMaterials = {
+		Blocks.nether_brick, "gemLapis", "ingotGold", "gemPrismarine", "slimeball", Blocks.end_stone,
+		"blockPurpur", "gemDiamond", "gemEmerald", "ingotCopper", "ingotTin", "ingotLead",
+		"ingotBoron", "ingotLithium", "ingotMagnesium", "ingotManganese", "ingotAluminum",
+		"ingotSilver", "gemFluorite", "gemVilliaumite", "gemCarobbiite", "ingotArsenic"
+	};
+	for (int i = 0; i < heaterMaterials.length; i++) {
+		Block outputBlock = i < 10 ? NCBlocks.saltFissionHeater : NCBlocks.saltFissionHeater2;
+		int outputMeta = i < 10 ? i + 6 : i - 10;
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(outputBlock, 1, outputMeta), true,
+			new Object[] {" X ", "XHX", " X ", 'X', heaterMaterials[i],
+				'H', new ItemStack(NCBlocks.saltFissionHeater, 1, 0)}));
+	}
 	// Обшив брони экраном: один рецепт на все подходящие части. Условия
 	// (что броня, что не в чёрном списке, вкл/выкл) решает сам рецепт —
 	// см. nc.radiation.RadArmorRecipe.
