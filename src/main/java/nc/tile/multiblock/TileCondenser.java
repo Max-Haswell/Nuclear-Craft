@@ -140,7 +140,8 @@ public class TileCondenser extends TileMultiblockMachine {
 	}
 
 	public boolean isWorking() {
-		return isComplete() && tank.getFluidAmount() > 0;
+		return isComplete() && tank.getFluidAmount() > 0
+			&& waterTank.fill(new FluidStack(FluidRegistry.WATER, 1), false) > 0;
 	}
 
 	/**
@@ -153,14 +154,22 @@ public class TileCondenser extends TileMultiblockMachine {
 		if (!isComplete() || tank.getFluidAmount() <= 0) return;
 		int limit = Math.min(tank.getFluidAmount(), steamPerTick());
 		if (limit <= 0) return;
+		// Reserve condensate space before draining steam. The output is one
+		// mB per 20 mB of steam (rounded down, with a one-mB minimum).
+		int requestedWater = Math.max(1, limit / 20);
+		int acceptedWater = waterTank.fill(new FluidStack(FluidRegistry.WATER, requestedWater), false);
+		if (acceptedWater <= 0) return;
+		if (acceptedWater < requestedWater) {
+			long steamCapacity = ((long) acceptedWater + 1L) * 20L - 1L;
+			limit = (int) Math.min((long) limit, steamCapacity);
+		}
+		if (limit <= 0) return;
 		FluidStack drained = tank.drain(limit, true);
 		if (drained == null || drained.amount <= 0) return;
 		steamUsage = drained.amount;
 		// 1/20 от пара — конденсат, как в рецепте апстрима.
-		waterOutput = steamUsage / 20;
-		if (waterOutput <= 0) waterOutput = 1;
-		int accepted = waterTank.fill(new FluidStack(FluidRegistry.WATER, waterOutput), true);
-		waterOutput = accepted;
+		waterOutput = Math.max(1, steamUsage / 20);
+		waterOutput = waterTank.fill(new FluidStack(FluidRegistry.WATER, waterOutput), true);
 		// Конденсатор отдаёт немного энергии за перекачку воды.
 		storage.receiveEnergy(steamUsage * 2 * tubeMultiplier() / 100, false);
 	}

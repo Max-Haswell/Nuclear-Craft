@@ -51,6 +51,8 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	
 	private MultiblockHostAdapter host;
 	private boolean active;
+	/** Steam heat not yet claimed by a neighbouring fission reactor. */
+	private long removableHeat;
 	
 	public TileHeatExchanger() {
 		super(CAPACITY, 20000, TANK_CAPACITY, HEAT_CAPACITY);
@@ -90,9 +92,10 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 		};
 	}
 
-	/** Работает, если структура собрана и в баке есть пар. */
+	/** Работает, если структура собрана, есть пар и хватает места для конденсата. */
 	public boolean isWorking() {
-		return isComplete() && tank.getFluidAmount() > 0;
+		return isComplete() && tank.getFluidAmount() > 0
+			&& waterTank.fill(new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, 1), false) > 0;
 	}
 	
 	/** Полная проверка структуры мультиблока. */
@@ -121,8 +124,14 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	protected void tickMachine() {
 		generation = 0;
 		steamUsage = 0;
+		removableHeat = 0L;
 		if (!isComplete() || tank.getFluidAmount() <= 0) return;
 		int limit = Math.min(tank.getFluidAmount(), steamPerTick());
+		if (limit <= 0) return;
+		// Do not consume steam unless the matching amount of condensate fits.
+		// Simulating the fill also rejects a stale/non-water output tank safely.
+		limit = Math.min(limit, waterTank.fill(
+			new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, limit), false));
 		if (limit <= 0) return;
 		net.minecraftforge.fluids.FluidStack drained = tank.drain(limit, true);
 		if (drained == null || drained.amount <= 0) return;
@@ -130,7 +139,7 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 		// Пар отдаёт тепло контуру. Нагретый контур вырабатывает меньше:
 		// КПД падает линейно до нуля у предела ёмкости — это перенос
 		// апстримной зависимости мощности от температуры теплоносителя.
-		heatBuffer.addHeat((long) drained.amount * HEAT_PER_MB, false);
+		removableHeat = heatBuffer.addHeat((long) drained.amount * HEAT_PER_MB, false);
 		double efficiency = 1D - heatBuffer.getTemperature();
 		// 4 RF с милливедра при холодном контуре; теплообменник выгоднее
 		// паровой турбины по топливу, но требует собранного корпуса.
@@ -175,17 +184,14 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	 * его бак. Возвращает, сколько тепла удалось снять; реактор вычитает
 	 * ровно это количество.
 	 *
-	 * Ограничение — по теплу, которое уносит прошедший пар: милливедр пара
-	 * уносит {@link #HEAT_PER_MB} единиц. Если пар не идёт, теплообменник
-	 * ничего не снимает — так и должно быть, иначе цепочка работала бы
-	 * сама по себе.
+	 * Снимается только тепло реально обработанного пара, которое поместилось
+	 * в тепловой буфер. Несколько соседних реакторов делят один бюджет: одно
+	 * и то же количество пара нельзя зачесть для охлаждения повторно.
 	 */
 	public long removeHeat(long available) {
-		if (worldObj == null || available <= 0) return 0;
-		long perSteam = (long) steamPerTick() * 4L * tubeMultiplier() / 100L;
-		long removed = Math.min(available, perSteam);
-		// Снятое тепло нужно куда-то девать: часть рассеивается корпусом,
-		// остальное уходит в конденсат, который теплообменник и так отдаёт.
+		if (worldObj == null || !isComplete() || available <= 0 || steamUsage <= 0 || removableHeat <= 0) return 0;
+		long removed = Math.min(available, removableHeat);
+		removableHeat -= removed;
 		return removed;
 	}
 
@@ -208,7 +214,10 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	 * он забирает часть тепла контура за тик.
 	 */
 	protected void coolDown() {
-		if (heatBuffer.isEmpty()) return;
+		if (heatBuffer.isEmpty()) {
+			removableHeat = 0L;
+			return;
+		}
 		long removed = 0;
 		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
 			net.minecraft.tileentity.TileEntity tile = worldObj.getTileEntity(
@@ -217,10 +226,16 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 				removed += ((nc.tile.other.TileActiveCooler) tile).coolHeat(heatBuffer.getHeatStored());
 			}
 		}
-		if (removed > 0) heatBuffer.removeHeat(removed, false);
+		if (removed > 0) dissipateBufferedHeat(removed);
 		// Даже без охладителя контур понемногу остывает сам: иначе один
 		// неудачный прогрев выключал бы теплообменник навсегда.
-		heatBuffer.removeHeat(Math.max(1L, heatBuffer.getHeatStored() / 2000L), false);
+		dissipateBufferedHeat(Math.max(1L, heatBuffer.getHeatStored() / 2000L));
+	}
+
+	/** Remove stored heat and invalidate the same amount of cooling credit. */
+	private void dissipateBufferedHeat(long amount) {
+		long dissipated = heatBuffer.removeHeat(amount, false);
+		removableHeat = Math.max(0L, removableHeat - dissipated);
 	}
 
 	/**
