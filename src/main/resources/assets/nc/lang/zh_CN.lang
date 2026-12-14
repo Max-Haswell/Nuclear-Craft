@@ -691,6 +691,7 @@ nc.tooltip.solid_fission.no=否
 gui.solid_fission.cells=燃料棒
 gui.solid_fission.critical=临界
 gui.solid_fission.flux=中子通量
+gui.solid_fission.flux_short=通
 gui.solid_fission.sources=中子源
 gui.solid_fission.reflectors=反射体
 gui.solid_fission.heat=热量

@@ -1832,6 +1832,7 @@ nc.tooltip.solid_fission.no=No
 gui.solid_fission.cells=Cells
 gui.solid_fission.critical=Critical
 gui.solid_fission.flux=Neutron flux
+gui.solid_fission.flux_short=F
 gui.solid_fission.sources=Sources
 gui.solid_fission.reflectors=Reflectors
 gui.solid_fission.heat=Heat

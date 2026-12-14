@@ -138,6 +138,11 @@ public final class NCConfig {
 		"Register the built-in Enricher recipes (upstream default_processor_recipes[15]).");
 	NuclearCraft.defaultExtractorRecipes = config.getBoolean("Extractor Default Recipes", "1.0: RF Machines", true,
 		"Register the built-in Extractor recipes (upstream default_processor_recipes[16]).");
+	NuclearCraft.oreDictPriorityEnabled = config.getBoolean("Ore Dictionary Priority Enabled", "2.1: Other", true,
+		"Prefer selected mod IDs when a recipe needs one concrete Ore Dictionary stack.");
+	NuclearCraft.oreDictPriority = config.getStringList("Ore Dictionary Priority", "2.1: Other",
+		NuclearCraft.oreDictPriority,
+		"Mod IDs, in preferred order, for concrete Ore Dictionary recipe stacks. Unlisted mods follow in registration order.");
 	NuclearCraft.fuelReprocessorSpeed = config.getInt("Fuel Reprocessor Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.fuelReprocessorEfficiency = config.getInt("Fuel Reprocessor Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.extractorSpeed = config.getInt("Extractor Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");

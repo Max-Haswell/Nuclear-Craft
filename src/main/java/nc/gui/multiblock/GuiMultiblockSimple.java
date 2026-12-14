@@ -54,7 +54,12 @@ public class GuiMultiblockSimple extends GuiContainer {
 			TileSolidFission reactor = (TileSolidFission) tile;
 			line(StatCollector.translateToLocal("gui.solid_fission.cells") + ": " + reactor.cells, 8, 20, color);
 			line(StatCollector.translateToLocal("gui.solid_fission.critical") + ": " + reactor.criticalFuelCells, 95, 20, color);
-			line(StatCollector.translateToLocal("gui.solid_fission.flux") + ": " + reactor.totalNeutronFlux, 29, color);
+			line(StatCollector.translateToLocal("gui.solid_fission.flux_short") + ": " + reactor.totalNeutronFlux, 8, 29, color);
+			String meanMultipliers = StatCollector.translateToLocal("gui.solid_fission.mean_heat_short")
+				+ String.format(Locale.ROOT, "%.2f", reactor.meanHeatMultiplier) + " "
+				+ StatCollector.translateToLocal("gui.solid_fission.mean_efficiency_short")
+				+ String.format(Locale.ROOT, "%.2f", reactor.meanEfficiency);
+			line(meanMultipliers, 89, 29, color);
 			line(StatCollector.translateToLocal("gui.solid_fission.moderators") + ": " + reactor.moderators, 8, 38, color);
 			line(StatCollector.translateToLocal("gui.solid_fission.sources") + ": " + reactor.sources, 95, 38, color);
 			line(StatCollector.translateToLocal("gui.solid_fission.reflectors") + ": " + reactor.reflectors, 8, 47, color);
@@ -63,10 +68,6 @@ public class GuiMultiblockSimple extends GuiContainer {
 			line(StatCollector.translateToLocal("gui.solid_fission.burn") + ": " + reactor.fuelBurnPercent + "%", 95, 56, color);
 			line(StatCollector.translateToLocal("gui.solid_fission.steam_output") + ": " + reactor.steamOutput + " mB/t", 8, 64, color);
 			line(StatCollector.translateToLocal("gui.solid_fission.tank") + ": " + reactor.tank.getFluidAmount(), 95, 64, color);
-			line(StatCollector.translateToLocal("gui.solid_fission.mean_heat_short") + " "
-				+ String.format(Locale.ROOT, "%.2f", reactor.meanHeatMultiplier) + " "
-				+ StatCollector.translateToLocal("gui.solid_fission.mean_efficiency_short") + " "
-				+ String.format(Locale.ROOT, "%.2f", reactor.meanEfficiency), 76, ySize - 94, color);
 		} else if (tile instanceof TileSaltFission) {
 			TileSaltFission reactor = (TileSaltFission) tile;
 			line(StatCollector.translateToLocal("gui.vessels") + ": " + reactor.vessels

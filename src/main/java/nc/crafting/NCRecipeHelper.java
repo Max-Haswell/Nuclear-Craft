@@ -3,8 +3,11 @@ package nc.crafting;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Locale;
 import java.util.Map;
 
+import cpw.mods.fml.common.registry.GameData;
+import nc.NuclearCraft;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -225,10 +228,10 @@ public abstract class NCRecipeHelper {
 						return;
 					}
 				} else if (!(i - inputSize > outputSize)) {
-					ArrayList<ItemStack> ores = OreDictionary.getOres((String) objects[i]);
-					if(ores.size()>0){
-					stack[i] = ores.get(0);
-					}else{
+					ArrayList<ItemStack> ores = prioritisedOres((String) objects[i]);
+					if (ores.size() > 0) {
+						stack[i] = ores.get(0).copy();
+					} else {
 						warnSkipped("нет руды \"" + objects[i] + "\" (выход " + i + ")", objects);
 						return;
 					}
@@ -242,13 +245,16 @@ public abstract class NCRecipeHelper {
 						return;
 					}
 				} else if (!(i - inputSize > outputSize)) {
-					ArrayList<ItemStack> ores = OreDictionary.getOres(((OreStack) objects[i]).oreString);
+					OreStack ore = (OreStack) objects[i];
+					ArrayList<ItemStack> ores = prioritisedOres(ore.oreString);
 					if (ores.size() > 0) {
-						stack[i] = new ItemStack(ores.get(0).getItem(),((OreStack) objects[i]).stackSize, ores.get(0).getItemDamage());
+						ItemStack output = ores.get(0).copy();
+						output.stackSize = ore.stackSize;
+						stack[i] = output;
 					} else {
-						warnSkipped("нет руды \"" + ((OreStack) objects[i]).oreString + "\" (выход " + i + ")", objects);
-						return;
-					}
+					warnSkipped("нет руды \"" + ore.oreString + "\" (выход " + i + ")", objects);
+					return;
+				}
 				}
 			} else if (objects[i] instanceof ItemStack[]) {
 				for (int s = 0; s < ((ItemStack[]) objects[i]).length; s++) {   // было i++ — счётчик не менялся
@@ -365,12 +371,53 @@ public abstract class NCRecipeHelper {
 		return null;
 	}
 	
+	/**
+	 * Ore Dictionary entries in configured mod-preference order. The Forge
+	 * registration order remains the fallback for unlisted mods.
+	 */
+	private static ArrayList<ItemStack> prioritisedOres(String oreName) {
+		ArrayList<ItemStack> ores = OreDictionary.getOres(oreName);
+		String[] priority = NuclearCraft.oreDictPriority;
+		if (!NuclearCraft.oreDictPriorityEnabled || priority == null || priority.length == 0 || ores.size() < 2) {
+			return ores;
+		}
+
+		ArrayList<ItemStack> ordered = new ArrayList<ItemStack>(ores.size());
+		for (int i = 0; i < priority.length; i++) {
+			if (priority[i] == null) continue;
+			String preferredMod = priority[i].trim().toLowerCase(Locale.ROOT);
+			if (preferredMod.length() == 0) continue;
+			for (int j = 0; j < ores.size(); j++) {
+				ItemStack stack = ores.get(j);
+				if (stack != null && preferredMod.equals(itemModId(stack)) && !ordered.contains(stack)) {
+					ordered.add(stack);
+				}
+			}
+		}
+		if (ordered.isEmpty()) return ores;
+		for (int i = 0; i < ores.size(); i++) {
+			ItemStack stack = ores.get(i);
+			if (stack != null && !ordered.contains(stack)) ordered.add(stack);
+		}
+		return ordered;
+	}
+
+	private static String itemModId(ItemStack stack) {
+		if (stack == null || stack.getItem() == null) return "";
+		String registryName = GameData.getItemRegistry().getNameForObject(stack.getItem());
+		if (registryName == null) return "";
+		int separator = registryName.indexOf(':');
+		return separator < 1 ? "" : registryName.substring(0, separator).toLowerCase(Locale.ROOT);
+	}
+
 	/** Все варианты предмета для ore dictionary записи. */
 	private static ItemStack[] oreVariants(OreStack ore) {
-		java.util.ArrayList<ItemStack> ores = OreDictionary.getOres(ore.oreString);
+		ArrayList<ItemStack> ores = prioritisedOres(ore.oreString);
 		ItemStack[] arr = new ItemStack[ores.size()];
 		for (int i = 0; i < ores.size(); i++) {
-			arr[i] = new ItemStack(ores.get(i).getItem(), ore.stackSize, ores.get(i).getItemDamage());
+			if (ores.get(i) == null) continue;
+			arr[i] = ores.get(i).copy();
+			arr[i].stackSize = ore.stackSize;
 		}
 		return arr;
 	}
@@ -770,12 +817,14 @@ public abstract class NCRecipeHelper {
 				stack[i] = (ItemStack) object[i];
 			} else if (object[i] instanceof ItemStack[]) {
 				stack[i] = (ItemStack[])object[i];
-			}else if (object[i] instanceof OreStack) {
-				ArrayList<ItemStack> ore = OreDictionary.getOres(((OreStack) object[i]).oreString);
+			} else if (object[i] instanceof OreStack) {
+				OreStack oreStack = (OreStack) object[i];
+				ArrayList<ItemStack> ore = prioritisedOres(oreStack.oreString);
 				ItemStack[] ores = new ItemStack[ore.size()];
 				for (int o = 0; o < ore.size(); o++) {
-					ores[o] = new ItemStack(ore.get(o).getItem(),
-							((OreStack) object[i]).stackSize, ore.get(o).getItemDamage());
+					if (ore.get(o) == null) continue;
+					ores[o] = ore.get(o).copy();
+					ores[o].stackSize = oreStack.stackSize;
 				}
 				stack[i] = ores;
 			}

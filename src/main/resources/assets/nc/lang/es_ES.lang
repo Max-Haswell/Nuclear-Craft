@@ -413,6 +413,7 @@ nc.tooltip.solid_fission.no=No
 gui.solid_fission.cells=Celdas
 gui.solid_fission.critical=Críticas
 gui.solid_fission.flux=Flujo de neutrones
+gui.solid_fission.flux_short=F
 gui.solid_fission.sources=Fuentes
 gui.solid_fission.reflectors=Reflectores
 gui.solid_fission.heat=Calor

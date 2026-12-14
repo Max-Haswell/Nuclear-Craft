@@ -695,6 +695,7 @@ nc.tooltip.solid_fission.no=Não
 gui.solid_fission.cells=Células
 gui.solid_fission.critical=Críticas
 gui.solid_fission.flux=Fluxo de nêutrons
+gui.solid_fission.flux_short=F
 gui.solid_fission.sources=Fontes
 gui.solid_fission.reflectors=Refletores
 gui.solid_fission.heat=Calor

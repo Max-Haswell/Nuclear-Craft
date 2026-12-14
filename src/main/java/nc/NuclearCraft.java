@@ -289,6 +289,11 @@ public class NuclearCraft {
 	public static boolean defaultProcessorRecipesGlobal;
 	public static boolean defaultEnricherRecipes;
 	public static boolean defaultExtractorRecipes;
+	/** Prefer concrete Ore Dictionary stacks from these mod IDs when building recipes. */
+	public static boolean oreDictPriorityEnabled = true;
+	public static String[] oreDictPriority = new String[] {"minecraft", "thermalfoundation", "techreborn", "nuclearcraft",
+		"qmd", "trinity", "immersiveengineering", "mekanism", "ic2", "appliedenergistics2",
+		"refinedstorage", "actuallyadditions", "libvulpes", "advancedrocketry", "thaumcraft", "biomesoplenty"};
 	public static int ingotFormerSpeed;
 	public static int ingotFormerEfficiency;
 	public static int rockCrusherEfficiency;

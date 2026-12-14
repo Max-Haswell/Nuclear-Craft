@@ -1838,6 +1838,7 @@ nc.tooltip.solid_fission.no=Нет
 gui.solid_fission.cells=Ячейки
 gui.solid_fission.critical=Крит.
 gui.solid_fission.flux=Поток нейтронов
+gui.solid_fission.flux_short=П
 gui.solid_fission.sources=Источники
 gui.solid_fission.reflectors=Отражатели
 gui.solid_fission.heat=Тепло
