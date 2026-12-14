@@ -6,6 +6,7 @@ import static nc.util.InfoNC.text;
 import java.util.List;
 
 import nc.NuclearCraft;
+import nc.crafting.multiblock.PebbleFissionFuelData;
 import nc.crafting.multiblock.SolidFissionRecipes;
 import nc.util.InfoNC;
 import net.minecraft.block.material.Material;
@@ -33,6 +34,8 @@ public class ItemFuel extends ItemMeta {
 	public String[] info(int m) {
 		if (m >= 213 && m <= 218) return new String[] {text("nc.tooltip.fission_pellet.raw")};
 		if (m >= 219 && m <= 224) return new String[] {text("nc.tooltip.fission_pellet.carbide")};
+		PebbleFissionFuelData.FuelInfo pebbleFuel = PebbleFissionFuelData.fuelInfoForItemMeta(m);
+		if (pebbleFuel != null) return pebbleFissionFuelInfo(pebbleFuel);
 		SolidFissionRecipes.FuelInfo solidFuel = SolidFissionRecipes.fuelInfoForItemMeta(m);
 		if (solidFuel != null) return solidFissionFuelInfo(solidFuel);
 		if (m == 0 || m == 6 || m == 11 || m == 17) return fuelInfo(NuclearCraft.baseRFLEU, NuclearCraft.baseFuelLEU, NuclearCraft.baseHeatLEU);
@@ -82,6 +85,20 @@ public class ItemFuel extends ItemMeta {
 			text("nc.tooltip.solid_fission.intrinsic_flux") + ": " + fuel.intrinsicFlux,
 			text("nc.tooltip.solid_fission.decay_factor") + ": " + (Math.round(fuel.decayFactor * 1000D) / 10D) + "%",
 			text("nc.tooltip.solid_fission.self_priming") + ": "
+				+ text(fuel.selfPriming ? "nc.tooltip.solid_fission.yes" : "nc.tooltip.solid_fission.no")
+		};
+	}
+
+	private String[] pebbleFissionFuelInfo(PebbleFissionFuelData.FuelInfo fuel) {
+		return new String[] {
+			text("nc.tooltip.fission_fuel.name") + ": " + new ItemStack(this, 1, fuel.fuelMeta).getDisplayName(),
+			text("nc.tooltip.fission_fuel.burn_time") + ": " + fuel.time + " t",
+			text("nc.tooltip.fission_fuel.heat") + ": " + fuel.heat + " H/t",
+			text("nc.tooltip.fission_fuel.efficiency") + ": " + Math.round(fuel.efficiency * 100D) + "%",
+			text("nc.tooltip.fission_fuel.criticality") + ": " + fuel.criticality,
+			text("nc.tooltip.fission_fuel.intrinsic_flux") + ": " + fuel.intrinsicFlux,
+			text("nc.tooltip.fission_fuel.decay_factor") + ": " + (Math.round(fuel.decayFactor * 1000D) / 10D) + "%",
+			text("nc.tooltip.fission_fuel.self_priming") + ": "
 				+ text(fuel.selfPriming ? "nc.tooltip.solid_fission.yes" : "nc.tooltip.solid_fission.no")
 		};
 	}

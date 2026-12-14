@@ -36,6 +36,18 @@ public class FissionRecipes extends NCRecipeHelper {
 		deplete2("HEC245");
 		deplete2("LEC247");
 		deplete2("HEC247");
+
+		// The legacy reactor supports Bk/Cf oxide, nitride and ZA cells too.
+		// TRISO cells are left to the (not-yet-ported) Pebble Fission reactor.
+		String[] addedFuelBases = {"LEB248", "HEB248", "LECf249", "HECf249", "LECf251", "HECf251"};
+		String[] forms = {"Oxide", "Nitride", "ZA"};
+		for (String fuel : addedFuelBases) {
+			for (String form : forms) depleteCellForm(fuel, form);
+		}
+	}
+
+	private void depleteCellForm(String fuel, String form) {
+		addRecipe(fuel + "Cell" + form, "d" + fuel + "Cell" + form);
 	}
 	
 	public void deplete(String fuel) {

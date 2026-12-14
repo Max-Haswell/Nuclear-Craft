@@ -3372,3 +3372,33 @@ HECf251CarbidePellet.name=HECf-251 Carbide Fuel Pellet
 nc.tooltip.fission_pellet.raw=Feedstock pellet: use an Alloy Furnace to make carbide pellets before TRISO assembly.
 nc.tooltip.fission_pellet.carbide=Feed in an Assembler with graphite, pyrolytic carbon and silicon carbide to make TRISO fuel.
 pyrolyticCarbon.name=Pyrolytic Carbon
+
+# Legacy fission fuel names for the added Bk/Cf compound cells
+gui.LEB248Oxide=LEB-248 Oxide
+gui.HEB248Oxide=HEB-248 Oxide
+gui.LECf249Oxide=LECf-249 Oxide
+gui.HECf249Oxide=HECf-249 Oxide
+gui.LECf251Oxide=LECf-251 Oxide
+gui.HECf251Oxide=HECf-251 Oxide
+gui.LEB248Nitride=LEB-248 Nitride
+gui.HEB248Nitride=HEB-248 Nitride
+gui.LECf249Nitride=LECf-249 Nitride
+gui.HECf249Nitride=HECf-249 Nitride
+gui.LECf251Nitride=LECf-251 Nitride
+gui.HECf251Nitride=HECf-251 Nitride
+gui.LEB248ZA=LEB-248 Zirconium Alloy
+gui.HEB248ZA=HEB-248 Zirconium Alloy
+gui.LECf249ZA=LECf-249 Zirconium Alloy
+gui.HECf249ZA=HECf-249 Zirconium Alloy
+gui.LECf251ZA=LECf-251 Zirconium Alloy
+gui.HECf251ZA=HECf-251 Zirconium Alloy
+
+# Upstream Pebble Fission fuel statistics
+nc.tooltip.fission_fuel.name=Fission fuel
+nc.tooltip.fission_fuel.burn_time=Fuel lifetime
+nc.tooltip.fission_fuel.heat=Heat generation
+nc.tooltip.fission_fuel.efficiency=Efficiency
+nc.tooltip.fission_fuel.criticality=Criticality threshold
+nc.tooltip.fission_fuel.intrinsic_flux=Intrinsic neutron flux
+nc.tooltip.fission_fuel.decay_factor=Decay factor
+nc.tooltip.fission_fuel.self_priming=Self-priming

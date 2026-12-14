@@ -3378,3 +3378,33 @@ HECf251CarbidePellet.name=Карбидная топливная гранула H
 nc.tooltip.fission_pellet.raw=Промежуточная гранула: превратите её в карбидную в сплавной печи перед сборкой TRISO.
 nc.tooltip.fission_pellet.carbide=Поместите в Сборщик с графитом, пироуглеродом и карбидом кремния, чтобы получить топливо TRISO.
 pyrolyticCarbon.name=Пироуглерод
+
+# Названия новых Bk/Cf-соединений в старых реакторах деления
+gui.LEB248Oxide=Оксид LEB-248
+gui.HEB248Oxide=Оксид HEB-248
+gui.LECf249Oxide=Оксид LECf-249
+gui.HECf249Oxide=Оксид HECf-249
+gui.LECf251Oxide=Оксид LECf-251
+gui.HECf251Oxide=Оксид HECf-251
+gui.LEB248Nitride=Нитрид LEB-248
+gui.HEB248Nitride=Нитрид HEB-248
+gui.LECf249Nitride=Нитрид LECf-249
+gui.HECf249Nitride=Нитрид HECf-249
+gui.LECf251Nitride=Нитрид LECf-251
+gui.HECf251Nitride=Нитрид HECf-251
+gui.LEB248ZA=Циркониевый сплав LEB-248
+gui.HEB248ZA=Циркониевый сплав HEB-248
+gui.LECf249ZA=Циркониевый сплав LECf-249
+gui.HECf249ZA=Циркониевый сплав HECf-249
+gui.LECf251ZA=Циркониевый сплав LECf-251
+gui.HECf251ZA=Циркониевый сплав HECf-251
+
+# Параметры топлива Pebble Fission из NuclearCraft 2.19d
+nc.tooltip.fission_fuel.name=Топливо деления
+nc.tooltip.fission_fuel.burn_time=Время работы топлива
+nc.tooltip.fission_fuel.heat=Тепловыделение
+nc.tooltip.fission_fuel.efficiency=Эффективность
+nc.tooltip.fission_fuel.criticality=Порог критичности
+nc.tooltip.fission_fuel.intrinsic_flux=Внутренний нейтронный поток
+nc.tooltip.fission_fuel.decay_factor=Коэффициент распада
+nc.tooltip.fission_fuel.self_priming=Самозапуск

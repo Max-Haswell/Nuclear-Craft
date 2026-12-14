@@ -7,22 +7,76 @@ import nc.NuclearCraft;
  *
  * Раньше в обычном и паровом реакторах лежали две одинаковые цепочки
  * «if (fueltype == N) { baseRF = NuclearCraft.baseRF...; baseFuel = ...; baseHeat = ...; }»
- * по сорок типов топлива. Таблица вынесена сюда, а значения по-прежнему
- * берутся из конфига при каждом обращении.
+ * по сорок типов топлива. Новые типы добавляются в конец таблицы, чтобы не менять
+ * старые NBT-индексы; значения параметров берутся из конфига при каждом обращении.
  */
 public final class ReactorFuels {
 	
 	private ReactorFuels() {}
 	
-	/** Набор настроек для типа топлива (индекс — значение fueltype). */
+	/** Cell and display-name tables share the stable legacy fueltype order. */
+	public static final String[] CELL_TYPES = new String[] {
+		"LEU235Cell", "HEU235Cell", "LEP239Cell", "HEP239Cell",
+		"MOX239Cell", "TBUCell", "LEU233Cell", "HEU233Cell",
+		"LEP241Cell", "HEP241Cell", "MOX241Cell", "LEU235CellOxide",
+		"HEU235CellOxide", "LEP239CellOxide", "HEP239CellOxide", "LEU233CellOxide",
+		"HEU233CellOxide", "LEP241CellOxide", "HEP241CellOxide", "LEN236Cell",
+		"HEN236Cell", "LEA242Cell", "HEA242Cell", "LEC243Cell",
+		"HEC243Cell", "LEC245Cell", "HEC245Cell", "LEC247Cell",
+		"HEC247Cell", "LEN236CellOxide", "HEN236CellOxide", "LEA242CellOxide",
+		"HEA242CellOxide", "LEC243CellOxide", "HEC243CellOxide", "LEC245CellOxide",
+		"HEC245CellOxide", "LEC247CellOxide", "HEC247CellOxide", "TBUCellOxide",
+		"LEB248CellOxide", "HEB248CellOxide", "LECf249CellOxide", "HECf249CellOxide",
+		"LECf251CellOxide", "HECf251CellOxide", "LEB248CellNitride", "HEB248CellNitride",
+		"LECf249CellNitride", "HECf249CellNitride", "LECf251CellNitride", "HECf251CellNitride",
+		"LEB248CellZA", "HEB248CellZA", "LECf249CellZA", "HECf249CellZA",
+		"LECf251CellZA", "HECf251CellZA"
+	};
+
+	public static final String[] FUEL_TYPES = new String[] {
+		"LEU", "HEU", "LEP", "HEP",
+		"MOX", "TBU", "LEU", "HEU",
+		"LEP", "HEP", "MOX", "LEU-Ox",
+		"HEU-Ox", "LEP-Ox", "HEP-Ox", "LEU-Ox",
+		"HEU-Ox", "LEP-Ox", "HEP-Ox", "LEN",
+		"HEN", "LEA", "HEA", "LEC",
+		"HEC", "LEC", "HEC", "LEC",
+		"HEC", "LEN-Ox", "HEN-Ox", "LEA-Ox",
+		"HEA-Ox", "LEC-Ox", "HEC-Ox", "LEC-Ox",
+		"HEC-Ox", "LEC-Ox", "HEC-Ox", "TBU-Ox",
+		"LEB248Oxide", "HEB248Oxide", "LECf249Oxide", "HECf249Oxide",
+		"LECf251Oxide", "HECf251Oxide", "LEB248Nitride", "HEB248Nitride",
+		"LECf249Nitride", "HECf249Nitride", "LECf251Nitride", "HECf251Nitride",
+		"LEB248ZA", "HEB248ZA", "LECf249ZA", "HECf249ZA",
+		"LECf251ZA", "HECf251ZA"
+	};
+
+	// Bk/Cf legacy cells use the existing LEC/HEC and LEC-Ox/HEC-Ox config profiles.
 	private static final String[] SET = {
 		null,
-		"LEU", "HEU", "LEP", "HEP", "MOX", "TBU", "LEU", "HEU", "LEP", "HEP",
-		"MOX", "LEUOx", "HEUOx", "LEPOx", "HEPOx", "LEUOx", "HEUOx", "LEPOx", "HEPOx", "LEN",
-		"HEN", "LEA", "HEA", "LEC", "HEC", "LEC", "HEC", "LEC", "HEC", "LENOx",
-		"HENOx", "LEAOx", "HEAOx", "LECOx", "HECOx", "LECOx", "HECOx", "LECOx", "HECOx", "TBUOx"
+		"LEU", "HEU", "LEP", "HEP",
+		"MOX", "TBU", "LEU", "HEU",
+		"LEP", "HEP", "MOX", "LEUOx",
+		"HEUOx", "LEPOx", "HEPOx", "LEUOx",
+		"HEUOx", "LEPOx", "HEPOx", "LEN",
+		"HEN", "LEA", "HEA", "LEC",
+		"HEC", "LEC", "HEC", "LEC",
+		"HEC", "LENOx", "HENOx", "LEAOx",
+		"HEAOx", "LECOx", "HECOx", "LECOx",
+		"HECOx", "LECOx", "HECOx", "TBUOx",
+		"LECOx", "HECOx", "LECOx", "HECOx",
+		"LECOx", "HECOx", "LEC", "HEC",
+		"LEC", "HEC", "LEC", "HEC",
+		"LEC", "HEC", "LEC", "HEC",
+		"LEC", "HEC"
 	};
-	
+
+	static {
+		if (CELL_TYPES.length != FUEL_TYPES.length || SET.length != CELL_TYPES.length + 1) {
+			throw new ExceptionInInitializerError("Legacy fission fuel tables have inconsistent lengths");
+		}
+	}
+
 	/** Набор настроек топлива или null, если тип неизвестен. */
 	public static String set(int fueltype) {
 		return fueltype > 0 && fueltype < SET.length ? SET[fueltype] : null;

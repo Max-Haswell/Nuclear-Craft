@@ -68,61 +68,9 @@ public class TileFissionReactorSteam extends TileSteamProducer {
 		super("fissionSteam", 100000, 2);
 	}
     
-    public static String[] cellTypes = {
-		"LEU235Cell", "HEU235Cell",
-		"LEP239Cell", "HEP239Cell",
-		"MOX239Cell",
-		"TBUCell",
-		"LEU233Cell", "HEU233Cell",
-		"LEP241Cell", "HEP241Cell",
-		"MOX241Cell",
-		
-		"LEU235CellOxide", "HEU235CellOxide",
-		"LEP239CellOxide", "HEP239CellOxide",
-		"LEU233CellOxide", "HEU233CellOxide",
-		"LEP241CellOxide", "HEP241CellOxide",
-		
-		"LEN236Cell", "HEN236Cell",
-		"LEA242Cell", "HEA242Cell",
-		"LEC243Cell", "HEC243Cell",
-		"LEC245Cell", "HEC245Cell",
-		"LEC247Cell", "HEC247Cell",
-		
-		"LEN236CellOxide", "HEN236CellOxide",
-		"LEA242CellOxide", "HEA242CellOxide",
-		"LEC243CellOxide", "HEC243CellOxide",
-		"LEC245CellOxide", "HEC245CellOxide",
-		"LEC247CellOxide", "HEC247CellOxide",
-		"TBUCellOxide"
-	};
+    public static String[] cellTypes = ReactorFuels.CELL_TYPES;
     
-    public static String[] fuelTypes = {
-		"LEU", "HEU",
-		"LEP", "HEP",
-		"MOX",
-		"TBU",
-		"LEU", "HEU",
-		"LEP", "HEP",
-		"MOX",
-		
-		"LEU-Ox", "HEU-Ox",
-		"LEP-Ox", "HEP-Ox",
-		"LEU-Ox", "HEU-Ox",
-		"LEP-Ox", "HEP-Ox",
-		
-		"LEN", "HEN",
-		"LEA", "HEA",
-		"LEC", "HEC",
-		"LEC", "HEC",
-		"LEC", "HEC",
-		
-		"LEN-Ox", "HEN-Ox",
-		"LEA-Ox", "HEA-Ox",
-		"LEC-Ox", "HEC-Ox",
-		"LEC-Ox", "HEC-Ox",
-		"LEC-Ox", "HEC-Ox",
-		"TBU-Ox"
-	};
+    public static String[] fuelTypes = ReactorFuels.FUEL_TYPES;
 
     /** Значения предыдущего тика — чтобы не помечать блок изменённым зря. */
     private long[] dirtyState;
