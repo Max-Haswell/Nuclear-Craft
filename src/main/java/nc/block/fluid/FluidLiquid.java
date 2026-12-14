@@ -16,12 +16,13 @@ import cpw.mods.fml.relauncher.SideOnly;
  * Текстуры лежат в {@code textures/blocks/fluid/}: {@code liquidstill.png} и
  * {@code liquidflow.png} — обычная жидкость, {@code liquidopaquestill.png} и
  * {@code liquidopaqueflow.png} — непрозрачная (расплав, кислота),
- * {@code gas.png} — газ, {@code plasma.png} — плазма.
+ * {@code gas.png} — газ, {@code plasma.png} — плазма, а
+ * {@code steamStill.png}/{@code steamFlowing.png} — паровые жидкости.
  */
 public class FluidLiquid extends Fluid {
 
-	/** Состояние: 0 — жидкость, 1 — непрозрачная жидкость, 2 — газ, 3 — плазма. */
-	public static final int LIQUID = 0, OPAQUE = 1, GAS = 2, PLASMA = 3;
+	/** Состояние: 0 — жидкость, 1 — непрозрачная жидкость, 2 — газ, 3 — плазма, 4 — пар. */
+	public static final int LIQUID = 0, OPAQUE = 1, GAS = 2, PLASMA = 3, STEAM = 4;
 
 	private final int kind;
 
@@ -36,12 +37,13 @@ public class FluidLiquid extends Fluid {
 		setDensity(density);
 		setTemperature(temperature);
 		setViscosity(viscosity);
-		setGaseous(kind == GAS);
+		setGaseous(kind == GAS || kind == STEAM);
 		setUnlocalizedName(name);
 	}
 
 	public FluidLiquid(String name, int kind) {
-		this(name, kind, 0xFFFFFF, kind == GAS ? -20 : 1000, 300, kind == GAS ? 100 : 1000);
+		this(name, kind, 0xFFFFFF, kind == STEAM ? -10 : kind == GAS ? -20 : 1000,
+			kind == STEAM ? 550 : 300, kind == STEAM ? 40 : kind == GAS ? 100 : 1000);
 	}
 
 	/** Имя текстуры без папки: общая для всех жидкостей этого вида. */
@@ -50,6 +52,7 @@ public class FluidLiquid extends Fluid {
 			case OPAQUE: return "fluid/liquidopaquestill";
 			case GAS: return "fluid/gas";
 			case PLASMA: return "fluid/plasma";
+			case STEAM: return "fluid/steamStill";
 			default: return "fluid/liquidstill";
 		}
 	}
@@ -59,6 +62,7 @@ public class FluidLiquid extends Fluid {
 			case OPAQUE: return "fluid/liquidopaqueflow";
 			case GAS: return "fluid/gas";
 			case PLASMA: return "fluid/plasma";
+			case STEAM: return "fluid/steamFlowing";
 			default: return "fluid/liquidflow";
 		}
 	}

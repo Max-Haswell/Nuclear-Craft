@@ -103,7 +103,7 @@ public class TileDenseSteamDecompressor extends TileEntity implements IFluidHand
 	}
 
 	public FluidTankInfo[] getTankInfo(ForgeDirection from) {
-		return new FluidTankInfo[] {this.tank.getInfo()};
+		return new FluidTankInfo[] {this.tank.getInfo(), this.tank2.getInfo()};
 	}
 
 	private void updateFluidState() {

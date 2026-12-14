@@ -42,6 +42,12 @@ public final class ProcessorFluids {
 		add("ice", FluidLiquid.LIQUID, 0xAFF1FF, 1000, 250, 2000);
 		add("slurry_ice", FluidLiquid.LIQUID, 0x7EAEB7, 950, 270, 4000);
 		add("preheated_water", FluidLiquid.LIQUID, 0x1D35F2, 1000, 400, 250);
+		add("condensate_water", FluidLiquid.LIQUID, 0x2F43F4, 1000, 350, 850);
+		// Dedicated steam grades used by the 2.19d heat-exchanger, turbine and condenser chains.
+		add("high_pressure_steam", FluidLiquid.STEAM, 0xBDBDBD, -10, 600, 40);
+		add("exhaust_steam", FluidLiquid.STEAM, 0x7E7E7E, -10, 400, 40);
+		add("low_pressure_steam", FluidLiquid.STEAM, 0xA8A8A8, -10, 550, 40);
+		add("low_quality_steam", FluidLiquid.STEAM, 0x828282, -10, 350, 40);
 		add("emergency_coolant", FluidLiquid.LIQUID, 0x6DD0E7, 2000, 250, 2000);
 		add("emergency_coolant_heated", FluidLiquid.LIQUID, 0xCDBEE7, 2000, 400, 1500, 7);
 		add("ammonia", FluidLiquid.GAS, 0x7AC3A0, -20, 300, 100);
