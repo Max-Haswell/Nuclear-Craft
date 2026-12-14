@@ -126,3 +126,52 @@
 125: Tiny Cf-250 Oxide
 126: Thorium Oxide Ingot
 127: Crushed Thorium Oxide
+128: Beryllium Ingot
+129: Zirconium Ingot
+130: Manganese Ingot
+131: Aluminium Ingot
+132: Beryllium Dust
+133: Zirconium Dust
+134: Manganese Dust
+135: Aluminium Dust
+136: Fluorite Gem
+137: Villiaumite Gem
+138: Carobbiite Gem
+139: Boron Nitride Gem
+140: Boron Arsenide Gem
+141: Silicon Gem
+142: Fluorite Dust
+143: Villiaumite Dust
+144: Carobbiite Dust
+145: Boron Nitride Dust
+146: Arsenic Dust
+147: Sulfur Dust
+148: End Stone Dust
+149: Rhodochrosite Dust
+150: Bk-247
+151: Cf-252
+152: Barite Dust
+153: Nichromite Dust
+154: Dysprholminite Dust
+155: Zirconia Ingot
+156: Palladium Ingot
+157: Tin Oxide Ingot
+158: Nickel Oxide Ingot
+159: Cobalt Oxide Ingot
+160: Ruthenium Oxide Ingot
+161: Iridium Oxide Ingot
+162: Holmium Ingot
+163: Dysprosium Ingot
+164: Gadolinium Ingot
+165: Zirconia Dust
+166: Palladium Dust
+167: Tin Oxide Dust
+168: Nickel Oxide Dust
+169: Cobalt Oxide Dust
+170: Ruthenium Oxide Dust
+171: Iridium Oxide Dust
+172: Holmium Dust
+173: Dysprosium Dust
+174: Gadolinium Dust
+175: Manganese Oxide Ingot
+176: Manganese Dioxide Ingot

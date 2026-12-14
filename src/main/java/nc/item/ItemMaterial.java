@@ -11,8 +11,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ItemMaterial extends ItemMeta {
 	
 	public ItemMaterial() {
-		// Metadata 153-154 add the two gem-dust inputs used by the Enricher.
-		super("materials", "materials", 155);
+		// Metadata 155-176 port the remaining 2.19d ingot and dust variants.
+		super("materials", "materials", 177);
 	}
 	
 	@SuppressWarnings({ "rawtypes" })
@@ -196,6 +196,31 @@ public class ItemMaterial extends ItemMeta {
 	    case 152: return "bariteDust";
 	    case 153: return "nichromiteDust";
 	    case 154: return "dysprholminiteDust";
+	    // Additional IngotType2 ingots from NuclearCraft 2.19d.
+	    case 155: return "zirconiaIngot";
+	    case 156: return "palladiumIngot";
+	    case 157: return "tinOxideIngot";
+	    case 158: return "nickelOxideIngot";
+	    case 159: return "cobaltOxideIngot";
+	    case 160: return "rutheniumOxideIngot";
+	    case 161: return "iridiumOxideIngot";
+	    case 162: return "holmiumIngot";
+	    case 163: return "dysprosiumIngot";
+	    case 164: return "gadoliniumIngot";
+	    // The corresponding dust family.
+	    case 165: return "zirconiaDust";
+	    case 166: return "palladiumDust";
+	    case 167: return "tinOxideDust";
+	    case 168: return "nickelOxideDust";
+	    case 169: return "cobaltOxideDust";
+	    case 170: return "rutheniumOxideDust";
+	    case 171: return "iridiumOxideDust";
+	    case 172: return "holmiumDust";
+	    case 173: return "dysprosiumDust";
+	    case 174: return "gadoliniumDust";
+	    // 2.19d manganese compounds; the existing dusts remain at metadata 74-75.
+	    case 175: return "manganeseOxideIngot";
+	    case 176: return "manganeseDioxideIngot";
 	    default: return super.getUnlocalizedName(stack);
 	    }
 	}

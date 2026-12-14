@@ -10,6 +10,7 @@ The following pixel textures were adapted from the NuclearCraft 1.12.2o source r
 - `src/main/resources/assets/nc/textures/gui/radiationScrubber.png`
 - `src/main/resources/assets/nc/textures/items/materials/153.png` (nichromite dust)
 - `src/main/resources/assets/nc/textures/items/materials/154.png` (dysprholminite dust)
+- `src/main/resources/assets/nc/textures/items/materials/155.png` through `176.png` (2.19d zirconia, palladium, metal-oxide, lanthanide, and manganese-oxide material icons; adapted from upstream commit `cde183144ab6c0bb5f11225bee9f27f3e41daa9e`)
 - `src/main/resources/assets/nc/textures/blocks/decor/glowingMushroomBlockInside.png`
 - `src/main/resources/assets/nc/textures/blocks/decor/glowingMushroomBlockSkin.png`
 - `src/main/resources/assets/nc/textures/blocks/decor/glowingMushroomBlockStem.png`

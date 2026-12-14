@@ -1169,6 +1169,20 @@ public class NuclearCraft {
 		OreDictionary.registerOre("ingotGraphite", new ItemStack(NCItems.material, 1, 76));
 		OreDictionary.registerOre("ingotHardCarbon", new ItemStack(NCItems.material, 1, 78));
 		OreDictionary.registerOre("ingotLithiumManganeseDioxide", new ItemStack(NCItems.material, 1, 80));
+		// Remaining 2.19d ingot variants, including stable decay products and
+		// the oxide outputs used by the Infuser's oxygen recipes.
+		OreDictionary.registerOre("ingotZirconia", new ItemStack(NCItems.material, 1, 155));
+		OreDictionary.registerOre("ingotPalladium", new ItemStack(NCItems.material, 1, 156));
+		OreDictionary.registerOre("ingotTinOxide", new ItemStack(NCItems.material, 1, 157));
+		OreDictionary.registerOre("ingotNickelOxide", new ItemStack(NCItems.material, 1, 158));
+		OreDictionary.registerOre("ingotCobaltOxide", new ItemStack(NCItems.material, 1, 159));
+		OreDictionary.registerOre("ingotRutheniumOxide", new ItemStack(NCItems.material, 1, 160));
+		OreDictionary.registerOre("ingotIridiumOxide", new ItemStack(NCItems.material, 1, 161));
+		OreDictionary.registerOre("ingotHolmium", new ItemStack(NCItems.material, 1, 162));
+		OreDictionary.registerOre("ingotDysprosium", new ItemStack(NCItems.material, 1, 163));
+		OreDictionary.registerOre("ingotGadolinium", new ItemStack(NCItems.material, 1, 164));
+		OreDictionary.registerOre("ingotManganeseOxide", new ItemStack(NCItems.material, 1, 175));
+		OreDictionary.registerOre("ingotManganeseDioxide", new ItemStack(NCItems.material, 1, 176));
 		
 		// Dusts Ore Dictionary
 		OreDictionary.registerOre("dustIron", new ItemStack(NCItems.material, 1, 8));
@@ -1199,6 +1213,17 @@ public class NuclearCraft {
 		OreDictionary.registerOre("dustGraphite", new ItemStack(NCItems.material, 1, 77));
 		OreDictionary.registerOre("dustHardCarbon", new ItemStack(NCItems.material, 1, 79));
 		OreDictionary.registerOre("dustLithiumManganeseDioxide", new ItemStack(NCItems.material, 1, 81));
+		// Dust counterparts of the remaining 2.19d ingots.
+		OreDictionary.registerOre("dustZirconia", new ItemStack(NCItems.material, 1, 165));
+		OreDictionary.registerOre("dustPalladium", new ItemStack(NCItems.material, 1, 166));
+		OreDictionary.registerOre("dustTinOxide", new ItemStack(NCItems.material, 1, 167));
+		OreDictionary.registerOre("dustNickelOxide", new ItemStack(NCItems.material, 1, 168));
+		OreDictionary.registerOre("dustCobaltOxide", new ItemStack(NCItems.material, 1, 169));
+		OreDictionary.registerOre("dustRutheniumOxide", new ItemStack(NCItems.material, 1, 170));
+		OreDictionary.registerOre("dustIridiumOxide", new ItemStack(NCItems.material, 1, 171));
+		OreDictionary.registerOre("dustHolmium", new ItemStack(NCItems.material, 1, 172));
+		OreDictionary.registerOre("dustDysprosium", new ItemStack(NCItems.material, 1, 173));
+		OreDictionary.registerOre("dustGadolinium", new ItemStack(NCItems.material, 1, 174));
 		
 		// Blocks Ore Dictionary
 		OreDictionary.registerOre("blockUranium", new ItemStack(NCBlocks.blockBlock, 1, 4));
