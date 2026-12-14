@@ -1,3 +1,12 @@
+v1.9.236
+
+* NEI дополнен рецептами Radiation Scrubber, Fuel Reprocessor, Decay Pool и
+  multiblock Assembler; для жидкостных и предметных режимов показаны объёмы,
+  побочные продукты и параметры обработки
+* Подключены shapeless-рецепты Heavy Duty Workspace, исправлен overlay Assembler
+  и добавлены отсутствовавшие NEI-категории; все 59 активных вариантов блоков
+  машин скрыты из списка предметов
+
 v1.9.231
 
 * Alloy Furnace переведена на upstream-семейства объёмов: слитки/пыль,

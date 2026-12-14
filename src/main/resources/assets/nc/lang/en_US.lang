@@ -3228,3 +3228,6 @@ item.bucket_holmium.name=Bucket of Molten Holmium
 fluid.dysprosium=Molten Dysprosium
 tile.dysprosiumBlock.name=Molten Dysprosium
 item.bucket_dysprosium.name=Bucket of Molten Dysprosium
+nei.assembler.multiblock.output_scale=Output multiplier
+nei.decayPool.per_cell=per cell
+nei.scrubber.efficiency=efficiency

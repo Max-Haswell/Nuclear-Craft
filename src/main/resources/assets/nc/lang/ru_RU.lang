@@ -3234,3 +3234,6 @@ item.bucket_holmium.name=Ведро расплавленного гольмия
 fluid.dysprosium=Расплавленный диспрозий
 tile.dysprosiumBlock.name=Расплавленный диспрозий
 item.bucket_dysprosium.name=Ведро расплавленного диспрозия
+nei.assembler.multiblock.output_scale=Множитель выхода
+nei.decayPool.per_cell=на ячейку
+nei.scrubber.efficiency=эффективность
