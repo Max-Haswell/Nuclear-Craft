@@ -2,6 +2,8 @@ package nc.tile.multiblock;
 
 import nc.NuclearCraft;
 import nc.block.NCBlocks;
+import nc.crafting.multiblock.ThermalCycleRecipes;
+import nc.crafting.recipe.FluidProcessRecipe;
 import nc.multiblock.MultiblockCubeValidator;
 import net.minecraft.block.Block;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -16,14 +18,13 @@ import net.minecraftforge.fluids.FluidTankInfo;
  *
  * В 2.19d конденсатор собирается из контроллера, стены, стекла, рамы и
  * компьютерного порта, а внутри стоят конденсационные трубы трёх сортов.
- * Рецепт один: отработанный пар превращается в конденсат, причём каждая
- * труба задаёт свою проводимость.
+ * Рецепты преобразуют exhaust steam и low-quality steam в condensate water
+ * партиями 16:1 и 32:1; старые жидкости обычного/плотного пара по-прежнему
+ * возвращают воду в отношении 20:1.
  *
- * Порт переносит это без новых жидкостей: на вход идёт пар (обычный или
- * плотный), на выходе вода. Коэффициент пересчёта взят из апстрима — там на
- * 1000 mB пара приходится 50 mB конденсата, то есть 1/20. Энергии
- * конденсатор даёт меньше теплообменника, зато перерабатывает поток быстрее:
- * теплообменник греет, конденсатор просто возвращает воду в цикл.
+ * Выход сохраняется в отдельном баке, чтобы конденсат можно было забрать
+ * через `IFluidHandler`. Тепловой буфер и выработка RF остаются частью
+ * упрощённой локальной модели мультиблока.
  */
 public class TileCondenser extends TileMultiblockMachine {
 
@@ -38,7 +39,7 @@ public class TileCondenser extends TileMultiblockMachine {
 	 */
 	public static final long HEAT_CAPACITY = 32000L;
 
-	/** Бак конденсата: вода, которую забирают трубы. */
+	/** Выходной бак для воды или зарегистрированного condensate water. */
 	public FluidTank waterTank;
 	/** Сколько пара сконденсировано в прошлом тике, mB. */
 	public int steamUsage;
@@ -140,46 +141,56 @@ public class TileCondenser extends TileMultiblockMachine {
 	}
 
 	public boolean isWorking() {
-		return isComplete() && tank.getFluidAmount() > 0
-			&& waterTank.fill(new FluidStack(FluidRegistry.WATER, 1), false) > 0;
+		if (!isComplete()) return false;
+		FluidProcessRecipe recipe = ThermalCycleRecipes.findCondenserRecipe(tank.getFluid());
+		if (recipe == null) return false;
+		FluidStack[] inputs = recipe.inputs();
+		FluidStack[] outputs = recipe.outputs();
+		if (inputs.length == 0 || outputs.length == 0 || inputs[0] == null || outputs[0] == null) return false;
+		if (tank.getFluidAmount() < inputs[0].amount) return false;
+		return waterTank.fill(new FluidStack(outputs[0].getFluid(), outputs[0].amount), false) >= outputs[0].amount;
 	}
 
 	/**
-	 * Конденсация. Расход пара ограничен объёмом полости: чем больше корпус,
-	 * тем больше труб успевает остудить поток.
+	 * Condense an exact exhaust-steam grade (or legacy steam) after reserving
+	 * enough output space for the full recipe batch.
 	 */
 	protected void tickMachine() {
 		steamUsage = 0;
 		waterOutput = 0;
-		if (!isComplete() || tank.getFluidAmount() <= 0) return;
-		int limit = Math.min(tank.getFluidAmount(), steamPerTick());
-		if (limit <= 0) return;
-		// Reserve condensate space before draining steam. The output is one
-		// mB per 20 mB of steam (rounded down, with a one-mB minimum).
-		int requestedWater = Math.max(1, limit / 20);
-		int acceptedWater = waterTank.fill(new FluidStack(FluidRegistry.WATER, requestedWater), false);
-		if (acceptedWater <= 0) return;
-		if (acceptedWater < requestedWater) {
-			long steamCapacity = ((long) acceptedWater + 1L) * 20L - 1L;
-			limit = (int) Math.min((long) limit, steamCapacity);
-		}
-		if (limit <= 0) return;
-		FluidStack drained = tank.drain(limit, true);
-		if (drained == null || drained.amount <= 0) return;
+		if (!isComplete()) return;
+		FluidProcessRecipe recipe = ThermalCycleRecipes.findCondenserRecipe(tank.getFluid());
+		if (recipe == null) return;
+		FluidStack[] inputs = recipe.inputs();
+		FluidStack[] outputs = recipe.outputs();
+		if (inputs.length == 0 || outputs.length == 0 || inputs[0] == null || outputs[0] == null) return;
+
+		int inputPerBatch = inputs[0].amount;
+		int outputPerBatch = outputs[0].amount;
+		int operations = Math.min(tank.getFluidAmount(), steamPerTick()) / inputPerBatch;
+		if (operations <= 0) return;
+		int accepted = waterTank.fill(new FluidStack(outputs[0].getFluid(), operations * outputPerBatch), false);
+		operations = Math.min(operations, accepted / outputPerBatch);
+		if (operations <= 0) return;
+
+		FluidStack drained = tank.drain(operations * inputPerBatch, true);
+		if (drained == null || drained.amount < inputPerBatch) return;
+		int completedBatches = drained.amount / inputPerBatch;
+		int productAmount = completedBatches * outputPerBatch;
+		if (productAmount <= 0) return;
+		waterOutput = waterTank.fill(new FluidStack(outputs[0].getFluid(), productAmount), true);
+		if (waterOutput <= 0) return;
 		steamUsage = drained.amount;
-		// 1/20 от пара — конденсат, как в рецепте апстрима.
-		waterOutput = Math.max(1, steamUsage / 20);
-		waterOutput = waterTank.fill(new FluidStack(FluidRegistry.WATER, waterOutput), true);
-		// Конденсатор отдаёт немного энергии за перекачку воды.
-		storage.receiveEnergy(steamUsage * 2 * tubeMultiplier() / 100, false);
+		long generated = (long) steamUsage * 2L * tubeMultiplier() / 100L;
+		storage.receiveEnergy((int) Math.min((long) Integer.MAX_VALUE, generated), false);
 	}
 
 	/**
 	 * Принять тепло от соседней турбины.
 	 *
-	 * Конденсатор рассеивает тепло с водой: на каждый милливедр конденсата
-	 * уходит {@link #HEAT_DISSIPATION} единиц тепла. Возвращает, сколько
-	 * тепла удалось принять — турбина снимает ровно это количество.
+	 * Теплоотвод отделён от продуктового бака: он не добавляет воду сверх
+	 * жидкостного рецепта. Возвращает, сколько тепла удалось принять —
+	 * турбина снимает ровно это количество.
 	 */
 	public long acceptHeat(long available) {
 		if (worldObj == null) return 0;
@@ -188,21 +199,18 @@ public class TileCondenser extends TileMultiblockMachine {
 			heatBuffer.setHeatStored(0);
 			return 0;
 		}
+		if (!isComplete()) return 0;
 		// Столько тепла корпус рассеивает за тик: 40 единиц плюс по 4 за
 		// каждый блок конденсационной трубы внутри.
 		long limit = 40L + (long) tubes * 4L;
-		long wanted = Math.min(available, limit);
-		// Тепло уносит конденсат: один милливедр на HEAT_DISSIPATION единиц.
-		int water = (int) Math.ceil((double) wanted / (double) HEAT_DISSIPATION);
-		int accepted = water > 0 ? waterTank.fill(new FluidStack(FluidRegistry.WATER, water), true) : 0;
-		// Если конденсат не помещается, остаток уходит в воздух — вдвое хуже.
-		long dissipated = accepted > 0 ? Math.min(wanted, (long) accepted * HEAT_DISSIPATION) : wanted / 2L;
+		long dissipated = Math.min(available, limit);
 		// Буфер только для интерфейса: сколько тепла прошло за последний тик.
 		heatBuffer.setHeatStored(Math.min(dissipated, heatBuffer.getHeatCapacity()));
 		return dissipated;
 	}
 
-	/** Сколько тепла уносит милливедр конденсата. */
+	/** Legacy value retained for integrations; recipe conversion no longer uses it. */
+	@Deprecated
 	public static final long HEAT_DISSIPATION = 20L;
 
 	/** Отдать конденсат соседям. */
@@ -264,22 +272,30 @@ public class TileCondenser extends TileMultiblockMachine {
 		nbt.setTag("waterTank", water);
 	}
 
-	/** Конденсатор принимает пар и ничего, кроме пара. */
+	/** Конденсатор принимает отработанный пар и legacy steam. */
 	public boolean canFill(ForgeDirection from, Fluid fluid) {
-		return fluid == NuclearCraft.steam || fluid == NuclearCraft.denseSteam
+		return ThermalCycleRecipes.acceptsCondenserInput(fluid)
+			|| fluid == NuclearCraft.steam || fluid == NuclearCraft.denseSteam
 			|| fluid == FluidRegistry.getFluid("steam") || fluid == FluidRegistry.getFluid("denseSteam");
 	}
 
-	/** Наружу пар не отдаём: он конденсируется внутри. */
+	/** Отдать конденсат из выходного бака. */
 	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
-		return null;
+		FluidStack drained = waterTank.drain(maxDrain, doDrain);
+		if (doDrain && drained != null) markDirty();
+		return drained;
 	}
 
 	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
-		return null;
+		if (resource == null || resource.getFluid() == null || waterTank.getFluid() == null
+				|| waterTank.getFluid().getFluid() != resource.getFluid()) return null;
+		FluidStack drained = waterTank.drain(resource.amount, doDrain);
+		if (doDrain && drained != null) markDirty();
+		return drained;
 	}
 
 	public boolean canDrain(ForgeDirection from, Fluid fluid) {
-		return false;
+		return waterTank.getFluid() != null
+			&& (fluid == null || waterTank.getFluid().getFluid() == fluid);
 	}
 }

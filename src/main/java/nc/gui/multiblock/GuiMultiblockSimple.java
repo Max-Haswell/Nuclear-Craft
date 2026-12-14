@@ -11,6 +11,7 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
+import net.minecraftforge.fluids.Fluid;
 
 import java.util.Locale;
 
@@ -30,10 +31,16 @@ public class GuiMultiblockSimple extends GuiContainer {
 	private static final ResourceLocation TEXTURE = new ResourceLocation("nc:textures/gui/multiblockPanel.png");
 
 	private final TileEntity tile;
+	private final ContainerMultiblockSimple container;
 
 	public GuiMultiblockSimple(InventoryPlayer inventory, TileEntity tile) {
-		super(new ContainerMultiblockSimple(inventory));
+		this(tile, new ContainerMultiblockSimple(inventory, tile));
+	}
+
+	private GuiMultiblockSimple(TileEntity tile, ContainerMultiblockSimple container) {
+		super(container);
 		this.tile = tile;
+		this.container = container;
 		this.xSize = 176;
 		this.ySize = 166;
 	}
@@ -81,15 +88,16 @@ public class GuiMultiblockSimple extends GuiContainer {
 		} else if (tile instanceof TileTurbine) {
 			TileTurbine turbine = (TileTurbine) tile;
 			line(turbine.generation + " RF/t, " + turbine.rpm + " " + StatCollector.translateToLocal("gui.rpm"), 20, color);
-			line(StatCollector.translateToLocal("gui.rotor") + ": " + turbine.rotorParts(), 32, color);
-			line(StatCollector.translateToLocal("gui.steamStored") + ": " + turbine.tank.getFluidAmount() + " mB", 44, color);
-			heatLine(turbine, 56);
+			line(StatCollector.translateToLocal("gui.rotor") + ": " + turbine.rotorParts(), 30, color);
+			fluidLine("gui.input", container.inputFluid(), container.inputAmount(), 40, color);
+			fluidLine("gui.output", container.outputFluid(), container.outputAmount(), 50, color);
+			heatLine(turbine, 60);
 		} else if (tile instanceof TileCondenser) {
 			TileCondenser condenser = (TileCondenser) tile;
-			line(StatCollector.translateToLocal("gui.steamStored") + ": " + condenser.tank.getFluidAmount() + " mB", 20, color);
+			fluidLine("gui.input", container.inputFluid(), container.inputAmount(), 20, color);
 			line(StatCollector.translateToLocal("gui.tubes") + ": " + condenser.tubes, 32, color);
 			heatLine(condenser, 44);
-			line(StatCollector.translateToLocal("gui.condensate") + ": " + condenser.waterTank.getFluidAmount() + " mB", 56, color);
+			fluidLine("gui.output", container.outputFluid(), container.outputAmount(), 56, color);
 		} else if (tile instanceof TileMultiblockMachine) {
 			line(((TileMultiblockMachine) tile).storage.getEnergyStored() + " RF", 20, color);
 		}
@@ -103,6 +111,14 @@ public class GuiMultiblockSimple extends GuiContainer {
 
 	private void line(String text, int x, int y, int color) {
 		fontRendererObj.drawString(text, x, y, color);
+	}
+
+	private void fluidLine(String labelKey, Fluid fluid, int amount, int y, int color) {
+		String prefix = StatCollector.translateToLocal(labelKey) + ": ";
+		String suffix = " " + Math.max(0, amount) + " mB";
+		String name = fluid == null ? "—" : fluid.getLocalizedName();
+		int available = xSize - 16 - fontRendererObj.getStringWidth(prefix) - fontRendererObj.getStringWidth(suffix);
+		line(prefix + fontRendererObj.trimStringToWidth(name, Math.max(0, available)) + suffix, 8, y, color);
 	}
 
 	private void heatLine(TileMultiblockMachine machine, int y) {

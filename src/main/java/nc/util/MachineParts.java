@@ -21,8 +21,10 @@ public final class MachineParts {
 
 	/** Default multipliers, ordered as steel, PES and Zirfon diaphragms. */
 	public static final double[] DEFAULT_DIAPHRAGM_EFFICIENCY = {0.8D, 0.9D, 1D};
-	/** Contact factors from upstream, ordered by diaphragm material. */
-	public static final double[] DIAPHRAGM_CONTACT = {1D, 1.5D, 2D};
+	/** Default contact factors from upstream, ordered by diaphragm material. */
+	public static final double[] DEFAULT_DIAPHRAGM_CONTACT_FACTOR = {1D, 1.5D, 2D};
+	/** Compatibility alias for code that reads the upstream defaults. */
+	public static final double[] DIAPHRAGM_CONTACT = DEFAULT_DIAPHRAGM_CONTACT_FACTOR;
 	/** Default sieve efficiencies: steel, PTFE and Hastelloy. */
 	public static final double[] DEFAULT_SIEVE_EFFICIENCY = {0.8D, 0.9D, 1D};
 	/** Default large-electrolyser electrode efficiencies, ordered by block metadata. */
@@ -39,6 +41,7 @@ public final class MachineParts {
 
 	/** Configurable block-part values loaded from the main and fission configs. */
 	public static double[] DIAPHRAGM_EFFICIENCY = DEFAULT_DIAPHRAGM_EFFICIENCY.clone();
+	public static double[] DIAPHRAGM_CONTACT_FACTOR = DEFAULT_DIAPHRAGM_CONTACT_FACTOR.clone();
 	public static double[] SIEVE_EFFICIENCY = DEFAULT_SIEVE_EFFICIENCY.clone();
 	public static double[] CATHODE_EFFICIENCY = DEFAULT_CATHODE_EFFICIENCY.clone();
 	public static double[] ANODE_EFFICIENCY = DEFAULT_ANODE_EFFICIENCY.clone();
@@ -126,6 +129,10 @@ public final class MachineParts {
 
 	public static double diaphragmEfficiency(int index) {
 		return configured(DIAPHRAGM_EFFICIENCY, DEFAULT_DIAPHRAGM_EFFICIENCY, index);
+	}
+
+	public static double diaphragmContactFactor(int index) {
+		return configured(DIAPHRAGM_CONTACT_FACTOR, DEFAULT_DIAPHRAGM_CONTACT_FACTOR, index);
 	}
 
 	public static double sieveEfficiency(int index) {

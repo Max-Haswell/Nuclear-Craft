@@ -18,6 +18,15 @@ import net.minecraftforge.fluids.FluidStack;
 
 /** Fluids needed by the upstream chemical, electrolysis, salt-mixing and separation chains. */
 public final class ProcessorFluids {
+	/** Gas-coolant variants used by the upstream fission, turbine and heat-exchanger recipes. */
+	public static final String[] GAS_COOLANTS = {
+		"oxygen", "hydrogen", "helium", "nitrogen", "fluorine", "methane", "carbon_dioxide", "carbon_monoxide",
+		"ethene", "ethyne", "fluoromethane", "ammonia", "diborane", "sulfur_dioxide", "sulfur_trioxide", "sulfur_hexafluoride"
+	};
+	private static final int[] GAS_COOLANT_COLORS = {
+		0x7E8CC8, 0xB37AC4, 0xC57B81, 0x7CC37B, 0xD3C75D, 0xD9AFB3, 0x5C635A, 0x4C5649,
+		0xFFE4A3, 0xFFE442, 0x424C05, 0x7AC3A0, 0xCC6E8C, 0xC3BC7A, 0xD3AE5D, 0xC6FC46
+	};
 	private static final List<Fluid> BUCKET_FLUIDS = new ArrayList<Fluid>();
 	private static boolean registered;
 	private static boolean bucketsRegistered;
@@ -87,6 +96,11 @@ public final class ProcessorFluids {
 		add("methane", FluidLiquid.GAS, 0xD9AFB3, -20, 300, 100);
 		add("ethyne", FluidLiquid.GAS, 0xFFE442, -20, 300, 100);
 		add("sulfur_hexafluoride", FluidLiquid.GAS, 0xC6FC46, -20, 300, 100);
+		// Upstream gas-cooler/turbine/exchanger cycle: coolant -> hot gas -> exhaust gas.
+		for (int i = 0; i < GAS_COOLANTS.length; i++) {
+			add(GAS_COOLANTS[i] + "_hot", FluidLiquid.GAS, GAS_COOLANT_COLORS[i], -10, 1000, 40);
+			add(GAS_COOLANTS[i] + "_exhaust", FluidLiquid.GAS, GAS_COOLANT_COLORS[i], -10, 800, 40);
+		}
 		add("hydrogen_peroxide", FluidLiquid.LIQUID, 0xE3E7E2, 1000, 300, 1000);
 		add("benzene", FluidLiquid.LIQUID, 0x999999, 800, 300, 800);
 		add("phenol", FluidLiquid.LIQUID, 0xF2F2F2, 1100, 300, 1000);

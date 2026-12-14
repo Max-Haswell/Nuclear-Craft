@@ -7,19 +7,26 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
+import net.minecraftforge.fluids.Fluid;
 
 import org.lwjgl.opengl.GL11;
 
-/** Экран теплообменника с раздельными показателями и свободным местом под текст. */
+/** Heat-exchanger status screen with localized input and product fluids. */
 public class GuiHeatExchanger extends GuiContainer {
 
 	private static final ResourceLocation BACKGROUND = new ResourceLocation("nc:textures/gui/multiblockPanel.png");
 
 	private final TileHeatExchanger entity;
+	private final ContainerHeatExchanger container;
 
 	public GuiHeatExchanger(InventoryPlayer inventoryPlayer, TileHeatExchanger entity) {
-		super(new ContainerHeatExchanger(inventoryPlayer, entity));
+		this(entity, new ContainerHeatExchanger(inventoryPlayer, entity));
+	}
+
+	private GuiHeatExchanger(TileHeatExchanger entity, ContainerHeatExchanger container) {
+		super(container);
 		this.entity = entity;
+		this.container = container;
 		this.xSize = 176;
 		this.ySize = 166;
 	}
@@ -33,21 +40,26 @@ public class GuiHeatExchanger extends GuiContainer {
 			: problemText(entity.problem);
 		fontRendererObj.drawString(title, 8, 6, statusColor);
 
-		// Keep paired values on one row so neither the text nor the gauges cover one another.
-		fontRendererObj.drawString(entity.generation + " RF/t", 8, 20, statusColor);
-		drawRightAligned(StatCollector.translateToLocal("gui.steamStored") + ": " + entity.tank.getFluidAmount()
-			+ " / " + TileHeatExchanger.TANK_CAPACITY + " mB", 148, 20, statusColor);
+		fontRendererObj.drawString(container.lastGeneration + " RF/t", 8, 20, statusColor);
+		drawRightAligned(StatCollector.translateToLocal("gui.heat") + ": " + container.lastHeat + "%", 148, 20,
+			built ? 0xFFAA00 : statusColor);
+		fluidLine("gui.input", container.inputFluid(), container.lastSteam, 32, statusColor);
 
-		fontRendererObj.drawString(entity.storage.getEnergyStored() + " RF", 8, 36, statusColor);
-		drawRightAligned(StatCollector.translateToLocal("gui.condensate") + ": " + entity.waterTank.getFluidAmount()
-			+ " mB", 148, 36, statusColor);
-
-		int heatColor = built ? 0xFFAA00 : statusColor;
-		fontRendererObj.drawString(StatCollector.translateToLocal("gui.heat") + ": " + entity.heatPercent() + "%",
-			8, 52, heatColor);
-		fontRendererObj.drawString(StatCollector.translateToLocal("gui.efficiency") + ": " + entity.efficiencyPercent() + "%",
-			8, 64, heatColor);
+		fontRendererObj.drawString(container.lastEnergy + " RF", 8, 48, statusColor);
+		int efficiency = Math.max(0, 100 - container.lastHeat);
+		drawRightAligned(StatCollector.translateToLocal("gui.efficiency") + ": " + efficiency + "%", 148, 48,
+			built ? 0xFFAA00 : statusColor);
+		fluidLine("gui.output", container.outputFluid(), container.lastCondensate, 60, statusColor);
 		fontRendererObj.drawString(StatCollector.translateToLocal("container.inventory"), 8, 72, 0x404040);
+	}
+
+	private void fluidLine(String labelKey, Fluid fluid, int amount, int y, int color) {
+		String prefix = StatCollector.translateToLocal(labelKey) + ": ";
+		String suffix = " " + Math.max(0, amount) + " mB";
+		String name = fluid == null ? "—" : fluid.getLocalizedName();
+		int available = 140 - fontRendererObj.getStringWidth(prefix) - fontRendererObj.getStringWidth(suffix);
+		String text = prefix + fontRendererObj.trimStringToWidth(name, Math.max(0, available)) + suffix;
+		fontRendererObj.drawString(text, 8, y, color);
 	}
 
 	private void drawRightAligned(String text, int rightX, int y, int color) {
@@ -69,8 +81,8 @@ public class GuiHeatExchanger extends GuiContainer {
 		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 		Minecraft.getMinecraft().getTextureManager().bindTexture(BACKGROUND);
 		drawTexturedModalRect(guiLeft, guiTop, 0, 0, xSize, ySize);
-		drawMeter(154, 20, 7, 44, entity.tank.getFluidAmount(), TileHeatExchanger.TANK_CAPACITY, 0xFF579AD3);
-		drawMeter(164, 20, 7, 44, entity.storage.getEnergyStored(), TileHeatExchanger.CAPACITY, 0xFFFFC04D);
+		drawMeter(154, 20, 7, 44, container.lastSteam, TileHeatExchanger.TANK_CAPACITY, 0xFF579AD3);
+		drawMeter(164, 20, 7, 44, container.lastEnergy, TileHeatExchanger.CAPACITY, 0xFFFFC04D);
 	}
 
 	/** Draw a small vertical fill gauge without relying on unrelated machine-slot artwork. */

@@ -2,19 +2,25 @@ package nc.tile.multiblock;
 
 import nc.NuclearCraft;
 import nc.block.NCBlocks;
+import nc.crafting.multiblock.ThermalCycleRecipes;
+import nc.crafting.recipe.FluidProcessRecipe;
 import nc.multiblock.MultiblockCubeValidator;
 import net.minecraft.block.Block;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidTank;
+import net.minecraftforge.fluids.FluidTankInfo;
 
 /**
  * Турбина — третий мультиблок мода.
  *
- * В 2.19d пар из теплообменника идёт в турбину: патрубок впускает пар внутрь,
- * лопасти превращают его напор в крутящий момент вала, а катушки динамо
- * снимают с вала электричество. Чем больше корпус и чем лучше материал
- * лопастей, тем больше RF снимается с каждого милливедра пара.
+ * Турбина расширяет паровые и горячие газовые теплоносители по каталогу
+ * {@link ThermalCycleRecipes}; продукт расширения хранится отдельно и
+ * передаётся соседним `IFluidHandler`. Лопасти превращают поток в крутящий
+ * момент, а катушки динамо снимают с вала электричество. Чем больше корпус
+ * и лучше материал лопастей, тем больше RF получается из потока.
  *
  * Упрощения порта, не меняющие смысла:
  *  - лопасти и катушки — обычные блоки полости; их количество внутри
@@ -39,6 +45,8 @@ public class TileTurbine extends TileMultiblockMachine {
 	public int generation;
 	/** Скорость вращения, об/мин — только для интерфейса. */
 	public int rpm;
+	/** Exhaust steam/gas produced by the turbine; never mixed with its input. */
+	public final FluidTank exhaustTank = new FluidTank(TANK_CAPACITY);
 
 	private MultiblockCubeValidator.Result structure;
 	private boolean active;
@@ -53,7 +61,10 @@ public class TileTurbine extends TileMultiblockMachine {
 			scanStructure();
 		}
 		super.updateEntity();
-		if (!worldObj.isRemote) coolDown();
+		if (!worldObj.isRemote) {
+			coolDown();
+			pushExhaust();
+		}
 		if (!worldObj.isRemote && active != isWorking()) {
 			active = isWorking();
 			nc.block.multiblock.BlockTurbineMulti.updateBlockState(active, worldObj, xCoord, yCoord, zCoord);
@@ -73,7 +84,14 @@ public class TileTurbine extends TileMultiblockMachine {
 	}
 
 	public boolean isWorking() {
-		return isComplete() && tank.getFluidAmount() > 0 && rotorParts() > 0;
+		if (!isComplete() || rotorParts() <= 0) return false;
+		FluidProcessRecipe recipe = ThermalCycleRecipes.findTurbineRecipe(tank.getFluid());
+		if (recipe == null) return false;
+		FluidStack[] inputs = recipe.inputs();
+		FluidStack[] outputs = recipe.outputs();
+		if (inputs.length == 0 || outputs.length == 0 || inputs[0] == null || outputs[0] == null) return false;
+		if (tank.getFluidAmount() < inputs[0].amount) return false;
+		return exhaustTank.fill(new FluidStack(outputs[0].getFluid(), outputs[0].amount), false) >= outputs[0].amount;
 	}
 
 	/** Полная проверка структуры. */
@@ -169,27 +187,38 @@ public class TileTurbine extends TileMultiblockMachine {
 		generation = 0;
 		steamUsage = 0;
 		rpm = 0;
-		if (!isComplete() || tank.getFluidAmount() <= 0) return;
+		if (!isComplete()) return;
 		int parts = rotorParts();
 		if (parts <= 0) return;
-		int limit = Math.min(tank.getFluidAmount(), steamPerTick());
-		if (limit <= 0) return;
-		net.minecraftforge.fluids.FluidStack drained = tank.drain(limit, true);
-		if (drained == null || drained.amount <= 0) return;
+		FluidProcessRecipe recipe = ThermalCycleRecipes.findTurbineRecipe(tank.getFluid());
+		if (recipe == null) return;
+		FluidStack[] inputs = recipe.inputs();
+		FluidStack[] outputs = recipe.outputs();
+		if (inputs.length == 0 || outputs.length == 0 || inputs[0] == null || outputs[0] == null) return;
+
+		int inputPerBatch = inputs[0].amount;
+		int outputPerBatch = outputs[0].amount;
+		int operations = Math.min(tank.getFluidAmount(), steamPerTick()) / inputPerBatch;
+		if (operations <= 0) return;
+		int accepted = exhaustTank.fill(new FluidStack(outputs[0].getFluid(), operations * outputPerBatch), false);
+		operations = Math.min(operations, accepted / outputPerBatch);
+		if (operations <= 0) return;
+
+		FluidStack drained = tank.drain(operations * inputPerBatch, true);
+		if (drained == null || drained.amount < inputPerBatch) return;
+		int completedBatches = drained.amount / inputPerBatch;
+		int exhaustAmount = completedBatches * outputPerBatch;
+		if (exhaustAmount <= 0 || exhaustTank.fill(new FluidStack(outputs[0].getFluid(), exhaustAmount), true) <= 0) return;
 		steamUsage = drained.amount;
-		// Пар сначала греет контур. Пока контур холодный, вся разница
-		// температур уходит в ротор; по мере нагрева мощность падает до нуля,
-		// поэтому турбине нужен конденсатор или охладитель рядом.
+		// Вращение и мощность сохраняют локальную модель ротора; продукты
+		// расширения теперь следуют точным upstream-отношениям по mB.
 		heatBuffer.addHeat((long) drained.amount * HEAT_PER_MB, false);
 		double efficiency = 1D - heatBuffer.getTemperature();
-		// 6 RF с милливедра на блок ротора, множитель материала лопастей —
-		// 100, 125 и 150 процентов.
 		int tierMultiplier = 100 + bladeTier() * 25;
-		generation = (int) Math.round(drained.amount * parts * tierMultiplier / 100D * efficiency);
-		rpm = (int) Math.round((60 + parts * 5) * efficiency);
+		long generated = Math.max(0L, Math.round(drained.amount * (double) parts * tierMultiplier / 100D * efficiency));
+		generation = (int) Math.min((long) Integer.MAX_VALUE, generated);
+		rpm = (int) Math.max(0L, Math.round((60 + parts * 5) * efficiency));
 		if (generation > 0) storage.receiveEnergy(generation, false);
-		// Мятый пар выходит из турбины: отдаём его в собственный бак, чтобы
-		// трубы могли забрать его на конденсацию.
 	}
 
 	/** Тепло контура в процентах от ёмкости — для интерфейса. */
@@ -222,29 +251,66 @@ public class TileTurbine extends TileMultiblockMachine {
 		heatBuffer.removeHeat(Math.max(1L, heatBuffer.getHeatStored() / 4000L), false);
 	}
 
-	/** Турбина принимает пар — обычный и плотный. */
-	public int fill(ForgeDirection from, net.minecraftforge.fluids.FluidStack resource, boolean doFill) {
-		if (resource == null) return 0;
-		Fluid fluid = resource.getFluid();
-		if (fluid != NuclearCraft.steam && fluid != NuclearCraft.denseSteam
-			&& fluid != FluidRegistry.getFluid("steam") && fluid != FluidRegistry.getFluid("denseSteam")) return 0;
+	/** Push exhaust steam/gas to an adjacent condenser, exchanger or pipe. */
+	private void pushExhaust() {
+		if (exhaustTank.getFluidAmount() <= 0) return;
+		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
+			if (exhaustTank.getFluidAmount() <= 0) return;
+			net.minecraft.tileentity.TileEntity tile = worldObj.getTileEntity(
+				xCoord + side.offsetX, yCoord + side.offsetY, zCoord + side.offsetZ);
+			if (!(tile instanceof net.minecraftforge.fluids.IFluidHandler)) continue;
+			net.minecraftforge.fluids.IFluidHandler handler = (net.minecraftforge.fluids.IFluidHandler) tile;
+			FluidStack offer = exhaustTank.drain(exhaustTank.getFluidAmount(), false);
+			if (offer == null) return;
+			int accepted = handler.fill(side.getOpposite(), offer, true);
+			if (accepted > 0) exhaustTank.drain(accepted, true);
+		}
+	}
+
+	/** The turbine accepts only fluids with a registered expansion recipe. */
+	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
+		if (resource == null || !canFill(from, resource.getFluid())) return 0;
 		return tank.fill(resource, doFill);
 	}
 
 	public boolean canFill(ForgeDirection from, Fluid fluid) {
-		return fluid == NuclearCraft.steam || fluid == NuclearCraft.denseSteam
+		return ThermalCycleRecipes.acceptsTurbineInput(fluid)
+			|| fluid == NuclearCraft.steam || fluid == NuclearCraft.denseSteam
 			|| fluid == FluidRegistry.getFluid("steam") || fluid == FluidRegistry.getFluid("denseSteam");
 	}
 
-	public net.minecraftforge.fluids.FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
-		return null;
+	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
+		FluidStack drained = exhaustTank.drain(maxDrain, doDrain);
+		if (doDrain && drained != null) markDirty();
+		return drained;
 	}
 
-	public net.minecraftforge.fluids.FluidStack drain(ForgeDirection from, net.minecraftforge.fluids.FluidStack resource, boolean doDrain) {
-		return null;
+	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
+		if (resource == null || resource.getFluid() == null || exhaustTank.getFluid() == null
+				|| exhaustTank.getFluid().getFluid() != resource.getFluid()) return null;
+		FluidStack drained = exhaustTank.drain(resource.amount, doDrain);
+		if (doDrain && drained != null) markDirty();
+		return drained;
 	}
 
 	public boolean canDrain(ForgeDirection from, Fluid fluid) {
-		return false;
+		return exhaustTank.getFluid() != null
+			&& (fluid == null || exhaustTank.getFluid().getFluid() == fluid);
+	}
+
+	public FluidTankInfo[] getTankInfo(ForgeDirection from) {
+		return new FluidTankInfo[] {tank.getInfo(), exhaustTank.getInfo()};
+	}
+
+	public void readFromNBT(net.minecraft.nbt.NBTTagCompound nbt) {
+		super.readFromNBT(nbt);
+		exhaustTank.readFromNBT(nbt.getCompoundTag("exhaustTank"));
+	}
+
+	public void writeToNBT(net.minecraft.nbt.NBTTagCompound nbt) {
+		super.writeToNBT(nbt);
+		net.minecraft.nbt.NBTTagCompound exhaust = new net.minecraft.nbt.NBTTagCompound();
+		exhaustTank.writeToNBT(exhaust);
+		nbt.setTag("exhaustTank", exhaust);
 	}
 }

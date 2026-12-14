@@ -229,6 +229,9 @@ public final class NCConfig {
 	nc.util.MachineParts.DIAPHRAGM_EFFICIENCY = partDoubleArray(config, "1.0: RF Machines",
 		"Electrolyser Diaphragm Efficiencies", nc.util.MachineParts.DEFAULT_DIAPHRAGM_EFFICIENCY, 0D, 255D,
 		"Efficiencies by material: sintered steel, polyethersulfone, Zirfon.");
+	nc.util.MachineParts.DIAPHRAGM_CONTACT_FACTOR = partDoubleArray(config, "1.0: RF Machines",
+		"Electrolyser Diaphragm Contact Factors", nc.util.MachineParts.DEFAULT_DIAPHRAGM_CONTACT_FACTOR, 0D, 255D,
+		"Electrode-contact power factors by material: sintered steel, polyethersulfone, Zirfon.");
 	nc.util.MachineParts.SIEVE_EFFICIENCY = partDoubleArray(config, "1.0: RF Machines",
 		"Distiller Sieve Efficiencies", nc.util.MachineParts.DEFAULT_SIEVE_EFFICIENCY, 0D, 255D,
 		"Efficiencies by material: steel, polytetrafluoroethene, Hastelloy.");

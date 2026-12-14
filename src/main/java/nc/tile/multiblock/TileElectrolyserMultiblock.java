@@ -44,6 +44,8 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 	public int anodes;
 	/** Множитель лучшей пары катод+анод, в процентах (для интерфейса). */
 	public int electrodeEfficiencyPercent = 100;
+	/** Normalized upstream diaphragm-contact contribution to RF/t. */
+	private double diaphragmPowerMultiplier = 1D;
 	public int progress;
 	public int processTime = 160;
 	/** Duration of the current operation, including low-fluid-level penalties. */
@@ -142,6 +144,7 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		double electrodesBonus = cathodeEfficiency() * anodeEfficiency();
 		electrodeEfficiencyPercent = (int) Math.round(100D * electrodesBonus);
 		speed *= electrodesBonus;
+		diaphragmPowerMultiplier = contactPowerMultiplier();
 		processTime = nc.util.MachineParts.operationTime(160, speed, 40);
 		operationTime = processTime;
 	}
@@ -195,6 +198,44 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		return counts;
 	}
 
+	/**
+	 * Upstream contact factors add to the electrolyser's power multiplier for
+	 * each diaphragm touching a cathode/anode in the horizontal chamber plane.
+	 * Normalize by electrode count so empty/legacy layouts retain their base RF/t.
+	 */
+	private double contactPowerMultiplier() {
+		if (complete != 1) return 1D;
+		int meta = getBlockMetadata();
+		int electrodeCount = 0;
+		double contactTotal = 0D;
+		int[] dx = {-1, 1, 0, 0};
+		int[] dz = {0, 0, -1, 1};
+		for (int x = 1; x <= x1 - 1; x++) {
+			for (int y = y0 + 1; y <= y1 - 1; y++) {
+				for (int z = z0 + 1; z <= z1 - 1; z++) {
+					Block block = worldBlock(x, y, z, meta);
+					if (block != NCBlocks.electrolyserCathode && block != NCBlocks.electrolyserAnode) continue;
+					electrodeCount++;
+					for (int direction = 0; direction < dx.length; direction++) {
+						int nx = x + dx[direction];
+						int nz = z + dz[direction];
+						if (nx < 1 || nx > x1 - 1 || nz < z0 + 1 || nz > z1 - 1) continue;
+						int diaphragm = nc.util.MachineParts.diaphragmIndex(worldBlock(nx, y, nz, meta));
+						if (diaphragm >= 0) contactTotal += nc.util.MachineParts.diaphragmContactFactor(diaphragm);
+					}
+				}
+			}
+		}
+		return electrodeCount == 0 ? 1D : 1D + contactTotal / electrodeCount;
+	}
+
+	private int energyCost(double multiplier) {
+		double energy = ENERGY_PER_TICK * multiplier;
+		if (Double.isNaN(energy) || energy <= 0D) return 1;
+		if (Double.isInfinite(energy) || energy >= Integer.MAX_VALUE) return Integer.MAX_VALUE;
+		return Math.max(1, (int) Math.ceil(energy));
+	}
+
 	private Block worldBlock(int x, int y, int z, int meta) {
 		return worldObj.getBlock(worldX(x, z, meta), yCoord + y, worldZ(x, z, meta));
 	}
@@ -237,8 +278,9 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		operationTime = processTime;
 		ItemStack[] outputs = ElectrolyserMultiblockRecipes.instance().getOutput(input);
 		if (!hasRecipe(outputs) || !canStore(outputs)) { progress = 0; return; }
-		if (storage.extractEnergy(ENERGY_PER_TICK, true) < ENERGY_PER_TICK) { progress = 0; return; }
-		storage.extractEnergy(ENERGY_PER_TICK, false);
+		int energyPerTick = energyCost(diaphragmPowerMultiplier);
+		if (storage.extractEnergy(energyPerTick, true) < energyPerTick) { progress = 0; return; }
+		storage.extractEnergy(energyPerTick, false);
 		progress++;
 		if (progress >= processTime) {
 			progress = 0;
@@ -265,7 +307,7 @@ public class TileElectrolyserMultiblock extends TileMultiblockMachine implements
 		FluidStack[] products = recipe.outputs();
 		int[] outputSlots = fluidOutputAssignments(products);
 		if (outputSlots == null) { progress = 0; return; }
-		int energyPerTick = (int) Math.max(1D, Math.ceil(ENERGY_PER_TICK * recipe.powerMultiplier() * electrolyteLevel));
+		int energyPerTick = energyCost(recipe.powerMultiplier() * electrolyteLevel * diaphragmPowerMultiplier);
 		if (storage.extractEnergy(energyPerTick, true) < energyPerTick) { progress = 0; return; }
 		storage.extractEnergy(energyPerTick, false);
 		progress++;

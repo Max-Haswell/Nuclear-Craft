@@ -273,7 +273,7 @@ public class GuiHandler implements IGuiHandler {
 				case 32:
 					if(entity instanceof TileHeatExchanger) return new ContainerHeatExchanger(player.inventory, (TileHeatExchanger) entity);
 					if(entity instanceof nc.tile.multiblock.TileTurbine || entity instanceof nc.tile.multiblock.TileSaltFission || entity instanceof TileSolidFission || entity instanceof nc.tile.multiblock.TileCondenser) {
-						return new nc.container.multiblock.ContainerMultiblockSimple(player.inventory);
+						return new nc.container.multiblock.ContainerMultiblockSimple(player.inventory, entity);
 					}
 					if(entity instanceof nc.tile.multiblock.TileDistiller) {
 						return new nc.container.multiblock.ContainerDistiller(player.inventory, (nc.tile.multiblock.TileDistiller) entity);

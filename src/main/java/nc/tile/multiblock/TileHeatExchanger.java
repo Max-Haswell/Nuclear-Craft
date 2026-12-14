@@ -2,24 +2,23 @@ package nc.tile.multiblock;
 
 import nc.NuclearCraft;
 import nc.block.NCBlocks;
+import nc.crafting.multiblock.ThermalCycleRecipes;
+import nc.crafting.recipe.FluidProcessRecipe;
 import nc.multiblock.MultiblockHostAdapter;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
 
 /**
  * Теплообменник — второй мультиблок мода.
  *
- * В 2.19d теплообменник стоит в цепочке охлаждения: пар из реактора входит
- * в корпус и там конденсируется, отдавая тепло, а тепло превращается в RF.
- * У нас пар — настоящий флюид, поэтому схема переносится почти дословно:
- *
- *  - в бак контроллера заливают пар (обычный или плотный из декомпрессора);
- *  - пока структура собрана, пар расходуется и отдаёт тепло в теплоноситель;
- *  - тепло превращается в RF только пока теплоноситель не остыл: чем горячее
- *    контур, тем меньше снимаемая мощность, а перегрев вообще её обнуляет;
- *  - чем больше полость внутри корпуса, тем больше пара теплообменник
- *    успевает сконденсировать, поэтому объём полости — это мощность.
+ * Теплообменник обрабатывает зарегистрированные upstream-пары и газовые
+ * теплоносители по рецептам {@link ThermalCycleRecipes}. В его входной бак
+ * можно подать паровую grade-жидкость, `_hot` или `_exhaust` газ; точный
+ * продукт появляется во втором баке, доступном трубам через `IFluidHandler`.
+ * Старые обычный и плотный пар остаются отдельными совместимыми входами.
+ * Локальная модель теплового буфера и RF-выработки при этом сохраняется.
  *
  * Структура проверяется общим ядром ({@link MultiblockHostAdapter}):
  * корпус из блоков реактора, контроллер — этот блок. От реактора
@@ -41,7 +40,7 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	/** Сколько тепла даёт одно милливедро пара. */
 	public static final long HEAT_PER_MB = 2L;
 	
-	/** Второй бак — конденсат: пар входит, вода выходит. */
+	/** Выходной бак: может содержать паровую grade-жидкость, газ или воду. */
 	public net.minecraftforge.fluids.FluidTank waterTank;
 	
 	/** Сколько пара сконденсировано в прошлом тике, mB. */
@@ -92,10 +91,16 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 		};
 	}
 
-	/** Работает, если структура собрана, есть пар и хватает места для конденсата. */
+	/** Работает, если есть допустимый вход и место для соответствующего продукта. */
 	public boolean isWorking() {
-		return isComplete() && tank.getFluidAmount() > 0
-			&& waterTank.fill(new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, 1), false) > 0;
+		if (!isComplete()) return false;
+		FluidProcessRecipe recipe = ThermalCycleRecipes.findHeatExchangerRecipe(tank.getFluid());
+		if (recipe == null) return false;
+		FluidStack[] inputs = recipe.inputs();
+		FluidStack[] outputs = recipe.outputs();
+		if (inputs.length == 0 || outputs.length == 0 || inputs[0] == null || outputs[0] == null) return false;
+		if (tank.getFluidAmount() < inputs[0].amount) return false;
+		return waterTank.fill(new FluidStack(outputs[0].getFluid(), outputs[0].amount), false) >= outputs[0].amount;
 	}
 	
 	/** Полная проверка структуры мультиблока. */
@@ -118,37 +123,44 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	}
 	
 	/**
-	 * Конденсация пара. Объём полости задаёт предел: маленький корпус
-	 * физически не успевает забрать тепло из большого потока.
+	 * Process one exact steam-grade or gas-coolant conversion. The recipe's
+	 * input/output ratio is reserved before draining, so a full output tank
+	 * never consumes a partial batch.
 	 */
 	protected void tickMachine() {
 		generation = 0;
 		steamUsage = 0;
 		removableHeat = 0L;
-		if (!isComplete() || tank.getFluidAmount() <= 0) return;
-		int limit = Math.min(tank.getFluidAmount(), steamPerTick());
-		if (limit <= 0) return;
-		// Do not consume steam unless the matching amount of condensate fits.
-		// Simulating the fill also rejects a stale/non-water output tank safely.
-		limit = Math.min(limit, waterTank.fill(
-			new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, limit), false));
-		if (limit <= 0) return;
-		net.minecraftforge.fluids.FluidStack drained = tank.drain(limit, true);
-		if (drained == null || drained.amount <= 0) return;
+		if (!isComplete()) return;
+		FluidProcessRecipe recipe = ThermalCycleRecipes.findHeatExchangerRecipe(tank.getFluid());
+		if (recipe == null) return;
+		FluidStack[] inputs = recipe.inputs();
+		FluidStack[] outputs = recipe.outputs();
+		if (inputs.length == 0 || outputs.length == 0 || inputs[0] == null || outputs[0] == null) return;
+
+		int inputPerBatch = inputs[0].amount;
+		int outputPerBatch = outputs[0].amount;
+		int operations = Math.min(tank.getFluidAmount(), steamPerTick()) / inputPerBatch;
+		if (operations <= 0) return;
+		int accepted = waterTank.fill(new FluidStack(outputs[0].getFluid(), operations * outputPerBatch), false);
+		operations = Math.min(operations, accepted / outputPerBatch);
+		if (operations <= 0) return;
+
+		FluidStack drained = tank.drain(operations * inputPerBatch, true);
+		if (drained == null || drained.amount < inputPerBatch) return;
+		int completedBatches = drained.amount / inputPerBatch;
+		int productAmount = completedBatches * outputPerBatch;
+		if (productAmount <= 0) return;
+		int produced = waterTank.fill(new FluidStack(outputs[0].getFluid(), productAmount), true);
+		if (produced <= 0) return;
 		steamUsage = drained.amount;
-		// Пар отдаёт тепло контуру. Нагретый контур вырабатывает меньше:
-		// КПД падает линейно до нуля у предела ёмкости — это перенос
-		// апстримной зависимости мощности от температуры теплоносителя.
+		// The port keeps its thermal-buffer/RF behavior while using the real
+		// upstream fluid ratios for pressure steam and hot/exhaust gas coolants.
 		removableHeat = heatBuffer.addHeat((long) drained.amount * HEAT_PER_MB, false);
 		double efficiency = 1D - heatBuffer.getTemperature();
-		// 4 RF с милливедра при холодном контуре; теплообменник выгоднее
-		// паровой турбины по топливу, но требует собранного корпуса.
-		generation = (int) Math.round(drained.amount * 4D * tubeMultiplier() / 100D * efficiency);
+		generation = (int) Math.min(Integer.MAX_VALUE,
+			Math.max(0L, Math.round(drained.amount * 4D * tubeMultiplier() / 100D * efficiency)));
 		if (generation > 0) storage.receiveEnergy(generation, false);
-		// Сконденсированный пар становится водой: та же тысяча милливедер,
-		// что вошла паром, выходит конденсатом.
-		waterTank.fill(new net.minecraftforge.fluids.FluidStack(
-			net.minecraftforge.fluids.FluidRegistry.WATER, drained.amount), true);
 	}
 	
 	/** Отдать конденсат соседним трубам и бакам. */
@@ -313,20 +325,28 @@ public class TileHeatExchanger extends TileMultiblockMachine {
 	}
 	
 	public boolean canFill(ForgeDirection from, Fluid fluid) {
-		return fluid == NuclearCraft.steam || fluid == NuclearCraft.denseSteam
+		return ThermalCycleRecipes.acceptsHeatExchangerInput(fluid)
+			|| fluid == NuclearCraft.steam || fluid == NuclearCraft.denseSteam
 			|| fluid == FluidRegistry.getFluid("steam") || fluid == FluidRegistry.getFluid("denseSteam");
 	}
-	
-	/** Отработанный пар наружу не отдаём: он конденсируется внутри. */
-	public net.minecraftforge.fluids.FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
-		return null;
+
+	/** Отдать наружу жидкость, произведённую во втором баке. */
+	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
+		FluidStack drained = waterTank.drain(maxDrain, doDrain);
+		if (doDrain && drained != null) markDirty();
+		return drained;
 	}
-	
-	public net.minecraftforge.fluids.FluidStack drain(ForgeDirection from, net.minecraftforge.fluids.FluidStack resource, boolean doDrain) {
-		return null;
+
+	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
+		if (resource == null || resource.getFluid() == null || waterTank.getFluid() == null
+				|| waterTank.getFluid().getFluid() != resource.getFluid()) return null;
+		FluidStack drained = waterTank.drain(resource.amount, doDrain);
+		if (doDrain && drained != null) markDirty();
+		return drained;
 	}
-	
+
 	public boolean canDrain(ForgeDirection from, Fluid fluid) {
-		return false;
+		return waterTank.getFluid() != null
+			&& (fluid == null || waterTank.getFluid().getFluid() == fluid);
 	}
 }
