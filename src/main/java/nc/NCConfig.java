@@ -361,7 +361,7 @@ public final class NCConfig {
 		"Active radiation per tick for LEB248, HEB248, LECf249, HECf249, LECf251 and HECf251 TRISO.");
 	NuclearCraft.pebbleFissionCoolerCoolingRates = partIntArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Gas Cooler Cooling Rates",
 		new int[] {60, 110, 125, 115, 75, 100, 120, 105, 85, 80, 65, 95, 70, 50, 55, 90}, 0, 32767,
-		"Maximum coolant processing rate (mB/t) per Pebble gas cooler for oxygen, hydrogen, helium, nitrogen, fluorine, methane, carbon dioxide, carbon monoxide, ethene, ethyne, fluoromethane, ammonia, diborane, sulfur dioxide, sulfur trioxide and sulfur hexafluoride.");
+		"Maximum input coolant rate (mB/t) per Pebble gas cooler for oxygen, hydrogen, helium, nitrogen, fluorine, methane, carbon dioxide, carbon monoxide, ethene, ethyne, fluoromethane, ammonia, diborane, sulfur dioxide, sulfur trioxide and sulfur hexafluoride.");
 	nc.util.MachineParts.FISSION_MODERATOR_FLUX = partIntArray(fissionConfig, "6: Solid Fuel Fission",
 		"Solid Fission Moderator Flux Factors", nc.util.MachineParts.DEFAULT_FISSION_MODERATOR_FLUX, 0, 32767,
 		"Flux contribution by moderator: graphite, beryllium, heavy water.");

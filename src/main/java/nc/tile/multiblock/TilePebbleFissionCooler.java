@@ -46,7 +46,9 @@ public class TilePebbleFissionCooler extends TileEntity implements IFluidHandler
 		int inputPerBatch = inputs[0].amount;
 		int outputPerBatch = outputs[0].amount;
 		int heatLimitedOutput = (int) Math.min(Integer.MAX_VALUE, availableHeat / HEAT_PER_MB);
-		int operations = Math.min(stored.amount / inputPerBatch, rate / outputPerBatch);
+		// The configured cooling rate is input coolant mB/t, so scale the
+		// recipe-operation limit by the input size, not the hot-gas output size.
+		int operations = Math.min(stored.amount / inputPerBatch, rate / inputPerBatch);
 		operations = Math.min(operations, heatLimitedOutput / outputPerBatch);
 		operations = Math.min(operations, (outputTank.getCapacity() - outputTank.getFluidAmount()) / outputPerBatch);
 		if (operations <= 0) return 0L;
