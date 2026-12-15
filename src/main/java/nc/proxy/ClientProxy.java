@@ -14,6 +14,7 @@ import nc.model.ModelBrian;
 import nc.model.ModelNuclearMonster;
 import nc.model.ModelPaul;
 import nc.render.ItemRenderFusionReactor;
+import nc.render.ItemRenderPistol;
 import nc.render.ItemRenderFusionReactorSteam;
 import nc.render.ItemRenderNuclearWorkspace;
 import nc.render.ItemRenderTubing1;
@@ -95,6 +96,9 @@ public class ClientProxy extends CommonProxy {
 	}
 
 public void registerRenderThings() {
+		// Pistol: adjust only its first-person pose; other render types use vanilla.
+		MinecraftForgeClient.registerItemRenderer(NCItems.pistol, new ItemRenderPistol());
+
 		//Nuclear Workspace
 		TileEntitySpecialRenderer render = new RenderNuclearWorkspace();
 		ClientRegistry.bindTileEntitySpecialRenderer(TileNuclearWorkspace.class, render);
