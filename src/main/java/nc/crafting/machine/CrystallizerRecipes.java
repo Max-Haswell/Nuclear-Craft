@@ -6,6 +6,7 @@ import java.util.List;
 
 import nc.crafting.NCRecipeHelper;
 import nc.item.NCItems;
+import nc.radiation.RadiationSources;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -72,6 +73,10 @@ public class CrystallizerRecipes extends NCRecipeHelper {
 		addFluidRecipe("sodium_hydroxide_solution", GEM_VOLUME, "dustSodiumHydroxide", 1, 0.5D, 0.5D);
 		addFluidRecipe("potassium_hydroxide_solution", GEM_VOLUME, "dustPotassiumHydroxide", 1, 0.5D, 0.5D);
 		addFluidRecipe("borax_solution", GEM_VOLUME, "dustBorax", 1, 0.5D, 0.5D);
+		// Upstream assigns this recipe one quarter of the Cs-137 source. Use the
+		// 1.7.10 port's equivalent rate so the active Crystallizer emits radiation.
+		addFluidRecipe("irradiated_borax_solution", GEM_VOLUME, "dustBorax", 1,
+			0.5D, 0.5D, RadiationSources.ofOre("dustIrradiatedBorax"));
 		addFluidRecipe("ammonium_sulfate_solution", GEM_VOLUME, "dustAmmoniumSulfate", 1, 1D, 1D);
 		addFluidRecipe("ammonium_bisulfate_solution", GEM_VOLUME, "dustAmmoniumBisulfate", 1, 1D, 1D);
 		addFluidRecipe("ammonium_persulfate_solution", GEM_VOLUME, "dustAmmoniumPersulfate", 1, 1D, 1D);
@@ -80,22 +85,26 @@ public class CrystallizerRecipes extends NCRecipeHelper {
 		addFluidRecipe("potassium_hydroquinone_solution", GEM_VOLUME, "dustPotassiumHydroquinone", 1, 1D, 1D);
 		addFluidRecipe("dysprholminite_water", GEM_VOLUME, "dustDysprholminite", 1, 1D, 1D);
 
-		// The upstream irradiated-borax recipe also applies a radiation dose.
-		// This legacy processor has no per-recipe radiation API, so it is omitted
-		// rather than silently removing that effect.
 		addFluidRecipe("sic_vapor", INGOT_VOLUME, "fiberSiliconCarbide", 1, 2D, 2D);
 		addFluidRecipe("orthosilicic_acid", BUCKET_VOLUME, "dustSilica", 1, 1D, 1D);
 	}
 
 	private void addFluidRecipe(String fluidName, int inputAmount, String outputOre, int outputAmount,
 			double timeMultiplier, double powerMultiplier) {
+		addFluidRecipe(fluidName, inputAmount, outputOre, outputAmount,
+			timeMultiplier, powerMultiplier, 0D);
+	}
+
+	private void addFluidRecipe(String fluidName, int inputAmount, String outputOre, int outputAmount,
+			double timeMultiplier, double powerMultiplier, double radiation) {
 		Fluid fluid = FluidRegistry.getFluid(fluidName);
 		ArrayList<ItemStack> outputs = OreDictionary.getOres(outputOre);
-		if (fluid == null || inputAmount <= 0 || outputAmount <= 0 || outputs == null || outputs.isEmpty()) return;
+		if (fluid == null || inputAmount <= 0 || outputAmount <= 0 || outputs == null || outputs.isEmpty()
+				|| radiation < 0D || Double.isNaN(radiation) || Double.isInfinite(radiation)) return;
 		ItemStack output = outputs.get(0).copy();
 		output.stackSize = outputAmount;
 		fluidRecipes.add(new FluidRecipe(new FluidStack(fluid, inputAmount), output,
-			timeMultiplier, powerMultiplier));
+			timeMultiplier, powerMultiplier, radiation));
 	}
 
 	/** Nine small particles of one material make a full item. */
@@ -130,18 +139,23 @@ public class CrystallizerRecipes extends NCRecipeHelper {
 		private final ItemStack output;
 		private final double timeMultiplier;
 		private final double powerMultiplier;
+		private final double radiation;
 
-		private FluidRecipe(FluidStack input, ItemStack output, double timeMultiplier, double powerMultiplier) {
+		private FluidRecipe(FluidStack input, ItemStack output, double timeMultiplier,
+				double powerMultiplier, double radiation) {
 			this.input = input.copy();
 			this.output = output.copy();
 			this.timeMultiplier = timeMultiplier;
 			this.powerMultiplier = powerMultiplier;
+			this.radiation = radiation;
 		}
 
 		public FluidStack input() { return input.copy(); }
 		public ItemStack output() { return output.copy(); }
 		public double timeMultiplier() { return timeMultiplier; }
 		public double powerMultiplier() { return powerMultiplier; }
+		/** Radiation emission per active machine tick, in the port's local dose scale. */
+		public double radiation() { return radiation; }
 
 		public boolean matches(FluidStack stack) {
 			return stack != null && input.isFluidEqual(stack) && stack.amount >= input.amount;

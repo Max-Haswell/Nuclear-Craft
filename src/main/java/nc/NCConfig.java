@@ -195,6 +195,8 @@ public final class NCConfig {
 		new String[] {"Mineshaft_0.00005", "Stronghold_0.001", "Fortress_0.0025"},
 		"Радиация структур: имя_доза через запятую. Пример: Stronghold_0.001.\nИмя — как у файла данных структуры: Mineshaft, Stronghold, Fortress, Temple, Village, ScatteredFeature.");
 	NuclearCraft.radiationCheckBlocks = config.getBoolean("Radiation From Blocks", "2.0: Radiation", true, "Учитывать дозу от радиоактивных блоков рядом с игроком");
+	NuclearCraft.radiationCheckTileEntities = config.getBoolean("Radiation From Tile Entities", "2.0: Radiation",
+		NuclearCraft.radiationCheckBlocks, "Учитывать дозу от работающих радиоактивных тайловых сущностей рядом с игроком");
 	NuclearCraft.radiationShieldingItemBlacklist = config.getStringList("Radiation Shielding Item Blacklist", "2.0: Radiation",
 		new String[] {"NuclearCraft:helm_hazmat", "NuclearCraft:chest_hazmat", "NuclearCraft:legs_hazmat", "NuclearCraft:boots_hazmat"},
 		"Броня, которую нельзя обшить экраном: она уже защищает сама (химзащита, чужие скафандры).");

@@ -804,7 +804,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 				&& canRunFuelCell(cell, fuel);
 			onFuelCellActivity(cell, fuel, running);
 			if (running && !(this instanceof TilePebbleFission) && NuclearCraft.radiationEnabled
-					&& NuclearCraft.radiationCheckBlocks) {
+					&& NuclearCraft.radiationCheckTileEntities) {
 				setActiveRadiationSource(cell, fuel.processRadiation());
 			}
 			state.update(fuel.decayFactor, running, decayMechanicsEnabled(), decayBuildUpTime());

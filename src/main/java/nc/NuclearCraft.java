@@ -337,6 +337,8 @@ public class NuclearCraft {
 	public static String[] radiationStructures;
 	/** Учитывать радиоактивные блоки рядом с игроком. */
 	public static boolean radiationCheckBlocks;
+	/** Учитывать активные tile-entity источники радиации рядом с игроком. */
+	public static boolean radiationCheckTileEntities;
 	/** Radiation scrubber mechanics and per-agent recipe tuning from upstream 2.19d. */
 	public static double radiationScrubberFraction = 0.125D;
 	public static int radiationScrubberRadius = 4;

@@ -3392,6 +3392,7 @@ fluid.dysprosium=Расплавленный диспрозий
 tile.dysprosiumBlock.name=Расплавленный диспрозий
 item.bucket_dysprosium.name=Ведро расплавленного диспрозия
 nei.assembler.multiblock.output_scale=Множитель выхода
+nei.crystallizer.radiation=Радиация: %s мкРад/т
 nei.decayPool.per_cell=на ячейку
 nei.scrubber.efficiency=эффективность
 zirconiaIngot.name=Слиток диоксида циркония

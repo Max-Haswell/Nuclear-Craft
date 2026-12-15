@@ -7,6 +7,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import nc.NuclearCraft;
 import nc.block.NCBlocks;
 import nc.block.multiblock.BlockSolidFissionCell;
+import nc.tile.machine.TileCrystallizer;
 import nc.tile.multiblock.TilePebbleFissionChamber;
 import nc.tile.multiblock.TileSolidFission;
 import net.minecraft.entity.player.EntityPlayer;
@@ -110,7 +111,7 @@ public class RadiationHandler {
 	
 	/**
 	 * Фон: загрязнение чанка, добавка измерения и биома плюс радиоактивные
-	 * блоки поблизости.
+	 * блоки и активные тайловые источники поблизости.
 	 *
 	 * Добавки измерения и биома — перенос {@link RadWorlds} и
 	 * {@link RadBiomes} из 2.19d: там радиация задаётся не только аварией, но
@@ -134,8 +135,8 @@ public class RadiationHandler {
 		double worldLimit = RadWorlds.limit(world.provider.dimensionId);
 		if (worldLimit >= 0D) value = Math.min(value, worldLimit);
 		
-		if (!NuclearCraft.radiationCheckBlocks) return value;
-		// Радиоактивные блоки в радиусе пяти блоков вокруг игрока.
+		if (!NuclearCraft.radiationCheckBlocks && !NuclearCraft.radiationCheckTileEntities) return value;
+		// Блоки и активные радиоактивные тайлы в радиусе пяти блоков вокруг игрока.
 		AxisAlignedBB box = AxisAlignedBB.getBoundingBox(
 			player.posX - 5D, player.posY - 5D, player.posZ - 5D,
 			player.posX + 5D, player.posY + 5D, player.posZ + 5D);
@@ -147,14 +148,21 @@ public class RadiationHandler {
 				for (int z = z0; z <= z1; z++) {
 					if (world.isAirBlock(x, y, z)) continue;
 					net.minecraft.block.Block sourceBlock = world.getBlock(x, y, z);
-					double block = RadiationSources.ofBlock(sourceBlock, world.getBlockMetadata(x, y, z));
-					if (sourceBlock instanceof BlockSolidFissionCell) {
-						block += TileSolidFission.activeRadiationAt(world, x, y, z);
-					}
-					if (sourceBlock == NCBlocks.pebbleFissionChamber) {
-						TileEntity tile = world.getTileEntity(x, y, z);
-						if (tile instanceof TilePebbleFissionChamber) {
-							block += ((TilePebbleFissionChamber) tile).activeRadiationLevel();
+					double block = NuclearCraft.radiationCheckBlocks
+						? RadiationSources.ofBlock(sourceBlock, world.getBlockMetadata(x, y, z)) : 0D;
+					if (NuclearCraft.radiationCheckTileEntities) {
+						if (sourceBlock instanceof BlockSolidFissionCell) {
+							block += TileSolidFission.activeRadiationAt(world, x, y, z);
+						}
+						if (sourceBlock == NCBlocks.pebbleFissionChamber
+								|| sourceBlock == NCBlocks.crystallizerIdle
+								|| sourceBlock == NCBlocks.crystallizerActive) {
+							TileEntity tile = world.getTileEntity(x, y, z);
+							if (tile instanceof TilePebbleFissionChamber) {
+								block += ((TilePebbleFissionChamber) tile).activeRadiationLevel();
+							} else if (tile instanceof TileCrystallizer) {
+								block += ((TileCrystallizer) tile).activeRecipeRadiation();
+							}
 						}
 					}
 					if (block <= 0D) continue;

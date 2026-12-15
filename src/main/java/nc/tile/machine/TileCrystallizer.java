@@ -65,6 +65,13 @@ public class TileCrystallizer extends TileMachineBase implements IFluidHandler {
 		return super.canCook();
 	}
 
+	/** Radiation emitted only while the corresponding fluid recipe is running. */
+	public double activeRecipeRadiation() {
+		if (worldObj == null || worldObj.isRemote || !flag) return 0D;
+		FluidRecipe recipe = crystallizerRecipes.findFluidRecipe(inputTank.getFluid());
+		return recipe == null ? 0D : recipe.radiation() * speedUpgrade;
+	}
+
 	private boolean canCookFluidRecipe(FluidRecipe recipe) {
 		ItemStack result = recipe.output();
 		ItemStack stored = slots[inputSize];

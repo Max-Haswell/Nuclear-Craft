@@ -368,7 +368,7 @@ public class TilePebbleFission extends TileSolidFission {
 
 	@Override
 	protected void onFuelCellActivity(int[] cell, SolidFissionRecipes.FuelInfo fuel, boolean running) {
-		if (worldObj == null || !NuclearCraft.radiationEnabled || !NuclearCraft.radiationCheckBlocks) return;
+		if (worldObj == null || !NuclearCraft.radiationEnabled || !NuclearCraft.radiationCheckTileEntities) return;
 		TileEntity tile = worldObj.getTileEntity(cell[0], cell[1], cell[2]);
 		if (!(tile instanceof TilePebbleFissionChamber)) return;
 		double radiation = running && fuel instanceof PebbleFissionFuelData.FuelInfo

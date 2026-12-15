@@ -1,6 +1,7 @@
 package nc.crafting.nei;
 
 import java.awt.Rectangle;
+import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -13,6 +14,7 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.StatCollector;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import codechicken.nei.PositionedStack;
@@ -127,9 +129,14 @@ public class CrystallizerRecipeHandler extends TemplateRecipeHandler {
 		drawProgressBar(74, 23, 176, 14, 24, 16, 40, 0);
 		CrystallizingPair pair = (CrystallizingPair) arecipes.get(recipeIndex);
 		if (pair.fluidRecipe != null) {
-			String amount = pair.fluidRecipe.input().amount + " mB";
 			FontRenderer font = Minecraft.getMinecraft().fontRenderer;
+			String amount = pair.fluidRecipe.input().amount + " mB";
 			font.drawString(amount, 59 - font.getStringWidth(amount) / 2, 56, 4210752);
+			if (pair.fluidRecipe.radiation() > 0D) {
+				String radiation = StatCollector.translateToLocalFormatted("nei.crystallizer.radiation",
+					new DecimalFormat("0.##").format(pair.fluidRecipe.radiation()));
+				font.drawString(radiation, 88 - font.getStringWidth(radiation) / 2, 67, 4210752);
+			}
 		}
 	}
 
