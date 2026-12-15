@@ -385,6 +385,19 @@ public final class NCRegistry {
 		public int boronNitrideHarvestLevel, boronNitrideDurability, boronNitrideSpeed, boronNitrideDamage;
 	}
 	
+	/**
+	 * Register one full bucket with Forge's container registry. ItemBucketNC can
+	 * place its fluid block directly, but without this mapping fluid handlers,
+	 * crafting integrations and bucket-container lookups cannot resolve it.
+	 */
+	private static void registerBucketContainer(Fluid fluid, Item bucket) {
+		if (fluid == null || bucket == null || fluid.getName() == null
+				|| FluidRegistry.getFluid(fluid.getName()) != fluid) return;
+		FluidContainerRegistry.registerFluidContainer(
+			new FluidStack(fluid, FluidContainerRegistry.BUCKET_VOLUME),
+			new ItemStack(bucket), new ItemStack(Items.bucket));
+	}
+
 	/** Всё содержимое мода. Вызывается из {@link NuclearCraft#preInit}. */
 	public static void register(Materials mat) {
 	// Tool Materials
@@ -1266,30 +1279,45 @@ public final class NCRegistry {
 		NCItems.bucketLiquidNitrogen = new ItemBucketNC(NCBlocks.blockLiquidNitrogen).setUnlocalizedName("bucket_liquidNitrogen").setCreativeTab(NuclearCraft.tabNC);
 		GameRegistry.registerItem(NCItems.bucketLiquidNitrogen, "bucket_liquidNitrogen");
 	}
-	FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.corium, FluidContainerRegistry.BUCKET_VOLUME),
-		new ItemStack(NCItems.bucketCorium), new ItemStack(Items.bucket));
-	FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.heavyWater, FluidContainerRegistry.BUCKET_VOLUME),
-		new ItemStack(NCItems.bucketHeavyWater), new ItemStack(Items.bucket));
-	FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.liquidHelium, FluidContainerRegistry.BUCKET_VOLUME),
-		new ItemStack(NCItems.bucketLiquidHelium), new ItemStack(Items.bucket));
-	if (NCItems.bucketLiquidNitrogen != null && NuclearCraft.liquidNitrogen != null) {
-		FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.liquidNitrogen, FluidContainerRegistry.BUCKET_VOLUME),
-			new ItemStack(NCItems.bucketLiquidNitrogen), new ItemStack(Items.bucket));
-	}
+	// Every built-in bucket participates in the same Forge container API;
+	// previously only a few special fluids had a filled/empty mapping.
+	registerBucketContainer(NuclearCraft.acid, NCItems.bucketAcid);
+	registerBucketContainer(NuclearCraft.corrosiveAcid, NCItems.bucketCorrosiveAcid);
+	registerBucketContainer(NuclearCraft.chocolate, NCItems.bucketChocolate);
+	registerBucketContainer(NuclearCraft.unsweetenedChocolate, NCItems.bucketUnsweetenedChocolate);
+	registerBucketContainer(NuclearCraft.coolant, NCItems.bucketCoolant);
+	registerBucketContainer(NuclearCraft.hotCoolant, NCItems.bucketHotCoolant);
+	registerBucketContainer(NuclearCraft.corium, NCItems.bucketCorium);
+	registerBucketContainer(NuclearCraft.cryotheum, NCItems.bucketCryotheum);
+	registerBucketContainer(NuclearCraft.fissionFuel, NCItems.bucketFissionFuel);
+	registerBucketContainer(NuclearCraft.flammable, NCItems.bucketFlammable);
+	registerBucketContainer(NuclearCraft.glowstone, NCItems.bucketGlowstone);
+	registerBucketContainer(NuclearCraft.hotGas, NCItems.bucketHotGas);
+	registerBucketContainer(NuclearCraft.molten, NCItems.bucketMolten);
+	registerBucketContainer(NuclearCraft.saltSolution, NCItems.bucketSaltSolution);
+	registerBucketContainer(NuclearCraft.heavyWater, NCItems.bucketHeavyWater);
+	registerBucketContainer(NuclearCraft.lightWater, NCItems.bucketLightWater);
+	registerBucketContainer(NuclearCraft.semiHeavyWater, NCItems.bucketSemiHeavyWater);
+	registerBucketContainer(NuclearCraft.hydrogenSulfide, NCItems.bucketHydrogenSulfide);
+	registerBucketContainer(NuclearCraft.depletedHydrogenSulfide, NCItems.bucketDepletedHydrogenSulfide);
+	registerBucketContainer(NuclearCraft.sugar, NCItems.bucketSugar);
+	registerBucketContainer(NuclearCraft.sulfuricAcid, NCItems.bucketSulfuricAcid);
+	registerBucketContainer(NuclearCraft.sulfurDioxide, NCItems.bucketSulfurDioxide);
+	registerBucketContainer(NuclearCraft.sulfurTrioxide, NCItems.bucketSulfurTrioxide);
+	registerBucketContainer(NuclearCraft.oleum, NCItems.bucketOleum);
+	registerBucketContainer(NuclearCraft.hydrofluoricAcid, NCItems.bucketHydrofluoricAcid);
+	registerBucketContainer(NuclearCraft.ironSulfate, NCItems.bucketIronSulfate);
+	registerBucketContainer(NuclearCraft.copperSulfate, NCItems.bucketCopperSulfate);
+	registerBucketContainer(NuclearCraft.sodiumSulfate, NCItems.bucketSodiumSulfate);
+	registerBucketContainer(NuclearCraft.potassiumSulfate, NCItems.bucketPotassiumSulfate);
+	registerBucketContainer(NuclearCraft.argon, NCItems.bucketArgon);
+	registerBucketContainer(NuclearCraft.neon, NCItems.bucketNeon);
+	registerBucketContainer(NuclearCraft.helium, NCItems.bucketHelium);
+	registerBucketContainer(NuclearCraft.nitrogen, NCItems.bucketNitrogen);
+	registerBucketContainer(NuclearCraft.liquidHelium, NCItems.bucketLiquidHelium);
+	registerBucketContainer(NuclearCraft.liquidNitrogen, NCItems.bucketLiquidNitrogen);
 	EnricherFluids.registerBuckets();
 	ProcessorFluids.registerBuckets();
-	if (NuclearCraft.helium != null && NCItems.bucketHelium != null) {
-		FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.helium, FluidContainerRegistry.BUCKET_VOLUME),
-			new ItemStack(NCItems.bucketHelium), new ItemStack(Items.bucket));
-	}
-	if (NuclearCraft.nitrogen != null && NCItems.bucketNitrogen != null) {
-		FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.nitrogen, FluidContainerRegistry.BUCKET_VOLUME),
-			new ItemStack(NCItems.bucketNitrogen), new ItemStack(Items.bucket));
-	}
-	FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.sulfurDioxide, FluidContainerRegistry.BUCKET_VOLUME),
-		new ItemStack(NCItems.bucketSulfurDioxide), new ItemStack(Items.bucket));
-	FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.sulfurTrioxide, FluidContainerRegistry.BUCKET_VOLUME),
-		new ItemStack(NCItems.bucketSulfurTrioxide), new ItemStack(Items.bucket));
 	GameRegistry.registerItem(NCItems.lithiumIonCell = new ItemLithiumIonCell(), "lithiumIonCell");
 	GameRegistry.registerItem(NCItems.geiger = new ItemGeigerCounter(), "geiger");
 	GameRegistry.registerItem(NCItems.radX = new ItemRadX(), "radX");
