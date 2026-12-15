@@ -61,10 +61,11 @@ public class BlockPebbleFissionChamber extends BlockContainer {
 			TileEntity tile = world.getTileEntity(x, y, z);
 			if (tile instanceof TilePebbleFissionChamber) {
 				TilePebbleFissionChamber chamber = (TilePebbleFissionChamber) tile;
-				ItemStack stack = chamber.getStackInSlot(0);
-				if (stack != null) {
+				for (int slot = 0; slot < chamber.getSizeInventory(); slot++) {
+					ItemStack stack = chamber.getStackInSlot(slot);
+					if (stack == null) continue;
 					ItemStack drop = stack.copy();
-					chamber.setInventorySlotContents(0, null);
+					chamber.setInventorySlotContents(slot, null);
 					world.spawnEntityInWorld(new EntityItem(world, x + 0.5D, y + 0.5D, z + 0.5D, drop));
 				}
 			}

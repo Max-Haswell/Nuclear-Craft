@@ -5,9 +5,10 @@ import nc.NuclearCraft;
 /**
  * Configurable Bk/Cf TRISO fuel data used by the Pebble Fission reactor.
  *
- * The fuel-item metadata and default statistics follow NuclearCraft 2.19d.
- * The port stores loose TRISO fuel in chamber inventories; the legacy
- * cellMeta remains available for the existing item recipes and tooltips.
+ * The six profile values are checked against later upstream 2o.9.7; the
+ * inspected 2.19d slice contains no Pebble reactor model. This legacy port
+ * stores loose TRISO fuel in chamber inventories; cellMeta remains available
+ * for the existing item recipes and tooltips.
  */
 public final class PebbleFissionFuelData {
 

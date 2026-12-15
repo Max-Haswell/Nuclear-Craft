@@ -3,7 +3,6 @@ package nc.tile.multiblock;
 import nc.crafting.multiblock.PebbleFissionFuelData;
 import nc.crafting.multiblock.PebbleFissionRecipes;
 import nc.item.NCItems;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
@@ -18,6 +17,7 @@ public class TilePebbleFissionChamber extends TileEntity implements IInventory {
 
 	private static final String INVENTORY_NAME = "container.pebble_fission_chamber";
 	private ItemStack fuel;
+	private ItemStack depletedFuel;
 	/** Transient source level while the controller is actively fissioning this chamber. */
 	private double activeRadiation;
 	private long activeRadiationTick = -1L;
@@ -45,20 +45,40 @@ public class TilePebbleFissionChamber extends TileEntity implements IInventory {
 		activeRadiationTick = worldObj == null ? -1L : worldObj.getTotalWorldTime();
 	}
 
-	/** Consume one TRISO item and drop its matching depleted product. */
+	private ItemStack depletedProduct(int depletedMeta) {
+		PebbleFissionFuelData.FuelInfo info = PebbleFissionFuelData.fuelInfoForItemMeta(depletedMeta);
+		if (info == null || info.depletedMeta != depletedMeta) return null;
+		ItemStack product = PebbleFissionRecipes.instance().getOutput(0,
+			new ItemStack(NCItems.fuel, 1, info.fuelMeta));
+		if (product == null) product = new ItemStack(NCItems.fuel, 1, info.depletedMeta);
+		else product = product.copy();
+		return product.stackSize > 0 ? product : null;
+	}
+
+	/** Stop the reactor before a burn if the matching spent fuel cannot fit. */
+	public boolean canStoreDepletedFuel(int depletedMeta) {
+		ItemStack product = depletedProduct(depletedMeta);
+		if (product == null) return false;
+		int limit = Math.min(getInventoryStackLimit(), product.getMaxStackSize());
+		if (depletedFuel == null || depletedFuel.stackSize <= 0) return product.stackSize <= limit;
+		limit = Math.min(limit, depletedFuel.getMaxStackSize());
+		return depletedFuel.isItemEqual(product) && ItemStack.areItemStackTagsEqual(depletedFuel, product)
+			&& depletedFuel.stackSize <= limit - product.stackSize;
+	}
+
+	/** Consume one TRISO item and place its spent product in the chamber output slot. */
 	public boolean consumeFuel(int expectedFuelCode) {
 		if (worldObj == null || worldObj.isRemote) return false;
 		int currentCode = fuelCode();
 		if (currentCode != expectedFuelCode) return currentCode < 0;
 		PebbleFissionFuelData.FuelInfo info = PebbleFissionFuelData.fuelInfo(expectedFuelCode);
 		if (info == null) return true;
+		ItemStack depleted = depletedProduct(info.depletedMeta);
+		if (depleted == null || !canStoreDepletedFuel(info.depletedMeta)) return false;
 
 		fuel.stackSize--;
-		ItemStack depleted = PebbleFissionRecipes.instance().getOutput(0,
-			new ItemStack(NCItems.fuel, 1, info.fuelMeta));
-		if (depleted == null) depleted = new ItemStack(NCItems.fuel, 1, info.depletedMeta);
-		else depleted = depleted.copy();
-		worldObj.spawnEntityInWorld(new EntityItem(worldObj, xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D, depleted));
+		if (depletedFuel == null || depletedFuel.stackSize <= 0) depletedFuel = depleted;
+		else depletedFuel.stackSize += depleted.stackSize;
 		if (fuel.stackSize <= 0) fuel = null;
 		markDirty();
 		worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
@@ -66,21 +86,24 @@ public class TilePebbleFissionChamber extends TileEntity implements IInventory {
 	}
 
 	@Override
-	public int getSizeInventory() { return 1; }
+	public int getSizeInventory() { return 2; }
 
 	@Override
-	public ItemStack getStackInSlot(int slot) { return slot == 0 ? fuel : null; }
+	public ItemStack getStackInSlot(int slot) {
+		return slot == 0 ? fuel : slot == 1 ? depletedFuel : null;
+	}
 
 	@Override
 	public ItemStack decrStackSize(int slot, int amount) {
-		if (slot != 0 || fuel == null || amount <= 0) return null;
+		ItemStack stack = getStackInSlot(slot);
+		if (stack == null || amount <= 0) return null;
 		ItemStack result;
-		if (fuel.stackSize <= amount) {
-			result = fuel;
-			fuel = null;
+		if (stack.stackSize <= amount) {
+			result = stack;
+			setStackInSlot(slot, null);
 		} else {
-			result = fuel.splitStack(amount);
-			if (fuel.stackSize <= 0) fuel = null;
+			result = stack.splitStack(amount);
+			if (stack.stackSize <= 0) setStackInSlot(slot, null);
 		}
 		markDirty();
 		return result;
@@ -88,19 +111,30 @@ public class TilePebbleFissionChamber extends TileEntity implements IInventory {
 
 	@Override
 	public ItemStack getStackInSlotOnClosing(int slot) {
-		if (slot != 0 || fuel == null) return null;
-		ItemStack result = fuel;
-		fuel = null;
-		markDirty();
+		ItemStack result = getStackInSlot(slot);
+		if (result != null) {
+			setStackInSlot(slot, null);
+			markDirty();
+		}
 		return result;
+	}
+
+	private void setStackInSlot(int slot, ItemStack stack) {
+		if (slot == 0) fuel = stack;
+		else if (slot == 1) depletedFuel = stack;
 	}
 
 	@Override
 	public void setInventorySlotContents(int slot, ItemStack stack) {
-		if (slot != 0 || (stack != null && !isItemValidForSlot(slot, stack))) return;
+		if (slot == 0) {
+			if (stack != null && !isItemValidForSlot(slot, stack)) return;
+		} else if (slot == 1) {
+			// The output is extraction-only; only internal burn logic may add to it.
+			if (stack != null) return;
+		} else return;
 		if (stack != null && stack.stackSize <= 0) stack = null;
-		fuel = stack;
-		if (fuel != null && fuel.stackSize > getInventoryStackLimit()) fuel.stackSize = getInventoryStackLimit();
+		setStackInSlot(slot, stack);
+		if (stack != null && stack.stackSize > getInventoryStackLimit()) stack.stackSize = getInventoryStackLimit();
 		markDirty();
 		if (worldObj != null && !worldObj.isRemote) worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
 	}
@@ -136,17 +170,24 @@ public class TilePebbleFissionChamber extends TileEntity implements IInventory {
 	public void readFromNBT(NBTTagCompound nbt) {
 		super.readFromNBT(nbt);
 		fuel = nbt.hasKey("pebbleFuel") ? ItemStack.loadItemStackFromNBT(nbt.getCompoundTag("pebbleFuel")) : null;
+		depletedFuel = nbt.hasKey("pebbleDepletedFuel")
+			? ItemStack.loadItemStackFromNBT(nbt.getCompoundTag("pebbleDepletedFuel")) : null;
 	}
 
 	@Override
 	public void writeToNBT(NBTTagCompound nbt) {
 		super.writeToNBT(nbt);
-		if (fuel != null) {
-			NBTTagCompound fuelTag = new NBTTagCompound();
-			fuel.writeToNBT(fuelTag);
-			nbt.setTag("pebbleFuel", fuelTag);
+		writeStackToNBT(nbt, "pebbleFuel", fuel);
+		writeStackToNBT(nbt, "pebbleDepletedFuel", depletedFuel);
+	}
+
+	private static void writeStackToNBT(NBTTagCompound nbt, String key, ItemStack stack) {
+		if (stack != null) {
+			NBTTagCompound stackTag = new NBTTagCompound();
+			stack.writeToNBT(stackTag);
+			nbt.setTag(key, stackTag);
 		} else {
-			nbt.removeTag("pebbleFuel");
+			nbt.removeTag(key);
 		}
 	}
 

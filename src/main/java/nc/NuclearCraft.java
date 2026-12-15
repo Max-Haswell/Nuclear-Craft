@@ -427,7 +427,7 @@ public class NuclearCraft {
 	public static boolean solidFissionDecayMechanics = false;
 	public static int solidFissionDecayBuildUpTime = 24000;
 
-	// Pebble Fission fuel defaults follow upstream's six Bk/Cf TRISO recipes.
+	// Six-profile Pebble defaults are checked against 2o.9.7; the checked 2.19d slice has no Pebble model.
 	public static int[] pebbleFissionFuelTime = new int[] {2166, 2166, 1066, 1066, 2000, 2000};
 	public static int[] pebbleFissionFuelHeat = new int[] {266, 798, 540, 1620, 288, 864};
 	public static double[] pebbleFissionFuelEfficiency = new double[] {1.65D, 1.70D, 1.75D, 1.80D, 1.80D, 1.85D};

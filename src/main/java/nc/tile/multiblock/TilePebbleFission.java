@@ -1,8 +1,13 @@
 package nc.tile.multiblock;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import nc.NuclearCraft;
 import nc.block.NCBlocks;
@@ -25,7 +30,27 @@ import net.minecraftforge.fluids.IFluidHandler;
 public class TilePebbleFission extends TileSolidFission {
 
 	private final List<TilePebbleFissionCooler> coolers = new ArrayList<TilePebbleFissionCooler>();
+	private final Map<Long, FuelBunch> fuelBunchByCell = new HashMap<Long, FuelBunch>();
+	private final List<FuelBunch> fuelBunches = new ArrayList<FuelBunch>();
 	private int nextCoolerFillIndex;
+
+	private static final int[][] BUNCH_DIRECTIONS = new int[][] {
+		{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}
+	};
+
+	/** Connected fuel chambers, including empty ones, form one pebble-bed bunch. */
+	private static final class FuelBunch {
+		final List<int[]> cells = new ArrayList<int[]>();
+		long openFaces;
+		long flux;
+		long sourceCount;
+		long surfaceFactor = 1L;
+		long bunchingFactor = 1L;
+		int[] seedRepresentative;
+		boolean primed;
+		boolean wasFunctional;
+		boolean functionalThisTick;
+	}
 
 	@Override
 	protected Block idleControllerBlock() { return NCBlocks.pebbleFissionControllerIdle; }
@@ -54,6 +79,277 @@ public class TilePebbleFission extends TileSolidFission {
 		if (block != NCBlocks.pebbleFissionChamber || worldObj == null) return -1;
 		TileEntity tile = worldObj.getTileEntity(x, y, z);
 		return tile instanceof TilePebbleFissionChamber ? ((TilePebbleFissionChamber) tile).fuelCode() : -1;
+	}
+
+	/** Derive bunch geometry from every chamber, including empty or blocked ones. */
+	@Override
+	protected void onFuelCellsRebuilt() {
+		Map<Long, FuelBunch> previousBunchByCell = new HashMap<Long, FuelBunch>(fuelBunchByCell);
+		fuelBunchByCell.clear();
+		fuelBunches.clear();
+
+		List<int[]> chambers = new ArrayList<int[]>();
+		Map<Long, int[]> chambersByPosition = new HashMap<Long, int[]>();
+		if (isComplete() && worldObj != null) {
+			int controllerMeta = getBlockMetadata();
+			for (int x = 1; x < x1; x++) {
+				for (int y = y0 + 1; y < y1; y++) {
+					for (int z = z0 + 1; z < z1; z++) {
+						if (worldBlock(x, y, z, controllerMeta) != NCBlocks.pebbleFissionChamber) continue;
+						int wx = worldX(x, z, controllerMeta), wy = yCoord + y, wz = worldZ(x, z, controllerMeta);
+						TileEntity tile = worldObj.getTileEntity(wx, wy, wz);
+						if (!(tile instanceof TilePebbleFissionChamber)) continue;
+						int code = ((TilePebbleFissionChamber) tile).fuelCode();
+					int[] chamber = new int[] {wx, wy, wz, code, x, y, z};
+						chambers.add(chamber);
+						chambersByPosition.put(Long.valueOf(localKey(x, y, z)), chamber);
+					}
+				}
+			}
+		}
+
+		Set<Long> visited = new HashSet<Long>();
+		for (int[] first : chambers) {
+			long firstKey = localKey(first[4], first[5], first[6]);
+			if (!visited.add(Long.valueOf(firstKey))) continue;
+			FuelBunch bunch = new FuelBunch();
+			ArrayDeque<int[]> pending = new ArrayDeque<int[]>();
+			pending.add(first);
+			while (!pending.isEmpty()) {
+				int[] chamber = pending.removeFirst();
+				bunch.cells.add(chamber);
+				for (int[] direction : BUNCH_DIRECTIONS) {
+					long neighbourKey = localKey(chamber[4] + direction[0], chamber[5] + direction[1], chamber[6] + direction[2]);
+					int[] neighbour = chambersByPosition.get(Long.valueOf(neighbourKey));
+					if (neighbour != null) {
+						if (visited.add(Long.valueOf(neighbourKey))) pending.addLast(neighbour);
+					} else {
+						bunch.openFaces++;
+					}
+				}
+			}
+			if (bunch.openFaces <= 0L) bunch.openFaces = Math.max(6L, 6L * bunch.cells.size());
+			bunch.surfaceFactor = Math.max(1L, bunch.openFaces / 6L);
+			bunch.bunchingFactor = Math.max(1L, 6L * bunch.cells.size() / bunch.openFaces);
+			FuelBunch previous = previousBunchByCell.get(Long.valueOf(firstKey));
+			if (previous != null && !previous.cells.isEmpty() && previous.cells.size() == bunch.cells.size()) {
+				boolean unchanged = true;
+				for (int[] chamber : bunch.cells) {
+					if (previousBunchByCell.get(Long.valueOf(localKey(chamber[4], chamber[5], chamber[6]))) != previous) {
+						unchanged = false;
+						break;
+					}
+				}
+				if (unchanged) {
+					bunch.sourceCount = previous.sourceCount;
+					bunch.primed = previous.primed;
+					bunch.wasFunctional = previous.wasFunctional;
+				}
+			}
+			for (int[] chamber : bunch.cells) {
+				fuelBunchByCell.put(Long.valueOf(localKey(chamber[4], chamber[5], chamber[6])), bunch);
+			}
+			fuelBunches.add(bunch);
+		}
+	}
+
+	private FuelBunch fuelBunch(int[] cell) {
+		return cell == null ? null : fuelBunchByCell.get(Long.valueOf(localKey(cell[4], cell[5], cell[6])));
+	}
+
+	@Override
+	protected boolean canRunFuelCell(int[] cell, SolidFissionRecipes.FuelInfo fuel) {
+		if (!(fuel instanceof PebbleFissionFuelData.FuelInfo) || worldObj == null) return false;
+		TileEntity tile = worldObj.getTileEntity(cell[0], cell[1], cell[2]);
+		if (!(tile instanceof TilePebbleFissionChamber)) return false;
+		TilePebbleFissionChamber chamber = (TilePebbleFissionChamber) tile;
+		return chamber.fuelCode() == cell[3] && chamber.canStoreDepletedFuel(fuel.depletedMeta);
+	}
+
+	private int[] prepareBunchForFlux(FuelBunch bunch) {
+		int[] representative = null;
+		boolean selfPrimingFuelAvailable = false;
+		for (int[] member : bunch.cells) {
+			SolidFissionRecipes.FuelInfo fuel = fuelInfo(member[3]);
+			if (fuel != null && canRunFuelCell(member, fuel)) {
+				if (representative == null) representative = member;
+				selfPrimingFuelAvailable |= fuel.selfPriming;
+			}
+		}
+		if (selfPrimingFuelAvailable) bunch.primed = true;
+		return representative;
+	}
+
+	@Override
+	protected boolean shouldSeedFuelCell(int[] cell, SolidFissionRecipes.FuelInfo fuel) {
+		FuelBunch bunch = fuelBunch(cell);
+		if (bunch == null) return fuel.selfPriming;
+		return bunch.primed && bunch.seedRepresentative != null
+			&& localKey(bunch.seedRepresentative[4], bunch.seedRepresentative[5], bunch.seedRepresentative[6])
+				== localKey(cell[4], cell[5], cell[6]);
+	}
+
+	@Override
+	protected double fuelFloatingPointCriticality(SolidFissionRecipes.FuelInfo fuel, int[] cell, double poison) {
+		if (!(fuel instanceof PebbleFissionFuelData.FuelInfo)) return super.fuelFloatingPointCriticality(fuel, cell, poison);
+		double criticality = Math.max(1, fuel.criticality);
+		if (!decayMechanicsEnabled()) return criticality;
+		double poisonFraction = Double.isNaN(poison) ? 0D : Math.max(0D, poison);
+		return criticality * (1D - fuel.decayFactor + poisonFraction);
+	}
+
+	private static long roundedPositive(double value) {
+		if (Double.isNaN(value) || value <= 0D) return 1L;
+		return Math.max(1L, Math.round(value));
+	}
+
+	@Override
+	protected int fuelCriticality(SolidFissionRecipes.FuelInfo fuel, int[] cell, double poison) {
+		long criticality = roundedPositive(fuelFloatingPointCriticality(fuel, cell, poison));
+		FuelBunch bunch = fuelBunch(cell);
+		long surfaceFactor = bunch == null ? 1L : Math.max(1L, bunch.surfaceFactor);
+		if (criticality > Integer.MAX_VALUE / surfaceFactor) return Integer.MAX_VALUE;
+		return (int) Math.max(1L, criticality * surfaceFactor);
+	}
+
+	@Override
+	protected long fuelSeedFlux(SolidFissionRecipes.FuelInfo fuel, int[] cell, double poison, boolean selfPriming) {
+		if (selfPriming) return 0L;
+		FuelBunch bunch = fuelBunch(cell);
+		if (bunch != null && !bunch.primed) {
+			if (bunch.sourceCount < bunch.surfaceFactor) bunch.sourceCount++;
+			if (bunch.sourceCount >= bunch.surfaceFactor) {
+				bunch.primed = true;
+				bunch.sourceCount = 0L;
+			}
+		}
+		return roundedPositive(fuelFloatingPointCriticality(fuel, cell, poison));
+	}
+
+	@Override
+	protected boolean isFuelPrimed(int[] cell) {
+		FuelBunch bunch = fuelBunch(cell);
+		return bunch != null && bunch.primed;
+	}
+
+	@Override
+	protected boolean isFuelCritical(FluxState result, int index, int[] cell, double poison) {
+		FuelBunch bunch = fuelBunch(cell);
+		return bunch == null ? super.isFuelCritical(result, index, cell, poison)
+			: bunch.flux >= fuelCriticality(result.fuels[index], cell, poison);
+	}
+
+	@Override
+	protected long fuelNeutronLineFlux(SolidFissionRecipes.FuelInfo fuel, int[] cell, double poison) {
+		return Math.max(0L, fuel.intrinsicFlux);
+	}
+
+	@Override
+	protected double fuelHeatLineMultiplier(int lineMultiplier) {
+		return Math.max(0, lineMultiplier);
+	}
+
+	@Override
+	protected void onFluxCalculationStarted() {
+		for (FuelBunch bunch : fuelBunches) {
+			bunch.flux = 0L;
+			bunch.sourceCount = 0L;
+			bunch.primed = bunch.wasFunctional;
+			bunch.seedRepresentative = prepareBunchForFlux(bunch);
+		}
+	}
+
+	@Override
+	protected void onFuelFluxAdded(FluxState result, int index, int[] cell, long addedFlux) {
+		FuelBunch bunch = fuelBunch(cell);
+		if (bunch != null) bunch.flux = addSaturated(bunch.flux, addedFlux);
+	}
+
+	@Override
+	protected boolean isAdditionalFuelFluxSink(Block block, int meta, int x, int y, int z) {
+		return block == NCBlocks.pebbleFissionChamber;
+	}
+
+	@Override
+	protected void onAdditionalFuelFluxAbsorbed(FluxState result, int localX, int localY, int localZ, long addedFlux) {
+		FuelBunch bunch = fuelBunchByCell.get(Long.valueOf(localKey(localX, localY, localZ)));
+		if (bunch != null) bunch.flux = addSaturated(bunch.flux, addedFlux);
+	}
+
+	@Override
+	protected void onFuelSimulationTickStarted() {
+		for (FuelBunch bunch : fuelBunches) bunch.functionalThisTick = false;
+	}
+
+	@Override
+	protected void onFuelCellFunctionalState(int[] cell, SolidFissionRecipes.FuelInfo fuel, boolean functional) {
+		FuelBunch bunch = fuelBunch(cell);
+		if (functional && bunch != null) bunch.functionalThisTick = true;
+	}
+
+	@Override
+	protected void onFuelSimulationTickFinished() {
+		for (FuelBunch bunch : fuelBunches) bunch.wasFunctional = bunch.functionalThisTick;
+	}
+
+	@Override
+	protected void markFuelGroupProducing(FluxState result, int index, int[] cell,
+			Map<Long, Integer> indexByPosition, ArrayDeque<Integer> queue, boolean[] queued) {
+		FuelBunch bunch = fuelBunch(cell);
+		if (bunch == null || !bunch.primed) {
+			super.markFuelGroupProducing(result, index, cell, indexByPosition, queue, queued);
+			return;
+		}
+		for (int[] member : bunch.cells) {
+			Integer memberIndex = indexByPosition.get(Long.valueOf(localKey(member[4], member[5], member[6])));
+			if (memberIndex == null || !result.valid[memberIndex.intValue()]) continue;
+			int i = memberIndex.intValue();
+			result.producing[i] = true;
+			if (queue != null && !result.emitted[i] && !queued[i]) {
+				queue.addLast(Integer.valueOf(i));
+				queued[i] = true;
+			}
+		}
+	}
+
+	@Override
+	protected double fuelHeatMultiplier(int[] cell, SolidFissionRecipes.FuelInfo fuel) {
+		FuelBunch bunch = fuelBunch(cell);
+		return bunch == null ? 1D : bunch.bunchingFactor;
+	}
+
+	@Override
+	protected double fuelModeratorHeatMultiplier(int[] cell, SolidFissionRecipes.FuelInfo fuel) {
+		// Pebble Fission's individual neutron-line count already sets its heat;
+		// adjacent moderators only alter neutron flux and moderator efficiency.
+		return 1D;
+	}
+
+	@Override
+	protected boolean includeFuelInBaseHeating(int[] cell, SolidFissionRecipes.FuelInfo fuel,
+			boolean running, boolean hasDecayHeat) {
+		return running || hasDecayHeat;
+	}
+
+	@Override
+	protected boolean applyFuelDecayHeat(boolean running) { return !running; }
+
+	@Override
+	protected boolean decayHeatContributesToEffectiveHeating(boolean running) { return !running; }
+
+	@Override
+	protected boolean decayHeatContributesToMeanHeatMultiplier(boolean running) { return !running; }
+
+	@Override
+	protected double fuelFluxEfficiency(long flux, double criticality, int[] cell) {
+		FuelBunch bunch = fuelBunch(cell);
+		double normalizedFlux = bunch == null ? flux : (double) bunch.flux / Math.max(1L, bunch.surfaceFactor);
+		double c = Double.isNaN(criticality) || criticality <= 0D ? 1D : criticality;
+		double numerator = 1D + Math.exp(-2D * c);
+		double exponent = 2D * (normalizedFlux - 2D * c);
+		if (exponent > 700D) return 0D;
+		if (exponent < -700D) return numerator;
+		return numerator / (1D + Math.exp(exponent));
 	}
 
 	@Override

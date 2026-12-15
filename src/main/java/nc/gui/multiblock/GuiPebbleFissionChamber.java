@@ -28,6 +28,7 @@ public class GuiPebbleFissionChamber extends GuiContainer {
 	protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
 		fontRendererObj.drawString(StatCollector.translateToLocal("container.pebble_fission_chamber"), 8, 6, 0x404040);
 		fontRendererObj.drawString(StatCollector.translateToLocal("gui.pebble_fission_chamber.fuel"), 8, 24, 0x404040);
+		fontRendererObj.drawString(StatCollector.translateToLocal("gui.pebble_fission_chamber.output"), 103, 24, 0x404040);
 		fontRendererObj.drawString(StatCollector.translateToLocal("container.inventory"), 8, ySize - 96 + 2, 0x404040);
 	}
 }

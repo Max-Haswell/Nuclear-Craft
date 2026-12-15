@@ -7,17 +7,23 @@ import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
-/** One-slot fuel-loading inventory plus the player's inventory. */
+/** Fuel and spent-fuel slots plus the player's inventory. */
 public class ContainerPebbleFissionChamber extends Container {
 
 	private final TilePebbleFissionChamber chamber;
 
 	public ContainerPebbleFissionChamber(InventoryPlayer inventory, TilePebbleFissionChamber chamber) {
 		this.chamber = chamber;
-		addSlotToContainer(new Slot(chamber, 0, 80, 35) {
+		addSlotToContainer(new Slot(chamber, 0, 71, 35) {
 			@Override
 			public boolean isItemValid(ItemStack stack) {
 				return chamber.isItemValidForSlot(0, stack);
+			}
+		});
+		addSlotToContainer(new Slot(chamber, 1, 107, 35) {
+			@Override
+			public boolean isItemValid(ItemStack stack) {
+				return chamber.isItemValidForSlot(1, stack);
 			}
 		});
 		for (int row = 0; row < 3; row++) {
@@ -38,10 +44,12 @@ public class ContainerPebbleFissionChamber extends Container {
 		if (slot == null || !slot.getHasStack()) return null;
 		ItemStack stack = slot.getStack();
 		ItemStack original = stack.copy();
-		if (index == 0) {
-			if (!mergeItemStack(stack, 1, inventorySlots.size(), true)) return null;
+		if (index < 2) {
+			if (!mergeItemStack(stack, 2, inventorySlots.size(), true)) return null;
+		} else if (chamber.isItemValidForSlot(0, stack)) {
+			if (!mergeItemStack(stack, 0, 1, false)) return null;
 		} else {
-			if (!chamber.isItemValidForSlot(0, stack) || !mergeItemStack(stack, 0, 1, false)) return null;
+			return null;
 		}
 		if (stack.stackSize == 0) slot.putStack(null);
 		else slot.onSlotChanged();
