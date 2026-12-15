@@ -125,6 +125,8 @@ public class NEINCConfig implements IConfigureNEI {
 		API.registerUsageHandler(new HeatExchangerRecipeHandler());
 		API.registerRecipeHandler(new CondenserRecipeHandler());
 		API.registerUsageHandler(new CondenserRecipeHandler());
+		API.registerRecipeHandler(new GasCoolerRecipeHandler());
+		API.registerUsageHandler(new GasCoolerRecipeHandler());
 		API.registerRecipeHandler(new SeparatorRecipeHandler());
 		API.registerUsageHandler(new SeparatorRecipeHandler());
 		API.registerRecipeHandler(new NuclearWorkspaceRecipeHandler());
