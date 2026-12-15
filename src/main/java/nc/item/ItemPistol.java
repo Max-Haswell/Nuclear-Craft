@@ -53,7 +53,10 @@ public class ItemPistol extends ItemNC {
     }
 
     @SideOnly(Side.CLIENT)
+    @Override
     public boolean isFull3D() {
-        return true;
+        // The pistol texture is horizontal; the generic full-3D tool pose tilts
+        // it downward in first person instead of keeping the barrel on the aim line.
+        return false;
     }
 }
