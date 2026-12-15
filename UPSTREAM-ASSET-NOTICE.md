@@ -80,6 +80,7 @@ The following pixel textures were adapted from NuclearCraft upstream sources (1.
 - `src/main/resources/assets/nc/textures/entity/feral_ghoul.png`
 - `src/main/resources/assets/nc/textures/entity/glowing_ghoul.png`
 - `src/main/resources/assets/nc/textures/entity/glowing_ghoul_glow.png`
+- `src/main/resources/assets/nc/textures/blocks/pebble_fission_cooler/*.png` (sixteen gas-cooler variants copied from NuclearCraft 1.12.2o `textures/blocks/fission/pebble/cooler/`)
 
 The following quantum-circuit and code-generation components are adapted from the upstream NuclearCraft 1.12.2o simulator and use the same MIT license:
 

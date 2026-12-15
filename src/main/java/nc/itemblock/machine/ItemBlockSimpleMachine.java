@@ -49,6 +49,17 @@ public class ItemBlockSimpleMachine extends ItemBlockNC {
 	public static class PebbleFissionCooler extends ItemBlockSimpleMachine {
 		public PebbleFissionCooler(Block block) {
 			super(block, "nc.tooltip.pebble_fission_cooler");
+			setHasSubtypes(true);
+		}
+
+		@Override
+		public int getMetadata(int damage) {
+			return damage & 15;
+		}
+
+		@Override
+		public String getUnlocalizedName(net.minecraft.item.ItemStack stack) {
+			return super.getUnlocalizedName(stack) + "." + (stack.getItemDamage() & 15);
 		}
 	}
 }

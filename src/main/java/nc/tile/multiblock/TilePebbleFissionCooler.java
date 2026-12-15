@@ -25,6 +25,26 @@ public class TilePebbleFissionCooler extends TileEntity implements IFluidHandler
 
 	private final FluidTank inputTank = new FluidTank(TANK_CAPACITY);
 	private final FluidTank outputTank = new FluidTank(TANK_CAPACITY);
+	/** Old saved coolers had no coolant-specific metadata; keep them universal. */
+	private boolean legacyUniversalCoolant;
+
+	private boolean acceptsCoolantForVariant(Fluid coolant) {
+		if (coolant == null) return false;
+		if (legacyUniversalCoolant) return ThermalCycleRecipes.acceptsGasCoolerInput(coolant);
+		if (worldObj == null) return false;
+		int variant = worldObj.getBlockMetadata(xCoord, yCoord, zCoord);
+		return variant >= 0 && variant < ProcessorFluids.GAS_COOLANTS.length
+			&& FluidRecipeHelper.fluid(ProcessorFluids.GAS_COOLANTS[variant]) == coolant;
+	}
+
+	public boolean isLegacyUniversalCoolant() {
+		return legacyUniversalCoolant;
+	}
+
+	public void setLegacyUniversalCoolant(boolean legacy) {
+		legacyUniversalCoolant = legacy;
+		markFluidChanged();
+	}
 
 	/**
 	 * Process one bounded amount of coolant, limited by reactor heat, the
@@ -35,6 +55,7 @@ public class TilePebbleFissionCooler extends TileEntity implements IFluidHandler
 		if (worldObj == null || worldObj.isRemote || availableHeat < HEAT_PER_MB
 				|| inputTank.getFluidAmount() <= 0 || outputTank.getFluidAmount() >= outputTank.getCapacity()) return 0L;
 		FluidStack stored = inputTank.getFluid();
+		if (stored == null || !acceptsCoolantForVariant(stored.getFluid())) return 0L;
 		FluidProcessRecipe recipe = ThermalCycleRecipes.findGasCoolerRecipe(stored);
 		if (recipe == null) return 0L;
 		FluidStack[] inputs = recipe.inputs();
@@ -113,7 +134,8 @@ public class TilePebbleFissionCooler extends TileEntity implements IFluidHandler
 
 	@Override
 	public boolean canFill(ForgeDirection from, Fluid fluid) {
-		return fluid != null && ThermalCycleRecipes.acceptsGasCoolerInput(fluid);
+		return fluid != null && ThermalCycleRecipes.acceptsGasCoolerInput(fluid)
+			&& acceptsCoolantForVariant(fluid);
 	}
 
 	@Override
@@ -132,11 +154,14 @@ public class TilePebbleFissionCooler extends TileEntity implements IFluidHandler
 		super.readFromNBT(nbt);
 		inputTank.readFromNBT(nbt.getCompoundTag("coolantInput"));
 		outputTank.readFromNBT(nbt.getCompoundTag("coolantHot"));
+		legacyUniversalCoolant = nbt.hasKey("legacyUniversalCoolant")
+			? nbt.getBoolean("legacyUniversalCoolant") : true;
 	}
 
 	@Override
 	public void writeToNBT(NBTTagCompound nbt) {
 		super.writeToNBT(nbt);
+		nbt.setBoolean("legacyUniversalCoolant", legacyUniversalCoolant);
 		NBTTagCompound input = new NBTTagCompound();
 		NBTTagCompound output = new NBTTagCompound();
 		inputTank.writeToNBT(input);

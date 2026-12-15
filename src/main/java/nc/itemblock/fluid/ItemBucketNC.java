@@ -59,6 +59,8 @@ public class ItemBucketNC extends ItemBucket {
 			still = ((nc.block.fluid.BlockFluidGeneric) fluidBlock).stillTextureName();
 		} else if (fluidBlock instanceof nc.block.fluid.BlockHelium) {
 			still = "fluid/heliumStill";
+		} else if (fluidBlock instanceof nc.block.fluid.BlockNitrogen) {
+			still = "fluid/nitrogenStill";
 		} else {
 			still = fluidBlock.getUnlocalizedName().replace("tile.", "");
 		}

@@ -98,6 +98,7 @@ import nc.block.turbine.BlockTurbine;
 import nc.block.turbine.BlockTurbineBlade;
 import nc.block.multiblock.BlockHeatExchanger;
 import nc.block.multiblock.BlockCondenserController;
+import nc.block.multiblock.BlockPebbleFissionCooler;
 import nc.block.multiblock.BlockHeatExchangerPart;
 import nc.block.multiblock.BlockHeatExchangerTube;
 import nc.block.accelerator.BlockAcceleratorElectromagnet;
@@ -1251,6 +1252,14 @@ public final class NCRegistry {
 	GameRegistry.registerItem(NCItems.bucketArgon, "bucket_argon");
 	NCItems.bucketNeon = new ItemBucketNC(NCBlocks.blockNeon).setUnlocalizedName("bucket_neon").setCreativeTab(NuclearCraft.tabNC);
 	GameRegistry.registerItem(NCItems.bucketNeon, "bucket_neon");
+	if (NCBlocks.blockHeliumGas != null) {
+		NCItems.bucketHelium = new ItemBucketNC(NCBlocks.blockHeliumGas).setUnlocalizedName("bucket_helium").setCreativeTab(NuclearCraft.tabNC);
+		GameRegistry.registerItem(NCItems.bucketHelium, "bucket_helium");
+	}
+	if (NCBlocks.blockNitrogen != null) {
+		NCItems.bucketNitrogen = new ItemBucketNC(NCBlocks.blockNitrogen).setUnlocalizedName("bucket_nitrogen").setCreativeTab(NuclearCraft.tabNC);
+		GameRegistry.registerItem(NCItems.bucketNitrogen, "bucket_nitrogen");
+	}
 	NCItems.bucketLiquidHelium = new ItemBucketNC(NCBlocks.blockHelium).setUnlocalizedName("bucket_liquidHelium").setCreativeTab(NuclearCraft.tabNC);
 	GameRegistry.registerItem(NCItems.bucketLiquidHelium, "bucket_liquidHelium");
 	if (NCBlocks.blockLiquidNitrogen != null) {
@@ -1269,6 +1278,18 @@ public final class NCRegistry {
 	}
 	EnricherFluids.registerBuckets();
 	ProcessorFluids.registerBuckets();
+	if (NuclearCraft.helium != null && NCItems.bucketHelium != null) {
+		FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.helium, FluidContainerRegistry.BUCKET_VOLUME),
+			new ItemStack(NCItems.bucketHelium), new ItemStack(Items.bucket));
+	}
+	if (NuclearCraft.nitrogen != null && NCItems.bucketNitrogen != null) {
+		FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.nitrogen, FluidContainerRegistry.BUCKET_VOLUME),
+			new ItemStack(NCItems.bucketNitrogen), new ItemStack(Items.bucket));
+	}
+	FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.sulfurDioxide, FluidContainerRegistry.BUCKET_VOLUME),
+		new ItemStack(NCItems.bucketSulfurDioxide), new ItemStack(Items.bucket));
+	FluidContainerRegistry.registerFluidContainer(new FluidStack(NuclearCraft.sulfurTrioxide, FluidContainerRegistry.BUCKET_VOLUME),
+		new ItemStack(NCItems.bucketSulfurTrioxide), new ItemStack(Items.bucket));
 	GameRegistry.registerItem(NCItems.lithiumIonCell = new ItemLithiumIonCell(), "lithiumIonCell");
 	GameRegistry.registerItem(NCItems.geiger = new ItemGeigerCounter(), "geiger");
 	GameRegistry.registerItem(NCItems.radX = new ItemRadX(), "radX");
@@ -1961,8 +1982,7 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.pebbleFissionControllerActive, ItemBlockPebbleFissionController.class, "pebbleFissionControllerActive");
 	NCBlocks.pebbleFissionChamber = new BlockPebbleFissionChamber().setBlockName("pebbleFissionChamber");
 	GameRegistry.registerBlock(NCBlocks.pebbleFissionChamber, ItemBlockPebbleFissionChamber.class, "pebbleFissionChamber");
-	NCBlocks.pebbleFissionCooler = new BlockSimpleMachine("activeCooler", net.minecraft.block.material.Material.iron,
-		nc.tile.multiblock.TilePebbleFissionCooler.class).setBlockName("pebbleFissionCooler");
+	NCBlocks.pebbleFissionCooler = new BlockPebbleFissionCooler().setBlockName("pebbleFissionCooler");
 	GameRegistry.registerBlock(NCBlocks.pebbleFissionCooler, ItemBlockSimpleMachine.PebbleFissionCooler.class, "pebbleFissionCooler");
 	
 	// Рецепты блоков, созданных выше: их нельзя добавлять в addRecipes(),

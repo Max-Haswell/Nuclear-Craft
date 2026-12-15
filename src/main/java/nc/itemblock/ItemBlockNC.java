@@ -38,7 +38,8 @@ public class ItemBlockNC extends ItemBlock {
 	 */
 	@SideOnly(Side.CLIENT)
 	public IIcon getIconFromDamage(int meta) {
-		int iconMeta = this.block instanceof nc.block.multiblock.BlockMultiblockPart ? meta : 0;
+		int iconMeta = this.block instanceof nc.block.multiblock.BlockMultiblockPart
+			|| this.block instanceof nc.block.multiblock.BlockPebbleFissionCooler ? meta : 0;
 		return this.block.getIcon(3, iconMeta);
 	}
 
