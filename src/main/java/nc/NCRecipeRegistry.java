@@ -5,12 +5,16 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.FluidContainerRegistry;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.oredict.RecipeSorter;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 import nc.block.NCBlocks;
+import nc.block.fluid.ProcessorFluids;
+import nc.crafting.recipe.FluidRecipeHelper;
 import nc.item.NCItems;
 
 /**
@@ -453,8 +457,9 @@ public final class NCRecipeRegistry {
 			new Object[] {"PAP", "ACA", "PAP", 'P', "plateAdvanced", 'A', "ingotSteel", 'C', new ItemStack(NCItems.parts, 1, 24)}));
 		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.pebbleFissionChamber, 1), true,
 			new Object[] {"IGI", "GCG", "IGI", 'I', "ingotTough", 'G', "ingotHardCarbon", 'C', new ItemStack(NCItems.material, 1, 0)}));
-		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.pebbleFissionCooler, 1), true,
+		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.pebbleFissionCooler, 1, 0), true,
 			new Object[] {"TCT", "GFG", "TCT", 'T', "ingotTin", 'C', "ingotCopper", 'G', "ingotGraphite", 'F', new ItemStack(NCItems.parts, 1, 6)}));
+		addPebbleFissionCoolerVariants();
 
 		// Compact fertile isotopes into dense blocks, and recover the same nine
 		// isotope items when the block is unpacked.
@@ -1147,6 +1152,22 @@ public final class NCRecipeRegistry {
 		GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.fuel, 1, meta), new Object[] {fertile, fertile, fertile, fertile}));
 	}
 	
+	/** Upstream cooler variants use a filled coolant bucket to select the block metadata. */
+	private static void addPebbleFissionCoolerVariants() {
+		ItemStack emptyCooler = new ItemStack(NCBlocks.pebbleFissionCooler, 1, 0);
+		for (int i = 0; i < ProcessorFluids.GAS_COOLANTS.length; i++) {
+			String coolantName = ProcessorFluids.GAS_COOLANTS[i];
+			net.minecraftforge.fluids.Fluid coolant = FluidRecipeHelper.fluid(coolantName);
+			if (coolant == null) continue;
+			ItemStack filledBucket = FluidContainerRegistry.fillFluidContainer(
+				new FluidStack(coolant, FluidContainerRegistry.BUCKET_VOLUME), new ItemStack(Items.bucket));
+			if (filledBucket == null) continue;
+			GameRegistry.addRecipe(new ShapelessOreRecipe(
+				new ItemStack(NCBlocks.pebbleFissionCooler, 1, i),
+				new Object[] {emptyCooler.copy(), filledBucket}));
+		}
+	}
+
 	/** Крафт материала из девяти предметов. */
 	public static void m(int meta, String item) {
 		GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCItems.material, 1, meta), true, new Object[] {"XXX", "XXX", "XXX", 'X', item}));
