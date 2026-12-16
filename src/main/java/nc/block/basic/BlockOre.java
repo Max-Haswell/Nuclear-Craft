@@ -18,14 +18,26 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockOre extends Block {
 
+	/** Local metadata to upstream ore_harvest_levels index; -1 keeps legacy tier 1. */
+	private static final int[] HARVEST_CONFIG_INDEX_BY_META = {0, 1, 2, -1, 4, 3, -1, 6, 5, 7};
+
 	public BlockOre(String unlocalizedName, Material material) {
 		super(material);
         this.setBlockName(unlocalizedName);
         this.setCreativeTab(NuclearCraft.tabNC);
         this.setHardness(3.0F);
-        this.setResistance(8.0F);
+        this.setResistance(15.0F);
         this.setStepSound(soundTypeStone);
         this.setHarvestLevel("pickaxe", 1);
+        int[] configuredLevels = NuclearCraft.oreHarvestLevels;
+        if (configuredLevels != null) {
+            for (int meta = 0; meta < HARVEST_CONFIG_INDEX_BY_META.length; meta++) {
+                int configIndex = HARVEST_CONFIG_INDEX_BY_META[meta];
+                if (configIndex >= 0 && configIndex < configuredLevels.length) {
+                    this.setHarvestLevel("pickaxe", configuredLevels[configIndex], meta);
+                }
+            }
+        }
         this.setBlockTextureName("nc:ore/" + unlocalizedName);
 	}
 	

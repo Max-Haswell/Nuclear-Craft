@@ -28,10 +28,10 @@ public class BlockFertileIsotope extends Block {
 		super(Material.rock);
 		setBlockName("fertileIsotope");
 		setCreativeTab(NuclearCraft.tabNC);
-		setHardness(3.0F);
-		setResistance(12.0F);
+		setHardness(5.0F);
+		setResistance(25.0F);
 		setStepSound(Block.soundTypeMetal);
-		setHarvestLevel("pickaxe", 1);
+		setHarvestLevel("pickaxe", 0);
 	}
 
 	@Override

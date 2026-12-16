@@ -23,8 +23,8 @@ public class BlockRareEarthBlock extends Block {
 		super(Material.iron);
 		setBlockName("rareEarthBlock");
 		setCreativeTab(NuclearCraft.tabNC);
-		setHardness(3.0F);
-		setResistance(10.0F);
+		setHardness(5.0F);
+		setResistance(25.0F);
 		setStepSound(soundTypeMetal);
 		setHarvestLevel("pickaxe", 0);
 	}

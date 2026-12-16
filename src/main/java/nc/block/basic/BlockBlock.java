@@ -6,6 +6,10 @@ import nc.NuclearCraft;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.entity.Entity;
+import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
+import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -20,10 +24,51 @@ public class BlockBlock extends Block {
         this.setBlockName(unlocalizedName);
         this.setCreativeTab(NuclearCraft.tabNC);
         this.setHardness(3.0F);
-        this.setResistance(10.0F);
+        this.setResistance(15.0F);
         this.setStepSound(soundTypeMetal);
         this.setHarvestLevel("pickaxe", 0);
         this.setBlockTextureName("nc:metal/" + unlocalizedName);
+	}
+
+	/** Ingot block hardness varies by legacy metadata on 1.7.10. */
+	@Override
+	public float getBlockHardness(World world, int x, int y, int z) {
+		return hardnessForMeta(world.getBlockMetadata(x, y, z));
+	}
+
+	/** Keep explosion resistance at five times the metadata-specific hardness. */
+	@Override
+	public float getExplosionResistance(Entity entity, World world, int x, int y, int z,
+			double explosionX, double explosionY, double explosionZ) {
+		return 5F * hardnessForMeta(world.getBlockMetadata(x, y, z));
+	}
+
+	private float hardnessForMeta(int meta) {
+		switch (meta) {
+			case 4: // uranium
+			case 5: // thorium
+			case 9: // boron
+			case 11: // beryllium
+			case 12: // zirconium
+			case 13: // manganese
+				return 5F;
+			case 8: // lithium
+				return 1F;
+			default:
+				return 3F;
+		}
+	}
+
+	@Override
+	public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
+		int meta = world.getBlockMetadata(x, y, z);
+		return meta == 8 || meta == 10 ? 5 : 0;
+	}
+
+	@Override
+	public int getFlammability(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
+		int meta = world.getBlockMetadata(x, y, z);
+		return meta == 8 || meta == 10 ? 5 : 0;
 	}
 
 	public IIcon[] icons = new IIcon[6];

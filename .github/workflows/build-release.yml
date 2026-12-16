@@ -1,9 +1,8 @@
 # Автоматическая сборка и публикация релизной версии мода.
-# Push в ветку и ручной запуск собирают мод и публикуют GitHub Release;
+# Каждый новый push в любую ветку собирает мод и публикует отдельный GitHub Release;
 # pull_request выполняет проверочную сборку без публикации.
-# Релизный тег создаётся самим workflow, поэтому push-теги не запускают
-# повторную сборку и не могут перезаписать только что опубликованный релиз.
-# Версия увеличивается от последнего тега v1.9.* и привязывается к этому коммиту.
+# Версия увеличивается от последнего тега v1.9.* и привязывается к новому коммиту.
+# Повторный запуск на уже выпущенном коммите не создаёт дубликат релиза.
 name: Сборка релизной версии
 
 on:
@@ -39,6 +38,9 @@ jobs:
 
       - name: Проверка радиации жидкостных блоков
         run: python3 tools/check_fluid_radiation.py
+
+      - name: Проверка metadata и характеристик блоков
+        run: python3 tools/check_block_metadata_stats.py
 
       - name: Проверка рецептов Fuel Reprocessor
         run: python3 tools/check_fuel_reprocessor.py
@@ -379,3 +381,8 @@ jobs:
             --notes-file release/NOTES.md \
             --target "$GITHUB_SHA"
           echo "Готово: релиз $TAG"
+          {
+            echo "## Релиз $TAG опубликован"
+            echo
+            echo "[Открыть GitHub Release](https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG)"
+          } >> "$GITHUB_STEP_SUMMARY"

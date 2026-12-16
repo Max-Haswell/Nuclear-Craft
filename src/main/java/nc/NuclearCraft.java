@@ -234,6 +234,8 @@ public class NuclearCraft {
 	public static int oreSizeMagnesium;
 	public static int oreRarityMagnesium;
 	public static int oreMaxHeightMagnesium;
+	/** Harvest tiers ordered as upstream OreType: Cu, Sn, Pb, Th, U, B, Li, Mg. */
+	public static int[] oreHarvestLevels = new int[] {1, 1, 1, 2, 2, 2, 2, 2};
 	public static boolean oreGenPlutonium;
 	public static int oreSizePlutonium;
 	public static int oreRarityPlutonium;
