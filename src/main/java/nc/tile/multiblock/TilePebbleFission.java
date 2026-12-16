@@ -364,21 +364,6 @@ public class TilePebbleFission extends TileSolidFission {
 	}
 
 	@Override
-	protected boolean includeFuelInBaseHeating(int[] cell, SolidFissionRecipes.FuelInfo fuel,
-			boolean running, boolean hasDecayHeat) {
-		return running || hasDecayHeat;
-	}
-
-	@Override
-	protected boolean applyFuelDecayHeat(boolean running) { return !running; }
-
-	@Override
-	protected boolean decayHeatContributesToEffectiveHeating(boolean running) { return !running; }
-
-	@Override
-	protected boolean decayHeatContributesToMeanHeatMultiplier(boolean running) { return !running; }
-
-	@Override
 	protected double fuelFluxEfficiency(long flux, double criticality, int[] cell) {
 		FuelBunch bunch = fuelBunch(cell);
 		double normalizedFlux = bunch == null ? flux : (double) bunch.flux / Math.max(1L, bunch.surfaceFactor);

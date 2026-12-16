@@ -229,11 +229,12 @@ public class TileSolidFission extends TileMultiblockMachine {
 		return adjacentModerator(cell[4], cell[5], cell[6], controllerMeta)
 			? Math.max(100, moderatorHeatMultiplier()) / 100D : 1D;
 	}
+	/** A fuel position contributes to the reactor's base heat only while running or decaying. */
 	protected boolean includeFuelInBaseHeating(int[] cell, SolidFissionRecipes.FuelInfo fuel,
-			boolean running, boolean hasDecayHeat) { return true; }
-	protected boolean applyFuelDecayHeat(boolean running) { return true; }
-	protected boolean decayHeatContributesToEffectiveHeating(boolean running) { return false; }
-	protected boolean decayHeatContributesToMeanHeatMultiplier(boolean running) { return false; }
+			boolean running, boolean hasDecayHeat) { return running || hasDecayHeat; }
+	/** Decay heat is the output of an inactive fuel cell, not an extra running-fuel bonus. */
+	protected boolean applyFuelDecayHeat(boolean running) { return !running; }
+	protected boolean decayHeatContributesToEffectiveHeating(boolean running) { return !running; }
 	protected double fuelFluxEfficiency(long flux, double criticality, int[] cell) {
 		int roundedCriticality = criticality >= Integer.MAX_VALUE ? Integer.MAX_VALUE
 			: (int) Math.max(0L, Math.round(criticality));
@@ -785,7 +786,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 		prepareFuelBurnProgress(flux);
 		// Absorbed neutron flux heats the shield and contributes its configured
 		// efficiency to the same RF/steam conversion as fuel-cell heat.
-		double rawHeat = flux.shieldHeat, fuelHeating = 0D;
+		double rawHeat = flux.shieldHeat;
 		double weightedEfficiency = flux.shieldEffectiveHeat, totalBaseFuelHeating = 0D, burnFraction = 0D;
 		long burnProgress = 0L, partialBurnProgress = 0L;
 		int burnCount = 0;
@@ -833,7 +834,6 @@ public class TileSolidFission extends TileMultiblockMachine {
 				double cellEff = fuel.scaledEfficiency() * moderatorEff * sourceEff
 					* fuelFluxEfficiency(flux.flux[i], floatingCriticality, cell);
 				rawHeat += fissionHeat;
-				fuelHeating += fissionHeat;
 				weightedEfficiency += fissionHeat * cellEff;
 
 				double burnWork = state.fractionalBurnProgress + fuelBurnProgressMultiplier(cell, fuel);
@@ -873,7 +873,6 @@ public class TileSolidFission extends TileMultiblockMachine {
 			if (decayMechanicsEnabled() && state.decayHeat > 0D && applyFuelDecayHeat(running)) {
 				double decayHeating = baseFuelHeat * state.decayHeat * geometryHeatMultiplier;
 				rawHeat += decayHeating;
-				if (decayHeatContributesToMeanHeatMultiplier(running)) fuelHeating += decayHeating;
 				if (decayHeatContributesToEffectiveHeating(running)) weightedEfficiency += decayHeating;
 			}
 			burnProgress += progress;
@@ -886,7 +885,9 @@ public class TileSolidFission extends TileMultiblockMachine {
 		cells = cellList.size();
 		criticalFuelCells = Math.min(criticalFuelCells, cells);
 		fuelBurnPercent = burnCount == 0 ? 0 : (int) Math.round(100D * burnFraction / burnCount);
-		meanHeatMultiplier = totalBaseFuelHeating <= 0D ? 0D : fuelHeating / totalBaseFuelHeating;
+		// Match upstream's total raw/effective heating per functional fuel base heat;
+		// rawHeat and weightedEfficiency already include active neutron-shield output.
+		meanHeatMultiplier = totalBaseFuelHeating <= 0D ? 0D : rawHeat / totalBaseFuelHeating;
 		meanEfficiency = totalBaseFuelHeating <= 0D ? 0D : weightedEfficiency / totalBaseFuelHeating;
 		burnDirtyState = NCDirty.update(this, burnDirtyState, cells, burnProgress, partialBurnProgress, criticalFuelCells, totalNeutronFlux);
 		heatPerTick = positiveInt(rawHeat);
