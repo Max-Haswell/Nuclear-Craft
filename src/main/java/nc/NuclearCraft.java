@@ -1218,6 +1218,9 @@ public class NuclearCraft {
 		OreDictionary.registerOre("blockManganese", new ItemStack(NCBlocks.blockBlock, 1, 13));
 		OreDictionary.registerOre("blockAluminum", new ItemStack(NCBlocks.blockBlock, 1, 14));
 		OreDictionary.registerOre("blockAluminium", new ItemStack(NCBlocks.blockBlock, 1, 14));
+		// These blocks use a separate two-entry block; metadata 7-14 is occupied.
+		OreDictionary.registerOre("blockHolmium", new ItemStack(NCBlocks.rareEarthBlock, 1, 0));
+		OreDictionary.registerOre("blockDysprosium", new ItemStack(NCBlocks.rareEarthBlock, 1, 1));
 		OreDictionary.registerOre("ingotMagnesium", new ItemStack(NCItems.material, 1, 50));
 		OreDictionary.registerOre("ingotUraniumOxide", new ItemStack(NCItems.material, 1, 53));
 		OreDictionary.registerOre("ingotThoriumOxide", new ItemStack(NCItems.material, 1, 126));

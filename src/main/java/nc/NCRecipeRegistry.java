@@ -1,5 +1,7 @@
 package nc;
 
+import java.util.ArrayList;
+
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -7,6 +9,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidContainerRegistry;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.RecipeSorter;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
@@ -51,6 +54,12 @@ public final class NCRecipeRegistry {
 	b(12, "ingotZirconium");
 	b(13, "ingotManganese");
 	b(14, "ingotAluminum");
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.rareEarthBlock, 1, 0), true,
+		new Object[] {"III", "III", "III", 'I', "ingotHolmium"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.rareEarthBlock, 1, 1), true,
+		new Object[] {"III", "III", "III", 'I', "ingotDysprosium"}));
+	GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(NCBlocks.soullessSandstoneBlock, 1), true,
+		new Object[] {"SS", "SS", 'S', "blockSoullessSand"}));
 	
 	// Tiny Dust to Full Dust
 	m(17, "dustTinyLead");
@@ -367,8 +376,15 @@ public final class NCRecipeRegistry {
 	GameRegistry.addSmelting(new ItemStack(NCItems.material, 1, 133), new ItemStack(NCItems.material, 1, 129), 0.7F);
 	GameRegistry.addSmelting(new ItemStack(NCItems.material, 1, 134), new ItemStack(NCItems.material, 1, 130), 0.7F);
 	GameRegistry.addSmelting(new ItemStack(NCItems.material, 1, 135), new ItemStack(NCItems.material, 1, 131), 0.7F);
-	// Восстановление кремния из silica dust (Silica Reduction в 2.19d).
-	GameRegistry.addSmelting(new ItemStack(NCItems.compound, 1, 12), new ItemStack(NCItems.material, 1, 141), 0F);
+	// Silica Reduction: use another mod's silicon ingot when registered;
+	// otherwise retain NuclearCraft's local silicon item as the fallback.
+	ArrayList<ItemStack> siliconIngots = OreDictionary.getOres("ingotSilicon");
+	ItemStack siliconResult = new ItemStack(NCItems.material, 1, 141);
+	if (siliconIngots != null && !siliconIngots.isEmpty() && siliconIngots.get(0) != null) {
+		siliconResult = siliconIngots.get(0).copy();
+		siliconResult.stackSize = 1;
+	}
+	GameRegistry.addSmelting(new ItemStack(NCItems.compound, 1, 12), siliconResult, 0F);
 	// Barite Refining и термическое разложение сульфата аммония (2.19d).
 	GameRegistry.addSmelting(new ItemStack(NCItems.material, 1, 152), new ItemStack(NCItems.compound, 1, 19), 0F);
 	GameRegistry.addSmelting(new ItemStack(NCItems.compound, 1, 13), new ItemStack(NCItems.compound, 1, 14), 0F);
@@ -623,6 +639,8 @@ public final class NCRecipeRegistry {
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 129), new Object[] {new ItemStack(NCBlocks.blockBlock, 1, 12)}));
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 130), new Object[] {new ItemStack(NCBlocks.blockBlock, 1, 13)}));
 	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 131), new Object[] {new ItemStack(NCBlocks.blockBlock, 1, 14)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 162), new Object[] {new ItemStack(NCBlocks.rareEarthBlock, 1, 0)}));
+	GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.material, 9, 163), new Object[] {new ItemStack(NCBlocks.rareEarthBlock, 1, 1)}));
 
 	// Дверь и люк реактора: шесть блоков обшивки
 	// Дверь — это не блок, а предмет-установщик: у него нет getItemFromBlock,

@@ -6,6 +6,9 @@ The following pixel textures were adapted from NuclearCraft upstream sources (1.
 - `src/main/resources/assets/nc/textures/blocks/machine/enricher/frontIdle.png` (adapted from upstream `enricher_front_off.png`)
 - `src/main/resources/assets/nc/textures/blocks/machine/enricher/frontActive.png` (adapted from upstream `enricher_front_on.png`)
 - `src/main/resources/assets/nc/textures/blocks/soullessSand.png` (soulless sand)
+- `src/main/resources/assets/nc/textures/blocks/soullessSandstone.png` (soulless sandstone)
+- `src/main/resources/assets/nc/textures/blocks/fluid/soul.png` and `soul.png.mcmeta` (animated soul-fluid texture)
+- `src/main/resources/assets/nc/textures/blocks/metal/blockBlock15.png` and `blockBlock16.png` (holmium and dysprosium storage blocks)
 - `src/main/resources/assets/nc/textures/gui/enricher.png`
 - `src/main/resources/assets/nc/textures/gui/radiationScrubber.png`
 - `src/main/resources/assets/nc/textures/items/materials/153.png` (nichromite dust)
@@ -97,6 +100,7 @@ The following quantum-circuit and code-generation components are adapted from th
 
 Source: https://github.com/tomdodd4598/NuclearCraft/tree/1.12.2o
 Additional 2.19d asset source: https://github.com/tomdodd4598/NuclearCraft/tree/cde183144ab6c0bb5f11225bee9f27f3e41daa9e
+Recent fluid and block assets: https://github.com/tomdodd4598/NuclearCraft/commit/38f18a3126a0ec33792e3326e198df43f1224225
 
 Copyright (c) 2020 "tomdodd4598"
 

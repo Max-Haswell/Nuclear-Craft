@@ -33,7 +33,7 @@ public class BlockReactorTrapdoor extends BlockTrapDoor {
 		super(Material.iron);
 		setBlockName("reactorTrapdoor");
 		setStepSound(Block.soundTypeMetal);
-		setHardness(2.0F);
+		setHardness(3.0F);
 		setResistance(15.0F);
 		setHarvestLevel("pickaxe", 0);
 		setCreativeTab(NuclearCraft.tabNC);

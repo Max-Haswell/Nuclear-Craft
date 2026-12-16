@@ -26,7 +26,9 @@ import nc.tile.accelerator.TileElectromagnetSupercooler;
 import nc.block.accelerator.BlockSupercooler;
 import nc.block.accelerator.BlockSynchrotron;
 import nc.block.basic.BlockBlock;
+import nc.block.basic.BlockRareEarthBlock;
 import nc.block.basic.BlockSoullessSand;
+import nc.block.basic.BlockSoullessSandstone;
 import nc.block.basic.BlockFertileIsotope;
 import nc.block.basic.BlockDepletedFuel;
 import nc.block.reactor.BlockIce;
@@ -36,6 +38,7 @@ import nc.block.reactor.BlockReactorDoor;
 import nc.block.reactor.BlockReactorTrapdoor;
 import nc.itemblock.reactor.ItemBlockReactorDoor;
 import nc.itemblock.ItemBlockDepletedFuel;
+import nc.itemblock.basic.ItemBlockRareEarthBlock;
 import nc.block.basic.BlockMachineBlock;
 import nc.block.basic.BlockOre;
 import nc.block.crafting.BlockNuclearWorkspace;
@@ -50,6 +53,7 @@ import nc.block.fluid.FluidDenseSteam;
 import nc.block.fluid.FluidHelium;
 import nc.block.fluid.FluidPlasma;
 import nc.block.fluid.BlockFluidGeneric;
+import nc.block.fluid.BlockFluidFission;
 import nc.block.fluid.BlockFluidCorium;
 import nc.block.fluid.BlockSolidifiedCorium;
 import nc.block.fluid.FluidLiquid;
@@ -530,7 +534,7 @@ public final class NCRegistry {
 	FluidBlockRegistration.register(NCBlocks.blockCryotheum, "cryotheumBlock");
 	NuclearCraft.fissionFuel = new FluidLiquid("fissionFuel", 1, 0xFFFFFF, 2500, 1200, 1500);
 	FluidRegistry.registerFluid(NuclearCraft.fissionFuel);
-	NCBlocks.blockFissionFuel = new BlockFluidGeneric(NuclearCraft.fissionFuel, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("fissionFuelBlock");
+	NCBlocks.blockFissionFuel = new BlockFluidFission(NuclearCraft.fissionFuel, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("fissionFuelBlock");
 	FluidBlockRegistration.register(NCBlocks.blockFissionFuel, "fissionFuelBlock");
 	NuclearCraft.flammable = new FluidLiquid("flammable", 0, 0xFFFFFF, 800, 300, 700);
 	FluidRegistry.registerFluid(NuclearCraft.flammable);
@@ -631,8 +635,12 @@ public final class NCRegistry {
 	
 	// Block Registry
 	GameRegistry.registerBlock(NCBlocks.blockBlock = new BlockBlock("blockBlock", Material.iron), ItemBlockBlock.class, "blockBlock");
+	NCBlocks.rareEarthBlock = new BlockRareEarthBlock();
+	GameRegistry.registerBlock(NCBlocks.rareEarthBlock, ItemBlockRareEarthBlock.class, "rareEarthBlock");
 	NCBlocks.soullessSandBlock = new BlockSoullessSand();
 	GameRegistry.registerBlock(NCBlocks.soullessSandBlock, "soullessSandBlock");
+	NCBlocks.soullessSandstoneBlock = new BlockSoullessSandstone();
+	GameRegistry.registerBlock(NCBlocks.soullessSandstoneBlock, "soullessSandstoneBlock");
 	NCBlocks.fertileIsotope = new BlockFertileIsotope();
 	GameRegistry.registerBlock(NCBlocks.fertileIsotope, ItemBlockFertileIsotope.class, "fertileIsotope");
 	
@@ -1619,6 +1627,7 @@ public final class NCRegistry {
 	OreDictionary.registerOre("ingotMarshmallow", new ItemStack(NCItems.marshmallow, 1));
 	OreDictionary.registerOre("dustSilica", new ItemStack(NCItems.compound, 1, 12));
 	OreDictionary.registerOre("blockSoullessSand", new ItemStack(NCBlocks.soullessSandBlock, 1));
+	OreDictionary.registerOre("blockSoullessSandstone", new ItemStack(NCBlocks.soullessSandstoneBlock, 1));
 	for (int i = 0; i < 6; i++) {
 		OreDictionary.registerOre("plankWood", new ItemStack(Blocks.planks, 1, i));
 	}

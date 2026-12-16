@@ -42,6 +42,8 @@ public class IngotFormerRecipes extends NCRecipeHelper {
 	}
 
 	private void addIngotFormingRecipes() {
+		// Barium Oxide stays external-only: this scan will form an ingot from
+		// dustBariumOxide only when another mod registers both Ore Dictionary entries.
 		ArrayList<ItemStack> seenInputs = new ArrayList<ItemStack>();
 		ArrayList<ItemStack> seenOutputs = new ArrayList<ItemStack>();
 		for (String oreName : OreDictionary.getOreNames()) {

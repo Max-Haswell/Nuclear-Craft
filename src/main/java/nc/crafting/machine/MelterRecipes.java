@@ -40,6 +40,9 @@ public class MelterRecipes extends NCRecipeHelper {
 	}
 	
 	private void addMetalDustSmeltingRecipes() {
+		// In this 1.7.10 item-only recipe model, the generic pass can add a
+		// Barium Oxide dust-to-ingot pair only when another mod supplies both
+		// Ore Dictionary entries; NuclearCraft registers no such item itself.
 		ArrayList<ItemStack> seenInputs = new ArrayList<ItemStack>();
 		ArrayList<ItemStack> seenOutputs = new ArrayList<ItemStack>();
 		for (String oreName : OreDictionary.getOreNames()) {

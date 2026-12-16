@@ -6,7 +6,10 @@ public class NCBlocks {
 	
 	public static Block blockOre;
 	public static Block blockBlock;
+	/** Holmium and dysprosium blocks, separate from blockBlock's occupied metadata. */
+	public static Block rareEarthBlock;
 	public static Block soullessSandBlock;
+	public static Block soullessSandstoneBlock;
 	public static Block fertileIsotope;
 	public static Block nuclearFurnaceIdle;
 	public static Block nuclearFurnaceActive;

@@ -89,16 +89,22 @@ public final class EnricherFluids {
 
 		COLORS.put(fluid.getName(), Integer.valueOf(color));
 		if (fluid.getBlock() == null) {
-			String still = "fluid/liquidstill";
-			String flowing = "fluid/liquidflow";
-			if (fluid instanceof FluidLiquid) {
-				still = ((FluidLiquid) fluid).stillTexture();
-				flowing = ((FluidLiquid) fluid).flowingTexture();
-			} else if (kind == FluidLiquid.OPAQUE) {
-				still = "fluid/liquidopaquestill";
-				flowing = "fluid/liquidopaqueflow";
+			BlockFluidGeneric block;
+			if ("soul".equals(name) || "mysterious_soul".equals(name)) {
+				// Soul uses an animated dedicated sprite and dissipates at the source.
+				block = new BlockFluidSoul(fluid, "fluid/soul");
+			} else {
+				String still = "fluid/liquidstill";
+				String flowing = "fluid/liquidflow";
+				if (fluid instanceof FluidLiquid) {
+					still = ((FluidLiquid) fluid).stillTexture();
+					flowing = ((FluidLiquid) fluid).flowingTexture();
+				} else if (kind == FluidLiquid.OPAQUE) {
+					still = "fluid/liquidopaquestill";
+					flowing = "fluid/liquidopaqueflow";
+				}
+				block = new BlockFluidGeneric(fluid, NuclearCraft.steamMaterial.setReplaceable(), still, flowing);
 			}
-			BlockFluidGeneric block = new BlockFluidGeneric(fluid, NuclearCraft.steamMaterial.setReplaceable(), still, flowing);
 			block.setBlockName(name + "Block");
 			FluidBlockRegistration.register(block, name + "Block");
 		}
