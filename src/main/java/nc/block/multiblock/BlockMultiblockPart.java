@@ -46,6 +46,7 @@ public class BlockMultiblockPart extends Block {
 		this.names = names;
 		setHardness(3F);
 		setResistance(15F);
+		setHarvestLevel("pickaxe", 0);
 	}
 
 	@SideOnly(Side.CLIENT)

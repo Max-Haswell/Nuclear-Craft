@@ -112,6 +112,7 @@ import nc.block.generator.BlockFusionCore;
 import nc.block.generator.BlockFusionDummy;
 import nc.block.reactor.BlockFissionPort;
 import nc.block.multiblock.BlockMultiblockPart;
+import nc.block.multiblock.BlockSaltFissionHeater;
 import nc.block.multiblock.BlockSaltFissionController;
 import nc.block.multiblock.BlockSolidFissionCell;
 import nc.block.multiblock.BlockSolidFissionController;
@@ -651,7 +652,7 @@ public final class NCRegistry {
 	NCBlocks.quantumComputer = new BlockQuantumComputer().setBlockName("quantumComputer");
 	GameRegistry.registerBlock(NCBlocks.quantumComputer, "quantumComputer");
 	
-	NCBlocks.graphiteBlock = new BlockGraphiteBlock().setBlockName("graphiteBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeStone).setResistance(5.0F).setHardness(2.0F);
+	NCBlocks.graphiteBlock = new BlockGraphiteBlock().setBlockName("graphiteBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeStone).setResistance(15.0F).setHardness(3.0F);
 	GameRegistry.registerBlock(NCBlocks.graphiteBlock, ItemBlockGraphiteBlock.class, "graphiteBlock");
 	NCBlocks.cellBlock = new BlockCellBlock().setBlockName("cellBlock").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(5.0F).setHardness(2.0F);
 	GameRegistry.registerBlock(NCBlocks.cellBlock, ItemBlockCellBlock.class, "cellBlock");
@@ -753,9 +754,9 @@ public final class NCRegistry {
 	NCBlocks.fusionReactorSteamBlockTop = new BlockFusionReactorSteamBlockTop().setBlockName("fusionReactorSteamBlockTop").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.fusionReactorSteamBlockTop, "fusionReactorSteamBlockTop");
 	
-	NCBlocks.nuclearFurnaceIdle = new BlockNuclearFurnace(false).setBlockName("nuclearFurnaceIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	NCBlocks.nuclearFurnaceIdle = new BlockNuclearFurnace(false).setBlockName("nuclearFurnaceIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(15.0F).setHardness(3.0F);
 	GameRegistry.registerBlock(NCBlocks.nuclearFurnaceIdle, ItemBlockNuclearFurnace.class, "nuclearFurnaceIdle");
-	NCBlocks.nuclearFurnaceActive = new BlockNuclearFurnace(true).setBlockName("nuclearFurnaceActive").setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
+	NCBlocks.nuclearFurnaceActive = new BlockNuclearFurnace(true).setBlockName("nuclearFurnaceActive").setStepSound(Block.soundTypeMetal).setResistance(15.0F).setHardness(3.0F);
 	GameRegistry.registerBlock(NCBlocks.nuclearFurnaceActive, ItemBlockNuclearFurnace.class, "nuclearFurnaceActive");
 	NCBlocks.furnaceIdle = new BlockFurnace(false).setBlockName("furnaceIdle").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal).setResistance(20.0F).setHardness(5.0F);
 	GameRegistry.registerBlock(NCBlocks.furnaceIdle, ItemBlockFurnace.class, "furnaceIdle");
@@ -1967,22 +1968,22 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.saltFissionDistributor, ItemBlockMultiblockPart.class, "saltFissionDistributor", "nc.tooltip.salt_fission_distributor");
 	// Солевые нагреватели: сохраняем старые метаданные 0–5 для совместимости
 	// с мирами, а остальные upstream-варианты добавляем в свободные ячейки.
-	NCBlocks.saltFissionHeater = new BlockMultiblockPart("salt_fission", false,
+	NCBlocks.saltFissionHeater = new BlockSaltFissionHeater(false,
 		"salt_fission_heater", "salt_fission_heater_iron", "salt_fission_heater_redstone",
 		"salt_fission_heater_quartz", "salt_fission_heater_obsidian", "salt_fission_heater_glowstone",
 		"salt_fission_heater_nether_brick", "salt_fission_heater_lapis", "salt_fission_heater_gold",
 		"salt_fission_heater_prismarine", "salt_fission_heater_slime", "salt_fission_heater_end_stone",
 		"salt_fission_heater_purpur", "salt_fission_heater_diamond", "salt_fission_heater_emerald",
-		"salt_fission_heater_copper").setBlockName("saltFissionHeater").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+		"salt_fission_heater_copper").setBlockName("saltFissionHeater").setCreativeTab(NuclearCraft.tabNC);
 	GameRegistry.registerBlock(NCBlocks.saltFissionHeater, ItemBlockMultiblockPart.class, "saltFissionHeater", "nc.tooltip.salt_fission_heater");
-	NCBlocks.saltFissionHeater2 = new BlockMultiblockPart("salt_fission", false,
+	NCBlocks.saltFissionHeater2 = new BlockSaltFissionHeater(true,
 		"salt_fission_heater_tin", "salt_fission_heater_lead", "salt_fission_heater_boron",
 		"salt_fission_heater_lithium", "salt_fission_heater_magnesium", "salt_fission_heater_manganese",
 		"salt_fission_heater_aluminum", "salt_fission_heater_silver", "salt_fission_heater_fluorite",
 		"salt_fission_heater_villiaumite", "salt_fission_heater_carobbiite", "salt_fission_heater_arsenic",
 		"salt_fission_heater_liquid_nitrogen", "salt_fission_heater_liquid_helium",
 		"salt_fission_heater_enderium", "salt_fission_heater_cryotheum")
-		.setBlockName("saltFissionHeater2").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+		.setBlockName("saltFissionHeater2").setCreativeTab(NuclearCraft.tabNC);
 	GameRegistry.registerBlock(NCBlocks.saltFissionHeater2, ItemBlockMultiblockPart.class, "saltFissionHeater2", "nc.tooltip.salt_fission_heater2");
 	NCBlocks.saltFissionModerator = new BlockMultiblockPart("salt_fission", false, "salt_fission_moderator").setBlockName("saltFissionModerator").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.saltFissionModerator, ItemBlockMultiblockPart.class, "saltFissionModerator", "nc.tooltip.salt_fission_moderator");
@@ -2017,14 +2018,14 @@ public final class NCRegistry {
 	GameRegistry.registerBlock(NCBlocks.solidFissionCell2, ItemBlockSolidFissionCell.class, "solidFissionCell2");
 	NCBlocks.solidFissionCell3 = new BlockSolidFissionCell(48, 10).setBlockName("solidFissionCell3").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
 	GameRegistry.registerBlock(NCBlocks.solidFissionCell3, ItemBlockSolidFissionCell.class, "solidFissionCell3");
-	NCBlocks.solidFissionSource = new BlockMultiblockPart("reactor", false, "graphiteBlock", "speedBlock", "reactorBlock").setBlockName("solidFissionSource").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	NCBlocks.solidFissionSource = new BlockMultiblockPart("reactor", false, "graphiteBlock", "speedBlock", "reactorBlock").setBlockName("solidFissionSource").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeStone);
 	GameRegistry.registerBlock(NCBlocks.solidFissionSource, ItemBlockMultiblockPart.class, "solidFissionSource", "nc.tooltip.solid_fission_source");
-	NCBlocks.solidFissionReflector = new BlockMultiblockPart("reactor", false, "graphiteBlock", "reactorBlock").setBlockName("solidFissionReflector").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+	NCBlocks.solidFissionReflector = new BlockMultiblockPart("reactor", false, "graphiteBlock", "reactorBlock").setBlockName("solidFissionReflector").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeStone);
 	GameRegistry.registerBlock(NCBlocks.solidFissionReflector, ItemBlockMultiblockPart.class, "solidFissionReflector", "nc.tooltip.solid_fission_reflector");
 	// The 1.7.10 legacy Fission Reactor has no neutron-path simulation, so
 	// these shield variants use the Solid Fission transport model.
 	NCBlocks.solidFissionShield = new BlockMultiblockPart("reactor", false,
-		"boronSilverShield", "gadoliniumSamariumShield").setBlockName("solidFissionShield").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeMetal);
+		"boronSilverShield", "gadoliniumSamariumShield").setBlockName("solidFissionShield").setCreativeTab(NuclearCraft.tabNC).setStepSound(Block.soundTypeStone);
 	GameRegistry.registerBlock(NCBlocks.solidFissionShield, ItemBlockMultiblockPart.class, "solidFissionShield", "nc.tooltip.solid_fission_shield");
 
 	// Pebble Fission reuses validated Solid Fission casing and neutron parts.

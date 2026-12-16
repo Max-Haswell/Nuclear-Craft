@@ -31,8 +31,9 @@ public class BlockPebbleFissionCooler extends BlockContainer {
 	public BlockPebbleFissionCooler() {
 		super(Material.iron);
 		setHardness(3F);
-		setResistance(10F);
-		setStepSound(soundTypeMetal);
+		setResistance(15F);
+		setStepSound(soundTypeStone);
+		setHarvestLevel("pickaxe", 0);
 		setCreativeTab(NuclearCraft.tabNC);
 	}
 

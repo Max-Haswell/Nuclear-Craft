@@ -69,6 +69,11 @@ public final class NCConfig {
 	NuclearCraft.oreSizeMagnesium = config.getInt("Chunk Size", "0.8: Magnesium Ore", 7, 1, 100, "");
 	NuclearCraft.oreRarityMagnesium = config.getInt("Gen Rate", "0.8: Magnesium Ore", 7, 1, 100, "");
 	NuclearCraft.oreMaxHeightMagnesium = config.getInt("Max Height", "0.8: Magnesium Ore", 24, 1, 255, "");
+	// Per-ore harvest requirements from upstream ore_harvest_levels, ordered as
+	// copper, tin, lead, thorium, uranium, boron, lithium, magnesium.
+	NuclearCraft.oreHarvestLevels = partIntArray(config, "world_gen", "ore_harvest_levels",
+		new int[] {1, 1, 1, 2, 2, 2, 2, 2}, 0, 15,
+		"Pickaxe harvest levels in order: copper, tin, lead, thorium, uranium, boron, lithium, magnesium.");
 	// Нижние границы генерации руд 2.19d (ore_min_height)
 	nc.worldgen.OreHeightConfig.load(config);
 	
