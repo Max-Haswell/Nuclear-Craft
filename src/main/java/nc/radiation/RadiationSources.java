@@ -27,6 +27,7 @@ public final class RadiationSources {
 	
 	/** Радиация по конкретному предмету (с метаданными). */
 	private static final Map<String, Double> STACK_SOURCES = new HashMap<String, Double>();
+	private static final double[] PEBBLE_FISSION_FUEL_RADIATION;
 	
 	static {
 		// Сырьё
@@ -187,11 +188,154 @@ public final class RadiationSources {
 		register("AmRTGCell", 25.0D);
 		register("CfRTGCell", 40.0D);
 		register("antiMatter", 0.0D);
+
+		PEBBLE_FISSION_FUEL_RADIATION = registerAddedPebbleFuelRadiation();
 	}
 	
 	private static double source(String oreName) {
 		Double value = SOURCES.get(oreName);
 		return value == null ? 0D : value;
+	}
+
+	/**
+	 * Build active Pebble radiation on this port's isotope/waste scale. The six
+	 * established Bk/Cf defaults are copied verbatim; new entries use local
+	 * fresh + spent source means, with the upstream extra Cs-137 term for TBU.
+	 */
+	private static double[] registerAddedPebbleFuelRadiation() {
+		PebbleRadiationProfile[] profiles = {
+			new PebbleRadiationProfile("TBU", new String[] {"Th232", "U233"}, new double[] {8.5D, 0.5D},
+				new String[] {"U233", "U238", "Np236", "Np237"}, new double[] {1D, 5D, 1D, 1D},
+				"dustStrontium90", "dustCesium137", 0.5D, 0.5D, true),
+			new PebbleRadiationProfile("LEU233", new String[] {"U238", "U233"}, new double[] {8D, 1D},
+				new String[] {"U238", "Pu241", "Pu242", "Am243"}, new double[] {5D, 1D, 1D, 1D},
+				"dustStrontium90", "dustCesium137", 0.5D, 0.5D, false),
+			new PebbleRadiationProfile("HEU233", new String[] {"U238", "U233"}, new double[] {6D, 3D},
+				new String[] {"U235", "U238", "Pu242", "Am243"}, new double[] {1D, 2D, 3D, 1D},
+				"dustStrontium90", "dustCesium137", 1.5D, 0.5D, false),
+			new PebbleRadiationProfile("LEU235", new String[] {"U238", "U235"}, new double[] {8D, 1D},
+				new String[] {"U238", "Pu239", "Pu242", "Am243"}, new double[] {4D, 1D, 2D, 1D},
+				"dustMolybdenum", "dustCesium137", 0.5D, 0.5D, false),
+			new PebbleRadiationProfile("HEU235", new String[] {"U238", "U235"}, new double[] {6D, 3D},
+				new String[] {"U238", "Np236", "Pu242", "Am243"}, new double[] {3D, 1D, 2D, 1D},
+				"dustMolybdenum", "dustCesium137", 1.5D, 0.5D, false),
+			new PebbleRadiationProfile("LEN236", new String[] {"Np237", "Np236"}, new double[] {8D, 1D},
+				new String[] {"U238", "Np237", "Pu241", "Pu242"}, new double[] {4D, 1D, 1D, 2D},
+				"dustMolybdenum", "dustCesium137", 0.5D, 0.5D, false),
+			new PebbleRadiationProfile("HEN236", new String[] {"Np237", "Np236"}, new double[] {6D, 3D},
+				new String[] {"U238", "Pu238", "Pu241", "Pu242"}, new double[] {4D, 1D, 1D, 1D},
+				"dustMolybdenum", "dustCesium137", 1.5D, 0.5D, false),
+			new PebbleRadiationProfile("LEP239", new String[] {"Pu242", "Pu239"}, new double[] {8D, 1D},
+				new String[] {"Pu242", "Am242", "Am243", "Cm246"}, new double[] {5D, 1D, 1D, 1D},
+				"dustStrontium90", "dustPromethium147", 0.5D, 0.5D, false),
+			new PebbleRadiationProfile("HEP239", new String[] {"Pu242", "Pu239"}, new double[] {6D, 3D},
+				new String[] {"Pu241", "Am242", "Am243", "Cm243"}, new double[] {1D, 1D, 4D, 1D},
+				"dustStrontium90", "dustPromethium147", 1.5D, 0.5D, false),
+			new PebbleRadiationProfile("LEP241", new String[] {"Pu242", "Pu241"}, new double[] {8D, 1D},
+				new String[] {"Pu242", "Am243", "Cm246", "Bk247"}, new double[] {5D, 1D, 1D, 1D},
+				"dustStrontium90", "dustPromethium147", 0.5D, 0.5D, false),
+			new PebbleRadiationProfile("HEP241", new String[] {"Pu242", "Pu241"}, new double[] {6D, 3D},
+				new String[] {"Am241", "Am242", "Am243", "Cm246"}, new double[] {1D, 1D, 3D, 2D},
+				"dustStrontium90", "dustPromethium147", 1.5D, 0.5D, false),
+			new PebbleRadiationProfile("MIX239", new String[] {"U238", "Pu239"}, new double[] {8D, 1D},
+				new String[] {"U238", "Pu241", "Pu242", "Am243"}, new double[] {4D, 1D, 2D, 1D},
+				"dustStrontium90", "dustPromethium147", 0.5D, 0.5D, false),
+			new PebbleRadiationProfile("MIX241", new String[] {"U238", "Pu241"}, new double[] {8D, 1D},
+				new String[] {"U238", "Pu241", "Pu242", "Am243"}, new double[] {3D, 1D, 3D, 1D},
+				"dustStrontium90", "dustPromethium147", 0.5D, 0.5D, false),
+			new PebbleRadiationProfile("LEA242", new String[] {"Am243", "Am242"}, new double[] {8D, 1D},
+				new String[] {"Am243", "Cm245", "Cm246", "Bk248"}, new double[] {3D, 1D, 3D, 1D},
+				"dustMolybdenum", "dustPromethium147", 0.5D, 0.5D, false),
+			new PebbleRadiationProfile("HEA242", new String[] {"Am243", "Am242"}, new double[] {6D, 3D},
+				new String[] {"Am243", "Cm243", "Cm246", "Bk247"}, new double[] {3D, 1D, 2D, 1D},
+				"dustMolybdenum", "dustPromethium147", 1.5D, 0.5D, false),
+			new PebbleRadiationProfile("LECm243", new String[] {"Cm246", "Cm243"}, new double[] {8D, 1D},
+				new String[] {"Cm246", "Cm247", "Bk247", "Bk248"}, new double[] {4D, 1D, 2D, 1D},
+				"dustMolybdenum", "dustPromethium147", 0.5D, 0.5D, false),
+			new PebbleRadiationProfile("HECm243", new String[] {"Cm246", "Cm243"}, new double[] {6D, 3D},
+				new String[] {"Cm245", "Cm246", "Bk247", "Bk248"}, new double[] {1D, 3D, 2D, 1D},
+				"dustMolybdenum", "dustPromethium147", 1.5D, 0.5D, false),
+			new PebbleRadiationProfile("LECm245", new String[] {"Cm246", "Cm245"}, new double[] {8D, 1D},
+				new String[] {"Cm246", "Cm247", "Bk247", "Cf249"}, new double[] {4D, 1D, 2D, 1D},
+				"dustMolybdenum", "dustEuropium155", 0.5D, 0.6D, false),
+			new PebbleRadiationProfile("HECm245", new String[] {"Cm246", "Cm245"}, new double[] {6D, 3D},
+				new String[] {"Cm246", "Cm247", "Bk247", "Cf249"}, new double[] {3D, 1D, 2D, 1D},
+				"dustMolybdenum", "dustEuropium155", 1.5D, 0.6D, false),
+			new PebbleRadiationProfile("LECm247", new String[] {"Cm246", "Cm247"}, new double[] {8D, 1D},
+				new String[] {"Cm246", "Bk247", "Bk248", "Cf249"}, new double[] {5D, 1D, 1D, 1D},
+				"dustMolybdenum", "dustEuropium155", 0.5D, 0.6D, false),
+			new PebbleRadiationProfile("HECm247", new String[] {"Cm246", "Cm247"}, new double[] {6D, 3D},
+				new String[] {"Bk247", "Bk248", "Cf249", "Cf251"}, new double[] {4D, 1D, 1D, 1D},
+				"dustMolybdenum", "dustEuropium155", 1.5D, 0.6D, false)
+		};
+
+		double[] result = {
+			0.779774305556D, 0.877517361111D, 1.323177083333D,
+			1.226475694444D, 1.326302083333D, 1.244531250000D
+		};
+		double[] expanded = new double[result.length + profiles.length];
+		System.arraycopy(result, 0, expanded, 0, result.length);
+		for (int i = 0; i < profiles.length; i++) {
+			PebbleRadiationProfile profile = profiles[i];
+			double fresh = weightedRadiation(profile.freshIsotopes, profile.freshAmounts);
+			double depleted = weightedRadiation(profile.depletedIsotopes, profile.depletedAmounts);
+			depleted += (source(profile.firstWaste) * profile.wasteMultiplier * profile.firstWasteFraction
+				+ source(profile.secondWaste) * profile.wasteMultiplier * (1D - profile.firstWasteFraction)) / 9D;
+			registerAddedPebbleFuel(profile.name, fresh, depleted);
+			double rate = (fresh + depleted + (profile.includeCaesium137 ? source("Cs137") : 0D)) / 64D;
+			expanded[result.length + i] = Double.isNaN(rate) || Double.isInfinite(rate) ? 0D : Math.max(0D, rate);
+		}
+		return expanded;
+	}
+
+	private static double weightedRadiation(String[] isotopes, double[] amounts) {
+		if (isotopes == null || amounts == null || isotopes.length != amounts.length) return 0D;
+		double total = 0D;
+		for (int i = 0; i < isotopes.length; i++) total += source(isotopes[i]) * amounts[i];
+		return total / 9D;
+	}
+
+	private static void registerAddedPebbleFuel(String name, double freshRadiation, double depletedRadiation) {
+		// Pellet, carbide-pellet, finished TRISO and spent TRISO aliases.
+		register("ingot" + name, freshRadiation);
+		register("ingot" + name + "Carbide", freshRadiation);
+		register(name + "TRISO", freshRadiation);
+		register("ingot" + name + "TRISO", freshRadiation);
+		register("d" + name + "TRISO", depletedRadiation);
+		register("ingotDepleted" + name + "TRISO", depletedRadiation);
+	}
+
+	private static final class PebbleRadiationProfile {
+		private final String name;
+		private final String[] freshIsotopes;
+		private final double[] freshAmounts;
+		private final String[] depletedIsotopes;
+		private final double[] depletedAmounts;
+		private final String firstWaste;
+		private final String secondWaste;
+		private final double wasteMultiplier;
+		private final double firstWasteFraction;
+		private final boolean includeCaesium137;
+
+		private PebbleRadiationProfile(String name, String[] freshIsotopes, double[] freshAmounts,
+				String[] depletedIsotopes, double[] depletedAmounts, String firstWaste, String secondWaste,
+				double wasteMultiplier, double firstWasteFraction, boolean includeCaesium137) {
+			this.name = name;
+			this.freshIsotopes = freshIsotopes;
+			this.freshAmounts = freshAmounts;
+			this.depletedIsotopes = depletedIsotopes;
+			this.depletedAmounts = depletedAmounts;
+			this.firstWaste = firstWaste;
+			this.secondWaste = secondWaste;
+			this.wasteMultiplier = wasteMultiplier;
+			this.firstWasteFraction = firstWasteFraction;
+			this.includeCaesium137 = includeCaesium137;
+		}
+	}
+
+	/** Return a defensive copy so config handling cannot mutate the source table. */
+	public static double[] defaultPebbleFissionFuelRadiation() {
+		return PEBBLE_FISSION_FUEL_RADIATION.clone();
 	}
 
 	private static void registerBkCfIsotope(String name, String symbol, double radiation, String[] forms) {

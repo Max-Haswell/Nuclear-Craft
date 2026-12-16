@@ -429,17 +429,42 @@ public class NuclearCraft {
 	public static boolean solidFissionDecayMechanics = false;
 	public static int solidFissionDecayBuildUpTime = 24000;
 
-	// Six-profile Pebble defaults are checked against 2o.9.7; the checked 2.19d slice has no Pebble model.
-	public static int[] pebbleFissionFuelTime = new int[] {2166, 2166, 1066, 1066, 2000, 2000};
-	public static int[] pebbleFissionFuelHeat = new int[] {266, 798, 540, 1620, 288, 864};
-	public static double[] pebbleFissionFuelEfficiency = new double[] {1.65D, 1.70D, 1.75D, 1.80D, 1.80D, 1.85D};
-	public static int[] pebbleFissionFuelCriticality = new int[] {62, 31, 51, 25, 60, 30};
-	public static int[] pebbleFissionFuelIntrinsicFlux = new int[] {10, 10, 10, 10, 10, 10};
-	public static double[] pebbleFissionFuelDecayFactor = new double[] {0.09D, 0.09D, 0.10D, 0.10D, 0.10D, 0.10D};
-	// Default active radiation uses the local fresh/depleted TRISO source means divided by 64.
-	public static double[] pebbleFissionFuelRadiation = new double[] {
-		0.779774305556D, 0.877517361111D, 1.323177083333D,
-		1.226475694444D, 1.326302083333D, 1.244531250000D};
+	// Local config order keeps the six existing Bk/Cf profiles at indexes 0-5;
+	// the 21 upstream 2o.9.7 profiles follow without moving player settings.
+	public static int[] pebbleFissionFuelTime = new int[] {
+		2166, 2166, 1066, 1066, 2000, 2000,
+		14400, 2666, 2666, 4800, 4800, 1972, 1972, 4572, 4572, 3164, 3164, 4354,
+		3014, 1476, 1476, 1500, 1500, 2420, 2420, 2150, 2150};
+	public static int[] pebbleFissionFuelHeat = new int[] {
+		266, 798, 540, 1620, 288, 864,
+		40, 216, 648, 120, 360, 292, 876, 126, 378, 182, 546, 132, 192, 390, 1170,
+		384, 1152, 238, 714, 268, 804};
+	public static double[] pebbleFissionFuelEfficiency = new double[] {
+		1.65D, 1.70D, 1.75D, 1.80D, 1.80D, 1.85D,
+		1.25D, 1.10D, 1.15D, 1.00D, 1.05D, 1.10D, 1.15D, 1.20D, 1.25D, 1.25D,
+		1.30D, 1.05D, 1.15D, 1.35D, 1.40D, 1.45D, 1.50D, 1.50D, 1.55D, 1.55D,
+		1.60D};
+	public static int[] pebbleFissionFuelCriticality = new int[] {
+		62, 31, 51, 25, 60, 30,
+		199, 66, 33, 87, 43, 60, 30, 84, 42, 71, 35, 80, 68, 55, 27, 56, 28, 64,
+		32, 61, 30};
+	public static int[] pebbleFissionFuelIntrinsicFlux = new int[] {
+		10, 10, 10, 10, 10, 10,
+		10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
+		10, 10, 10};
+	public static double[] pebbleFissionFuelDecayFactor = new double[] {
+		0.09D, 0.09D, 0.10D, 0.10D, 0.10D, 0.10D,
+		0.04D, 0.065D, 0.065D, 0.065D, 0.065D, 0.07D, 0.07D, 0.075D, 0.075D,
+		0.075D, 0.075D, 0.075D, 0.075D, 0.08D, 0.08D, 0.085D, 0.085D, 0.085D,
+		0.085D, 0.085D, 0.085D};
+	public static boolean[] pebbleFissionFuelSelfPriming = new boolean[] {
+		false, false, true, true, true, true,
+		false, false, false, false, false, false, false, false, false, false, false,
+		false, false, false, false, false, false, false, false, false, false};
+	// Added-profile defaults are derived from this port's isotope and fission-waste
+	// radiation scale. The six existing player-facing defaults remain unchanged.
+	public static double[] pebbleFissionFuelRadiation =
+		nc.radiation.RadiationSources.defaultPebbleFissionFuelRadiation();
 	public static int[] pebbleFissionCoolerCoolingRates = new int[] {60, 110, 125, 115, 75, 100, 120, 105, 85, 80, 65, 95, 70, 50, 55, 90};
 	public static int pebbleFissionCoolingEfficiencyLeniency = 10;
 	public static int pebbleFissionMaxLength = 32;

@@ -341,26 +341,39 @@ public final class NCConfig {
 	NuclearCraft.solidFissionDecayBuildUpTime = fissionConfig.getInt("Solid Fission Decay Build-up Time (ticks)", "6: Solid Fuel Fission", 24000, 1, Integer.MAX_VALUE, "");
 	NuclearCraft.pebbleFissionMaxLength = fissionConfig.getInt("Pebble Fission Maximum Structure Edge Length", "8: Pebble Fuel Fission", 32, 3, 32, "");
 	NuclearCraft.pebbleFissionFuelTime = partIntArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Burn Times",
-		new int[] {2166, 2166, 1066, 1066, 2000, 2000}, 1, Integer.MAX_VALUE,
-		"Fuel burn time for LEB248, HEB248, LECf249, HECf249, LECf251 and HECf251 TRISO.");
+		new int[] {2166, 2166, 1066, 1066, 2000, 2000, 14400, 2666, 2666, 4800, 4800, 1972, 1972,
+			4572, 4572, 3164, 3164, 4354, 3014, 1476, 1476, 1500, 1500, 2420, 2420, 2150, 2150},
+		1, Integer.MAX_VALUE,
+		"Fuel burn times: legacy Bk/Cf indexes 0-5, then TBU, U-233/U-235, Np-236, Pu-239/Pu-241, mixed, Am-242 and Cm-243/245/247 TRISO profiles.");
 	NuclearCraft.pebbleFissionFuelHeat = partIntArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Heat Generation",
-		new int[] {266, 798, 540, 1620, 288, 864}, 0, 32767,
-		"Heat per tick for the six Bk/Cf TRISO fuels in fuel-item order.");
+		new int[] {266, 798, 540, 1620, 288, 864, 40, 216, 648, 120, 360, 292, 876, 126, 378, 182, 546,
+			132, 192, 390, 1170, 384, 1152, 238, 714, 268, 804}, 0, 32767,
+		"Heat per tick for the 27 TRISO profiles in local fuel-item order; Bk/Cf remain indexes 0-5.");
 	NuclearCraft.pebbleFissionFuelEfficiency = partDoubleArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Efficiencies",
-		new double[] {1.65D, 1.70D, 1.75D, 1.80D, 1.80D, 1.85D}, 0D, 32767D,
-		"Fuel efficiency for the six Bk/Cf TRISO fuels in fuel-item order.");
+		new double[] {1.65D, 1.70D, 1.75D, 1.80D, 1.80D, 1.85D, 1.25D, 1.10D, 1.15D, 1.00D, 1.05D,
+			1.10D, 1.15D, 1.20D, 1.25D, 1.25D, 1.30D, 1.05D, 1.15D, 1.35D, 1.40D, 1.45D, 1.50D,
+			1.50D, 1.55D, 1.55D, 1.60D}, 0D, 32767D,
+		"Fuel efficiencies for the 27 TRISO profiles in local fuel-item order; Bk/Cf remain indexes 0-5.");
 	NuclearCraft.pebbleFissionFuelCriticality = partIntArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Criticality",
-		new int[] {62, 31, 51, 25, 60, 30}, 1, 32767,
-		"Criticality thresholds for the six Bk/Cf TRISO fuels in fuel-item order.");
+		new int[] {62, 31, 51, 25, 60, 30, 199, 66, 33, 87, 43, 60, 30, 84, 42, 71, 35, 80, 68, 55, 27,
+			56, 28, 64, 32, 61, 30}, 1, 32767,
+		"Criticality thresholds for the 27 TRISO profiles in local fuel-item order; Bk/Cf remain indexes 0-5.");
 	NuclearCraft.pebbleFissionFuelIntrinsicFlux = partIntArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Intrinsic Flux",
-		new int[] {10, 10, 10, 10, 10, 10}, 0, 32767,
-		"Intrinsic neutron flux for the six Bk/Cf TRISO fuels in fuel-item order.");
+		new int[] {10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
+			10, 10, 10, 10, 10, 10}, 0, 32767,
+		"Intrinsic neutron flux for the 27 TRISO profiles in local fuel-item order; Bk/Cf remain indexes 0-5.");
 	NuclearCraft.pebbleFissionFuelDecayFactor = partDoubleArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Decay Factors",
-		new double[] {0.09D, 0.09D, 0.10D, 0.10D, 0.10D, 0.10D}, 0D, 1D,
-		"Decay factor for the six Bk/Cf TRISO fuels in fuel-item order.");
+		new double[] {0.09D, 0.09D, 0.10D, 0.10D, 0.10D, 0.10D, 0.04D, 0.065D, 0.065D, 0.065D, 0.065D,
+			0.07D, 0.07D, 0.075D, 0.075D, 0.075D, 0.075D, 0.075D, 0.075D, 0.08D, 0.08D, 0.085D,
+			0.085D, 0.085D, 0.085D, 0.085D, 0.085D}, 0D, 1D,
+		"Decay factors for the 27 TRISO profiles in local fuel-item order; Bk/Cf remain indexes 0-5.");
+	NuclearCraft.pebbleFissionFuelSelfPriming = partBooleanArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Self-Priming",
+		new boolean[] {false, false, true, true, true, true, false, false, false, false, false, false, false, false,
+			false, false, false, false, false, false, false, false, false, false, false, false, false},
+		"Self-priming flags for the 27 TRISO profiles in local fuel-item order; Bk/Cf remain indexes 0-5.");
 	NuclearCraft.pebbleFissionFuelRadiation = partDoubleArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Fuel Radiation",
 		NuclearCraft.pebbleFissionFuelRadiation, 0D, 1000D,
-		"Active radiation per tick for LEB248, HEB248, LECf249, HECf249, LECf251 and HECf251 TRISO.");
+		"Active radiation per tick for the 27 TRISO profiles in local fuel-item order; Bk/Cf remain indexes 0-5.");
 	NuclearCraft.pebbleFissionCoolerCoolingRates = partIntArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Gas Cooler Cooling Rates",
 		new int[] {60, 110, 125, 115, 75, 100, 120, 105, 85, 80, 65, 95, 70, 50, 55, 90}, 0, 32767,
 		"Maximum input coolant rate (mB/t) per Pebble gas cooler for oxygen, hydrogen, helium, nitrogen, fluorine, methane, carbon dioxide, carbon monoxide, ethene, ethyne, fluoromethane, ammonia, diborane, sulfur dioxide, sulfur trioxide and sulfur hexafluoride.");
@@ -658,6 +671,22 @@ public final class NCConfig {
 					if (Double.isNaN(value) || Double.isInfinite(value)) continue;
 					result[i] = Math.max(minimum, Math.min(maximum, value));
 				}
+			}
+		} catch (RuntimeException exception) {
+			// Keep the complete built-in array if a hand-edited value is invalid.
+		}
+		property.set(result);
+		return result;
+	}
+
+	private static boolean[] partBooleanArray(Configuration config, String category, String name, boolean[] defaults,
+			String comment) {
+		Property property = config.get(category, name, defaults, comment);
+		boolean[] result = defaults.clone();
+		try {
+			boolean[] current = property.getBooleanList();
+			if (current != null) {
+				for (int i = 0; i < Math.min(current.length, result.length); i++) result[i] = current[i];
 			}
 		} catch (RuntimeException exception) {
 			// Keep the complete built-in array if a hand-edited value is invalid.

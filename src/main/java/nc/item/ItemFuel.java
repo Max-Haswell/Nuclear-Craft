@@ -20,7 +20,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ItemFuel extends ItemMeta {
 
 	public ItemFuel() {
-		super("fuel", "fuel", 225);
+		super("fuel", "fuel", PebbleFissionFuelData.ITEM_META_COUNT);
 	}
 	
 	@SuppressWarnings({ "rawtypes" })
@@ -32,8 +32,14 @@ public class ItemFuel extends ItemMeta {
 	}
 	
 	public String[] info(int m) {
-		if (m >= 213 && m <= 218) return new String[] {text("nc.tooltip.fission_pellet.raw")};
-		if (m >= 219 && m <= 224) return new String[] {text("nc.tooltip.fission_pellet.carbide")};
+		if (m >= 213 && m <= 218 || m >= PebbleFissionFuelData.FIRST_ADDED_PELLET_META
+				&& m < PebbleFissionFuelData.FIRST_ADDED_CARBIDE_PELLET_META) {
+			return new String[] {text("nc.tooltip.fission_pellet.raw")};
+		}
+		if (m >= 219 && m <= 224 || m >= PebbleFissionFuelData.FIRST_ADDED_CARBIDE_PELLET_META
+				&& m < PebbleFissionFuelData.ITEM_META_COUNT) {
+			return new String[] {text("nc.tooltip.fission_pellet.carbide")};
+		}
 		PebbleFissionFuelData.FuelInfo pebbleFuel = PebbleFissionFuelData.fuelInfoForItemMeta(m);
 		if (pebbleFuel != null) return pebbleFissionFuelInfo(pebbleFuel);
 		SolidFissionRecipes.FuelInfo solidFuel = SolidFissionRecipes.fuelInfoForItemMeta(m);
@@ -130,6 +136,8 @@ public class ItemFuel extends ItemMeta {
 	}
 	
 	public String getUnlocalizedName(ItemStack stack) {
+		String addedPebbleName = PebbleFissionFuelData.itemNameForMeta(stack.getItemDamage());
+		if (addedPebbleName != null) return addedPebbleName;
 		switch (stack.getItemDamage()) {
 			case 0: return "LEU235";
 			case 1: return "HEU235";

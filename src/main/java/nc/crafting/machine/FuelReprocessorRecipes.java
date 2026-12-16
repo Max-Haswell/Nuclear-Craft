@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import nc.crafting.NCRecipeHelper;
+import nc.crafting.multiblock.PebbleFissionFuelData;
 import nc.crafting.recipe.MachineRecipe;
 import nc.crafting.recipe.RecipeInput;
 import nc.crafting.recipe.RecipeOutput;
@@ -183,6 +184,53 @@ public class FuelReprocessorRecipes extends NCRecipeHelper {
 				BK_CF_FORM_MATERIAL_METAS[FORM_OXIDE][2], BK_CF_FORM_MATERIAL_METAS[FORM_OXIDE][4]},
 			new int[] {4, 1, 1, 1}); // HECm-247
 
+		// The 21 added Pebble TRISO profiles, translated from the upstream eight-slot recipe table.
+		reprocessUpstream(246, TINY_U233, 1, TINY_U238, 5, TINY_NP236, 1, TINY_NP237, 1); // TBU
+		reprocessUpstream(247, TINY_U238, 5, TINY_PU241, 1, TINY_PU242, 1, TINY_AM243, 1); // LEU-233
+		reprocessUpstream(248, TINY_U235, 1, TINY_U238, 2, TINY_PU242, 3, TINY_AM243, 1); // HEU-233
+		reprocessUpstream(249, TINY_U238, 4, TINY_PU239, 1, TINY_PU242, 2, TINY_AM243, 1); // LEU-235
+		reprocessUpstream(250, TINY_U238, 3, TINY_NP236, 1, TINY_PU242, 2, TINY_AM243, 1); // HEU-235
+		reprocessUpstream(251, TINY_U238, 4, TINY_NP237, 1, TINY_PU241, 1, TINY_PU242, 2); // LEN-236
+		reprocessUpstream(252, TINY_U238, 4, TINY_PU238, 1, TINY_PU241, 1, TINY_PU242, 1); // HEN-236
+		reprocessUpstream(253, TINY_PU242, 5, TINY_AM242, 1, TINY_AM243, 1, TINY_CM246, 1); // LEP-239
+		reprocessUpstream(254, TINY_PU241, 1, TINY_AM242, 1, TINY_AM243, 4, TINY_CM243, 1); // HEP-239
+		reprocessUpstreamWithIsotopeOutputs(255,
+			new int[] {TINY_PU242, TINY_AM243, TINY_CM246}, new int[] {5, 1, 1},
+			new int[] {BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][0]}, new int[] {1}); // LEP-241
+		reprocessUpstream(256, TINY_AM241, 1, TINY_AM242, 1, TINY_AM243, 3, TINY_CM246, 2); // HEP-241
+		reprocessUpstream(257, TINY_U238, 4, TINY_PU241, 1, TINY_PU242, 2, TINY_AM243, 1); // MIX-239
+		reprocessUpstream(258, TINY_U238, 3, TINY_PU241, 1, TINY_PU242, 3, TINY_AM243, 1); // MIX-241
+		reprocessUpstreamWithIsotopeOutputs(259,
+			new int[] {TINY_AM243, TINY_CM245, TINY_CM246}, new int[] {3, 1, 3},
+			new int[] {BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][1]}, new int[] {1}); // LEA-242
+		reprocessUpstreamWithIsotopeOutputs(260,
+			new int[] {TINY_AM243, TINY_CM243, TINY_CM246}, new int[] {3, 1, 2},
+			new int[] {BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][0]}, new int[] {1}); // HEA-242
+		reprocessUpstreamWithIsotopeOutputs(261,
+			new int[] {TINY_CM246, TINY_CM247}, new int[] {4, 1},
+			new int[] {BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][0], BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][1]},
+			new int[] {2, 1}); // LECm-243
+		reprocessUpstreamWithIsotopeOutputs(262,
+			new int[] {TINY_CM245, TINY_CM246}, new int[] {1, 3},
+			new int[] {BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][0], BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][1]},
+			new int[] {2, 1}); // HECm-243
+		reprocessUpstreamWithIsotopeOutputs(263,
+			new int[] {TINY_CM246, TINY_CM247}, new int[] {4, 1},
+			new int[] {BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][0], BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][2]},
+			new int[] {2, 1}); // LECm-245
+		reprocessUpstreamWithIsotopeOutputs(264,
+			new int[] {TINY_CM246, TINY_CM247}, new int[] {3, 1},
+			new int[] {BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][0], BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][2]},
+			new int[] {2, 1}); // HECm-245
+		reprocessUpstreamWithIsotopeOutputs(265,
+			new int[] {TINY_CM246}, new int[] {5},
+			new int[] {BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][0], BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][1],
+				BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][2]}, new int[] {1, 1, 1}); // LECm-247
+		reprocessMaterials(266,
+			new int[] {BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][0], BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][1],
+				BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][2], BK_CF_FORM_MATERIAL_METAS[FORM_TRISO][4]},
+			new int[] {4, 1, 1, 1}); // HECm-247
+
 		// Six Bk/Cf fuel families in carbide, oxide, nitride and ZA forms.
 		reprocessBkCfFamily(0, new int[] {0, 1, 2, 4}, new int[] {5, 1, 1, 1}); // LEB-248
 		reprocessBkCfFamily(1, new int[] {1, 2, 4, 5}, new int[] {1, 1, 2, 3}); // HEB-248
@@ -309,6 +357,10 @@ public class FuelReprocessorRecipes extends NCRecipeHelper {
 	}
 
 	private WasteProfile wasteProfile(int depletedCell) {
+		if (depletedCell >= PebbleFissionFuelData.FIRST_ADDED_DEPLETED_META
+				&& depletedCell < PebbleFissionFuelData.FIRST_ADDED_PELLET_META) {
+			return addedPebbleWasteProfile(depletedCell - PebbleFissionFuelData.FIRST_ADDED_DEPLETED_META);
+		}
 		if (depletedCell >= 153 && depletedCell <= 158) {
 			return bkCfWasteProfile(depletedCell - 153, FORM_TRISO);
 		}
@@ -337,6 +389,33 @@ public class FuelReprocessorRecipes extends NCRecipeHelper {
 				return profile("dustMolybdenum", "dustEuropium155", 30, 20, fuelForm(depletedCell));
 			case 126: case 128: case 136: case 138:
 				return profile("dustMolybdenum", "dustEuropium155", 90, 60, fuelForm(depletedCell));
+			default:
+				return null;
+		}
+	}
+
+	private WasteProfile addedPebbleWasteProfile(int profileIndex) {
+		switch (profileIndex) {
+			case 0: case 1:
+				return profile("dustStrontium90", "dustCesium137", 25, 25, FORM_TRISO);
+			case 2:
+				return profile("dustStrontium90", "dustCesium137", 75, 75, FORM_TRISO);
+			case 3: case 5:
+				return profile("dustMolybdenum", "dustCesium137", 25, 25, FORM_TRISO);
+			case 4: case 6:
+				return profile("dustMolybdenum", "dustCesium137", 75, 75, FORM_TRISO);
+			case 7: case 9: case 11: case 12:
+				return profile("dustStrontium90", "dustPromethium147", 25, 25, FORM_TRISO);
+			case 8: case 10:
+				return profile("dustStrontium90", "dustPromethium147", 75, 75, FORM_TRISO);
+			case 13: case 15:
+				return profile("dustMolybdenum", "dustPromethium147", 25, 25, FORM_TRISO);
+			case 14: case 16:
+				return profile("dustMolybdenum", "dustPromethium147", 75, 75, FORM_TRISO);
+			case 17: case 19:
+				return profile("dustMolybdenum", "dustEuropium155", 30, 20, FORM_TRISO);
+			case 18: case 20:
+				return profile("dustMolybdenum", "dustEuropium155", 90, 60, FORM_TRISO);
 			default:
 				return null;
 		}

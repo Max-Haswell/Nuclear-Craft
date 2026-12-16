@@ -42,14 +42,25 @@ nei = read("src/main/java/nc/crafting/nei/FuelReprocessorRecipeHandler.java")
 recipe_output = read("src/main/java/nc/crafting/recipe/RecipeOutput.java")
 machine_recipe = read("src/main/java/nc/crafting/recipe/MachineRecipe.java")
 
-# All legacy and advanced oxide cells have explicit reprocessing recipes.
+# Legacy/advanced oxide cells and all 21 added Pebble fuels have explicit recipes.
 direct_calls = [int(value) for value in re.findall(
     r"\breprocess(?:Upstream(?:WithIsotopeOutputs|WithBerkelium247)?|Materials)\(\s*(\d+)",
     add_recipes,
 )]
-expected_direct = set(range(22, 33)) | set(range(67, 75)) | {78} | set(range(119, 139))
-assert len(direct_calls) == 40, "Expected 40 explicit legacy/oxide fuel recipes"
-assert len(set(direct_calls)) == len(direct_calls), "Duplicate direct fuel metadata"
+expected_legacy_direct = set(range(22, 33)) | set(range(67, 75)) | {78} | set(range(119, 139))
+expected_added_pebble = set(range(246, 267))
+legacy_direct_calls = [value for value in direct_calls if value in expected_legacy_direct]
+added_pebble_calls = [value for value in direct_calls if value in expected_added_pebble]
+expected_direct = expected_legacy_direct | expected_added_pebble
+assert len(legacy_direct_calls) == 40 and set(legacy_direct_calls) == expected_legacy_direct, (
+    "Expected all 40 legacy/oxide fuel recipes to remain unchanged"
+)
+assert len(added_pebble_calls) == 21 and set(added_pebble_calls) == expected_added_pebble, (
+    "Expected one explicit reprocessing recipe for each of the 21 added Pebble fuels"
+)
+assert len(direct_calls) == 61 and len(set(direct_calls)) == len(direct_calls), (
+    "Expected 61 unique explicit depleted-cell recipes"
+)
 assert set(direct_calls) == expected_direct, "Missing or unexpected explicit depleted-cell recipes"
 
 # Six Bk/Cf families each register the exact four upstream outputs in all four forms.
@@ -97,7 +108,14 @@ tiny_metadata = {
     int(value) for name, value in re.findall(r"(TINY_[A-Z0-9_]+)\s*=\s*(\d+)", recipes)
     if name != "TINY_PARTS_PER_INGOT"
 }
-assert expected_direct | generated <= fuel_metadata, "A depleted-cell metadata is not registered"
+pebble_data = read("src/main/java/nc/crafting/multiblock/PebbleFissionFuelData.java")
+depleted_meta_table = re.search(r"DEPLETED_METAS\s*=\s*\{(.*?)\};", pebble_data, re.S)
+assert depleted_meta_table, "Missing Pebble depleted-cell metadata table"
+pebble_depleted_metadata = {int(value) for value in re.findall(r"\d+", depleted_meta_table.group(1))}
+assert expected_legacy_direct | generated <= fuel_metadata, "A legacy depleted-cell metadata is not registered"
+assert expected_added_pebble <= pebble_depleted_metadata, "An added Pebble depleted-cell metadata is not registered"
+assert "depletedCell >= PebbleFissionFuelData.FIRST_ADDED_DEPLETED_META" in recipes
+assert "addedPebbleWasteProfile(depletedCell - PebbleFissionFuelData.FIRST_ADDED_DEPLETED_META)" in recipes
 assert tiny_metadata <= material_metadata, "A tiny isotope metadata is not registered"
 assert (set(range(180, 203)) | {124}) <= material_metadata, "A Bk/Cf output-form metadata is not registered"
 assert "depletedFuelIC2" not in recipes and "ic2:nuclear" not in recipes, "Unverified IC2 recipes must not be added"
@@ -125,4 +143,4 @@ assert "nc.nei.fuelReprocessor.chance=Шанс каждого предмета:"
 assert png_size("src/main/resources/assets/nc/textures/gui/fuelReprocessor.png") == (512, 512)
 assert png_size("src/main/resources/assets/nc/textures/gui/fuelReprocessorNEI.png") == (256, 256)
 
-print("Fuel Reprocessor checks passed: 40 explicit cells + 24 Bk/Cf form recipes; upstream yields/chances, metadata, eight-slot UI, NBT migration, localization and textures verified.")
+print("Fuel Reprocessor checks passed: 40 legacy/oxide cells + 21 added Pebble fuels + 24 Bk/Cf form recipes; yields/chances, metadata, eight-slot UI, NBT migration, localization and textures verified.")

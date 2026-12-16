@@ -18,6 +18,7 @@ import nc.block.decor.BlockGlowingMushroom;
 import nc.block.decor.BlockTritiumLamp;
 import nc.block.NCBlocks;
 import nc.crafting.NCRecipeHelper;
+import nc.crafting.multiblock.PebbleFissionFuelData;
 import nc.block.accelerator.BlockSuperElectromagnet;
 import nc.block.accelerator.BlockElectromagnetSupercooler;
 import nc.itemblock.accelerator.ItemBlockElectromagnetSupercooler;
@@ -1683,6 +1684,19 @@ public final class NCRegistry {
 		// ordinary pellets feed Alloy Furnace, carbide pellets feed Assembler.
 		OreDictionary.registerOre("ingot" + addedFuelBases[fuel], new ItemStack(NCItems.fuel, 1, 213 + fuel));
 		OreDictionary.registerOre("ingot" + addedFuelBases[fuel] + "Carbide", new ItemStack(NCItems.fuel, 1, 219 + fuel));
+	}
+
+	// New upstream TRISO fuels and their independent pellet/carbide stages.
+	for (int fuel = 0; fuel < PebbleFissionFuelData.addedProfileCount(); fuel++) {
+		String name = PebbleFissionFuelData.addedProfileName(fuel);
+		OreDictionary.registerOre("ingot" + name,
+			new ItemStack(NCItems.fuel, 1, PebbleFissionFuelData.addedPelletMeta(fuel)));
+		OreDictionary.registerOre("ingot" + name + "Carbide",
+			new ItemStack(NCItems.fuel, 1, PebbleFissionFuelData.addedCarbidePelletMeta(fuel)));
+		OreDictionary.registerOre("ingot" + name + "TRISO",
+			new ItemStack(NCItems.fuel, 1, PebbleFissionFuelData.addedFuelMeta(fuel)));
+		OreDictionary.registerOre("ingotDepleted" + name + "TRISO",
+			new ItemStack(NCItems.fuel, 1, PebbleFissionFuelData.addedDepletedMeta(fuel)));
 	}
 
 	NCRecipeRegistry.addRecipes();

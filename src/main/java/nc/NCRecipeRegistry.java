@@ -13,6 +13,7 @@ import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 import nc.block.NCBlocks;
+import nc.crafting.multiblock.PebbleFissionFuelData;
 import nc.block.fluid.ProcessorFluids;
 import nc.crafting.recipe.FluidRecipeHelper;
 import nc.item.NCItems;
@@ -301,6 +302,7 @@ public final class NCRecipeRegistry {
 			c(cellMeta, addedFuelBases[fuel] + fuelForms[form]);
 		}
 	}
+	addPebbleFuelPelletRecipes();
 	
 	c(41, "Li6");
 	c(42, "Li7");
@@ -1180,6 +1182,29 @@ public final class NCRecipeRegistry {
 		for (int i = 0; i < fertileCount; i++) ingredients[index++] = fertile;
 		for (int i = 0; i < fissileCount; i++) ingredients[index++] = fissile;
 		GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(NCItems.fuel, 9, meta), ingredients));
+	}
+
+	/** Build the 21 newly-portable TRISO feedstock pellets in nine-item batches. */
+	private static void addPebbleFuelPelletRecipes() {
+		String[] fertile = {
+			"Th232Base", "U238Base", "U238Base", "U238Base", "U238Base", "Np237Base", "Np237Base",
+			"Pu242Base", "Pu242Base", "Pu242Base", "Pu242Base", "U238Base", "U238Base", "Am243Base",
+			"Am243Base", "Cm246Base", "Cm246Base", "Cm246Base", "Cm246Base", "Cm246Base", "Cm246Base"
+		};
+		String[] fissile = {
+			"U233Base", "U233Base", "U233Base", "U235Base", "U235Base", "Np236Base", "Np236Base",
+			"Pu239Base", "Pu239Base", "Pu241Base", "Pu241Base", "Pu239Base", "Pu241Base", "Am242Base",
+			"Am242Base", "Cm243Base", "Cm243Base", "Cm245Base", "Cm245Base", "Cm247Base", "Cm247Base"
+		};
+		int[] fertileAmounts = {8, 8, 6, 8, 6, 8, 6, 8, 6, 8, 6, 8, 8, 8, 6, 8, 6, 8, 6, 8, 6};
+		int[] fissileAmounts = {1, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 1, 1, 3, 1, 3, 1, 3, 1, 3};
+		for (int fuel = 0; fuel < PebbleFissionFuelData.addedProfileCount(); fuel++) {
+			// Upstream defines TBU as an 8.5:0.5 Th/U-233 blend but has no
+			// integer 3x3 pellet recipe in the checked slice; use the closest
+			// nine-input low-enriched ratio in this legacy crafting model.
+			fissionFuelRecipe(PebbleFissionFuelData.addedPelletMeta(fuel), fertile[fuel], fertileAmounts[fuel],
+				fissile[fuel], fissileAmounts[fuel]);
+		}
 	}
 
 	public static void c(int meta, String fuel) {

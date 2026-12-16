@@ -3,6 +3,7 @@ package nc.crafting.machine;
 import nc.NuclearCraft;
 import nc.block.NCBlocks;
 import nc.crafting.NCRecipeHelper;
+import nc.crafting.multiblock.PebbleFissionFuelData;
 import nc.item.NCItems;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -83,6 +84,14 @@ public class AssemblerRecipes extends NCRecipeHelper {
 		String[] trisoFuelBases = {"LEB248", "HEB248", "LECf249", "HECf249", "LECf251", "HECf251"};
 		for (int i = 0; i < trisoFuelBases.length; i++) {
 			String fuel = trisoFuelBases[i];
+			addRecipe(oreStack("ingot" + fuel + "Carbide", 9), oreStack("dustGraphite", 1),
+				oreStack("ingotPyrolyticCarbon", 1), oreStack("ingotSiliconCarbide", 1),
+				oreStack("ingot" + fuel + "TRISO", 9));
+		}
+
+		// The 21 additional Pebble profiles use the same carbide-pellet -> TRISO chain.
+		for (int i = 0; i < PebbleFissionFuelData.addedProfileCount(); i++) {
+			String fuel = PebbleFissionFuelData.addedProfileName(i);
 			addRecipe(oreStack("ingot" + fuel + "Carbide", 9), oreStack("dustGraphite", 1),
 				oreStack("ingotPyrolyticCarbon", 1), oreStack("ingotSiliconCarbide", 1),
 				oreStack("ingot" + fuel + "TRISO", 9));
