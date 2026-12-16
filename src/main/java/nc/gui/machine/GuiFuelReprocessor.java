@@ -13,12 +13,12 @@ import org.lwjgl.opengl.GL11;
 /**
  * Интерфейс репроцессора отработавшего топлива.
  *
- * Рисуется на стандартной текстуре машины: содержимое — только шкала энергии
- * и индикатор процесса, поэтому отдельный фон не нужен.
+ * Отдельный фон размечает восемь выходных и два upgrade-слота, сохраняя
+ * стандартные шкалы энергии и процесса.
  */
 public class GuiFuelReprocessor extends GuiContainer {
 
-	public static final ResourceLocation texture = new ResourceLocation("nc:textures/gui/hastener.png");
+	public static final ResourceLocation texture = new ResourceLocation("nc:textures/gui/fuelReprocessor.png");
 
 	public TileFuelReprocessor reprocessor;
 

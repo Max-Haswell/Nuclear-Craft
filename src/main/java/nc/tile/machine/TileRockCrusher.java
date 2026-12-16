@@ -98,7 +98,7 @@ public class TileRockCrusher extends TileMachineBase {
 			for (int i = 0; i < recipe.outputs().size(); i++) {
 				RecipeOutput out = recipe.outputs().get(i);
 				if (out.chance() >= 1F) continue;
-				ItemStack rolled = out.roll(worldObj.rand.nextFloat());
+				ItemStack rolled = out.roll(worldObj.rand);
 				if (rolled != null) results.add(rolled);
 			}
 		}

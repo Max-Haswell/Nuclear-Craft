@@ -62,9 +62,13 @@ public final class MachineRecipe {
 			if (stack != null && stack.hasTagCompound()) {
 				mapped.setTagCompound((net.minecraft.nbt.NBTTagCompound) stack.getTagCompound().copy());
 			}
-			revised.set(i, output.chance() < 1F
-				? RecipeOutput.chance(mapped, output.amount(), output.chance())
-				: RecipeOutput.of(mapped, output.amount()));
+			if (output.chancePerItem()) {
+				revised.set(i, RecipeOutput.chanceEach(mapped, output.amount(), output.chance()));
+			} else if (output.chance() < 1F) {
+				revised.set(i, RecipeOutput.chance(mapped, output.amount(), output.chance()));
+			} else {
+				revised.set(i, RecipeOutput.of(mapped, output.amount()));
+			}
 		}
 		if (revised == null) return false;
 		outputs = Collections.unmodifiableList(revised);
@@ -139,7 +143,7 @@ public final class MachineRecipe {
 		List<ItemStack> out = new ArrayList<ItemStack>();
 		for (int i = 0; i < outputs.size(); i++) {
 			RecipeOutput o = outputs.get(i);
-			ItemStack stack = o.roll(random == null ? 0F : random.nextFloat());
+			ItemStack stack = o.roll(random);
 			if (stack != null) out.add(stack);
 		}
 		return out.toArray(new ItemStack[out.size()]);

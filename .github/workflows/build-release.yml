@@ -37,6 +37,9 @@ jobs:
       - name: Проверка регистрации жидкостных контейнеров
         run: python3 tools/check_fluid_bucket_registrations.py
 
+      - name: Проверка рецептов Fuel Reprocessor
+        run: python3 tools/check_fuel_reprocessor.py
+
       - name: Определение версии мода
         run: |
           # Версия = имя тега без "v" (v1.9.10 -> 1.9.10), иначе значение из build.gradle
