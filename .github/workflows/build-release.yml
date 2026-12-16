@@ -37,6 +37,9 @@ jobs:
       - name: Проверка регистрации жидкостных контейнеров
         run: python3 tools/check_fluid_bucket_registrations.py
 
+      - name: Проверка радиации жидкостных блоков
+        run: python3 tools/check_fluid_radiation.py
+
       - name: Проверка рецептов Fuel Reprocessor
         run: python3 tools/check_fuel_reprocessor.py
 

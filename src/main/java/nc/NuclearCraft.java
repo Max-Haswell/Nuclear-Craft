@@ -335,6 +335,8 @@ public class NuclearCraft {
 	public static String[] radiationBiomeLimits;
 	/** Радиация структур: имя_доза. */
 	public static String[] radiationStructures;
+	/** Регистрировать ItemBlock для жидкостей; при отключении сами блоки и вёдра остаются доступны. */
+	public static boolean registerFluidItemBlocks = true;
 	/** Учитывать радиоактивные блоки рядом с игроком. */
 	public static boolean radiationCheckBlocks;
 	/** Учитывать активные tile-entity источники радиации рядом с игроком. */

@@ -53,6 +53,7 @@ import nc.block.fluid.BlockFluidGeneric;
 import nc.block.fluid.BlockFluidCorium;
 import nc.block.fluid.BlockSolidifiedCorium;
 import nc.block.fluid.FluidLiquid;
+import nc.block.fluid.FluidBlockRegistration;
 import nc.block.fluid.EnricherFluids;
 import nc.block.fluid.ProcessorFluids;
 import nc.block.fluid.FluidSteam;
@@ -427,11 +428,11 @@ public final class NCRegistry {
 	NuclearCraft.liquidHelium = new FluidHelium("NuclearCraft.liquidHelium");
 	FluidRegistry.registerFluid(NuclearCraft.liquidHelium);
 	NCBlocks.blockHelium = new BlockHelium(NuclearCraft.liquidHelium, NuclearCraft.liquidhelium.setReplaceable(), NuclearCraft.heliumfreeze).setCreativeTab(NuclearCraft.tabNC).setBlockName("liquidHeliumBlock");
-	GameRegistry.registerBlock(NCBlocks.blockHelium, "liquidHeliumBlock");
+	FluidBlockRegistration.register(NCBlocks.blockHelium, "liquidHeliumBlock");
 	NuclearCraft.fusionPlasma = new FluidPlasma("NuclearCraft.fusionPlasma");
 	FluidRegistry.registerFluid(NuclearCraft.fusionPlasma);
 	NCBlocks.blockFusionPlasma = new BlockPlasma(NuclearCraft.fusionPlasma, NuclearCraft.fusionplasma.setReplaceable(), NuclearCraft.plasmaburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("fusionPlasmaBlock");
-	GameRegistry.registerBlock(NCBlocks.blockFusionPlasma, "fusionPlasmaBlock");
+	FluidBlockRegistration.register(NCBlocks.blockFusionPlasma, "fusionPlasmaBlock");
 	
 	// Газы и криогенные жидкости 2.19d. Если другой мод уже зарегистрировал
 	// тот же Fluid ID, используем его, не пытаясь занять имя повторно.
@@ -443,7 +444,7 @@ public final class NCRegistry {
 	}
 	if (NCBlocks.blockNitrogen == null && NuclearCraft.nitrogen instanceof FluidNitrogen) {
 		NCBlocks.blockNitrogen = new BlockNitrogen(NuclearCraft.nitrogen, NuclearCraft.gasMaterial.setReplaceable()).setBlockName("nitrogenBlock");
-		GameRegistry.registerBlock(NCBlocks.blockNitrogen, "nitrogenBlock");
+		FluidBlockRegistration.register(NCBlocks.blockNitrogen, "nitrogenBlock");
 	}
 
 	NuclearCraft.helium = FluidRegistry.getFluid("helium");
@@ -452,7 +453,7 @@ public final class NCRegistry {
 		if (FluidRegistry.registerFluid(helium)) {
 			NuclearCraft.helium = helium;
 			NCBlocks.blockHeliumGas = new BlockFluidGeneric(helium, NuclearCraft.gasMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("heliumBlock");
-			GameRegistry.registerBlock(NCBlocks.blockHeliumGas, "heliumBlock");
+			FluidBlockRegistration.register(NCBlocks.blockHeliumGas, "heliumBlock");
 		} else NuclearCraft.helium = FluidRegistry.getFluid("helium");
 	}
 
@@ -462,7 +463,7 @@ public final class NCRegistry {
 		if (FluidRegistry.registerFluid(liquidNitrogen)) {
 			NuclearCraft.liquidNitrogen = liquidNitrogen;
 			NCBlocks.blockLiquidNitrogen = new BlockFluidGeneric(liquidNitrogen, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("liquidNitrogenBlock");
-			GameRegistry.registerBlock(NCBlocks.blockLiquidNitrogen, "liquidNitrogenBlock");
+			FluidBlockRegistration.register(NCBlocks.blockLiquidNitrogen, "liquidNitrogenBlock");
 		} else NuclearCraft.liquidNitrogen = FluidRegistry.getFluid("liquid_nitrogen");
 	}
 
@@ -472,85 +473,85 @@ public final class NCRegistry {
 	NuclearCraft.argon = new FluidLiquid("argon", FluidLiquid.GAS, 0x9F7FD0, 40, 90, 120);
 	FluidRegistry.registerFluid(NuclearCraft.argon);
 	NCBlocks.blockArgon = new BlockFluidGeneric(NuclearCraft.argon, NuclearCraft.gasMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("argonBlock");
-	GameRegistry.registerBlock(NCBlocks.blockArgon, "argonBlock");
+	FluidBlockRegistration.register(NCBlocks.blockArgon, "argonBlock");
 	NuclearCraft.neon = new FluidLiquid("neon", FluidLiquid.GAS, 0xE05A5A, -5, 60, 100);
 	FluidRegistry.registerFluid(NuclearCraft.neon);
 	NCBlocks.blockNeon = new BlockFluidGeneric(NuclearCraft.neon, NuclearCraft.gasMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("neonBlock");
-	GameRegistry.registerBlock(NCBlocks.blockNeon, "neonBlock");
+	FluidBlockRegistration.register(NCBlocks.blockNeon, "neonBlock");
 
 	NuclearCraft.steam = new FluidSteam("NuclearCraft.steam");
 	FluidRegistry.registerFluid(NuclearCraft.steam);
 	NCBlocks.blockSteam = new BlockSteam(NuclearCraft.steam, NuclearCraft.steamMaterial.setReplaceable(), NuclearCraft.steamburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("steamBlock");
-	GameRegistry.registerBlock(NCBlocks.blockSteam, "steamBlock");
+	FluidBlockRegistration.register(NCBlocks.blockSteam, "steamBlock");
 	
 	NuclearCraft.denseSteam = new FluidDenseSteam("NuclearCraft.denseSteam");
 	FluidRegistry.registerFluid(NuclearCraft.denseSteam);
 	NCBlocks.blockDenseSteam = new BlockDenseSteam(NuclearCraft.denseSteam, NuclearCraft.steamMaterial.setReplaceable(), NuclearCraft.steamburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("denseSteamBlock");
-	GameRegistry.registerBlock(NCBlocks.blockDenseSteam, "denseSteamBlock");
+	FluidBlockRegistration.register(NCBlocks.blockDenseSteam, "denseSteamBlock");
 	
 	NuclearCraft.superdenseSteam = new FluidSuperdenseSteam("NuclearCraft.superdenseSteam");
 	FluidRegistry.registerFluid(NuclearCraft.superdenseSteam);
 	NCBlocks.blockSuperdenseSteam = new BlockSuperdenseSteam(NuclearCraft.superdenseSteam, NuclearCraft.steamMaterial.setReplaceable(), NuclearCraft.steamburn).setCreativeTab(NuclearCraft.tabNC).setBlockName("superdenseSteamBlock");
-	GameRegistry.registerBlock(NCBlocks.blockSuperdenseSteam, "superdenseSteamBlock");
+	FluidBlockRegistration.register(NCBlocks.blockSuperdenseSteam, "superdenseSteamBlock");
 	// --- Жидкости 2.19d: кислоты, расплавы, хладагенты и газы ---
 	NuclearCraft.acid = new FluidLiquid("acid", 0, 0xFFFFFF, 1000, 300, 1000);
 	FluidRegistry.registerFluid(NuclearCraft.acid);
 	NCBlocks.blockAcid = new BlockFluidGeneric(NuclearCraft.acid, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("acidBlock");
-	GameRegistry.registerBlock(NCBlocks.blockAcid, "acidBlock");
+	FluidBlockRegistration.register(NCBlocks.blockAcid, "acidBlock");
 	NuclearCraft.corrosiveAcid = new FluidLiquid("corrosiveAcid", 1, 0xFFFFFF, 1000, 300, 1200);
 	FluidRegistry.registerFluid(NuclearCraft.corrosiveAcid);
 	NCBlocks.blockCorrosiveAcid = new BlockFluidGeneric(NuclearCraft.corrosiveAcid, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("corrosiveAcidBlock");
-	GameRegistry.registerBlock(NCBlocks.blockCorrosiveAcid, "corrosiveAcidBlock");
+	FluidBlockRegistration.register(NCBlocks.blockCorrosiveAcid, "corrosiveAcidBlock");
 	NuclearCraft.chocolate = new FluidLiquid("chocolate", 1, 0xFFFFFF, 1200, 320, 3000);
 	FluidRegistry.registerFluid(NuclearCraft.chocolate);
 	NCBlocks.blockChocolate = new BlockFluidGeneric(NuclearCraft.chocolate, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("chocolateBlock");
-	GameRegistry.registerBlock(NCBlocks.blockChocolate, "chocolateBlock");
+	FluidBlockRegistration.register(NCBlocks.blockChocolate, "chocolateBlock");
 	NuclearCraft.unsweetenedChocolate = new FluidLiquid("unsweetenedChocolate", 1, 0xFFFFFF, 1200, 320, 3000);
 	FluidRegistry.registerFluid(NuclearCraft.unsweetenedChocolate);
 	NCBlocks.blockUnsweetenedChocolate = new BlockFluidGeneric(NuclearCraft.unsweetenedChocolate, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("unsweetenedChocolateBlock");
-	GameRegistry.registerBlock(NCBlocks.blockUnsweetenedChocolate, "unsweetenedChocolateBlock");
+	FluidBlockRegistration.register(NCBlocks.blockUnsweetenedChocolate, "unsweetenedChocolateBlock");
 	NuclearCraft.coolant = new FluidLiquid("coolant", 0, 0xFFFFFF, 1000, 300, 800);
 	FluidRegistry.registerFluid(NuclearCraft.coolant);
 	NCBlocks.blockCoolant = new BlockFluidGeneric(NuclearCraft.coolant, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("coolantBlock");
-	GameRegistry.registerBlock(NCBlocks.blockCoolant, "coolantBlock");
+	FluidBlockRegistration.register(NCBlocks.blockCoolant, "coolantBlock");
 	NuclearCraft.hotCoolant = new FluidLiquid("hotCoolant", 0, 0xFFFFFF, 1000, 900, 600);
 	FluidRegistry.registerFluid(NuclearCraft.hotCoolant);
 	NCBlocks.blockHotCoolant = new BlockFluidGeneric(NuclearCraft.hotCoolant, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("hotCoolantBlock");
-	GameRegistry.registerBlock(NCBlocks.blockHotCoolant, "hotCoolantBlock");
+	FluidBlockRegistration.register(NCBlocks.blockHotCoolant, "hotCoolantBlock");
 	NuclearCraft.corium = new FluidLiquid("corium", 1, 0xFFFFFF, 3000, 2000, 4000);
 	FluidRegistry.registerFluid(NuclearCraft.corium);
 	NCBlocks.blockCorium = new BlockFluidCorium(NuclearCraft.corium, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("coriumBlock");
-	GameRegistry.registerBlock(NCBlocks.blockCorium, "coriumBlock");
+	FluidBlockRegistration.register(NCBlocks.blockCorium, "coriumBlock");
 	NCBlocks.solidifiedCorium = new BlockSolidifiedCorium();
 	GameRegistry.registerBlock(NCBlocks.solidifiedCorium, "solidifiedCorium");
 	NuclearCraft.cryotheum = new FluidLiquid("cryotheum", 1, 0xFFFFFF, 1500, 80, 2000);
 	FluidRegistry.registerFluid(NuclearCraft.cryotheum);
 	NCBlocks.blockCryotheum = new BlockFluidGeneric(NuclearCraft.cryotheum, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("cryotheumBlock");
-	GameRegistry.registerBlock(NCBlocks.blockCryotheum, "cryotheumBlock");
+	FluidBlockRegistration.register(NCBlocks.blockCryotheum, "cryotheumBlock");
 	NuclearCraft.fissionFuel = new FluidLiquid("fissionFuel", 1, 0xFFFFFF, 2500, 1200, 1500);
 	FluidRegistry.registerFluid(NuclearCraft.fissionFuel);
 	NCBlocks.blockFissionFuel = new BlockFluidGeneric(NuclearCraft.fissionFuel, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("fissionFuelBlock");
-	GameRegistry.registerBlock(NCBlocks.blockFissionFuel, "fissionFuelBlock");
+	FluidBlockRegistration.register(NCBlocks.blockFissionFuel, "fissionFuelBlock");
 	NuclearCraft.flammable = new FluidLiquid("flammable", 0, 0xFFFFFF, 800, 300, 700);
 	FluidRegistry.registerFluid(NuclearCraft.flammable);
 	NCBlocks.blockFlammable = new BlockFluidGeneric(NuclearCraft.flammable, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("flammableBlock");
-	GameRegistry.registerBlock(NCBlocks.blockFlammable, "flammableBlock");
+	FluidBlockRegistration.register(NCBlocks.blockFlammable, "flammableBlock");
 	NuclearCraft.glowstone = new FluidLiquid("glowstone", 0, 0xFFFFFF, 1500, 400, 1200);
 	FluidRegistry.registerFluid(NuclearCraft.glowstone);
 	NCBlocks.blockGlowstone = new BlockFluidGeneric(NuclearCraft.glowstone, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("glowstoneBlock");
-	GameRegistry.registerBlock(NCBlocks.blockGlowstone, "glowstoneBlock");
+	FluidBlockRegistration.register(NCBlocks.blockGlowstone, "glowstoneBlock");
 	NuclearCraft.hotGas = new FluidLiquid("hotGas", 2, 0xFFFFFF, 100, 1500, 200);
 	FluidRegistry.registerFluid(NuclearCraft.hotGas);
 	NCBlocks.blockHotGas = new BlockFluidGeneric(NuclearCraft.hotGas, NuclearCraft.steamMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("hotGasBlock");
-	GameRegistry.registerBlock(NCBlocks.blockHotGas, "hotGasBlock");
+	FluidBlockRegistration.register(NCBlocks.blockHotGas, "hotGasBlock");
 	NuclearCraft.molten = new FluidLiquid("molten", 1, 0xFFFFFF, 2500, 1300, 2500);
 	FluidRegistry.registerFluid(NuclearCraft.molten);
 	NCBlocks.blockMolten = new BlockFluidGeneric(NuclearCraft.molten, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("moltenBlock");
-	GameRegistry.registerBlock(NCBlocks.blockMolten, "moltenBlock");
+	FluidBlockRegistration.register(NCBlocks.blockMolten, "moltenBlock");
 	NuclearCraft.saltSolution = new FluidLiquid("saltSolution", 0, 0xFFFFFF, 1100, 320, 900);
 	FluidRegistry.registerFluid(NuclearCraft.saltSolution);
 	NCBlocks.blockSaltSolution = new BlockFluidGeneric(NuclearCraft.saltSolution, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("saltSolutionBlock");
-	GameRegistry.registerBlock(NCBlocks.blockSaltSolution, "saltSolutionBlock");
+	FluidBlockRegistration.register(NCBlocks.blockSaltSolution, "saltSolutionBlock");
 	// --- Вода и её ступени, сероводород (дистиллер из 2.19d) ---
 	// В апстриме это отдельные жидкости со своими цветами: обычная вода —
 	// голубая, лёгкая (le_water) и сверхлёгкая (he_water) — светлее,
@@ -558,27 +559,27 @@ public final class NCRegistry {
 	NuclearCraft.heavyWater = new FluidLiquid("heavyWater", 0, 0x2F5FBF, 1100, 300, 900);
 	FluidRegistry.registerFluid(NuclearCraft.heavyWater);
 	NCBlocks.blockHeavyWater = new BlockFluidGeneric(NuclearCraft.heavyWater, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("heavyWaterBlock");
-	GameRegistry.registerBlock(NCBlocks.blockHeavyWater, "heavyWaterBlock");
+	FluidBlockRegistration.register(NCBlocks.blockHeavyWater, "heavyWaterBlock");
 	NuclearCraft.lightWater = new FluidLiquid("lightWater", 0, 0x5FA8E8, 1000, 300, 800);
 	FluidRegistry.registerFluid(NuclearCraft.lightWater);
 	NCBlocks.blockLightWater = new BlockFluidGeneric(NuclearCraft.lightWater, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("lightWaterBlock");
-	GameRegistry.registerBlock(NCBlocks.blockLightWater, "lightWaterBlock");
+	FluidBlockRegistration.register(NCBlocks.blockLightWater, "lightWaterBlock");
 	NuclearCraft.semiHeavyWater = new FluidLiquid("semiHeavyWater", 0, 0x7FC4F0, 1050, 300, 850);
 	FluidRegistry.registerFluid(NuclearCraft.semiHeavyWater);
 	NCBlocks.blockSemiHeavyWater = new BlockFluidGeneric(NuclearCraft.semiHeavyWater, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("semiHeavyWaterBlock");
-	GameRegistry.registerBlock(NCBlocks.blockSemiHeavyWater, "semiHeavyWaterBlock");
+	FluidBlockRegistration.register(NCBlocks.blockSemiHeavyWater, "semiHeavyWaterBlock");
 	NuclearCraft.hydrogenSulfide = new FluidLiquid("hydrogenSulfide", 2, 0xD8D46A, 1, 250, 200);
 	FluidRegistry.registerFluid(NuclearCraft.hydrogenSulfide);
 	NCBlocks.blockHydrogenSulfide = new BlockFluidGeneric(NuclearCraft.hydrogenSulfide, NuclearCraft.steamMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("hydrogenSulfideBlock");
-	GameRegistry.registerBlock(NCBlocks.blockHydrogenSulfide, "hydrogenSulfideBlock");
+	FluidBlockRegistration.register(NCBlocks.blockHydrogenSulfide, "hydrogenSulfideBlock");
 	NuclearCraft.depletedHydrogenSulfide = new FluidLiquid("depletedHydrogenSulfide", 2, 0x9A9A8A, 1, 250, 200);
 	FluidRegistry.registerFluid(NuclearCraft.depletedHydrogenSulfide);
 	NCBlocks.blockDepletedHydrogenSulfide = new BlockFluidGeneric(NuclearCraft.depletedHydrogenSulfide, NuclearCraft.steamMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("depletedHydrogenSulfideBlock");
-	GameRegistry.registerBlock(NCBlocks.blockDepletedHydrogenSulfide, "depletedHydrogenSulfideBlock");
+	FluidBlockRegistration.register(NCBlocks.blockDepletedHydrogenSulfide, "depletedHydrogenSulfideBlock");
 	NuclearCraft.sugar = new FluidLiquid("sugar", 1, 0xFFFFFF, 1300, 320, 2800);
 	FluidRegistry.registerFluid(NuclearCraft.sugar);
 	NCBlocks.blockSugar = new BlockFluidGeneric(NuclearCraft.sugar, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("sugarBlock");
-	GameRegistry.registerBlock(NCBlocks.blockSugar, "sugarBlock");
+	FluidBlockRegistration.register(NCBlocks.blockSugar, "sugarBlock");
 	
 	// --- Серная кислота и её соединения ---
 	// Жидкости, которые в апстриме есть, а в порте отсутствовали: серная
@@ -587,39 +588,39 @@ public final class NCRegistry {
 	NuclearCraft.sulfuricAcid = new FluidLiquid("sulfuricAcid", 0, 0xFFE14A, 1300, 300, 1000);
 	FluidRegistry.registerFluid(NuclearCraft.sulfuricAcid);
 	NCBlocks.blockSulfuricAcid = new BlockFluidGeneric(NuclearCraft.sulfuricAcid, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("sulfuricAcidBlock");
-	GameRegistry.registerBlock(NCBlocks.blockSulfuricAcid, "sulfuricAcidBlock");
+	FluidBlockRegistration.register(NCBlocks.blockSulfuricAcid, "sulfuricAcidBlock");
 	NuclearCraft.sulfurDioxide = new FluidLiquid("sulfurDioxide", 2, 0xE8E87A, 100, 260, 200);
 	FluidRegistry.registerFluid(NuclearCraft.sulfurDioxide);
 	NCBlocks.blockSulfurDioxide = new BlockFluidGeneric(NuclearCraft.sulfurDioxide, NuclearCraft.steamMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("sulfurDioxideBlock");
-	GameRegistry.registerBlock(NCBlocks.blockSulfurDioxide, "sulfurDioxideBlock");
+	FluidBlockRegistration.register(NCBlocks.blockSulfurDioxide, "sulfurDioxideBlock");
 	NuclearCraft.sulfurTrioxide = new FluidLiquid("sulfurTrioxide", 2, 0xF2F2C0, 100, 320, 200);
 	FluidRegistry.registerFluid(NuclearCraft.sulfurTrioxide);
 	NCBlocks.blockSulfurTrioxide = new BlockFluidGeneric(NuclearCraft.sulfurTrioxide, NuclearCraft.steamMaterial.setReplaceable(), "fluid/gas", "fluid/gas").setBlockName("sulfurTrioxideBlock");
-	GameRegistry.registerBlock(NCBlocks.blockSulfurTrioxide, "sulfurTrioxideBlock");
+	FluidBlockRegistration.register(NCBlocks.blockSulfurTrioxide, "sulfurTrioxideBlock");
 	NuclearCraft.oleum = new FluidLiquid("oleum", 1, 0xF5C542, 1800, 330, 2500);
 	FluidRegistry.registerFluid(NuclearCraft.oleum);
 	NCBlocks.blockOleum = new BlockFluidGeneric(NuclearCraft.oleum, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidopaquestill", "fluid/liquidopaqueflow").setBlockName("oleumBlock");
-	GameRegistry.registerBlock(NCBlocks.blockOleum, "oleumBlock");
+	FluidBlockRegistration.register(NCBlocks.blockOleum, "oleumBlock");
 	NuclearCraft.hydrofluoricAcid = new FluidLiquid("hydrofluoricAcid", 0, 0xCCF0FF, 1100, 290, 900);
 	FluidRegistry.registerFluid(NuclearCraft.hydrofluoricAcid);
 	NCBlocks.blockHydrofluoricAcid = new BlockFluidGeneric(NuclearCraft.hydrofluoricAcid, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("hydrofluoricAcidBlock");
-	GameRegistry.registerBlock(NCBlocks.blockHydrofluoricAcid, "hydrofluoricAcidBlock");
+	FluidBlockRegistration.register(NCBlocks.blockHydrofluoricAcid, "hydrofluoricAcidBlock");
 	NuclearCraft.ironSulfate = new FluidLiquid("ironSulfate", 0, 0x9DBB7A, 1200, 310, 1200);
 	FluidRegistry.registerFluid(NuclearCraft.ironSulfate);
 	NCBlocks.blockIronSulfate = new BlockFluidGeneric(NuclearCraft.ironSulfate, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("ironSulfateBlock");
-	GameRegistry.registerBlock(NCBlocks.blockIronSulfate, "ironSulfateBlock");
+	FluidBlockRegistration.register(NCBlocks.blockIronSulfate, "ironSulfateBlock");
 	NuclearCraft.copperSulfate = new FluidLiquid("copperSulfate", 0, 0x2E7BD6, 1300, 310, 1200);
 	FluidRegistry.registerFluid(NuclearCraft.copperSulfate);
 	NCBlocks.blockCopperSulfate = new BlockFluidGeneric(NuclearCraft.copperSulfate, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("copperSulfateBlock");
-	GameRegistry.registerBlock(NCBlocks.blockCopperSulfate, "copperSulfateBlock");
+	FluidBlockRegistration.register(NCBlocks.blockCopperSulfate, "copperSulfateBlock");
 	NuclearCraft.sodiumSulfate = new FluidLiquid("sodiumSulfate", 0, 0xE6E6E6, 1200, 310, 1200);
 	FluidRegistry.registerFluid(NuclearCraft.sodiumSulfate);
 	NCBlocks.blockSodiumSulfate = new BlockFluidGeneric(NuclearCraft.sodiumSulfate, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("sodiumSulfateBlock");
-	GameRegistry.registerBlock(NCBlocks.blockSodiumSulfate, "sodiumSulfateBlock");
+	FluidBlockRegistration.register(NCBlocks.blockSodiumSulfate, "sodiumSulfateBlock");
 	NuclearCraft.potassiumSulfate = new FluidLiquid("potassiumSulfate", 0, 0xD8D8F0, 1200, 310, 1200);
 	FluidRegistry.registerFluid(NuclearCraft.potassiumSulfate);
 	NCBlocks.blockPotassiumSulfate = new BlockFluidGeneric(NuclearCraft.potassiumSulfate, NuclearCraft.steamMaterial.setReplaceable(), "fluid/liquidstill", "fluid/liquidflow").setBlockName("potassiumSulfateBlock");
-	GameRegistry.registerBlock(NCBlocks.blockPotassiumSulfate, "potassiumSulfateBlock");
+	FluidBlockRegistration.register(NCBlocks.blockPotassiumSulfate, "potassiumSulfateBlock");
 
 	// Fluids used by the new item/fluid processor recipes.
 	EnricherFluids.register();

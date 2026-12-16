@@ -318,7 +318,7 @@ public final class ProcessorFluids {
 		BlockFluidGeneric block = new BlockFluidGeneric(candidate, material,
 			candidate.stillTexture(), candidate.flowingTexture());
 		block.setBlockName(name + "Block");
-		GameRegistry.registerBlock(block, name + "Block");
+		FluidBlockRegistration.register(block, name + "Block");
 		BUCKET_FLUIDS.add(candidate);
 		return candidate;
 	}

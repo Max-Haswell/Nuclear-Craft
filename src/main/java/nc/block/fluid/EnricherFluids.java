@@ -100,7 +100,7 @@ public final class EnricherFluids {
 			}
 			BlockFluidGeneric block = new BlockFluidGeneric(fluid, NuclearCraft.steamMaterial.setReplaceable(), still, flowing);
 			block.setBlockName(name + "Block");
-			GameRegistry.registerBlock(block, name + "Block");
+			FluidBlockRegistration.register(block, name + "Block");
 		}
 		if (fluid.getBlock() instanceof BlockFluidGeneric && !BUCKET_FLUIDS.contains(fluid)) BUCKET_FLUIDS.add(fluid);
 		return fluid;

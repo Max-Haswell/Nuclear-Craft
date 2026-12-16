@@ -7,6 +7,8 @@ import nc.block.NCBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.IFluidBlock;
 
 /**
  * Таблица источников радиации: сколько мкрад/тик даёт тот или иной предмет.
@@ -24,6 +26,10 @@ public final class RadiationSources {
 	
 	/** Радиация предметов и блоков, в мкрад/тик на один предмет. */
 	private static final Map<String, Double> SOURCES = new HashMap<String, Double>();
+	/** Радиация жидкостных блоков по registry ID жидкости. */
+	private static final Map<String, Double> FLUID_SOURCES = new HashMap<String, Double>();
+	/** Upstream radiation unit for a full fluid-block volume. */
+	private static final double FLUID_AMOUNT_FACTOR = 125D / 18D;
 	
 	/** Радиация по конкретному предмету (с метаданными). */
 	private static final Map<String, Double> STACK_SOURCES = new HashMap<String, Double>();
@@ -190,6 +196,50 @@ public final class RadiationSources {
 		register("antiMatter", 0.0D);
 
 		PEBBLE_FISSION_FUEL_RADIATION = registerAddedPebbleFuelRadiation();
+		registerFluidSources();
+	}
+
+	/** Mirror the upstream fluid families using this port's radiation scale. */
+	private static void registerFluidSources() {
+		registerFissionFluid(source("ingotThorium"), "thorium");
+		registerFissionFluid(source("ingotUranium"), "uranium", "yellorium");
+		registerFissionFluid(source("ingotPlutonium"), "plutonium", "blutonium");
+
+		String[] fluidNames = {
+			"thorium_230", "uranium_233", "uranium_235", "uranium_238",
+			"neptunium_236", "neptunium_237", "plutonium_238", "plutonium_239",
+			"plutonium_241", "plutonium_242", "americium_241", "americium_242",
+			"americium_243", "curium_243", "curium_245", "curium_246", "curium_247",
+			"berkelium_247", "berkelium_248", "californium_249", "californium_250",
+			"californium_251", "californium_252"
+		};
+		String[] sourceNames = {
+			"Th230", "U233", "U235", "U238", "Np236", "Np237", "Pu238", "Pu239",
+			"Pu241", "Pu242", "Am241", "Am242", "Am243", "Cm243", "Cm245", "Cm246",
+			"Cm247", "Bk247", "Bk248", "Cf249", "Cf250", "Cf251", "Cf252"
+		};
+		for (int i = 0; i < fluidNames.length; i++) {
+			registerFissionFluid(source(sourceNames[i]), fluidNames[i]);
+		}
+
+		// These liquids have dedicated upstream radiation entries rather than
+		// being part of the standard isotope-fluoride family.
+		registerFluidSource("caesium_137", source("Cs137") * FLUID_AMOUNT_FACTOR);
+		registerFluidSource("tritium", source("H3") * FLUID_AMOUNT_FACTOR);
+		registerFluidSource("corium", 80D);
+	}
+
+	private static void registerFissionFluid(double radiation, String... fluidNames) {
+		for (String fluidName : fluidNames) {
+			registerFluidSource(fluidName, radiation * FLUID_AMOUNT_FACTOR);
+			registerFluidSource(fluidName + "_fluoride", radiation * FLUID_AMOUNT_FACTOR);
+			registerFluidSource(fluidName + "_fluoride_flibe", radiation * FLUID_AMOUNT_FACTOR / 2D);
+		}
+	}
+
+	private static void registerFluidSource(String fluidName, double radiation) {
+		if (fluidName == null || fluidName.length() == 0 || Double.isNaN(radiation) || Double.isInfinite(radiation)) return;
+		FLUID_SOURCES.put(fluidName, Math.max(0D, radiation));
 	}
 	
 	private static double source(String oreName) {
@@ -423,6 +473,13 @@ public final class RadiationSources {
 		}
 		return best;
 	}
+
+	/** Радиация жидкостного блока по registry ID его жидкости. */
+	public static double ofFluid(Fluid fluid) {
+		if (fluid == null || fluid.getName() == null) return 0D;
+		Double radiation = FLUID_SOURCES.get(fluid.getName());
+		return radiation == null ? 0D : radiation.doubleValue();
+	}
 	
 	/** Радиация блока в мире (если он тоже радиоактивен). */
 	public static double ofBlock(Block block) {
@@ -436,6 +493,10 @@ public final class RadiationSources {
 		// material. Keep the fluid and its solid crust hazardous in-world.
 		if (block == NCBlocks.blockCorium) return 80D;
 		if (block == NCBlocks.solidifiedCorium) return 65D;
+		if (block instanceof IFluidBlock) {
+			double fluidRadiation = ofFluid(((IFluidBlock) block).getFluid());
+			if (fluidRadiation > 0D) return fluidRadiation;
+		}
 		Item item = Item.getItemFromBlock(block);
 		if (item == null) return 0D;
 		return lookup(item, metadata);

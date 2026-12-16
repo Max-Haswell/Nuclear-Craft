@@ -143,6 +143,8 @@ public final class NCConfig {
 	NuclearCraft.oreDictPriority = config.getStringList("Ore Dictionary Priority", "2.1: Other",
 		NuclearCraft.oreDictPriority,
 		"Mod IDs, in preferred order, for concrete Ore Dictionary recipe stacks. Unlisted mods follow in registration order.");
+	NuclearCraft.registerFluidItemBlocks = config.getBoolean("Register Fluid Item Blocks", "2.1: Other", true,
+		"Register inventory ItemBlocks for fluid blocks. Set false to improve fluid ingredient handling; fluid blocks and buckets remain usable, but existing ItemBlock stacks may become invalid. Requires a full restart.");
 	NuclearCraft.fuelReprocessorSpeed = config.getInt("Fuel Reprocessor Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.fuelReprocessorEfficiency = config.getInt("Fuel Reprocessor Efficiency Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
 	NuclearCraft.extractorSpeed = config.getInt("Extractor Speed Multiplier", "1.0: RF Machines", 100, 10, 1000, "");
