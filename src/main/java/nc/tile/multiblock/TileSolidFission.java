@@ -93,6 +93,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 
 	private static final class CellState {
 		int burnProgress;
+		double fractionalBurnProgress;
 		double decayHeat;
 		double iodine;
 		double poison;
@@ -208,6 +209,10 @@ public class TileSolidFission extends TileMultiblockMachine {
 	protected boolean isAdditionalFuelFluxSink(Block block, int meta, int x, int y, int z) { return false; }
 	protected void onAdditionalFuelFluxAbsorbed(FluxState result, int localX, int localY, int localZ, long addedFlux) {}
 	protected void onFuelSimulationTickStarted() {}
+	/** Prepare geometry-specific fuel progress after current neutron flux is known. */
+	protected void prepareFuelBurnProgress(FluxState flux) {}
+	/** Per-cell fuel-time multiplier; ordinary solid fuel advances at one tick per update. */
+	protected double fuelBurnProgressMultiplier(int[] cell, SolidFissionRecipes.FuelInfo fuel) { return 1D; }
 	protected void onFuelCellFunctionalState(int[] cell, SolidFissionRecipes.FuelInfo fuel, boolean functional) {}
 	protected void onFuelSimulationTickFinished() {}
 	protected void markFuelGroupProducing(FluxState result, int index, int[] cell, Map<Long, Integer> indexByPosition,
@@ -777,11 +782,12 @@ public class TileSolidFission extends TileMultiblockMachine {
 		}
 		FluxState flux = fluxState();
 		onFuelSimulationTickStarted();
+		prepareFuelBurnProgress(flux);
 		// Absorbed neutron flux heats the shield and contributes its configured
 		// efficiency to the same RF/steam conversion as fuel-cell heat.
 		double rawHeat = flux.shieldHeat, fuelHeating = 0D;
 		double weightedEfficiency = flux.shieldEffectiveHeat, totalBaseFuelHeating = 0D, burnFraction = 0D;
-		long burnProgress = 0L;
+		long burnProgress = 0L, partialBurnProgress = 0L;
 		int burnCount = 0;
 		boolean fuelCellsChanged = false;
 		for (int i = cellList.size() - 1; i >= 0; i--) {
@@ -815,7 +821,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 				totalBaseFuelHeating += baseFuelHeat * geometryHeatMultiplier;
 			}
 			int progress = state.burnProgress;
-			int burnTime = fuel.scaledBurnTime();
+			int burnTime = Math.max(1, fuel.scaledBurnTime());
 			if (running) {
 				int lineMultiplier = i < flux.lines.length ? flux.lines[i] : 0;
 				double moderatorBonus = finiteNonNegative(fuelModeratorHeatMultiplier(cell, fuel));
@@ -829,21 +835,40 @@ public class TileSolidFission extends TileMultiblockMachine {
 				rawHeat += fissionHeat;
 				fuelHeating += fissionHeat;
 				weightedEfficiency += fissionHeat * cellEff;
-				progress++;
-				if (progress >= burnTime) {
+
+				double burnWork = state.fractionalBurnProgress + fuelBurnProgressMultiplier(cell, fuel);
+				if (Double.isNaN(burnWork) || Double.isInfinite(burnWork) || burnWork <= 0D) burnWork = 1D;
+				long accumulatedProgress = (long) progress + (long) Math.floor(burnWork);
+				state.fractionalBurnProgress = burnWork - Math.floor(burnWork);
+				int completedBurns = 0;
+				boolean fuelCellRemoved = false;
+				while (accumulatedProgress >= burnTime) {
+					if (!canRunFuelCell(cell, fuel)) {
+						// Keep the chamber just short of completion while its spent-fuel slot is blocked.
+						accumulatedProgress = burnTime - 1L;
+						state.fractionalBurnProgress = 0D;
+						break;
+					}
 					if (depleteFuelCell(cell, fuel)) {
 						cellStates.remove(cellKey(cell[0], cell[1], cell[2], cell[3]));
 						cellList.remove(i);
 						fuelCellsChanged = true;
 						fluxDirty = true;
-						continue;
+						fuelCellRemoved = true;
+						break;
 					}
 					// Pebble chambers keep the same fuel type loaded after one unit burns.
-					state.burnProgress = 0;
-					progress = 0;
-				} else {
-					state.burnProgress = progress;
+					accumulatedProgress -= burnTime;
+					completedBurns++;
+					if (completedBurns >= 64) {
+						accumulatedProgress = Math.min(accumulatedProgress, burnTime - 1L);
+						state.fractionalBurnProgress = 0D;
+						break;
+					}
 				}
+				if (fuelCellRemoved) continue;
+				progress = (int) Math.max(0L, Math.min(Integer.MAX_VALUE, accumulatedProgress));
+				state.burnProgress = progress;
 			}
 			if (decayMechanicsEnabled() && state.decayHeat > 0D && applyFuelDecayHeat(running)) {
 				double decayHeating = baseFuelHeat * state.decayHeat * geometryHeatMultiplier;
@@ -852,7 +877,8 @@ public class TileSolidFission extends TileMultiblockMachine {
 				if (decayHeatContributesToEffectiveHeating(running)) weightedEfficiency += decayHeating;
 			}
 			burnProgress += progress;
-			burnFraction += (double) progress / Math.max(1, burnTime);
+			partialBurnProgress += Math.round(state.fractionalBurnProgress * 1000D);
+			burnFraction += Math.min(1D, (progress + state.fractionalBurnProgress) / (double) burnTime);
 			burnCount++;
 		}
 		onFuelSimulationTickFinished();
@@ -862,7 +888,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 		fuelBurnPercent = burnCount == 0 ? 0 : (int) Math.round(100D * burnFraction / burnCount);
 		meanHeatMultiplier = totalBaseFuelHeating <= 0D ? 0D : fuelHeating / totalBaseFuelHeating;
 		meanEfficiency = totalBaseFuelHeating <= 0D ? 0D : weightedEfficiency / totalBaseFuelHeating;
-		burnDirtyState = NCDirty.update(this, burnDirtyState, cells, burnProgress, criticalFuelCells, totalNeutronFlux);
+		burnDirtyState = NCDirty.update(this, burnDirtyState, cells, burnProgress, partialBurnProgress, criticalFuelCells, totalNeutronFlux);
 		heatPerTick = positiveInt(rawHeat);
 		long generatedHeat = Math.max(0L, Math.round(rawHeat));
 		heatBuffer.addHeat(generatedHeat, false);
@@ -1007,6 +1033,9 @@ public class TileSolidFission extends TileMultiblockMachine {
 			NBTTagCompound tag = list.getCompoundTagAt(i);
 			CellState state = new CellState();
 			state.burnProgress = Math.max(0, tag.getInteger("progress"));
+			double fractionalProgress = tag.getDouble("fractionalProgress");
+			state.fractionalBurnProgress = Double.isNaN(fractionalProgress) || Double.isInfinite(fractionalProgress)
+				? 0D : Math.max(0D, Math.min(0.999999999D, fractionalProgress));
 			state.decayHeat = Math.max(0D, tag.getDouble("heat"));
 			state.iodine = Math.max(0D, tag.getDouble("iodine"));
 			state.poison = Math.max(0D, tag.getDouble("poison"));
@@ -1042,6 +1071,7 @@ public class TileSolidFission extends TileMultiblockMachine {
 			tag.setInteger("code", Integer.parseInt(parts[3]));
 			CellState state = entry.getValue();
 			tag.setInteger("progress", state.burnProgress);
+			tag.setDouble("fractionalProgress", state.fractionalBurnProgress);
 			tag.setDouble("heat", state.decayHeat);
 			tag.setDouble("iodine", state.iodine);
 			tag.setDouble("poison", state.poison);

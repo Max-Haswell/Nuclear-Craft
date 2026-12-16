@@ -364,6 +364,9 @@ public final class NCConfig {
 	NuclearCraft.pebbleFissionCoolerCoolingRates = partIntArray(fissionConfig, "8: Pebble Fuel Fission", "Pebble Gas Cooler Cooling Rates",
 		new int[] {60, 110, 125, 115, 75, 100, 120, 105, 85, 80, 65, 95, 70, 50, 55, 90}, 0, 32767,
 		"Maximum input coolant rate (mB/t) per Pebble gas cooler for oxygen, hydrogen, helium, nitrogen, fluorine, methane, carbon dioxide, carbon monoxide, ethene, ethyne, fluoromethane, ammonia, diborane, sulfur dioxide, sulfur trioxide and sulfur hexafluoride.");
+	NuclearCraft.pebbleFissionCoolingEfficiencyLeniency = fissionConfig.getInt("Pebble Fuel Cooling Efficiency Leniency",
+		"8: Pebble Fuel Fission", 10, 0, 32767,
+		"Cooling allowance added to the upstream Pebble Fission undercooling calculation before fuel burn speed increases.");
 	nc.util.MachineParts.FISSION_MODERATOR_FLUX = partIntArray(fissionConfig, "6: Solid Fuel Fission",
 		"Solid Fission Moderator Flux Factors", nc.util.MachineParts.DEFAULT_FISSION_MODERATOR_FLUX, 0, 32767,
 		"Flux contribution by moderator: graphite, beryllium, heavy water.");

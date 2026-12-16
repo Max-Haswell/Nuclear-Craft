@@ -441,6 +441,7 @@ public class NuclearCraft {
 		0.779774305556D, 0.877517361111D, 1.323177083333D,
 		1.226475694444D, 1.326302083333D, 1.244531250000D};
 	public static int[] pebbleFissionCoolerCoolingRates = new int[] {60, 110, 125, 115, 75, 100, 120, 105, 85, 80, 65, 95, 70, 50, 55, 90};
+	public static int pebbleFissionCoolingEfficiencyLeniency = 10;
 	public static int pebbleFissionMaxLength = 32;
 
 	public static int baseRFLEU;

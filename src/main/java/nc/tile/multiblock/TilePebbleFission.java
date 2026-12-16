@@ -12,6 +12,7 @@ import java.util.Set;
 import nc.NuclearCraft;
 import nc.block.NCBlocks;
 import nc.block.multiblock.BlockPebbleFissionController;
+import nc.crafting.multiblock.PebbleFissionBurnModel;
 import nc.crafting.multiblock.PebbleFissionFuelData;
 import nc.crafting.multiblock.SolidFissionRecipes;
 import net.minecraft.block.Block;
@@ -33,6 +34,7 @@ public class TilePebbleFission extends TileSolidFission {
 	private final Map<Long, FuelBunch> fuelBunchByCell = new HashMap<Long, FuelBunch>();
 	private final List<FuelBunch> fuelBunches = new ArrayList<FuelBunch>();
 	private int nextCoolerFillIndex;
+	private double fuelBurnSpeedMultiplier = 1D;
 
 	private static final int[][] BUNCH_DIRECTIONS = new int[][] {
 		{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}
@@ -279,6 +281,42 @@ public class TilePebbleFission extends TileSolidFission {
 	@Override
 	protected void onFuelSimulationTickStarted() {
 		for (FuelBunch bunch : fuelBunches) bunch.functionalThisTick = false;
+	}
+
+	/** Apply the upstream undercooling lifetime ratio to the shared 1.7.10 reactor. */
+	@Override
+	protected void prepareFuelBurnProgress(FluxState flux) {
+		double rawFuelHeating = 0D;
+		int count = Math.min(cellList.size(), flux.critical.length);
+		for (int i = 0; i < count; i++) {
+			if (!flux.valid[i] || !flux.critical[i]) continue;
+			int[] cell = cellList.get(i);
+			SolidFissionRecipes.FuelInfo fuel = fuelInfo(cell[3]);
+			if (!(fuel instanceof PebbleFissionFuelData.FuelInfo) || !canRunFuelCell(cell, fuel)) continue;
+			int lines = i < flux.lines.length ? flux.lines[i] : 0;
+			double heat = fuel.scaledHeat() * nonNegative(fuelHeatLineMultiplier(lines))
+				* nonNegative(fuelModeratorHeatMultiplier(cell, fuel))
+				* nonNegative(fuelHeatMultiplier(cell, fuel));
+			if (Double.isNaN(heat) || heat <= 0D) continue;
+			rawFuelHeating = Math.min(Double.MAX_VALUE, rawFuelHeating + heat);
+		}
+
+		pruneInvalidCoolers();
+		double availableCooling = 0D;
+		for (TilePebbleFissionCooler cooler : coolers) {
+			availableCooling = Math.min(Double.MAX_VALUE, availableCooling + cooler.availableCooling());
+		}
+		fuelBurnSpeedMultiplier = PebbleFissionBurnModel.burnSpeedMultiplier(rawFuelHeating,
+			availableCooling, Math.max(0, NuclearCraft.pebbleFissionCoolingEfficiencyLeniency));
+	}
+
+	@Override
+	protected double fuelBurnProgressMultiplier(int[] cell, SolidFissionRecipes.FuelInfo fuel) {
+		return fuel instanceof PebbleFissionFuelData.FuelInfo ? fuelBurnSpeedMultiplier : 1D;
+	}
+
+	private static double nonNegative(double value) {
+		return Double.isNaN(value) || value <= 0D ? 0D : value;
 	}
 
 	@Override

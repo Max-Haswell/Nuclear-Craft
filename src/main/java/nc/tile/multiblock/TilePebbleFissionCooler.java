@@ -101,6 +101,23 @@ public class TilePebbleFissionCooler extends TileEntity implements IFluidHandler
 		return 0;
 	}
 
+	/** Rated cooling counted by the fuel-lifetime model when one recipe can run. */
+	public int availableCooling() {
+		if (worldObj == null || worldObj.isRemote) return 0;
+		FluidStack stored = inputTank.getFluid();
+		if (stored == null || stored.amount <= 0 || !acceptsCoolantForVariant(stored.getFluid())) return 0;
+		FluidProcessRecipe recipe = ThermalCycleRecipes.findGasCoolerRecipe(stored);
+		if (recipe == null) return 0;
+		FluidStack[] inputs = recipe.inputs();
+		FluidStack[] outputs = recipe.outputs();
+		if (inputs.length == 0 || outputs.length == 0 || inputs[0] == null || outputs[0] == null
+				|| stored.amount < inputs[0].amount) return 0;
+		FluidStack output = outputTank.getFluid();
+		if (output != null && !output.isFluidEqual(outputs[0])) return 0;
+		if (outputTank.getCapacity() - outputTank.getFluidAmount() < outputs[0].amount) return 0;
+		return coolingRate(stored.getFluid());
+	}
+
 	private void markFluidChanged() {
 		markDirty();
 		if (worldObj != null && !worldObj.isRemote) worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
